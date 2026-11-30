@@ -956,6 +956,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
         open={embedOpen}
         onOpenChange={setEmbedOpen}
         slug={canonicalSlug}
+        label={crossing.name}
         language={language}
       />
     </div>

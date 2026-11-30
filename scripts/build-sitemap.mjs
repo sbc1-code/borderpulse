@@ -71,6 +71,11 @@ async function main() {
     { lang: 'es', href: `${BASE}/es/atlas/` },
     { lang: 'x-default', href: `${BASE}/atlas/` },
   ];
+  const widgetAlternates = [
+    { lang: 'en', href: `${BASE}/widget/` },
+    { lang: 'es', href: `${BASE}/es/widget/` },
+    { lang: 'x-default', href: `${BASE}/widget/` },
+  ];
   const urls = [
     { loc: `${BASE}/`, changefreq: 'hourly', priority: '1.0', lastmod: today, alternates: homeHreflangs() },
     { loc: `${BASE}/es/`, changefreq: 'hourly', priority: '0.9', lastmod: today, alternates: homeHreflangs() },
@@ -84,6 +89,8 @@ async function main() {
     { loc: `${BASE}/metodologia/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: methodologyAlternates },
     { loc: `${BASE}/feature-your-business/`, changefreq: 'monthly', priority: '0.4', lastmod: today, alternates: featureAlternates },
     { loc: `${BASE}/anunciate/`, changefreq: 'monthly', priority: '0.4', lastmod: today, alternates: featureAlternates },
+    { loc: `${BASE}/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
+    { loc: `${BASE}/es/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
   ];
   const { CITIES } = await import('../src/lib/sponsors.js');
   for (const city of CITIES) {

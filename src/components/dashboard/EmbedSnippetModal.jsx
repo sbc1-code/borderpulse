@@ -3,25 +3,9 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { Button } from '@/components/ui/button';
 import { Copy, Check } from 'lucide-react';
 import { track } from '@/lib/analytics';
+import { buildEmbedSnippet, embedPath, CROSSING_SIZES as SIZES, WIDGET_GUIDE_PATH } from '@/lib/embedWidget';
 
-const SIZES = [
-  { id: 'sm', w: 320, h: 180, labelEn: '320 × 180', labelEs: '320 × 180' },
-  { id: 'md', w: 480, h: 220, labelEn: '480 × 220', labelEs: '480 × 220' },
-  { id: 'wide', w: '100%', h: 200, labelEn: 'Responsive', labelEs: 'Adaptable' },
-];
-
-function buildSnippet(slug, theme, lang, size) {
-  const params = new URLSearchParams();
-  if (theme === 'dark') params.set('theme', 'dark');
-  if (lang === 'es') params.set('lang', 'es');
-  const qs = params.toString();
-  const src = `https://borderpulse.com/embed/${slug}${qs ? `?${qs}` : ''}`;
-  const widthAttr = size.w === '100%' ? 'width="100%"' : `width="${size.w}"`;
-  const styleAttr = size.w === '100%' ? ' style="max-width:100%"' : '';
-  return `<iframe src="${src}" ${widthAttr} height="${size.h}" frameborder="0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"${styleAttr}></iframe>`;
-}
-
-export default function EmbedSnippetModal({ open, onOpenChange, slug, language = 'en' }) {
+export default function EmbedSnippetModal({ open, onOpenChange, slug, label, language = 'en' }) {
   const [theme, setTheme] = useState('light');
   const [lang, setLang] = useState(language);
   const [sizeId, setSizeId] = useState('sm');
@@ -29,22 +13,16 @@ export default function EmbedSnippetModal({ open, onOpenChange, slug, language =
 
   const size = SIZES.find((s) => s.id === sizeId) || SIZES[0];
   const snippet = useMemo(
-    () => buildSnippet(slug, theme, lang, size),
-    [slug, theme, lang, size],
+    () => buildEmbedSnippet({ kind: 'crossing', id: slug, label, theme, lang, size }),
+    [slug, label, theme, lang, size],
   );
 
-  const previewSrc = useMemo(() => {
-    const params = new URLSearchParams();
-    if (theme === 'dark') params.set('theme', 'dark');
-    if (lang === 'es') params.set('lang', 'es');
-    const qs = params.toString();
-    return `/embed/${slug}${qs ? `?${qs}` : ''}`;
-  }, [slug, theme, lang]);
+  const previewSrc = embedPath({ kind: 'crossing', id: slug, theme, lang });
 
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(snippet);
-      track('embed-copy', { slug, theme, lang, direction: 'northbound', size: sizeId });
+      track('embed-copy', { kind: 'crossing', slug, theme, lang, size: sizeId, source: 'crossing-modal' });
       setCopied(true);
       setTimeout(() => setCopied(false), 1800);
     } catch (e) {
@@ -68,8 +46,15 @@ export default function EmbedSnippetModal({ open, onOpenChange, slug, language =
         <div className="space-y-4">
           <p className="text-xs text-slate-500 dark:text-slate-400">
             {language === 'en'
-              ? 'Add this iframe to show reported waits and their source clocks. Free, no API key.'
-              : 'Agrega este iframe para mostrar esperas reportadas y sus horas de origen. Gratis, sin API key.'}
+              ? 'Add this code to show reported waits and their source clocks. Free, no ads, no API key.'
+              : 'Agrega este código para mostrar esperas reportadas y sus horas de origen. Gratis, sin anuncios, sin API key.'}
+            {' '}
+            <a
+              href={`${language === 'en' ? WIDGET_GUIDE_PATH.en : WIDGET_GUIDE_PATH.es}?crossing=${encodeURIComponent(slug)}`}
+              className="underline hover:text-slate-900 dark:hover:text-white"
+            >
+              {language === 'en' ? 'City widgets and more options' : 'Widgets por ciudad y más opciones'}
+            </a>
           </p>
 
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -91,7 +76,9 @@ export default function EmbedSnippetModal({ open, onOpenChange, slug, language =
               <label className={labelClass}>{language === 'en' ? 'Size' : 'Tamaño'}</label>
               <select className={selectClass} value={sizeId} onChange={(e) => setSizeId(e.target.value)}>
                 {SIZES.map((s) => (
-                  <option key={s.id} value={s.id}>{language === 'en' ? s.labelEn : s.labelEs}</option>
+                  <option key={s.id} value={s.id}>
+                    {s.w === '100%' ? (language === 'en' ? 'Responsive' : 'Adaptable') : `${s.w} × ${s.h}`}
+                  </option>
                 ))}
               </select>
             </div>
