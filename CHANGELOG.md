@@ -9,6 +9,14 @@
 - `tripGuides` on a city in `src/lib/sponsors.js` links the guides from that city's crossing pages and city page (`src/components/TripGuideLinks.jsx`). Juárez is the first.
 - Template and scaling steps: `docs/DESTINATION-GUIDES.md`. Guides use the default single ad spot; no sponsor card.
 
+## 2026-11-30 - City pages are live wait reports, and six more cities have one (EN/ES)
+
+- `/city/:id/` and `/ciudad/:id/` now open with what CBP reports right now for every crossing from that city, by lane (cars standard, Ready Lane, SENTRI, on foot), with lanes open and each lane's CBP report time. Before, the section only linked out to the crossing pages. The page refreshes with the shared live subscription, dims and warns when the snapshot is stale, and marks the shortest reported standard car wait only while fresh, with two or more reports and no tie.
+- Titles and headings follow how people search: `Garitas de Tijuana hoy`, `Puentes de Ciudad Juárez hoy`, `Tijuana border wait times today`. "Garitas" is used in Baja California and Sonora, "puentes" along the Rio Grande. No date in the title; the dated line on the page is the snapshot's own fetch time in the city's clock.
+- Six report-only cities added where a city has two or more crossings: Mexicali, San Luis Río Colorado, Piedras Negras, Nuevo Laredo, Reynosa and Matamoros (11 cities, 22 pages). They carry the one network ad below the report. The five sponsor cities keep their business listings below the report and no network ad.
+- Each page prerenders a visible table of the same rows (`scripts/lib/city-report-html.mjs`), labeled as a published snapshot. Sitemap, hreflang check and the crawlable link list read the same city list (`src/lib/cityReports.js`). Crossing pages in the six new cities link to their city report.
+- New unit tests in `scripts/test-city-reports.mjs`, run with `npm run test:metadata`.
+
 ## 2026-11-30 - Permanent wait-time archive
 
 - New `scripts/build-wait-archive.mjs` runs inside the 15-minute collector and keeps every lane report in `data/archive/YYYY/MM/YYYY-MM-DD.csv` (one file per UTC day, a row only when a lane's report changes) plus `data/archive/index.json`. Until now nothing read past the rolling 30 days in `snapshot-history.json`.

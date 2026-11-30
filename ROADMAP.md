@@ -389,3 +389,10 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - Shipped on branch: El Paso / Juárez pilot, both sides, EN/ES. Template in `docs/DESTINATION-GUIDES.md`.
 - Next cities, by crossing-page search impressions (Search Console, Nov 1-28, 2026): Nogales (Mariposa 4,406 + DeConcini 4,013), Rio Grande Valley (Progreso/Donna 4,034, Hidalgo 2,452), Eagle Pass (4,193 + 1,703), then Tijuana / San Diego. Destination keyword volume not yet measured.
 - Open: a monthly re-check of each Mexico guide's advisory date; measured search demand for destination terms.
+
+## City wait reports (added 2026-11-30)
+
+- [x] City pages lead with the live CBP report by lane; six report-only cities added (Mexicali, San Luis Río Colorado, Piedras Negras, Nuevo Laredo, Reynosa, Matamoros). See CHANGELOG 2026-11-30.
+- [ ] Measure the 22 city pages in Search Console 28 days after release (clicks, impressions, position for "garitas/puentes <city> hoy" and "<city> border wait times"). Baseline: the five existing city pages had no wait numbers and are not in the Nov 30 top pages.
+- [ ] Open listings in a report-only city only after its checkout links exist and Search Console shows readers there (Reynosa and Matamoros crossings already rank).
+- [ ] Southbound waits on city pages where the southbound feed covers the city.
