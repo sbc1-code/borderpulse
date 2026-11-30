@@ -18,9 +18,31 @@
 - `tripGuides` on a city in `src/lib/sponsors.js` links the guides from that city's crossing pages and city page (`src/components/TripGuideLinks.jsx`). Juárez is the first.
 - Template and scaling steps: `docs/DESTINATION-GUIDES.md`. Guides use the default single ad spot; no sponsor card.
 
+## 2026-11-30 - City reports add each crossing's historical lightest hour for today's weekday (EN/ES)
+
+- Every city report (`/city/:id/`, `/ciudad/:id/`) now lists, per crossing, the standard car hour with the lowest 30-day median for the city's current local weekday, with that median (`Hora con menos fila los lunes, últimos 30 días`). Same statistic and filters as the crossing cards: `pickLightestHour`, the 5-sample floor and posted hours.
+- The note under it says it covers the whole local day, the hour may already have passed, and it is not a forecast. Crossings without enough samples say so; the block is hidden when no crossing has data.
+- The prerendered snapshot carries the same table, read from `public/data/aggregates` at build time. Tests added to `scripts/test-city-reports.mjs`.
+
+## 2026-11-30 - City pages are live wait reports, and six more cities have one (EN/ES)
+
+- `/city/:id/` and `/ciudad/:id/` now open with what CBP reports right now for every crossing from that city, by lane (cars standard, Ready Lane, SENTRI, on foot), with lanes open and each lane's CBP report time. Before, the section only linked out to the crossing pages. The page refreshes with the shared live subscription, dims and warns when the snapshot is stale, and marks the shortest reported standard car wait only while fresh, with two or more reports and no tie.
+- Titles and headings follow how people search: `Garitas de Tijuana hoy`, `Puentes de Ciudad Juárez hoy`, `Tijuana border wait times today`. "Garitas" is used in Baja California and Sonora, "puentes" along the Rio Grande. No date in the title; the dated line on the page is the snapshot's own fetch time in the city's clock.
+- Six report-only cities added where a city has two or more crossings: Mexicali, San Luis Río Colorado, Piedras Negras, Nuevo Laredo, Reynosa and Matamoros (11 cities, 22 pages). They carry the one network ad below the report. The five sponsor cities keep their business listings below the report and no network ad.
+- Each page prerenders a visible table of the same rows (`scripts/lib/city-report-html.mjs`), labeled as a published snapshot. Sitemap, hreflang check and the crawlable link list read the same city list (`src/lib/cityReports.js`). Crossing pages in the six new cities link to their city report.
+- New unit tests in `scripts/test-city-reports.mjs`, run with `npm run test:metadata`.
+
+## 2026-11-30 - Permanent wait-time archive
+
+- New `scripts/build-wait-archive.mjs` runs inside the 15-minute collector and keeps every lane report in `data/archive/YYYY/MM/YYYY-MM-DD.csv` (one file per UTC day, a row only when a lane's report changes) plus `data/archive/index.json`. Until now nothing read past the rolling 30 days in `snapshot-history.json`.
+- History back to the first collector commit (April 2026) is backfilled from Git, 30 days per run, so no run gets slow. Completed days are never rewritten. Shallow clones are refused.
+- `publishGeneratedData` takes `optionalDirs` so the collector can stage day files whose names change; `publish-vercel.yml` ignores `data/archive/**`, so archive commits do not deploy. A failed archive build logs and writes nothing; the CBP snapshot still publishes.
+- Measured on Nov 26-29: about 2,900 rows and 305 KB per day (17 KB gzipped). Roughly 110 MB per year on disk, about 6 MB per year in Git's compressed history. No new service or cost.
+
 ## 2026-11-30 - One ad spot on the tool pages that had none
 
 - Added `src/components/ads/PageAdSlot.jsx` and placed the existing Adsterra native unit once, below the answer, on `/best-time/` and `/best-time/:slug/`, `/compare/:pair/`, `/walk-or-drive/:slug/`, `/lane-flip/`, `/atlas/` and `/es/atlas/`, and the `/blog/` guide index. On best-time and walk-or-drive pages a port sponsor replaces the ad, as on crossing pages. Embeds, city directories, the sponsor sales page, trust pages and the corridor pilot stay ad-free. No new provider or script.
+
 ## 2026-11-30 - Free wait-time widget: city widgets, backlink code, how-to page
 
 - Added `/widget/` and `/es/widget/` (`src/pages/WidgetGuide.jsx`): pick one crossing or a whole border city, theme, language and size, preview it, and copy the code. In the sitemap, prerendered, hreflang-paired, and linked from the footer.

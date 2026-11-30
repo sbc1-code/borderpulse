@@ -8,6 +8,18 @@ Tamaulipas is Level 4 ("Do not travel"), so the Rio Grande Valley gets a US-side
 
 Destination guides cover places within about two hours of a crossing, one guide per side. A guide with any place in Mexico opens with the current U.S. State Department advisory for that state (level, date issued, date checked, link) before its first section, advises daytime travel and the advisory's own precautions, and says plainly where a place falls outside what the advisory allows. Border Pulse never rates a place as safe or unsafe. The schema and tests block a Mexico guide without the advisory. Facts come from official pages or are marked unverified; drive times are measured and dated.
 
+## 2026-11-30 · City reports show the historical lightest hour, not a forecast
+
+The best-time line on a city report reuses the 2026-10-27 rule: a historical lowest median for the full local weekday, labeled as historical, "may have passed" and not a forecast. It does not pick the next upcoming hour or predict today's line, which would reverse the no-forecast decision. The weekday is the city's own clock, and the window is the same 30-day aggregate the crossing cards use, so the two pages cannot disagree.
+
+## 2026-11-30 · City pages answer first; report cities are separate from sponsor cities
+
+A city page leads with the CBP wait report for that city's crossings, then the business listings. `REPORT_CITIES` (`src/lib/cityReports.js`) is the list of cities with a report; `CITIES` (`src/lib/sponsors.js`) stays the list with listings to sell. A city joins `CITIES` only when its checkout links exist, so a report-only city never shows a sold-out or reserved spot. One commercial spot per page still holds: listings on sponsor cities, one network ad below the report elsewhere. Single-crossing towns get no city page; their crossing page already answers the same question and a second page would duplicate it. The page title says "hoy" / "today" with no date, and the dated line is the snapshot fetch time, so the page cannot claim a day its data is not from. The shortest-wait label compares reported standard car waits only and is not a forecast or a trip-time comparison.
+
+## 2026-11-30 · Keep every collected wait report, as daily CSVs in the repo
+
+The collector's Git history already held every snapshot, but only 30 days were readable. `data/archive/` materializes all of it as one CSV per UTC day, rows only on change, outside `public/` so it never ships in the bundle. It stays in this public repo instead of a paid store: about 6 MB per year compressed, no new service. Completed days are immutable; the archive describes stored, normalized fetches, not raw CBP bodies. Building on it (longer best-time windows, any forecast) is a separate decision.
+
 ## 2026-11-30 · Crossing titles and headings use the search name, not the CBP name
 
 For crossings listed in `SEARCH_NAMES` (`src/lib/crossingSeo.js`), the title, meta description and h1 use the name people search plus the Mexican twin city in parentheses. CBP names (`Calexico - West`, `San Luis - San Luis I`) stay the official identity in tables, FAQ, schema and slugs. Twin cities are added only where the pairing is plain geography; no wait or hours claim is added beyond CBP's own data. Unlisted crossings keep the display name.

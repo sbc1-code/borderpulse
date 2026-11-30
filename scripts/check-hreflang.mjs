@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSlugMap } from '../src/lib/slugs.js';
+import { REPORT_CITIES } from '../src/lib/cityReports.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://borderpulse.com';
@@ -31,10 +32,11 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     ['/es/atlas/', pair('/atlas/', '/es/atlas/')],
     ['/widget/', pair('/widget/', '/es/widget/')],
     ['/es/widget/', pair('/widget/', '/es/widget/')],
-    ...['juarez', 'tijuana', 'algodones', 'nogales', 'progreso'].flatMap((c) => [
+    ...REPORT_CITIES.flatMap(({ id: c, listings }) => [
       [`/city/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
       [`/ciudad/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
-      [`/embed/city/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
+      // City widgets exist for the sponsor cities only.
+      ...(listings ? [[`/embed/city/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)]] : []),
     ]),
   ]);
   const crossings = JSON.parse(fs.readFileSync(path.join(dist, 'data/crossings.json'), 'utf8')).crossings || [];

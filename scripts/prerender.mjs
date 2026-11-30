@@ -11,6 +11,7 @@ import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
 import { placesJsonLd } from '../src/lib/destinationGuides.js';
 import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
+import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { crossingSearchDescription, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
@@ -431,11 +432,22 @@ function injectCrawlableLinks(html, crossings, portToSlug, posts) {
     .map((p) => `    <li><a href="/blog/${p.slug}/">${esc(p.title)}</a></li>`)
     .join('\n');
 
+  const cityLinks = REPORT_CITIES
+    .flatMap((city) => [
+      `    <li><a href="/city/${city.id}/">${esc(cityReportMeta(city, 'en').h1)}</a></li>`,
+      `    <li><a href="/ciudad/${city.id}/">${esc(cityReportMeta(city, 'es').h1)}</a></li>`,
+    ])
+    .join('\n');
+
   const block = `
 <nav aria-label="All border crossings" aria-hidden="true" inert style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
   <h2>All U.S. border crossings</h2>
   <ul>
 ${crossingLinks}
+  </ul>
+  <h2>Border cities</h2>
+  <ul>
+${cityLinks}
   </ul>
 ${postLinks ? `  <h2>Border Pulse Blog</h2>\n  <ul>\n${postLinks}\n  </ul>` : ''}
 </nav>
@@ -784,10 +796,15 @@ async function main() {
     }
   }
 
-  // /city/:id + /ciudad/:id — one directory page per sponsor city, hreflang-paired.
+  // /city/:id + /ciudad/:id — one live wait report per border city (sponsor
+  // cities also list businesses), hreflang-paired, with a visible snapshot.
   {
-    const { CITIES } = await import(path.resolve(root, 'src/lib/sponsors.js'));
-    for (const city of CITIES) {
+    const { cityReportHtml } = await import('./lib/city-report-html.mjs');
+    const readAggregate = (slug) => {
+      try { return JSON.parse(fs.readFileSync(path.resolve(root, 'public/data/aggregates', `${slug}.json`), 'utf8')); } catch { return null; }
+    };
+    for (const city of REPORT_CITIES) {
+      const cityAggregates = Object.fromEntries(city.crossings.map(([slug]) => [slug, readAggregate(slug)]));
       const enCanonical = `${BASE}/city/${city.id}/`;
       const esCanonical = `${BASE}/ciudad/${city.id}/`;
       const hreflangs = [
@@ -795,24 +812,15 @@ async function main() {
         { lang: 'es', href: esCanonical },
         { lang: 'x-default', href: enCanonical },
       ];
-      const heads = [
-        [['city', city.id], {
-          lang: 'en',
-          title: `${city.name}: border crossings and local businesses | Border Pulse`,
-          desc: `Wait times for the crossings into ${city.name} from ${city.from.en}, and local businesses by category.`,
-          canonical: enCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-        }],
-        [['ciudad', city.id], {
-          lang: 'es',
-          title: `${city.name}: cruces y negocios locales | Border Pulse`,
-          desc: `Tiempos de espera de los cruces a ${city.name} desde ${city.from.es}, y negocios locales por categoría.`,
-          canonical: esCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-        }],
-      ];
-      for (const [parts, head] of heads) {
+      for (const [parts, lang, canonical] of [[['city', city.id], 'en', enCanonical], [['ciudad', city.id], 'es', esCanonical]]) {
+        const { title, desc } = cityReportMeta(city, lang);
+        const head = { lang, title, desc, canonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs };
         const outDir = path.resolve(distDir, ...parts);
         fs.mkdirSync(outDir, { recursive: true });
-        fs.writeFileSync(path.resolve(outDir, 'index.html'), rewriteIndex(indexWithLinks, head));
+        fs.writeFileSync(
+          path.resolve(outDir, 'index.html'),
+          injectSnapshot(rewriteIndex(indexWithLinks, head), cityReportHtml(city, crossings, doc.fetched_at, lang, cityAggregates)),
+        );
       }
     }
   }
