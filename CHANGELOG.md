@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-11-30 - One ad spot on the tool pages that had none
+
+- Added `src/components/ads/PageAdSlot.jsx` and placed the existing Adsterra native unit once, below the answer, on `/best-time/` and `/best-time/:slug/`, `/compare/:pair/`, `/walk-or-drive/:slug/`, `/lane-flip/`, `/atlas/` and `/es/atlas/`, and the `/blog/` guide index. On best-time and walk-or-drive pages a port sponsor replaces the ad, as on crossing pages. Embeds, city directories, the sponsor sales page, trust pages and the corridor pilot stay ad-free. No new provider or script.
+
 ## 2026-11-25 - Multi-app map links (Google Maps, Apple Maps, Waze)
 
 - Added `src/lib/mapLinks.js` and 1-tap `Google Maps`, `Apple Maps`, and `Waze` deep links across `/atlas/`, `/es/atlas/` (for both US-Mexico and Canada-US ports), `/crossing/:slug/`, and `/cruce/:slug/`, respecting withheld location records and adding an approximate-location confirmation note.
