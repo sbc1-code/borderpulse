@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-11-30 - Prescription guide answers the controlled-medication question (EN/ES)
+
+- Rewrote the title and description of `bringing-prescription-medication-back-from-mexico` and `traer-medicamentos-con-receta-de-mexico` around the queries the page already ranks for (tramadol, testosterone, Xanax, "how much medication"), added `updated: "2026-11-30"`, and added a sourced section near the top on 21 CFR 1301.26: original dispensed container, declaration to CBP, and the 50-dosage-unit combined limit for U.S. residents.
+- Corrected the TL;DR, which said controlled substances are not allowed even with documentation, and the tramadol schedule (IV, not II/III).
+- Replaced the dead CBP "prohibited and restricted items" link (404) with the live CBP page in both prescription guides and both Los Algodones guides.
+
 ## 2026-11-30 - Search names with twin cities on the 15 crossing pages that sit at positions 5 to 10
 
 - `src/lib/crossingSeo.js` now names 15 high-impression crossings the way searchers and the top Google results do, with the Mexican twin city (for example `Otay Mesa (Tijuana)`, `Calexico West (Mexicali)`, `Lukeville (Sonoyta)`, `Eagle Pass Bridge 2 (Piedras Negras)`), plus Spanish names where Spanish queries differ (`la garita de Otay`, `el puente Santa Teresa (San Jerónimo)`, `San Luis Río Colorado (San Luis, AZ)`).
