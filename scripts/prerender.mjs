@@ -796,7 +796,11 @@ async function main() {
   // cities also list businesses), hreflang-paired, with a visible snapshot.
   {
     const { cityReportHtml } = await import('./lib/city-report-html.mjs');
+    const readAggregate = (slug) => {
+      try { return JSON.parse(fs.readFileSync(path.resolve(root, 'public/data/aggregates', `${slug}.json`), 'utf8')); } catch { return null; }
+    };
     for (const city of REPORT_CITIES) {
+      const cityAggregates = Object.fromEntries(city.crossings.map(([slug]) => [slug, readAggregate(slug)]));
       const enCanonical = `${BASE}/city/${city.id}/`;
       const esCanonical = `${BASE}/ciudad/${city.id}/`;
       const hreflangs = [
@@ -811,7 +815,7 @@ async function main() {
         fs.mkdirSync(outDir, { recursive: true });
         fs.writeFileSync(
           path.resolve(outDir, 'index.html'),
-          injectSnapshot(rewriteIndex(indexWithLinks, head), cityReportHtml(city, crossings, doc.fetched_at, lang)),
+          injectSnapshot(rewriteIndex(indexWithLinks, head), cityReportHtml(city, crossings, doc.fetched_at, lang, cityAggregates)),
         );
       }
     }

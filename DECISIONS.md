@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · City reports show the historical lightest hour, not a forecast
+
+The best-time line on a city report reuses the 2026-10-27 rule: a historical lowest median for the full local weekday, labeled as historical, "may have passed" and not a forecast. It does not pick the next upcoming hour or predict today's line, which would reverse the no-forecast decision. The weekday is the city's own clock, and the window is the same 30-day aggregate the crossing cards use, so the two pages cannot disagree.
+
 ## 2026-11-30 · City pages answer first; report cities are separate from sponsor cities
 
 A city page leads with the CBP wait report for that city's crossings, then the business listings. `REPORT_CITIES` (`src/lib/cityReports.js`) is the list of cities with a report; `CITIES` (`src/lib/sponsors.js`) stays the list with listings to sell. A city joins `CITIES` only when its checkout links exist, so a report-only city never shows a sold-out or reserved spot. One commercial spot per page still holds: listings on sponsor cities, one network ad below the report elsewhere. Single-crossing towns get no city page; their crossing page already answers the same question and a second page would duplicate it. The page title says "hoy" / "today" with no date, and the dated line is the snapshot fetch time, so the page cannot claim a day its data is not from. The shortest-wait label compares reported standard car waits only and is not a forecast or a trip-time comparison.

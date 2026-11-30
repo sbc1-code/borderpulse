@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
-  REPORT_CITIES, cityReportMeta, cityReportRows, reportCityById, reportCityForSlug, reportDateLabel, shortestStandard,
+  REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportCityById, reportCityForSlug,
+  reportDateLabel, shortestStandard, weekdayPlural,
 } from '../src/lib/cityReports.js';
 import { CITIES } from '../src/lib/sponsors.js';
 import { buildSlugMap } from '../src/lib/slugs.js';
@@ -95,4 +96,39 @@ test('published snapshot carries the same rows, labeled as a snapshot', () => {
   const none = cityReportHtml(reportCityById('tijuana'), [], null, 'en');
   assert.match(none, /No wait reported by CBP in this snapshot/);
   assert.doesNotMatch(none, /undefined|null/);
+});
+
+// Monday 2026-11-30 at 11:38 in Tijuana.
+const MONDAY = new Date('2026-11-30T19:38:15.505Z');
+const cells = (day, medians) => medians.map((median, hour) => ({ day, hour, median, samples: 12 }));
+const tijuanaAggregates = () => ({
+  'san-ysidro': { lookback_days: 30, by_hour: [...cells(1, Array.from({ length: 24 }, (_, h) => (h === 4 ? 15 : 60))), ...cells(2, Array(24).fill(5))] },
+  'otay-mesa': { lookback_days: 30, by_hour: cells(1, Array.from({ length: 24 }, (_, h) => (h === 4 ? 2 : 30))).map(c => (c.hour === 4 ? { ...c, samples: 3 } : c)) },
+});
+
+test('best hour uses the city weekday, skips thin cells and says when data is short', () => {
+  const best = cityBestHours(reportCityById('tijuana'), tijuana(), tijuanaAggregates(), MONDAY);
+  assert.equal(best.day, 1);
+  const bySlug = Object.fromEntries(best.rows.map(r => [r.slug, r]));
+  assert.deepEqual([bySlug['san-ysidro'].hour, bySlug['san-ysidro'].median], [4, 15]);
+  // Otay Mesa's 4 AM cell has only 3 samples, so the next lowest wins.
+  assert.equal(bySlug['otay-mesa'].median, 30);
+  assert.equal(bySlug['otay-mesa'].hour, 0);
+  const missing = cityBestHours(reportCityById('tijuana'), tijuana(), {}, MONDAY);
+  assert.ok(missing.rows.every(r => r.hour === null));
+  assert.equal(formatHourLabel(4, 'es'), '4 a. m.');
+  assert.equal(formatHourLabel(13, 'en'), '1 PM');
+  assert.equal(weekdayPlural(1, 'es'), 'lunes');
+});
+
+test('published snapshot labels the best hour historical, never a forecast', () => {
+  const es = cityReportHtml(reportCityById('tijuana'), tijuana(), MONDAY.toISOString(), 'es', tijuanaAggregates());
+  assert.match(es, /Hora con menos fila los lunes, últimos 30 días/);
+  assert.match(es, /4 a\. m\./);
+  assert.match(es, /puede haber pasado y no es un pronóstico/);
+  const en = cityReportHtml(reportCityById('tijuana'), tijuana(), MONDAY.toISOString(), 'en', tijuanaAggregates());
+  assert.match(en, /Lightest hour on Mondays, last 30 days/);
+  assert.match(en, /it is not a forecast/);
+  const none = cityReportHtml(reportCityById('tijuana'), tijuana(), MONDAY.toISOString(), 'en');
+  assert.doesNotMatch(none, /Lightest hour/);
 });
