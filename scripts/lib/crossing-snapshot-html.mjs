@@ -2,6 +2,7 @@ import { availableLaneWait } from '../../src/lib/crossingAvailability.js';
 import { crossingDisplayName } from '../../src/lib/crossingNames.js';
 import { CORRIDORS } from '../../src/lib/corridors.js';
 import { cameraSourceFor } from '../../src/lib/cameras.js';
+import { crossingSearchHeading, crossingSearchName } from '../../src/lib/crossingSeo.js';
 import { buildSlugMap } from '../../src/lib/slugs.js';
 
 const BASE = 'https://borderpulse.com';
@@ -11,6 +12,7 @@ const COPY = {
   en: {
     heading: 'US–Mexico border wait times',
     intro: 'Official CBP northbound reports, crossing hours, local comparisons and historical planning.',
+    singleIntro: (name, hours) => `The published CBP northbound report for ${name} is in the table below, with its posted hours${hours ? ` (${hours})` : ''}. The interactive report adds every lane, nearby crossings and the typical wait by hour over the last 30 days.`,
     language: 'English and Spanish are available. The Spanish home page is separate from the in-page language control.',
     languageLink: 'Español',
     languageHref: '/es/',
@@ -37,12 +39,12 @@ const COPY = {
     cameraLabel: owner => `View official camera sources: ${owner}`,
     approach: 'These are U.S. road approaches, not the inspection queue from Mexico into the U.S.',
     provider: 'Camera access and availability are controlled by the provider.',
-    single: name => `${name} border wait times`,
     pageTitle: 'Published snapshot | Border Pulse',
   },
   es: {
     heading: 'Tiempos de espera en la frontera EE.UU.-México',
     intro: 'Reportes oficiales de CBP hacia Estados Unidos, horarios, comparaciones locales y planificación histórica.',
+    singleIntro: (name, hours) => `El reporte publicado de CBP hacia Estados Unidos para ${name} está en la tabla, con su horario publicado${hours ? ` (${hours})` : ''}. El reporte interactivo agrega cada carril, cruces cercanos y la espera típica por hora de los últimos 30 días.`,
     language: 'Hay una página de inicio en español. El control de idioma dentro de la página no la sustituye.',
     languageLink: 'English',
     languageHref: '/',
@@ -69,7 +71,6 @@ const COPY = {
     cameraLabel: owner => `Ver fuentes oficiales de cámaras: ${owner}`,
     approach: 'Son accesos viales de EE.UU., no la fila de inspección de México hacia EE.UU.',
     provider: 'El acceso y la disponibilidad de la cámara los controla el proveedor.',
-    single: name => `Tiempos de espera en ${name}`,
     pageTitle: 'Instantánea publicada | Border Pulse',
   },
 };
@@ -87,7 +88,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
   const lang = options.lang === 'es' ? 'es' : 'en';
   const framed = Boolean(options.framed);
   const t = COPY[lang];
-  const heading = single ? t.single(crossingDisplayName(crossings[0])) : t.heading;
+  const heading = single ? crossingSearchHeading(crossings[0], lang) : t.heading;
   const areas = single ? '' : `<nav aria-label="${esc(t.choose)}"><p>${esc(t.compare)}</p>${CORRIDORS.map(c => `<span style="display:inline-block;padding:12px;margin:4px;border:1px solid #cbd5e1;border-radius:8px">${link(t.areaHref(c.id), esc(c.name), framed)}</span>`).join(' ')}</nav>`;
   const rows = crossings.map(c => {
     const slug = portToSlug[c.port_number];
@@ -104,7 +105,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     ? `<p>${link(cameraSource.sourceUrl, esc(t.cameraLabel(cameraSource.owner)), framed, true)}. ${esc(cameraSource.kind === 'approach' ? t.approach : t.provider)}</p>` : '';
   return `<main data-prerender="crossing-snapshot" lang="${lang}" style="max-width:1100px;margin:0 auto;padding:24px;color:#0f172a;background:#fff;font-family:system-ui,sans-serif">
     <h1>${esc(heading)}</h1>
-    <p>${esc(t.intro)}</p>
+    <p>${esc(single ? t.singleIntro(crossingSearchName(crossings[0], lang), crossings[0]?.hours) : t.intro)}</p>
     <p>${esc(t.language)} ${link(t.languageHref, esc(t.languageLink), framed)}</p>
     <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)} ${link('https://bwt.cbp.gov/', esc(t.source), framed, true)} ${esc(t.beforeLeaving)}</p>
     ${areas}

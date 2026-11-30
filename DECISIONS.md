@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · Crossing titles and headings use the search name, not the CBP name
+
+For crossings listed in `SEARCH_NAMES` (`src/lib/crossingSeo.js`), the title, meta description and h1 use the name people search plus the Mexican twin city in parentheses. CBP names (`Calexico - West`, `San Luis - San Luis I`) stay the official identity in tables, FAQ, schema and slugs. Twin cities are added only where the pairing is plain geography; no wait or hours claim is added beyond CBP's own data. Unlisted crossings keep the display name.
+
 ## 2026-11-25 · Google Maps API reactivation capped at $10/month; Crossing Atlas pilot staged; Adsterra -> AdSense path documented
 
 - Reactivating Google Maps Platform under Google Cloud Services is gated behind a strict **$10.00/month** spend ceiling enforced primarily via **GCP per-API daily/minute request quotas** (since billing budgets alert rather than stop usage), paired with HTTP referrer/API key restrictions, $10 budget alerts, and lazy-loaded client integration.
