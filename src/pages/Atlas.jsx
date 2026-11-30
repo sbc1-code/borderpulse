@@ -30,6 +30,7 @@ import { track } from '@/lib/analytics';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import styles from './Atlas.module.css';
+import PageAdSlot from '@/components/ads/PageAdSlot';
 
 const ATLAS_STATE_KEY = 'borderPulse_atlas_v1';
 const RAD = Math.PI / 180;
@@ -1072,6 +1073,9 @@ export default function Atlas({ lang = 'en' }) {
           </CardContent>
         </Card>
       </div>
+
+      {/* One commercial spot, below the map and its readout. */}
+      <PageAdSlot placement="atlas" language={es ? 'es' : 'en'} />
     </div>
   );
 }

@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-11-30 - One ad spot on the tool pages that had none
+
+- Added `src/components/ads/PageAdSlot.jsx` and placed the existing Adsterra native unit once, below the answer, on `/best-time/` and `/best-time/:slug/`, `/compare/:pair/`, `/walk-or-drive/:slug/`, `/lane-flip/`, `/atlas/` and `/es/atlas/`, and the `/blog/` guide index. On best-time and walk-or-drive pages a port sponsor replaces the ad, as on crossing pages. Embeds, city directories, the sponsor sales page, trust pages and the corridor pilot stay ad-free. No new provider or script.
 ## 2026-11-30 - Free wait-time widget: city widgets, backlink code, how-to page
 
 - Added `/widget/` and `/es/widget/` (`src/pages/WidgetGuide.jsx`): pick one crossing or a whole border city, theme, language and size, preview it, and copy the code. In the sitemap, prerendered, hreflang-paired, and linked from the footer.
