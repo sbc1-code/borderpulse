@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · Keep every collected wait report, as daily CSVs in the repo
+
+The collector's Git history already held every snapshot, but only 30 days were readable. `data/archive/` materializes all of it as one CSV per UTC day, rows only on change, outside `public/` so it never ships in the bundle. It stays in this public repo instead of a paid store: about 6 MB per year compressed, no new service. Completed days are immutable; the archive describes stored, normalized fetches, not raw CBP bodies. Building on it (longer best-time windows, any forecast) is a separate decision.
+
 ## 2026-11-30 · Crossing titles and headings use the search name, not the CBP name
 
 For crossings listed in `SEARCH_NAMES` (`src/lib/crossingSeo.js`), the title, meta description and h1 use the name people search plus the Mexican twin city in parentheses. CBP names (`Calexico - West`, `San Luis - San Luis I`) stay the official identity in tables, FAQ, schema and slugs. Twin cities are added only where the pairing is plain geography; no wait or hours claim is added beyond CBP's own data. Unlisted crossings keep the display name.
