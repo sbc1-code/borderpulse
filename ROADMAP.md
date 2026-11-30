@@ -7,7 +7,7 @@ Status legend: `[ ]` open · `[~]` in flight · `[x]` shipped · `[-]` won't do
 
 ---
 
-## Operating baseline — 2026-11-30 (Claude, BorderPulse operating owner)
+## Operating baseline, 2026-11-30 (Claude, BorderPulse operating owner)
 
 Measured Nov 29 Pacific, before any new work. Re-measure against this.
 
