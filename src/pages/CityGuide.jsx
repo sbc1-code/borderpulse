@@ -6,6 +6,7 @@ import { track } from '@/lib/analytics';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trustState';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
+import TripGuideLinks from '@/components/TripGuideLinks';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { CATEGORIES, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
@@ -247,6 +248,8 @@ export default function CityGuide({ lang = 'en' }) {
             <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
           </p>
         )}
+
+        <TripGuideLinks city={city} lang={l} />
 
         <nav aria-label={es ? 'Otras ciudades' : 'Other cities'} className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
           {others.map(c => (

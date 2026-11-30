@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · Destination guides lead with the travel advisory and never call a place safe
+
+Destination guides cover places within about two hours of a crossing, one guide per side. A guide with any place in Mexico opens with the current U.S. State Department advisory for that state (level, date issued, date checked, link) before its first section, advises daytime travel and the advisory's own precautions, and says plainly where a place falls outside what the advisory allows. Border Pulse never rates a place as safe or unsafe. The schema and tests block a Mexico guide without the advisory. Facts come from official pages or are marked unverified; drive times are measured and dated.
+
 ## 2026-11-30 · City reports show the historical lightest hour, not a forecast
 
 The best-time line on a city report reuses the 2026-10-27 rule: a historical lowest median for the full local weekday, labeled as historical, "may have passed" and not a forecast. It does not pick the next upcoming hour or predict today's line, which would reverse the no-forecast decision. The weekday is the city's own clock, and the window is the same 30-day aggregate the crossing cards use, so the two pages cannot disagree.

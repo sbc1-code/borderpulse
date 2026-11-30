@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-11-30 - Destination guides: day trips within two hours of the El Paso / Juárez crossings (EN/ES)
+
+- New content line in `traveler-tips`: one guide per side of a crossing. Pilot: `day-trips-from-el-paso` / `paseos-de-un-dia-desde-el-paso` (Franklin Mountains, Mesilla, Hueco Tanks, Dripping Springs, White Sands, Guadalupe Mountains) and `day-trips-from-ciudad-juarez` / `paseos-de-un-dia-desde-ciudad-juarez` (MUREF, Misión de Guadalupe, El Chamizal museum, Médanos de Samalayuca, with Paquimé as a longer trip).
+- Drive times measured on Google Maps on 2026-11-30 from the bridge, without the crossing wait. Hours, fees and rules from each official page, with anything unverified marked in the text.
+- Frontmatter gains `places` (name, official URL, country, region, optional coordinates) and `travelAdvisory`. Prerender emits an ItemList of TouristAttraction JSON-LD for guides with places.
+- Any guide with a place in Mexico must carry `travelAdvisory` (State Department, date checked) and open with an `<OfficialSource>` to travel.state.gov before its first section. `scripts/test-destination-guides.mjs` enforces both.
+- `tripGuides` on a city in `src/lib/sponsors.js` links the guides from that city's crossing pages and city page (`src/components/TripGuideLinks.jsx`). Juárez is the first.
+- Template and scaling steps: `docs/DESTINATION-GUIDES.md`. Guides use the default single ad spot; no sponsor card.
+
 ## 2026-11-30 - City reports add each crossing's historical lightest hour for today's weekday (EN/ES)
 
 - Every city report (`/city/:id/`, `/ciudad/:id/`) now lists, per crossing, the standard car hour with the lowest 30-day median for the city's current local weekday, with that median (`Hora con menos fila los lunes, últimos 30 días`). Same statistic and filters as the crossing cards: `pickLightestHour`, the 5-sample floor and posted hours.
