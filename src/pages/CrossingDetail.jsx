@@ -13,7 +13,7 @@ const CrossingPhotoCard = React.lazy(() => import('@/components/dashboard/Crossi
 import CrossingCameras from '@/components/dashboard/CrossingCameras';
 import { cameraSourceFor } from '@/lib/cameras';
 import { crossingDisplayName } from '@/lib/crossingNames';
-import { crossingSearchDescription, crossingSearchTitle } from '@/lib/crossingSeo';
+import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '@/lib/crossingSeo';
 import SantaTeresaActions from '@/components/dashboard/SantaTeresaActions';
 import SanYsidroDecision from '@/components/dashboard/SanYsidroDecision';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
@@ -498,7 +498,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
 
       <header className="mb-4">
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          {language === 'en' ? `${crossingDisplayName(crossing, language)} wait times` : `Tiempos de espera en ${crossingDisplayName(crossing, language)}`}
+          {crossingSearchHeading(crossing, language)}
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
           <span className="inline-flex items-center gap-1">
