@@ -263,6 +263,9 @@ Work top to bottom; restore product trust before expanding the URL inventory.
 - [ ] **Embed analytics** — track which sites embed the widget. Needs
       a server (Cloudflare worker or similar). GitHub Pages doesn't
       expose access logs.
+      2026-11-30: the widget iframe now sends an origin-only referrer, so
+      Umami pageviews on `/embed/` may already show the host domain. Check
+      that in Umami before building anything server-side.
 - [ ] **Auth tier (sync, SMS alerts, history)** — only justified if
       consumer paid tier becomes a real direction. See README/strategy
       notes.

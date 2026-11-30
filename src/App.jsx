@@ -12,6 +12,8 @@ const CrossingDetail = lazy(() => import('@/pages/CrossingDetail'));
 const Blog = lazy(() => import('@/pages/Blog'));
 const BlogPost = lazy(() => import('@/pages/BlogPost'));
 const Embed = lazy(() => import('@/pages/Embed'));
+const EmbedCity = lazy(() => import('@/pages/EmbedCity'));
+const WidgetGuide = lazy(() => import('@/pages/WidgetGuide'));
 const BestTime = lazy(() => import('@/pages/BestTime'));
 const BestTimeIndex = lazy(() =>
   import('@/pages/BestTime').then((m) => ({ default: m.BestTimeIndex })),
@@ -65,6 +67,8 @@ function LayoutRoutes() {
           <Route path="/ciudad/:city" element={<CityGuide lang="es" />} />
           <Route path="/atlas" element={<Atlas lang="en" />} />
           <Route path="/es/atlas" element={<Atlas lang="es" />} />
+          <Route path="/widget" element={<WidgetGuide lang="en" />} />
+          <Route path="/es/widget" element={<WidgetGuide lang="es" />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </Suspense>
@@ -79,6 +83,7 @@ export default function App() {
       <ErrorBoundary>
         <Suspense fallback={<RouteFallback />}>
           <Routes>
+            <Route path="/embed/city/:city" element={<EmbedCity />} />
             <Route path="/embed/:slug" element={<Embed />} />
             <Route path="*" element={<LayoutRoutes />} />
           </Routes>

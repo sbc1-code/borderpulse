@@ -14,6 +14,7 @@ import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { isSparseCell } from '@/lib/aggregates';
 import { track } from '@/lib/analytics';
+import PageAdSlot from '@/components/ads/PageAdSlot';
 
 // /compare/<slugA>-vs-<slugB> — side-by-side live wait + 30-day pattern.
 // The pair is parsed from the single :pair param so we don't have to add a
@@ -428,6 +429,9 @@ export default function Compare() {
           </li>
         </ul>
       </section>
+
+      {/* One commercial spot, below the comparison. */}
+      <PageAdSlot placement="compare" language={language} />
 
       <footer className="text-xs text-slate-500 border-t border-slate-200 dark:border-gray-700 pt-3">
         {language === 'en' ? 'Source: ' : 'Fuente: '}

@@ -7,7 +7,8 @@ import { nowInTz } from '@/components/utils/crossingMeta';
 import BorderPulseLogo from '@/components/BorderPulseLogo';
 import { isSparseCell } from '@/lib/aggregates';
 import { DEFAULT_LANE, laneLabel } from '@/lib/laneContext';
-import { freshnessOf, fetchLabel, reportTimeLabel } from '@/lib/trustState';
+import { freshnessOf, fetchLabel, reportTimeLabel, FRESHNESS } from '@/lib/trustState';
+import { destinationUrl, widgetClickUrl } from '@/lib/embedWidget';
 
 const FLAG = { CA: '🇺🇸', AZ: '🇺🇸', NM: '🇺🇸', TX: '🇺🇸' };
 
@@ -33,6 +34,9 @@ export default function Embed() {
     return () => clearInterval(timer);
   }, []);
   const freshness = freshnessOf(snapshotAt, now);
+  // Same rule as Walk or Drive: a stale or undated snapshot can still be shown,
+  // but it must not read as a current wait or as a comparison with normal.
+  const stale = freshness.state === FRESHNESS.STALE || freshness.state === FRESHNESS.UNKNOWN;
 
   useEffect(() => {
     return subscribeToBorderData(doc => {
@@ -89,7 +93,7 @@ export default function Embed() {
   const text = isDark ? 'text-slate-100' : 'text-slate-900';
   const subtext = isDark ? 'text-slate-400' : 'text-slate-500';
   const border = isDark ? 'border-gray-800' : 'border-slate-200';
-  const cardLink = `https://borderpulse.com/crossing/${canonicalSlug}/`;
+  const cardLink = widgetClickUrl(destinationUrl({ kind: 'crossing', id: canonicalSlug, lang }));
 
   if (!loaded) {
     return (
@@ -166,7 +170,7 @@ export default function Embed() {
         <div className="flex items-baseline gap-2 min-w-0">
           {wait != null ? (
             <>
-              <span className={`${waitSize} font-bold leading-none tabular-nums`}>{wait}</span>
+              <span className={`${waitSize} font-bold leading-none tabular-nums ${stale ? 'opacity-50' : ''}`}>{wait}</span>
               <span className={`text-xs ${subtext}`}>min</span>
             </>
           ) : (
@@ -177,7 +181,7 @@ export default function Embed() {
           <span className={`text-[10px] ml-auto ${subtext} shrink-0`}>{sourceLabel}</span>
         </div>
 
-        {!compact && deltaText && (
+        {!compact && !stale && deltaText && (
           <div className={`text-[11px] font-medium ${deltaColor}`}>{deltaText.text}</div>
         )}
 
@@ -192,7 +196,13 @@ export default function Embed() {
                 {lang === 'es' ? 'Sin reporte de espera de CBP' : 'No CBP wait report'}
               </span>
             )}
-            <span>{fetchLabel(freshness.state, freshness.age, lang)}</span>
+            <span
+              role={stale ? 'status' : undefined}
+              className={stale ? `font-medium ${isDark ? 'text-amber-400' : 'text-amber-800'}` : undefined}
+            >
+              {fetchLabel(freshness.state, freshness.age, lang)}
+              {stale && (lang === 'es' ? ' · Revisa borderpulse.com' : ' · Check borderpulse.com')}
+            </span>
           </div>
         </div>
       </div>

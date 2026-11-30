@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { listPosts, pillarLabel } from '@/lib/blog-runtime';
 import { resetPageMeta, updatePageMeta } from '@/lib/seo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
+import PageAdSlot from '@/components/ads/PageAdSlot';
 
 const STRINGS = {
   en: {
@@ -117,6 +118,9 @@ export default function Blog() {
           })}
         </ul>
       )}
+
+      {/* One commercial spot, after the guide list. */}
+      <PageAdSlot placement="guides-index" language={language} />
     </div>
   );
 }

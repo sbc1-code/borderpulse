@@ -264,3 +264,21 @@ test('daily optional outputs support a clean skip and exact-path publication wit
   assert.equal(rerun.changed, false);
   assert.equal(rerun.commitSha, published.commitSha);
 });
+
+test('an optional directory publishes files with varying names under it and nothing outside it', async t => {
+  const f = fixture(t);
+  const options = { ...f.options, optionalDirs: ['archive'] };
+  const missing = await publishGeneratedData({ ...options, generate(worktree) {
+    put(worktree, 'snapshot.json', '{"v":2}');
+  }});
+  assert.equal(missing.changed, true, 'an absent optional directory does not block the snapshot');
+  const published = await publishGeneratedData({ ...options, generate(worktree) {
+    put(worktree, 'snapshot.json', '{"v":3}');
+    put(worktree, 'archive/2026/11/2026-11-30.csv', 'a\n');
+    put(worktree, 'archive/index.json', '{}');
+    put(worktree, 'archived-elsewhere.csv', 'prefix lookalike stays untracked');
+  }});
+  assert.equal(published.changed, true);
+  assert.deepEqual(git(f.remote, 'diff-tree', '--no-commit-id', '--name-only', '-r', 'main').split('\n'),
+    ['archive/2026/11/2026-11-30.csv', 'archive/index.json', 'snapshot.json']);
+});
