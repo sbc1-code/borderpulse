@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { frontmatterSchema } from '../src/lib/blog-schema.js';
 import { advisoryLeads, placesJsonLd } from '../src/lib/destinationGuides.js';
+import { CITIES, TRIP_GUIDE_CORRIDORS, tripGuideCityForPort } from '../src/lib/sponsors.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const blogDir = path.join(root, 'src/content/blog');
@@ -45,4 +46,21 @@ test('every published guide with a Mexico place leads with the advisory', () => 
     if (!(fm.places || []).some((p) => p.country === 'MX')) continue;
     assert.ok(advisoryLeads(content), `${file} must open with the travel.state.gov advisory before its first section`);
   }
+});
+
+test('every linked trip guide exists in both languages', () => {
+  for (const c of [...CITIES, ...TRIP_GUIDE_CORRIDORS]) {
+    for (const side of Object.values(c.tripGuides || {})) {
+      for (const lang of ['en', 'es']) {
+        assert.ok(fs.existsSync(path.join(blogDir, `${side[lang]}.mdx`)), `${c.id}: missing ${side[lang]}.mdx`);
+      }
+    }
+  }
+});
+
+test('crossing pages find guides for sponsor cities and guide-only corridors', () => {
+  assert.equal(tripGuideCityForPort('240202').id, 'juarez');
+  assert.equal(tripGuideCityForPort('230301').id, 'eagle-pass');
+  assert.equal(tripGuideCityForPort('230503').tripGuides.us.en, 'day-trips-from-the-rio-grande-valley');
+  assert.equal(tripGuideCityForPort('250401'), null);
 });

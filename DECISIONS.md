@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · No Mexico-side guide in Level 4 states; the stricter advisory reading wins
+
+Tamaulipas is Level 4 ("Do not travel"), so the Rio Grande Valley gets a US-side guide only, with a section saying why; Reynosa and Nuevo Progreso get no destination guide. The Coahuila section reads "Reconsider travel" (Level 3 wording) while the page groups the state with Level 2; the Piedras Negras guide records level 3 and says so. Places outside the advisory's permitted areas for U.S. government employees (Magdalena de Kino in Sonora, Guerrero in Coahuila) may appear, clearly labeled as outside them, as Border Pulse's reading of the text. Corridors without a sponsor city (Eagle Pass, Hidalgo/Pharr) link their guides from crossing pages through `TRIP_GUIDE_CORRIDORS`, without creating city pages.
+
 ## 2026-11-30 · Destination guides lead with the travel advisory and never call a place safe
 
 Destination guides cover places within about two hours of a crossing, one guide per side. A guide with any place in Mexico opens with the current U.S. State Department advisory for that state (level, date issued, date checked, link) before its first section, advises daytime travel and the advisory's own precautions, and says plainly where a place falls outside what the advisory allows. Border Pulse never rates a place as safe or unsafe. The schema and tests block a Mexico guide without the advisory. Facts come from official pages or are marked unverified; drive times are measured and dated.

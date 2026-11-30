@@ -41,6 +41,14 @@ export const CITIES = [
     crossings: [
       ['nogales-deconcini', 'DeConcini'], ['nogales-mariposa', 'Mariposa'], ['nogales-morley-gate', 'Morley Gate'],
     ],
+    tripGuides: {
+      us: { en: 'day-trips-from-nogales-arizona', es: 'paseos-de-un-dia-desde-nogales-arizona' },
+      // `place` overrides the link label where the city name alone is ambiguous.
+      mx: {
+        en: 'day-trips-from-nogales-sonora', es: 'paseos-de-un-dia-desde-nogales-sonora',
+        place: { en: 'Nogales, Sonora', es: 'Nogales, Sonora' },
+      },
+    },
   },
   {
     id: 'progreso', name: 'Nuevo Progreso', from: { en: 'the Rio Grande Valley', es: 'el Valle del Río Grande' },
@@ -49,6 +57,32 @@ export const CITIES = [
       ['progreso-progreso-international-bridge', 'Progreso International Bridge'],
       ['progreso-donna-international-bridge', 'Donna International Bridge'],
     ],
+    // US side only: Tamaulipas is "Do not travel" (Level 4) in the State
+    // Department advisory, so there is no Mexico-side guide. See DECISIONS.md.
+    tripGuides: {
+      us: { en: 'day-trips-from-the-rio-grande-valley', es: 'paseos-de-un-dia-desde-el-valle-del-rio-grande' },
+    },
+  },
+];
+
+// Corridors that have destination guides but no sponsor city page. Same shape
+// as a CITIES entry, minus `crossings`, so TripGuideLinks can render them.
+export const TRIP_GUIDE_CORRIDORS = [
+  {
+    id: 'eagle-pass', name: 'Piedras Negras', from: { en: 'Eagle Pass', es: 'Eagle Pass' },
+    ports: ['230301', '230302'],
+    tripGuides: {
+      us: { en: 'day-trips-from-eagle-pass', es: 'paseos-de-un-dia-desde-eagle-pass' },
+      mx: { en: 'day-trips-from-piedras-negras', es: 'paseos-de-un-dia-desde-piedras-negras' },
+    },
+  },
+  {
+    // Hidalgo, Pharr and Anzalduas share the Rio Grande Valley guide with Progreso.
+    id: 'hidalgo', name: 'Reynosa', from: { en: 'the Rio Grande Valley', es: 'el Valle del Río Grande' },
+    ports: ['230501', '230502', '230503'],
+    tripGuides: {
+      us: { en: 'day-trips-from-the-rio-grande-valley', es: 'paseos-de-un-dia-desde-el-valle-del-rio-grande' },
+    },
   },
 ];
 
@@ -143,6 +177,13 @@ export function sponsorFor(cityId, categoryId, today = todayIso()) {
 }
 
 export const cityForPort = portNumber => CITIES.find(c => c.ports.includes(String(portNumber))) || null;
+
+// The city or guide-only corridor whose destination guides a crossing page links to.
+export const tripGuideCityForPort = portNumber => {
+  const city = cityForPort(portNumber);
+  if (city && city.tripGuides) return city;
+  return TRIP_GUIDE_CORRIDORS.find(c => c.ports.includes(String(portNumber))) || null;
+};
 export const cityById = id => CITIES.find(c => c.id === id) || null;
 export const categoryById = id => CATEGORIES.find(c => c.id === id) || null;
 

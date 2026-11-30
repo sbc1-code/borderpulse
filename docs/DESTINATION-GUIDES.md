@@ -8,14 +8,15 @@ pages of the corridor they serve.
 ## One guide per side, per corridor
 
 - **US side:** `day-trips-from-<city>` / `paseos-de-un-dia-desde-<city>`.
-- **Mexico side:** `<mx-city>-and-<place>-from-<us-city>` or similar; the
-  Spanish slug mirrors it.
+- **Mexico side:** `day-trips-from-<mx-city>` / `paseos-de-un-dia-desde-<mx-city>`.
+- **No Mexico-side guide where the advisory is Level 4** ("Do not travel"), as in
+  Tamaulipas. The US-side guide says why in its own section.
 - Two hours of driving from the port, measured, not guessed. Past two hours a
   place is out, however good.
 
 ## Every place gets the same facts
 
-Under its own `###` heading, as a list:
+Under its own `##` heading, as a list:
 
 1. **Drive from the bridge:** time and distance from the named port, from a map
    service on a named date, without the bridge wait.
@@ -58,4 +59,9 @@ sponsor is attached in `src/lib/sponsors.js` (`sponsorForGuide`).
 3. For Mexico, read the current advisory for the state.
 4. Write EN, then ES (same facts, natural Spanish, not a word-for-word copy).
 5. Add the guide slugs to the city's `tripGuides` in `src/lib/sponsors.js` so
-   the crossing and city pages link to it.
+   the crossing and city pages link to it. Where the corridor has no sponsor
+   city (Eagle Pass, Hidalgo/Pharr), add it to `TRIP_GUIDE_CORRIDORS` instead,
+   with its port numbers; `tripGuideCityForPort` picks it up on the crossing
+   pages. Set `tripGuides.mx.place` when the city name alone is ambiguous
+   (Nogales, Sonora vs Nogales, Arizona).
+6. Add the new ports to `scripts/test-destination-guides.mjs` if the corridor is new.
