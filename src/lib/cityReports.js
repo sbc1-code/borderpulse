@@ -1,6 +1,8 @@
 import { CITIES } from './sponsors.js';
 import { availableLaneWait } from './crossingAvailability.js';
 import { buildSlugMap } from './slugs.js';
+import { pickLightestHour } from './recommendations.js';
+import { nowInTz } from '../components/utils/crossingMeta.js';
 
 // One live wait report per border city: every crossing into the U.S. from that
 // city, by lane, from the same CBP feed as the crossing pages. The five sponsor
@@ -158,4 +160,33 @@ export function reportDateLabel(fetchedAt, city, lang = 'en') {
     hour: 'numeric', minute: '2-digit', timeZone: city.tz,
   }).format(new Date(time));
   return lang === 'es' ? `${stamp} (hora de ${city.name})` : `${stamp} (${city.name} time)`;
+}
+
+// Historical lightest standard-car hour per crossing for the city's current
+// weekday, from the 30-day aggregates. The same statistic and filters as the
+// crossing cards (sample floor, posted hours): it covers the whole local day,
+// may already have passed and is not a forecast. Callers must say so.
+const WEEKDAYS = {
+  en: ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'],
+  es: ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'],
+};
+export const weekdayPlural = (day, lang = 'en') => WEEKDAYS[lang === 'es' ? 'es' : 'en'][day] ?? '';
+
+export function formatHourLabel(hour, lang = 'en') {
+  if (!Number.isInteger(hour)) return '';
+  const suffix = hour >= 12 ? (lang === 'es' ? 'p. m.' : 'PM') : (lang === 'es' ? 'a. m.' : 'AM');
+  return `${hour % 12 || 12} ${suffix}`;
+}
+
+export function cityBestHours(city, crossings = [], aggregatesBySlug = {}, date = new Date()) {
+  const { day } = nowInTz(city.tz, date);
+  const { portToSlug } = buildSlugMap(crossings);
+  const bySlug = new Map(crossings.map(c => [portToSlug[c.port_number], c]));
+  const rows = city.crossings.map(([slug, label]) => {
+    const crossing = bySlug.get(slug);
+    const aggregate = aggregatesBySlug[slug];
+    const best = crossing && Array.isArray(aggregate?.by_hour) ? pickLightestHour(crossing, aggregate.by_hour, day) : null;
+    return { slug, label, hour: best?.hour ?? null, median: best?.median ?? null };
+  });
+  return { day, rows };
 }

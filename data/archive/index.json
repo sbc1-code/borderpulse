@@ -1,0 +1,292 @@
+{
+ "source": "public/data/crossings.json",
+ "description": "CBP wait reports retained by the BorderPulse collector. One CSV per UTC day; a row is written when a lane report changes. Values are as stored after BorderPulse normalization, not raw CBP responses.",
+ "columns": [
+  "fetched_at",
+  "port_number",
+  "canonical_port",
+  "lane",
+  "status",
+  "delay_minutes",
+  "lanes_open",
+  "update_time",
+  "source_updated_at",
+  "port_status"
+ ],
+ "lanes": [
+  "passenger_standard",
+  "passenger_ready",
+  "passenger_sentri",
+  "pedestrian_standard",
+  "pedestrian_ready",
+  "commercial_standard",
+  "commercial_fast"
+ ],
+ "first_commit_day": "2026-04-15",
+ "pending_backfill_days": 195,
+ "empty_days": [],
+ "totals": {
+  "days": 32,
+  "snapshots": 656,
+  "rows": 49294,
+  "bytes": 5264260
+ },
+ "days": {
+  "2026-04-15": {
+   "file": "data/archive/2026/04/2026-04-15.csv",
+   "snapshots": 22,
+   "rows": 1803,
+   "bytes": 193512,
+   "first": "2026-04-15T02:44:51.484Z",
+   "last": "2026-04-15T23:28:41.251Z"
+  },
+  "2026-04-16": {
+   "file": "data/archive/2026/04/2026-04-16.csv",
+   "snapshots": 17,
+   "rows": 1618,
+   "bytes": 173099,
+   "first": "2026-04-16T00:09:37.259Z",
+   "last": "2026-04-16T23:58:16.142Z"
+  },
+  "2026-04-17": {
+   "file": "data/archive/2026/04/2026-04-17.csv",
+   "snapshots": 18,
+   "rows": 1628,
+   "bytes": 174806,
+   "first": "2026-04-17T03:33:32.430Z",
+   "last": "2026-04-17T23:55:43.642Z"
+  },
+  "2026-04-18": {
+   "file": "data/archive/2026/04/2026-04-18.csv",
+   "snapshots": 23,
+   "rows": 1602,
+   "bytes": 172206,
+   "first": "2026-04-18T02:32:00.897Z",
+   "last": "2026-04-18T23:20:31.189Z"
+  },
+  "2026-04-19": {
+   "file": "data/archive/2026/04/2026-04-19.csv",
+   "snapshots": 23,
+   "rows": 1677,
+   "bytes": 180303,
+   "first": "2026-04-19T00:00:34.477Z",
+   "last": "2026-04-19T23:36:14.571Z"
+  },
+  "2026-04-20": {
+   "file": "data/archive/2026/04/2026-04-20.csv",
+   "snapshots": 16,
+   "rows": 1557,
+   "bytes": 166889,
+   "first": "2026-04-20T01:10:00.739Z",
+   "last": "2026-04-20T23:58:42.095Z"
+  },
+  "2026-04-21": {
+   "file": "data/archive/2026/04/2026-04-21.csv",
+   "snapshots": 16,
+   "rows": 1491,
+   "bytes": 160570,
+   "first": "2026-04-21T03:37:05.695Z",
+   "last": "2026-04-21T23:34:47.621Z"
+  },
+  "2026-04-22": {
+   "file": "data/archive/2026/04/2026-04-22.csv",
+   "snapshots": 16,
+   "rows": 1585,
+   "bytes": 170141,
+   "first": "2026-04-22T01:05:38.218Z",
+   "last": "2026-04-22T23:06:43.802Z"
+  },
+  "2026-04-23": {
+   "file": "data/archive/2026/04/2026-04-23.csv",
+   "snapshots": 14,
+   "rows": 1375,
+   "bytes": 147168,
+   "first": "2026-04-23T00:01:51.421Z",
+   "last": "2026-04-23T23:06:53.596Z"
+  },
+  "2026-04-24": {
+   "file": "data/archive/2026/04/2026-04-24.csv",
+   "snapshots": 17,
+   "rows": 1613,
+   "bytes": 173219,
+   "first": "2026-04-24T00:02:53.842Z",
+   "last": "2026-04-24T23:25:31.514Z"
+  },
+  "2026-04-25": {
+   "file": "data/archive/2026/04/2026-04-25.csv",
+   "snapshots": 23,
+   "rows": 1724,
+   "bytes": 185077,
+   "first": "2026-04-25T00:05:07.296Z",
+   "last": "2026-04-25T23:42:41.174Z"
+  },
+  "2026-04-26": {
+   "file": "data/archive/2026/04/2026-04-26.csv",
+   "snapshots": 21,
+   "rows": 1540,
+   "bytes": 165380,
+   "first": "2026-04-26T01:14:13.488Z",
+   "last": "2026-04-26T23:23:56.444Z"
+  },
+  "2026-04-27": {
+   "file": "data/archive/2026/04/2026-04-27.csv",
+   "snapshots": 13,
+   "rows": 1384,
+   "bytes": 148102,
+   "first": "2026-04-27T00:04:22.229Z",
+   "last": "2026-04-27T23:10:17.808Z"
+  },
+  "2026-04-28": {
+   "file": "data/archive/2026/04/2026-04-28.csv",
+   "snapshots": 13,
+   "rows": 1366,
+   "bytes": 146841,
+   "first": "2026-04-28T00:06:32.682Z",
+   "last": "2026-04-28T23:38:23.455Z"
+  },
+  "2026-04-29": {
+   "file": "data/archive/2026/04/2026-04-29.csv",
+   "snapshots": 13,
+   "rows": 1351,
+   "bytes": 145151,
+   "first": "2026-04-29T01:24:25.385Z",
+   "last": "2026-04-29T23:36:50.818Z"
+  },
+  "2026-04-30": {
+   "file": "data/archive/2026/04/2026-04-30.csv",
+   "snapshots": 8,
+   "rows": 903,
+   "bytes": 96627,
+   "first": "2026-04-30T01:22:48.578Z",
+   "last": "2026-04-30T16:56:37.422Z"
+  },
+  "2026-05-01": {
+   "file": "data/archive/2026/05/2026-05-01.csv",
+   "snapshots": 16,
+   "rows": 1542,
+   "bytes": 163893,
+   "first": "2026-05-01T00:05:34.762Z",
+   "last": "2026-05-01T23:08:13.666Z"
+  },
+  "2026-05-02": {
+   "file": "data/archive/2026/05/2026-05-02.csv",
+   "snapshots": 20,
+   "rows": 1760,
+   "bytes": 187073,
+   "first": "2026-05-02T00:05:53.151Z",
+   "last": "2026-05-02T23:42:18.999Z"
+  },
+  "2026-05-03": {
+   "file": "data/archive/2026/05/2026-05-03.csv",
+   "snapshots": 18,
+   "rows": 1533,
+   "bytes": 163164,
+   "first": "2026-05-03T01:21:26.172Z",
+   "last": "2026-05-03T23:03:00.375Z"
+  },
+  "2026-05-04": {
+   "file": "data/archive/2026/05/2026-05-04.csv",
+   "snapshots": 13,
+   "rows": 1398,
+   "bytes": 148738,
+   "first": "2026-05-04T00:03:29.451Z",
+   "last": "2026-05-04T23:35:58.720Z"
+  },
+  "2026-05-05": {
+   "file": "data/archive/2026/05/2026-05-05.csv",
+   "snapshots": 14,
+   "rows": 1388,
+   "bytes": 147495,
+   "first": "2026-05-05T01:19:24.040Z",
+   "last": "2026-05-05T23:32:45.768Z"
+  },
+  "2026-05-06": {
+   "file": "data/archive/2026/05/2026-05-06.csv",
+   "snapshots": 12,
+   "rows": 1293,
+   "bytes": 137594,
+   "first": "2026-05-06T01:17:30.808Z",
+   "last": "2026-05-06T23:08:19.353Z"
+  },
+  "2026-05-07": {
+   "file": "data/archive/2026/05/2026-05-07.csv",
+   "snapshots": 12,
+   "rows": 1335,
+   "bytes": 141686,
+   "first": "2026-05-07T00:04:49.044Z",
+   "last": "2026-05-07T23:27:02.630Z"
+  },
+  "2026-05-08": {
+   "file": "data/archive/2026/05/2026-05-08.csv",
+   "snapshots": 15,
+   "rows": 1570,
+   "bytes": 166890,
+   "first": "2026-05-08T01:17:52.541Z",
+   "last": "2026-05-08T23:31:17.731Z"
+  },
+  "2026-05-09": {
+   "file": "data/archive/2026/05/2026-05-09.csv",
+   "snapshots": 17,
+   "rows": 1531,
+   "bytes": 162196,
+   "first": "2026-05-09T01:22:51.868Z",
+   "last": "2026-05-09T23:05:00.572Z"
+  },
+  "2026-05-10": {
+   "file": "data/archive/2026/05/2026-05-10.csv",
+   "snapshots": 17,
+   "rows": 1479,
+   "bytes": 157868,
+   "first": "2026-05-10T00:04:08.535Z",
+   "last": "2026-05-10T23:09:10.611Z"
+  },
+  "2026-05-11": {
+   "file": "data/archive/2026/05/2026-05-11.csv",
+   "snapshots": 10,
+   "rows": 1141,
+   "bytes": 122322,
+   "first": "2026-05-11T00:09:03.432Z",
+   "last": "2026-05-11T23:11:31.173Z"
+  },
+  "2026-05-12": {
+   "file": "data/archive/2026/05/2026-05-12.csv",
+   "snapshots": 12,
+   "rows": 1334,
+   "bytes": 143306,
+   "first": "2026-05-12T00:11:23.584Z",
+   "last": "2026-05-12T23:58:57.306Z"
+  },
+  "2026-05-13": {
+   "file": "data/archive/2026/05/2026-05-13.csv",
+   "snapshots": 10,
+   "rows": 1136,
+   "bytes": 121793,
+   "first": "2026-05-13T04:07:22.902Z",
+   "last": "2026-05-13T23:42:01.428Z"
+  },
+  "2026-05-14": {
+   "file": "data/archive/2026/05/2026-05-14.csv",
+   "snapshots": 11,
+   "rows": 1176,
+   "bytes": 126111,
+   "first": "2026-05-14T01:33:08.617Z",
+   "last": "2026-05-14T23:12:24.911Z"
+  },
+  "2026-11-29": {
+   "file": "data/archive/2026/11/2026-11-29.csv",
+   "snapshots": 99,
+   "rows": 2856,
+   "bytes": 301091,
+   "first": "2026-11-29T00:08:08.915Z",
+   "last": "2026-11-29T23:53:03.466Z"
+  },
+  "2026-11-30": {
+   "file": "data/archive/2026/11/2026-11-30.csv",
+   "snapshots": 87,
+   "rows": 2605,
+   "bytes": 273949,
+   "first": "2026-11-30T00:08:11.322Z",
+   "last": "2026-11-30T21:08:09.046Z"
+  }
+ }
+}

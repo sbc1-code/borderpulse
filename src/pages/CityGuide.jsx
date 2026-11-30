@@ -10,7 +10,8 @@ import TripGuideLinks from '@/components/TripGuideLinks';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { CATEGORIES, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
-  REPORT_CITIES, cityReportMeta, cityReportRows, reportCityById, reportDateLabel, shortestStandard,
+  REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportCityById, reportDateLabel,
+  shortestStandard, weekdayPlural,
 } from '@/lib/cityReports';
 
 // One page per border city. The answer comes first: what CBP reports right now
@@ -50,6 +51,19 @@ export default function CityGuide({ lang = 'en' }) {
     setFeed({ crossings: data.crossings || [], fetchedAt: data.timestamp || null, loading: false });
   }), []);
 
+  // 30-day hourly medians per crossing, for the historical lightest hour.
+  const [aggregates, setAggregates] = useState({});
+  useEffect(() => {
+    if (!city) return undefined;
+    let alive = true;
+    Promise.all(city.crossings.map(([slug]) => fetch(`/data/aggregates/${slug}.json`)
+      .then(r => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .then(doc => [slug, doc])))
+      .then(entries => { if (alive) setAggregates(Object.fromEntries(entries)); });
+    return () => { alive = false; };
+  }, [city]);
+
   // A page left open crosses into stale on its own.
   useEffect(() => {
     const tick = setInterval(() => setNow(Date.now()), 60_000);
@@ -65,6 +79,8 @@ export default function CityGuide({ lang = 'en' }) {
   const shortest = stale ? null : shortestStandard(rows);
   const dated = reportDateLabel(feed.fetchedAt, city, l);
   const base = es ? 'cruce' : 'crossing';
+  const best = cityBestHours(city, feed.crossings, aggregates, new Date(now));
+  const hasBest = best.rows.some(row => row.hour != null);
 
   const section = 'rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5';
   const others = REPORT_CITIES.filter(c => c.id !== city.id);
@@ -154,6 +170,32 @@ export default function CityGuide({ lang = 'en' }) {
               : 'These are CBP reports for entering the U.S., not our own measurement. Consider your lane, extra driving and destination: these numbers do not compare total trip time. '}
             <Link to={es ? '/metodologia/' : '/methodology/'} className="underline">{es ? 'Metodología' : 'Methodology'}</Link>
           </p>
+          {hasBest && (
+            <div className="mt-4 border-t border-slate-200 pt-3 dark:border-gray-700" data-testid="city-best-hours">
+              <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                {es
+                  ? `Hora con menos fila los ${weekdayPlural(best.day, l)}, últimos 30 días`
+                  : `Lightest hour on ${weekdayPlural(best.day, l)}, last 30 days`}
+              </h3>
+              <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
+                {es
+                  ? 'Autos, fila normal. La menor mediana de espera del día local completo en los últimos 30 días de reportes de CBP. Es histórica: esa hora puede haber pasado y no es un pronóstico.'
+                  : 'Standard car lanes. The lowest median wait for the whole local day in the last 30 days of CBP reports. It is historical: the hour may already have passed, and it is not a forecast.'}
+              </p>
+              <dl className="mt-2 divide-y divide-slate-100 text-sm dark:divide-gray-800">
+                {best.rows.map(row => (
+                  <div key={row.slug} className="flex items-baseline justify-between gap-2 py-1.5">
+                    <dt className="text-slate-700 dark:text-slate-300">{row.label}</dt>
+                    <dd className="whitespace-nowrap tabular-nums text-slate-950 dark:text-white">
+                      {row.hour == null
+                        ? <span className="text-slate-600 dark:text-slate-400">{es ? 'Sin datos suficientes' : 'Not enough data'}</span>
+                        : <>{formatHourLabel(row.hour, l)} <span className="text-slate-600 dark:text-slate-400">({es ? 'mediana' : 'median'} {row.median} min)</span></>}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
             {city.crossings.map(([slug, label]) => (
               <Link key={slug} to={`/best-time/${slug}/`} className="inline-flex min-h-11 items-center underline">
