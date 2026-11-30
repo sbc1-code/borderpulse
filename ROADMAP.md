@@ -351,6 +351,9 @@ Snapshot of features live on borderpulse.com today.
 - [x] Return-trip guide (Phase 4), EN and ES (#199).
 - [x] Markdown tables in guides render as tables (remark-gfm, 2026-11-14).
 - Swap the first sponsor's link to its own domain once it has one (currently constandse-dental.vercel.app).
+- [x] Sponsor page audience section with dated November numbers (2026-11-30, branch `claude/sponsor-sales-kit`).
+- A real inquiry inbox for sponsors (needed before the page can offer a contact path or email outreach can start).
+- Refresh the sponsor page numbers monthly.
 
 ### Shipped 2026-11-10
 

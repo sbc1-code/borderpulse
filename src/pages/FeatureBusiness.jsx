@@ -12,12 +12,20 @@ const COPY = {
     back: 'All crossings',
     h1: 'Put your business in front of people crossing the border',
     lead: 'Border Pulse shows official CBP wait times for the U.S.-Mexico border in English and Spanish. People check it right before they cross. A featured listing puts your business on your city’s crossing pages, below the wait times.',
-    proof: '51.1K Google search impressions in 28 days (Search Console, through Nov 10, 2026).',
+    proof: 'In November, 3,155 people visited Border Pulse, most of them from Google and other search engines.',
+    audienceTitle: 'Who sees your listing',
+    audience: [
+      ['Search', '99.3K Google impressions and 1,460 clicks from Nov 1 to 28, 2026 (Google Search Console).'],
+      ['Visitors', '3,155 visitors and 5,747 page views from Nov 2 to 29, 2026 (Umami analytics).'],
+      ['Where they are', '71% of search clicks come from the U.S. and 28% from Mexico.'],
+      ['What they open', 'Crossing pages get 77% of search clicks. Your card shows on your city’s crossing pages.'],
+    ],
+    audienceNote: 'These are totals for the whole site, not for one city. November is a busy month for crossing, so other months may be lower.',
     getTitle: 'What you get',
     get: [
       'A labeled card on your city’s crossing pages, below the wait times. It replaces the ad there.',
       'Buttons to your WhatsApp and your website. WhatsApp opens with a message saying the customer found you on Border Pulse.',
-      'One business per category per city. When a city has several sponsors, they take turns on its crossing pages by day.',
+      'One business per category per city. While your listing renews, no other business in your category gets your city’s spot. When a city has sponsors in several categories, they take turns on its crossing pages by day.',
       'A monthly count of clicks on your card, and visits tagged from Border Pulse.',
     ],
     price: `$${LISTING_PRICE_USD} a month`,
@@ -50,12 +58,20 @@ const COPY = {
     back: 'Todos los cruces',
     h1: 'Pon tu negocio frente a quienes cruzan la frontera',
     lead: 'Border Pulse muestra los tiempos de espera oficiales de CBP en la frontera entre EE. UU. y México, en inglés y español. La gente lo revisa justo antes de cruzar. Un anuncio destacado pone tu negocio en las páginas de los cruces de tu ciudad, debajo de los tiempos de espera.',
-    proof: '51.1 mil impresiones en búsquedas de Google en 28 días (Search Console, hasta el 10 de nov. de 2026).',
+    proof: 'En noviembre, 3,155 personas visitaron Border Pulse, la mayoría desde Google y otros buscadores.',
+    audienceTitle: 'Quién ve tu anuncio',
+    audience: [
+      ['Búsquedas', '99.3 mil impresiones y 1,460 clics en Google del 1 al 28 de nov. de 2026 (Google Search Console).'],
+      ['Visitantes', '3,155 visitantes y 5,747 páginas vistas del 2 al 29 de nov. de 2026 (Umami).'],
+      ['De dónde', 'El 71% de los clics de búsqueda vienen de EE. UU. y el 28% de México.'],
+      ['Qué abren', 'Las páginas de cruces reciben el 77% de los clics de búsqueda. Tu tarjeta aparece en las páginas de los cruces de tu ciudad.'],
+    ],
+    audienceNote: 'Son cifras de todo el sitio, no de una sola ciudad. Noviembre es un mes de mucho cruce, así que otros meses pueden tener menos.',
     getTitle: 'Qué incluye',
     get: [
       'Una tarjeta marcada como patrocinada en las páginas de los cruces de tu ciudad, debajo de los tiempos de espera. Reemplaza el anuncio de esa página.',
       'Botones a tu WhatsApp y a tu sitio. WhatsApp se abre con un mensaje que dice que el cliente te encontró en Border Pulse.',
-      'Un negocio por categoría en cada ciudad. Si una ciudad tiene varios patrocinadores, se turnan por día en sus páginas de cruces.',
+      'Un negocio por categoría en cada ciudad. Mientras tu anuncio se renueve, ningún otro negocio de tu categoría ocupa ese espacio en tu ciudad. Si una ciudad tiene patrocinadores de varias categorías, se turnan por día en sus páginas de cruces.',
       'Un conteo mensual de clics en tu tarjeta y de visitas que llegan desde Border Pulse.',
     ],
     price: `$${LISTING_PRICE_USD} dólares al mes`,
@@ -117,6 +133,19 @@ export default function FeatureBusiness({ lang = 'en' }) {
       </header>
 
       <div className="space-y-4">
+        <section className={section} aria-labelledby="audience">
+          <h2 id="audience" className="font-semibold text-slate-900 dark:text-white">{t.audienceTitle}</h2>
+          <dl className="mt-3 grid gap-3 text-sm leading-6 sm:grid-cols-2">
+            {t.audience.map(([label, value]) => (
+              <div key={label}>
+                <dt className="font-medium text-slate-900 dark:text-white">{label}</dt>
+                <dd className="text-slate-700 dark:text-slate-300">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">{t.audienceNote}</p>
+        </section>
+
         <section className={section}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-semibold text-slate-900 dark:text-white">{t.getTitle}</h2>

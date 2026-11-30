@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-11-30 - Sponsor page shows November audience numbers
+
+- `src/pages/FeatureBusiness.jsx` (`/feature-your-business/`, `/anunciate/`): replaced the Nov 10 impressions line with dated November figures and added a "Who sees your listing" / "Quién ve tu anuncio" section (Search Console Nov 1 to 28: 99.3K impressions, 1,460 clicks, 71% US and 28% Mexico clicks, crossing pages 77% of clicks; Umami Nov 2 to 29: 3,155 visitors, 5,747 page views). States that the figures are site-wide and that November is a busy crossing month. Spelled out that a category spot stays with the business while its listing renews. Example listing region unchanged.
+
 ## 2026-11-25 - Multi-app map links (Google Maps, Apple Maps, Waze)
 
 - Added `src/lib/mapLinks.js` and 1-tap `Google Maps`, `Apple Maps`, and `Waze` deep links across `/atlas/`, `/es/atlas/` (for both US-Mexico and Canada-US ports), `/crossing/:slug/`, and `/cruce/:slug/`, respecting withheld location records and adding an approximate-location confirmation note.

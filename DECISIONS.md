@@ -615,3 +615,7 @@ The roadmap said to wait for 2 to 3 paying sponsors before a self-serve page. Se
 
 City pages are directories, so they list one labeled sponsor per category instead of following the one-spot-per-page rule, and they carry no network ad. Each open spot has its own Stripe Payment Link with a one-purchase limit, so a spot cannot be sold twice without a server or webhook. After a sale, remove that slot from `SLOT_CHECKOUT` (it then shows as reserved), review the listing, then add the sponsor or refund. If a sponsor cancels, create a fresh link for the slot. Rare edge: two checkouts already open at the same moment can both complete; the second is refunded under the review promise.
 - 2026-11-14: GFM enabled in the MDX pipeline (`remark-gfm`, dev dependency, owner-approved) so markdown tables in guides render as tables. Before this, `| a | b |` rendered as literal text on six live guides.
+
+## 2026-11-30 - Sponsor page audience numbers are site-wide, dated and sourced
+
+The sponsor page shows only totals the owner's tools report (Search Console, Umami), each with its date range and source, and says they cover the whole site rather than one city. It does not claim per-city reach, sponsor results, or bookings, because those are not measured. The $99/month price stays as the founding price; a price change for medical categories waits on owner approval and on card clicks worth charging more for.
