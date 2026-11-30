@@ -31,7 +31,8 @@ export default function Layout({ children }) {
   const spanishHome = /^\/es\/?$/.test(location.pathname);
   const spanishCrossing = /^\/cruce\/[^/]+\/?$/.test(location.pathname);
   const spanishAtlas = /^\/es\/atlas\/?$/.test(location.pathname);
-  const language = spanishHome || spanishCrossing || spanishAtlas ? 'es' : storedLanguage;
+  const spanishWidget = /^\/es\/widget\/?$/.test(location.pathname);
+  const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget ? 'es' : storedLanguage;
   useEffect(() => {
     if (!spanishHome) return;
     writeStorage('borderPulse_language', 'es');
@@ -59,7 +60,7 @@ export default function Layout({ children }) {
   useEffect(() => {
     const pageOwnsLanguage =
       /^\/(blog|city|ciudad|cruce)\/[^/]+\/?$/.test(location.pathname) ||
-      /^\/(methodology|metodologia|privacy|privacidad|feature-your-business|anunciate|es|atlas|es\/atlas)\/?$/.test(location.pathname);
+      /^\/(methodology|metodologia|privacy|privacidad|feature-your-business|anunciate|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
     if (pageOwnsLanguage) return;
     document.documentElement.lang = language;
   }, [language, location.pathname]);
@@ -83,6 +84,8 @@ export default function Layout({ children }) {
     }
     if (lang === 'en' && spanishAtlas) navigate({ pathname: '/atlas/', search: location.search, hash: location.hash });
     if (lang === 'es' && /^\/atlas\/?$/.test(location.pathname)) navigate({ pathname: '/es/atlas/', search: location.search, hash: location.hash });
+    if (lang === 'en' && spanishWidget) navigate({ pathname: '/widget/', search: location.search, hash: location.hash });
+    if (lang === 'es' && /^\/widget\/?$/.test(location.pathname)) navigate({ pathname: '/es/widget/', search: location.search, hash: location.hash });
   };
 
   const nav = [
@@ -258,6 +261,12 @@ export default function Layout({ children }) {
               className="hover:text-slate-900 dark:hover:text-white transition-colors"
             >
               {language === 'es' ? 'Anuncia tu negocio' : 'Feature your business'}
+            </Link>
+            <Link
+              to={language === 'es' ? '/es/widget/' : '/widget/'}
+              className="hover:text-slate-900 dark:hover:text-white transition-colors"
+            >
+              {language === 'es' ? 'Widget gratis' : 'Free widget'}
             </Link>
             <span>·</span>
             <Link

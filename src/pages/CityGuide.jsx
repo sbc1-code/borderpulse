@@ -62,6 +62,13 @@ export default function CityGuide({ lang = 'en' }) {
             ? `Revisa la espera antes de salir de ${city.from.es}, y encuentra negocios en ${city.name} por categoría.`
             : `Check the wait before you leave ${city.from.en}, and find businesses in ${city.name} by category.`}
         </p>
+        {city.medicalGuide && (
+          <p className="mt-2 text-sm">
+            <Link to={`/blog/${city.medicalGuide[es ? 'es' : 'en']}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
+              {es ? `Guía para ir al dentista, la farmacia o el médico en ${city.name}` : `Guide to a dentist, pharmacy or doctor visit in ${city.name}`}
+            </Link>
+          </p>
+        )}
       </header>
 
       <div className="space-y-4">

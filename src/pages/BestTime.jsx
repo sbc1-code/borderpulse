@@ -11,6 +11,7 @@ import { nowInPortTz } from '@/components/utils/crossingMeta';
 import { isSparseCell } from '@/lib/aggregates';
 import { pickLightestHour } from '@/lib/recommendations';
 import { DEFAULT_LANE, laneLabel, normalizeLane, withLane } from '@/lib/laneContext';
+import PageAdSlot from '@/components/ads/PageAdSlot';
 
 const DAY_LABELS = {
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -257,6 +258,9 @@ export function BestTimeIndex() {
         </table>
       </div>
 
+      {/* One commercial spot, below the table. */}
+      <PageAdSlot placement="best-time-index" language={language} />
+
       <footer className="text-xs text-slate-500 border-t border-slate-200 dark:border-gray-700 pt-3 mt-6">
         {language === 'en' ? 'Source: ' : 'Fuente: '}
         <a href="https://bwt.cbp.gov/" className="underline" target="_blank" rel="noopener noreferrer">
@@ -477,6 +481,9 @@ export default function BestTime() {
           </span>
         </div>
       </section>
+
+      {/* One commercial spot, below the answer: a port sponsor replaces the ad. */}
+      <PageAdSlot portNumber={crossing.port_number} placement={`best-time-${canonicalSlug}`} language={language} />
 
       {/* Week summary */}
       <section className="mb-6">

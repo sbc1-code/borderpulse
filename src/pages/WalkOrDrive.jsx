@@ -10,6 +10,7 @@ import { availableLaneWait } from '@/lib/crossingAvailability';
 import { fetchLabel, reportTimeLabel } from '@/lib/trustState';
 import { walkDriveFreshness } from '@/lib/walkDriveFreshness';
 import { getPortStatus } from '@/components/utils/crossingMeta';
+import PageAdSlot from '@/components/ads/PageAdSlot';
 
 // Time it typically takes to park, walk the bridge, and reach a rideshare /
 // transit / family pickup on the U.S. side. This isn't a guess — it's the
@@ -316,6 +317,9 @@ export default function WalkOrDrive() {
           </li>
         </ul>
       </section>
+
+      {/* One commercial spot, below the answer: a port sponsor replaces the ad. */}
+      <PageAdSlot portNumber={crossing.port_number} placement={`walk-or-drive-${canonicalSlug}`} language={language} />
 
       <div className="mb-6 flex flex-wrap gap-3 text-sm">
         <Link

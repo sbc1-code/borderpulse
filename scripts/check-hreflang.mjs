@@ -29,9 +29,12 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     ['/anunciate/', pair('/feature-your-business/', '/anunciate/')],
     ['/atlas/', pair('/atlas/', '/es/atlas/')],
     ['/es/atlas/', pair('/atlas/', '/es/atlas/')],
+    ['/widget/', pair('/widget/', '/es/widget/')],
+    ['/es/widget/', pair('/widget/', '/es/widget/')],
     ...['juarez', 'tijuana', 'algodones', 'nogales', 'progreso'].flatMap((c) => [
       [`/city/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
       [`/ciudad/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
+      [`/embed/city/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
     ]),
   ]);
   const crossings = JSON.parse(fs.readFileSync(path.join(dist, 'data/crossings.json'), 'utf8')).crossings || [];
@@ -59,7 +62,9 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
       if (/<meta\s+http-equiv=["']refresh["']/i.test(html)) continue;
       const relative = path.relative(dist, dir).split(path.sep).join('/');
       const route = relative ? `/${relative}/` : '/';
-      const canonicalRoute = route.startsWith('/embed/') ? route.replace('/embed/', '/crossing/') : route;
+      const canonicalRoute = route.startsWith('/embed/city/')
+        ? route.replace('/embed/city/', '/city/')
+        : route.startsWith('/embed/') ? route.replace('/embed/', '/crossing/') : route;
       const canonical = links(html).filter((a) => a.rel === 'canonical');
       assert.deepEqual(canonical.map((a) => a.href), [origin + canonicalRoute], `${route}: canonical`);
       const actual = alternates(html);
