@@ -27,6 +27,7 @@ import { checkBuiltHreflangs, checkHreflangNavigation } from './check-hreflang.m
 import { checkDocumentLanguage } from './check-document-language.mjs';
 import { checkBorderMap } from './check-border-map.mjs';
 import { checkLaneFlips } from './check-lane-flips.mjs';
+import { checkChunkFallback } from './check-chunk-fallback.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const distDir = path.resolve(root, 'dist');
@@ -352,6 +353,7 @@ async function runProfile(browser, profile, manifest, expectedCrossingCount) {
     await checkWalkDriveFreshness(context, baseUrl);
     await checkComparisonGuide(page, context, baseUrl);
     await checkSentriRenewal(page, context, baseUrl);
+    await checkChunkFallback(context, baseUrl);
     await checkSantaTeresaActions(context, baseUrl);
     await checkHiddenCrossings(context, baseUrl);
   } catch (error) {
