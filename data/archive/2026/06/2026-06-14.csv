@@ -1,0 +1,990 @@
+fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,update_time,source_updated_at,port_status
+2026-06-14T00:06:16.649Z,250201,250201,passenger_standard,delay,60,1,En 4:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250201,250201,pedestrian_standard,no delay,0,1,En 4:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,passenger_standard,delay,28,2,En 11:00 pm MDT,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,passenger_ready,delay,25,3,En 11:00 pm MDT,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,passenger_sentri,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,pedestrian_standard,no delay,2,1,En 11:00 pm MDT,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,pedestrian_ready,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,commercial_standard,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240201,240201,commercial_fast,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,535501,535501,passenger_standard,delay,45,3,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535501,535501,pedestrian_standard,no delay,0,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535504,535504,passenger_standard,delay,25,2,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535504,535504,pedestrian_standard,no delay,5,2,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535503,535503,passenger_standard,delay,30,2,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535502,535502,passenger_standard,delay,60,3,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535502,535502,passenger_sentri,no delay,3,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,535502,535502,pedestrian_standard,no delay,0,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,250301,250301,passenger_standard,no delay,5,1,En 9:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250301,250301,passenger_ready,no delay,5,2,En 9:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250301,250301,passenger_sentri,no delay,5,2,En 9:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250301,250301,pedestrian_standard,no delay,5,2,En 9:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250302,250302,passenger_standard,no delay,5,2,En 10:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250302,250302,passenger_ready,no delay,5,2,En 10:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250302,250302,passenger_sentri,no delay,5,3,En 10:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250302,250302,pedestrian_standard,no delay,5,2,En 10:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,250302,250302,pedestrian_ready,no delay,2,5,En 10:00 pm PDT,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,240601,240601,passenger_standard,no delay,0,1,En 11:00 pm MDT,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240601,240601,pedestrian_standard,no delay,0,1,En 11:00 pm MDT,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,230201,230201,passenger_standard,delay,50,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,230201,230201,passenger_ready,delay,50,2,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,230201,230201,passenger_sentri,no delay,5,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,230201,230201,commercial_standard,no delay,0,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,260101,260101,passenger_standard,delay,10,1,En 10:00 pm PST,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,260101,260101,passenger_sentri,no delay,3,1,En 10:00 pm PST,6/13/2026 16:56:18,Open
+2026-06-14T00:06:16.649Z,230301,230301,passenger_ready,delay,120,2,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,230302,230302,passenger_standard,delay,150,2,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,230302,230302,passenger_sentri,delay,15,1,En 6:00 pm CDT,6/13/2026 18:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,passenger_standard,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,passenger_ready,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,passenger_sentri,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,pedestrian_standard,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,pedestrian_ready,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,commercial_standard,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240221,240221,commercial_fast,Update Pending,,0,,6/13/2026 17:56:18,Open
+2026-06-14T00:06:16.649Z,240202,240202,passenger_standard,delay,90,1,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240202,240202,passenger_ready,delay,88,3,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240202,240202,passenger_sentri,no delay,1,1,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240202,240202,pedestrian_standard,delay,15,2,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240202,240202,pedestrian_ready,no delay,6,14,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240202,240202,commercial_standard,Update Pending,,0,,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240202,240202,commercial_fast,Update Pending,,0,,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240204,240204,passenger_sentri,no delay,4,2,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240203,240104,passenger_ready,delay,45,2,En 11:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240203,240104,passenger_sentri,no delay,5,1,En 11:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240203,240104,pedestrian_standard,no delay,1,2,En 11:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240203,240104,commercial_standard,delay,10,1,En 11:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240203,240104,commercial_fast,no delay,5,1,En 11:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,l24501,l24501,passenger_standard,no delay,5,1,En 5:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,passenger_standard,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,passenger_ready,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,passenger_sentri,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,pedestrian_standard,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,pedestrian_ready,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,commercial_standard,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230103,535504,commercial_fast,Update Pending,,0,,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230503,230503,passenger_standard,delay,10,2,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230503,230503,passenger_ready,no delay,5,4,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230501,230501,passenger_standard,delay,50,1,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230501,230501,passenger_ready,delay,45,3,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230501,230501,passenger_sentri,no delay,5,2,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230501,230501,pedestrian_standard,no delay,5,4,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230502,230502,passenger_standard,delay,50,1,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230502,230502,passenger_ready,delay,45,3,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230401,230401,passenger_sentri,no delay,0,4,En 11:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230401,230401,pedestrian_standard,no delay,0,1,En 11:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230402,230402,passenger_standard,delay,10,6,En 11:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230402,230402,passenger_ready,no delay,5,6,En 11:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230403,230403,passenger_standard,no delay,0,2,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230403,230403,passenger_sentri,no delay,0,1,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230403,230403,commercial_fast,no delay,0,2,En 6:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230404,230404,commercial_standard,no delay,0,13,En 11:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230404,230404,commercial_fast,no delay,0,4,En 11:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,260201,260201,passenger_standard,no delay,0,1,En 10:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240401,240401,passenger_standard,delay,35,3,En 6:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240401,240401,pedestrian_standard,no delay,0,2,En 6:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,passenger_standard,delay,25,1,En 2:00 pm PST,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,passenger_ready,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,passenger_sentri,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,pedestrian_standard,no delay,1,1,En 2:00 pm PST,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,pedestrian_ready,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,commercial_standard,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260301,260301,commercial_fast,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,260401,260401,passenger_standard,delay,60,3,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260401,260401,passenger_sentri,delay,15,2,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260401,260401,pedestrian_standard,delay,35,1,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260402,260402,passenger_standard,delay,55,5,En 9:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260402,260402,pedestrian_standard,no delay,0,2,En 9:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260403,260403,pedestrian_standard,no delay,0,2,En 5:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,passenger_standard,delay,110,2,En 4:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,passenger_ready,delay,110,5,En 4:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,passenger_sentri,delay,40,4,En 4:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,pedestrian_standard,delay,20,5,En 4:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,pedestrian_ready,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,commercial_standard,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250601,250601,commercial_fast,Update Pending,,0,,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,240301,240301,passenger_standard,no delay,5,2,En 7:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,240301,240301,pedestrian_standard,no delay,0,1,En 7:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230902,230902,passenger_standard,delay,45,3,En 7:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230901,230901,passenger_standard,delay,40,3,En 5:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230901,230901,pedestrian_standard,no delay,6,3,En 5:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230901,230901,pedestrian_ready,no delay,2,2,En 5:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,230701,230701,passenger_standard,no delay,0,1,En 7:00 pm CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,231002,231002,passenger_standard,delay,10,3,En Mediodía CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,231002,231002,commercial_standard,delay,10,1,En Mediodía CDT,6/13/2026 18:56:19,Open
+2026-06-14T00:06:16.649Z,260801,260801,passenger_standard,no delay,5,1,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260801,260801,passenger_ready,no delay,5,3,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260801,260801,passenger_sentri,no delay,5,1,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260801,260801,pedestrian_standard,no delay,5,2,En 11:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,260802,260802,commercial_standard,no delay,0,2,En 2:00 pm MST,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,250401,250401,passenger_standard,delay,70,6,En 11:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250401,250401,passenger_ready,delay,60,10,En 11:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250401,250401,passenger_sentri,delay,10,4,En 11:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250401,250401,pedestrian_standard,delay,15,12,En 11:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250401,250401,pedestrian_ready,no delay,1,5,En 11:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,240801,240801,passenger_standard,delay,40,1,En 6:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240801,240801,passenger_ready,delay,35,1,En 6:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,240801,240801,pedestrian_standard,no delay,5,1,En 6:00 pm MDT,6/13/2026 17:56:19,Open
+2026-06-14T00:06:16.649Z,250501,250501,passenger_standard,delay,80,2,En 5:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T00:06:16.649Z,250501,250501,pedestrian_standard,no delay,5,3,En 5:00 pm PDT,6/13/2026 16:56:19,Open
+2026-06-14T05:06:19.888Z,250201,250201,passenger_standard,delay,90,1,En 8:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,250201,250201,pedestrian_standard,no delay,0,1,En 8:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,535501,535501,passenger_standard,delay,25,3,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,535504,535504,passenger_standard,delay,25,3,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,535504,535504,pedestrian_standard,no delay,0,2,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,535502,535502,passenger_standard,no delay,2,3,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,535502,535502,passenger_sentri,no delay,0,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,535502,535502,pedestrian_standard,no delay,0,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,250301,250301,passenger_ready,no delay,5,4,En 9:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,230201,230201,passenger_standard,delay,50,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230201,230201,passenger_ready,delay,50,2,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230201,230201,passenger_sentri,no delay,0,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,260101,260101,passenger_standard,delay,110,2,En 10:00 pm PST,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,260101,260101,passenger_sentri,no delay,1,1,En 10:00 pm PST,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,260101,260101,pedestrian_standard,no delay,1,2,En 10:00 pm PST,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,230301,230301,passenger_ready,delay,60,2,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230302,230302,passenger_standard,delay,120,2,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230302,230302,passenger_sentri,no delay,1,1,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,240202,240202,passenger_standard,delay,77,3,En 11:00 pm MDT,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,240202,240202,passenger_ready,Update Pending,,0,,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,240202,240202,passenger_sentri,no delay,1,1,En 11:00 pm MDT,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,240202,240202,pedestrian_standard,delay,15,2,En 11:00 pm MDT,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,240202,240202,pedestrian_ready,Update Pending,,0,,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,240204,240204,passenger_sentri,no delay,5,2,En 11:00 pm MDT,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,l24501,l24501,passenger_standard,no delay,5,1,En 5:00 pm MDT,6/13/2026 22:59:58,Closed
+2026-06-14T05:06:19.888Z,230501,230501,passenger_standard,delay,50,2,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230501,230501,passenger_ready,delay,45,3,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230501,230501,passenger_sentri,no delay,2,1,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230501,230501,pedestrian_standard,no delay,2,3,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230401,230401,passenger_sentri,no delay,0,2,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230402,230402,passenger_standard,no delay,5,5,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230402,230402,passenger_ready,delay,15,10,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230403,230403,passenger_standard,no delay,0,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230403,230403,passenger_sentri,no delay,0,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230403,230403,commercial_fast,no delay,0,2,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,260201,260201,passenger_standard,no delay,0,1,En 10:00 pm MST,6/13/2026 22:59:58,Closed
+2026-06-14T05:06:19.888Z,240401,240401,passenger_standard,delay,35,3,En 9:00 pm MDT,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,240401,240401,pedestrian_standard,no delay,0,2,En 9:00 pm MDT,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,260305,260301,passenger_standard,no delay,1,1,En 9:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,260305,260301,pedestrian_standard,no delay,1,1,En 9:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,260402,260402,passenger_standard,no delay,0,5,En 9:00 pm MST,6/13/2026 22:59:58,Open
+2026-06-14T05:06:19.888Z,260403,260403,pedestrian_standard,no delay,0,2,En 5:00 pm MST,6/13/2026 22:59:58,Closed
+2026-06-14T05:06:19.888Z,250601,250601,passenger_standard,delay,110,2,En 10:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,250601,250601,passenger_ready,delay,110,2,En 10:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,250601,250601,passenger_sentri,delay,30,1,En 10:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,250601,250601,pedestrian_standard,no delay,5,3,En 10:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,240301,240301,passenger_standard,no delay,5,1,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,240301,240301,pedestrian_standard,no delay,0,1,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230902,230902,passenger_standard,delay,15,2,En 9:00 pm CDT,6/13/2026 23:59:58,Closed
+2026-06-14T05:06:19.888Z,230901,230901,passenger_standard,no delay,1,2,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230901,230901,pedestrian_standard,no delay,0,1,En 11:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,230701,230701,passenger_standard,no delay,0,1,En 10:00 pm CDT,6/13/2026 23:59:58,Open
+2026-06-14T05:06:19.888Z,260802,260802,commercial_standard,no delay,0,2,En 2:00 pm MST,6/13/2026 22:59:58,Closed
+2026-06-14T05:06:19.888Z,250501,250501,passenger_standard,delay,90,2,En 9:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T05:06:19.888Z,250501,250501,pedestrian_standard,no delay,5,3,En 9:00 pm PDT,6/13/2026 21:59:58,Open
+2026-06-14T08:49:37.021Z,250201,250201,passenger_standard,delay,100,1,En 9:00 pm PDT,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250201,250201,pedestrian_standard,no delay,0,1,En 9:00 pm PDT,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,240201,240201,passenger_standard,delay,85,1,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240201,240201,passenger_ready,delay,85,3,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240201,240201,pedestrian_standard,no delay,5,1,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,535501,535501,passenger_standard,delay,20,3,En 11:00 pm CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,535504,535504,passenger_standard,no delay,0,3,En 11:00 pm CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,535504,535504,pedestrian_standard,no delay,0,2,En 11:00 pm CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,535502,535502,passenger_standard,delay,20,3,En 11:00 pm CDT,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,535502,535502,passenger_sentri,no delay,5,1,En 11:00 pm CDT,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,535502,535502,pedestrian_standard,no delay,0,1,En 11:00 pm CDT,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,passenger_standard,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,passenger_ready,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,passenger_sentri,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,pedestrian_standard,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,pedestrian_ready,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,commercial_standard,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250301,250301,commercial_fast,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250302,250302,passenger_standard,delay,60,2,En 11:00 pm PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250302,250302,passenger_ready,delay,60,2,En 11:00 pm PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250302,250302,passenger_sentri,no delay,5,3,En 11:00 pm PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250302,250302,pedestrian_standard,no delay,5,2,En 11:00 pm PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250302,250302,pedestrian_ready,no delay,3,5,En 11:00 pm PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,240601,240601,passenger_standard,no delay,0,1,En 10:00 pm MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240601,240601,pedestrian_standard,no delay,0,1,En 10:00 pm MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,230201,230201,passenger_standard,no delay,5,1,En Medianoche CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230201,230201,passenger_ready,no delay,5,1,En Medianoche CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,260101,260101,passenger_standard,delay,120,2,En 9:00 pm PST,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260101,260101,passenger_sentri,no delay,1,1,En 9:00 pm PST,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260101,260101,pedestrian_standard,no delay,1,2,En 9:00 pm PST,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,230301,230301,passenger_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230301,230301,passenger_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230301,230301,passenger_sentri,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230301,230301,pedestrian_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230301,230301,pedestrian_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230301,230301,commercial_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230301,230301,commercial_fast,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230302,230302,passenger_standard,delay,150,1,En 3:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230302,230302,passenger_sentri,no delay,1,1,En 3:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,240202,240202,passenger_standard,delay,85,1,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240202,240202,passenger_ready,delay,83,2,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240202,240202,passenger_sentri,no delay,0,1,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240202,240202,pedestrian_standard,no delay,1,1,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240202,240202,pedestrian_ready,no delay,2,1,En 2:00 am MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240204,240204,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240204,240204,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240204,240204,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240204,240204,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240204,240204,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240204,240204,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240204,240204,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240203,240104,passenger_ready,delay,75,2,En 11:00 pm MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240203,240104,passenger_sentri,no delay,5,2,En 11:00 pm MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,240203,240104,pedestrian_standard,delay,30,2,En 11:00 pm MDT,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,l24501,l24501,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,l24501,l24501,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,l24501,l24501,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,l24501,l24501,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,l24501,l24501,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,l24501,l24501,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,l24501,l24501,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,passenger_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,passenger_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,passenger_sentri,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,pedestrian_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,pedestrian_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,commercial_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230503,230503,commercial_fast,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230501,230501,passenger_standard,delay,10,1,En 3:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230501,230501,passenger_ready,no delay,5,1,En 3:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230501,230501,pedestrian_standard,no delay,1,1,En 3:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230502,230502,passenger_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230502,230502,passenger_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230502,230502,passenger_sentri,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230502,230502,pedestrian_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230502,230502,pedestrian_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230502,230502,commercial_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230502,230502,commercial_fast,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230401,230401,passenger_sentri,no delay,0,1,En 2:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230402,230402,passenger_standard,no delay,5,1,En 2:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230402,230402,passenger_ready,no delay,0,2,En 2:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230403,230403,passenger_standard,no delay,0,2,En 11:00 pm CDT,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230403,230403,passenger_sentri,no delay,0,1,En 11:00 pm CDT,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230403,230403,commercial_fast,no delay,0,2,En 11:00 pm CDT,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260201,260201,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240401,240401,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260305,260301,passenger_standard,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260305,260301,passenger_ready,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260305,260301,passenger_sentri,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260305,260301,pedestrian_standard,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260305,260301,pedestrian_ready,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260305,260301,commercial_standard,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260305,260301,commercial_fast,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,260401,260401,passenger_standard,delay,35,3,En 1:00 am MST,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,260401,260401,pedestrian_standard,no delay,0,1,En 1:00 am MST,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,260402,260402,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260402,260402,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260402,260402,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260402,260402,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260402,260402,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260402,260402,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260402,260402,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260403,260403,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,250601,250601,passenger_standard,delay,60,2,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250601,250601,passenger_ready,delay,60,2,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250601,250601,passenger_sentri,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250601,250601,pedestrian_standard,no delay,0,3,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,240301,240301,passenger_standard,delay,10,1,En 4:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,240301,240301,pedestrian_standard,delay,10,1,En 4:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230902,230902,passenger_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230902,230902,passenger_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230902,230902,passenger_sentri,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230902,230902,pedestrian_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230902,230902,pedestrian_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230902,230902,commercial_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230902,230902,commercial_fast,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230901,230901,passenger_standard,no delay,0,1,En 2:00 am CDT,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,230701,230701,passenger_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230701,230701,passenger_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230701,230701,passenger_sentri,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230701,230701,pedestrian_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230701,230701,pedestrian_ready,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230701,230701,commercial_standard,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,230701,230701,commercial_fast,Update Pending,,0,,6/14/2026 03:46:22,Closed
+2026-06-14T08:49:37.021Z,231001,231001,passenger_standard,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,231001,231001,passenger_ready,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,231001,231001,passenger_sentri,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,231001,231001,pedestrian_standard,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,231001,231001,pedestrian_ready,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,231001,231001,commercial_standard,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,231001,231001,commercial_fast,Update Pending,,0,,6/14/2026 03:46:22,Open
+2026-06-14T08:49:37.021Z,260801,260801,passenger_standard,delay,70,1,En 11:00 pm MST,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,260801,260801,passenger_ready,delay,60,3,En 11:00 pm MST,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,260801,260801,passenger_sentri,delay,25,3,En 11:00 pm MST,6/14/2026 02:46:22,Open
+2026-06-14T08:49:37.021Z,260802,260802,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260802,260802,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260802,260802,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260802,260802,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260802,260802,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260802,260802,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,260802,260802,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,250401,250401,passenger_standard,delay,120,5,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250401,250401,passenger_ready,delay,90,14,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250401,250401,passenger_sentri,delay,10,6,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250401,250401,pedestrian_standard,no delay,5,12,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250401,250401,pedestrian_ready,no delay,1,5,En 1:00 am PDT,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250401,250401,commercial_standard,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,250401,250401,commercial_fast,Update Pending,,0,,6/14/2026 01:46:22,Open
+2026-06-14T08:49:37.021Z,240801,240801,passenger_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240801,240801,passenger_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240801,240801,passenger_sentri,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240801,240801,pedestrian_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240801,240801,pedestrian_ready,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240801,240801,commercial_standard,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,240801,240801,commercial_fast,Update Pending,,0,,6/14/2026 02:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,passenger_standard,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,passenger_ready,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,passenger_sentri,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,pedestrian_standard,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,pedestrian_ready,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,commercial_standard,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T08:49:37.021Z,250501,250501,commercial_fast,Update Pending,,0,,6/14/2026 01:46:22,Closed
+2026-06-14T11:30:07.396Z,240201,240201,passenger_standard,delay,38,1,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,240201,240201,passenger_ready,delay,35,3,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,240201,240201,pedestrian_standard,no delay,5,1,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,535502,535502,passenger_standard,delay,20,3,En 11:00 pm CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,535502,535502,passenger_sentri,no delay,5,1,En 11:00 pm CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,535502,535502,pedestrian_standard,no delay,0,1,En 11:00 pm CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230302,230302,passenger_standard,delay,60,2,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230302,230302,passenger_sentri,no delay,1,1,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,240202,240202,passenger_standard,no delay,5,1,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,240202,240202,passenger_ready,no delay,5,1,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,240202,240202,passenger_sentri,no delay,1,1,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,240202,240202,pedestrian_standard,no delay,5,1,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,240202,240202,pedestrian_ready,no delay,1,3,En 5:00 am MDT,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,230503,230503,passenger_standard,delay,10,2,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230503,230503,passenger_ready,no delay,5,2,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230501,230501,passenger_standard,delay,15,1,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230501,230501,passenger_ready,delay,10,2,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230501,230501,passenger_sentri,no delay,0,1,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230501,230501,pedestrian_standard,no delay,1,3,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230502,230502,passenger_standard,delay,10,3,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230502,230502,passenger_ready,no delay,5,2,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230401,230401,passenger_sentri,no delay,0,2,En 7:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230401,230401,pedestrian_standard,no delay,0,1,En 7:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230402,230402,passenger_standard,no delay,0,2,En 7:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230402,230402,passenger_ready,no delay,0,3,En 7:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,260401,260401,passenger_standard,no delay,0,3,En 3:00 am MST,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,260401,260401,pedestrian_standard,no delay,5,2,En 3:00 am MST,6/14/2026 05:28:09,Open
+2026-06-14T11:30:07.396Z,250601,250601,passenger_standard,delay,60,2,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250601,250601,passenger_ready,delay,60,3,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250601,250601,passenger_sentri,no delay,5,1,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250601,250601,pedestrian_standard,no delay,5,5,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,240301,240301,passenger_standard,delay,10,1,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,240301,240301,pedestrian_standard,delay,10,1,En 6:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230902,230902,passenger_standard,delay,15,2,En 8:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,230901,230901,passenger_standard,no delay,0,1,En 7:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,231001,231001,passenger_standard,no delay,0,1,En 5:00 am CDT,6/14/2026 06:28:09,Open
+2026-06-14T11:30:07.396Z,250401,250401,passenger_standard,delay,50,5,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250401,250401,passenger_ready,delay,45,13,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250401,250401,passenger_sentri,no delay,5,5,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250401,250401,pedestrian_standard,no delay,5,18,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T11:30:07.396Z,250401,250401,pedestrian_ready,no delay,1,5,En 4:00 am PDT,6/14/2026 04:28:09,Open
+2026-06-14T13:16:30.515Z,250201,250201,passenger_standard,delay,100,1,En 9:00 pm PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250201,250201,pedestrian_standard,no delay,0,1,En 9:00 pm PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,240201,240201,passenger_standard,delay,35,3,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240201,240201,passenger_ready,delay,30,7,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240201,240201,pedestrian_standard,no delay,5,1,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,250301,250301,passenger_standard,delay,30,2,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250301,250301,passenger_ready,delay,30,3,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250301,250301,passenger_sentri,no delay,5,2,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250301,250301,pedestrian_standard,no delay,5,4,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,230201,230201,passenger_standard,delay,45,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230201,230201,passenger_ready,delay,45,2,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230201,230201,passenger_sentri,no delay,0,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230301,230301,passenger_ready,delay,30,3,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230302,230302,passenger_standard,delay,60,3,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230302,230302,passenger_sentri,no delay,5,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230302,230302,commercial_standard,no delay,5,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,240202,240202,passenger_standard,delay,20,2,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240202,240202,passenger_ready,delay,15,3,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240202,240202,passenger_sentri,no delay,1,3,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240202,240202,pedestrian_standard,no delay,5,3,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240202,240202,pedestrian_ready,no delay,3,3,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,passenger_standard,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,passenger_ready,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,passenger_sentri,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,pedestrian_standard,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,pedestrian_ready,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,commercial_standard,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240204,240204,commercial_fast,Update Pending,,0,,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,l24501,l24501,passenger_standard,no delay,5,1,En 8:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,230503,230503,passenger_standard,delay,20,2,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230503,230503,passenger_ready,delay,15,3,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230501,230501,passenger_standard,delay,35,2,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230501,230501,passenger_ready,delay,30,3,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230501,230501,passenger_sentri,no delay,1,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230501,230501,pedestrian_standard,delay,10,4,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230502,230502,passenger_standard,delay,10,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230502,230502,passenger_ready,no delay,5,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230502,230502,commercial_standard,no delay,0,5,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230502,230502,commercial_fast,no delay,0,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230403,230403,passenger_standard,no delay,0,2,En 11:00 pm CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230403,230403,passenger_sentri,no delay,0,1,En 11:00 pm CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230403,230403,commercial_fast,no delay,0,2,En 11:00 pm CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,260201,260201,passenger_standard,no delay,5,2,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,260201,260201,passenger_ready,no delay,5,1,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240401,240401,passenger_standard,delay,15,1,En 7:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240401,240401,pedestrian_standard,no delay,0,2,En 7:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,260401,260401,passenger_standard,delay,20,4,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,260401,260401,passenger_sentri,no delay,0,1,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,260401,260401,pedestrian_standard,no delay,0,4,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,260402,260402,passenger_standard,no delay,0,5,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,260402,260402,pedestrian_standard,no delay,0,2,En 6:00 am MST,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,250601,250601,passenger_standard,delay,50,2,En 5:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250601,250601,passenger_ready,delay,50,3,En 5:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250601,250601,passenger_sentri,no delay,5,1,En 5:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250601,250601,pedestrian_standard,no delay,5,5,En 5:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,240301,240301,passenger_standard,no delay,5,2,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,240301,240301,pedestrian_standard,no delay,0,1,En 8:00 am CDT,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,passenger_standard,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,passenger_ready,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,passenger_sentri,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,pedestrian_standard,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,pedestrian_ready,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,commercial_standard,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,230701,230701,commercial_fast,Update Pending,,0,,6/14/2026 08:08:27,Open
+2026-06-14T13:16:30.515Z,250401,250401,passenger_standard,delay,75,3,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250401,250401,passenger_ready,delay,60,16,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250401,250401,passenger_sentri,no delay,5,6,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250401,250401,pedestrian_standard,delay,10,20,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250401,250401,pedestrian_ready,no delay,2,5,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,240801,240801,passenger_standard,delay,30,1,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240801,240801,passenger_ready,delay,25,1,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,240801,240801,pedestrian_standard,no delay,1,1,En 6:00 am MDT,6/14/2026 07:08:27,Open
+2026-06-14T13:16:30.515Z,250501,250501,passenger_standard,delay,60,2,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T13:16:30.515Z,250501,250501,pedestrian_standard,delay,30,3,En 6:00 am PDT,6/14/2026 06:08:27,Open
+2026-06-14T15:24:57.798Z,240201,240201,passenger_standard,delay,50,3,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240201,240201,passenger_ready,delay,50,6,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240201,240201,pedestrian_standard,no delay,5,1,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240201,240201,pedestrian_ready,no delay,1,5,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,250301,250301,passenger_standard,delay,45,1,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250301,250301,passenger_ready,delay,60,5,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250301,250301,passenger_sentri,no delay,5,1,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250301,250301,pedestrian_standard,no delay,5,4,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,230201,230201,passenger_standard,delay,65,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230201,230201,passenger_ready,delay,65,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230201,230201,passenger_sentri,no delay,0,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230301,230301,passenger_ready,delay,60,3,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230302,230302,passenger_standard,delay,90,3,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230302,230302,passenger_sentri,no delay,5,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230302,230302,commercial_standard,no delay,5,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,240202,240202,passenger_standard,delay,40,2,En 8:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240202,240202,passenger_ready,delay,35,3,En 8:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240202,240202,passenger_sentri,no delay,1,1,En 8:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240202,240202,pedestrian_standard,no delay,8,2,En 8:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240202,240202,pedestrian_ready,no delay,3,5,En 8:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240204,240204,passenger_sentri,no delay,1,2,En 8:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,l24501,l24501,passenger_standard,no delay,5,1,En 10:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,230503,230503,passenger_standard,delay,60,2,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230503,230503,passenger_ready,delay,55,3,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230501,230501,passenger_standard,delay,60,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230501,230501,passenger_ready,delay,55,3,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230501,230501,passenger_sentri,no delay,5,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230501,230501,pedestrian_standard,delay,30,4,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230502,230502,commercial_standard,delay,15,5,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230502,230502,commercial_fast,delay,10,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,260201,260201,passenger_standard,no delay,0,2,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260201,260201,passenger_ready,no delay,0,1,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240401,240401,passenger_standard,delay,20,2,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240401,240401,pedestrian_standard,no delay,0,2,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260305,260301,passenger_standard,no delay,5,1,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,260305,260301,pedestrian_standard,no delay,1,1,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,260401,260401,passenger_standard,delay,35,5,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260401,260401,passenger_sentri,no delay,0,1,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260401,260401,pedestrian_standard,no delay,0,3,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260402,260402,passenger_standard,delay,35,5,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260402,260402,pedestrian_standard,no delay,0,2,En 8:00 am MST,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240301,240301,passenger_standard,no delay,5,2,En 9:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,240301,240301,pedestrian_standard,no delay,0,1,En 9:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230902,230902,passenger_standard,delay,15,1,En 8:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230902,230902,pedestrian_standard,delay,15,1,En 8:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230901,230901,passenger_standard,delay,30,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230901,230901,pedestrian_standard,no delay,0,1,En 10:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,230701,230701,passenger_standard,no delay,0,2,En 9:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,231001,231001,passenger_standard,no delay,0,2,En 11:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,231001,231001,commercial_standard,no delay,0,1,En 11:00 am CDT,6/14/2026 10:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,passenger_standard,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,passenger_ready,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,passenger_sentri,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,pedestrian_standard,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,pedestrian_ready,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,commercial_standard,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,260802,260802,commercial_fast,Update Pending,,0,,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,250401,250401,passenger_standard,delay,80,3,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250401,250401,passenger_ready,delay,75,11,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250401,250401,passenger_sentri,delay,15,11,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250401,250401,pedestrian_standard,delay,15,16,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250401,250401,pedestrian_ready,no delay,1,5,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,240801,240801,passenger_standard,delay,35,1,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240801,240801,passenger_ready,delay,30,1,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,240801,240801,pedestrian_standard,no delay,1,1,En 9:00 am MDT,6/14/2026 09:19:19,Open
+2026-06-14T15:24:57.798Z,250501,250501,passenger_standard,delay,100,2,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T15:24:57.798Z,250501,250501,pedestrian_standard,no delay,5,3,En 8:00 am PDT,6/14/2026 08:19:19,Open
+2026-06-14T16:55:43.093Z,240201,240201,passenger_standard,delay,55,3,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240201,240201,passenger_ready,delay,50,6,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240201,240201,pedestrian_standard,no delay,5,1,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240201,240201,pedestrian_ready,no delay,1,5,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,250301,250301,passenger_standard,delay,60,1,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250301,250301,passenger_ready,delay,60,4,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250301,250301,passenger_sentri,delay,25,2,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250301,250301,pedestrian_standard,no delay,5,4,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,230301,230301,passenger_ready,delay,60,3,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230302,230302,passenger_standard,delay,60,3,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230302,230302,passenger_sentri,no delay,5,1,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230302,230302,commercial_standard,no delay,5,1,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,240202,240202,passenger_standard,delay,65,1,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240202,240202,passenger_ready,delay,60,3,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240202,240202,passenger_sentri,no delay,3,1,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240202,240202,pedestrian_standard,no delay,8,5,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240202,240202,pedestrian_ready,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240204,240204,passenger_sentri,no delay,5,2,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,l24501,l24501,passenger_standard,no delay,5,1,En Mediodía MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,230503,230503,passenger_standard,delay,65,2,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230503,230503,passenger_ready,delay,60,3,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230501,230501,passenger_standard,delay,65,1,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230501,230501,passenger_ready,delay,60,3,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230501,230501,passenger_sentri,no delay,2,1,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230501,230501,pedestrian_standard,delay,15,4,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230502,230502,commercial_standard,delay,10,5,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230502,230502,commercial_fast,no delay,5,1,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230401,230401,passenger_sentri,no delay,5,4,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230401,230401,pedestrian_standard,no delay,5,2,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230401,230401,pedestrian_ready,no delay,3,5,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230402,230402,passenger_standard,delay,45,7,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230402,230402,passenger_ready,delay,40,7,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230403,230403,passenger_standard,no delay,0,1,En 11:00 pm CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230404,230404,commercial_standard,no delay,0,12,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230404,230404,commercial_fast,no delay,0,3,En Mediodía CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,260201,260201,passenger_standard,no delay,0,2,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260201,260201,passenger_ready,no delay,0,1,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240401,240401,passenger_standard,delay,20,2,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240401,240401,pedestrian_standard,no delay,0,2,En 10:00 am MDT,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260305,260301,passenger_standard,no delay,5,1,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,260305,260301,pedestrian_standard,no delay,1,1,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,260401,260401,passenger_standard,delay,35,4,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260401,260401,passenger_sentri,no delay,5,1,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260401,260401,pedestrian_standard,delay,25,2,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260402,260402,passenger_standard,delay,45,5,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260402,260402,pedestrian_standard,no delay,0,2,En 9:00 am MST,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,passenger_standard,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,passenger_ready,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,passenger_sentri,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,pedestrian_standard,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,pedestrian_ready,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,commercial_standard,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,260403,260403,commercial_fast,Update Pending,,0,,6/14/2026 10:46:54,Open
+2026-06-14T16:55:43.093Z,240301,240301,passenger_standard,delay,40,3,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,240301,240301,pedestrian_standard,no delay,0,1,En 11:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,230701,230701,passenger_standard,no delay,5,2,En 10:00 am CDT,6/14/2026 11:46:54,Open
+2026-06-14T16:55:43.093Z,250401,250401,passenger_standard,delay,100,3,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250401,250401,passenger_ready,delay,90,10,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250401,250401,passenger_sentri,delay,20,12,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250401,250401,pedestrian_standard,no delay,0,16,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250401,250401,pedestrian_ready,no delay,1,5,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250501,250501,passenger_standard,delay,120,2,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T16:55:43.093Z,250501,250501,pedestrian_standard,no delay,5,3,En 9:00 am PDT,6/14/2026 09:46:54,Open
+2026-06-14T18:13:05.152Z,240201,240201,passenger_standard,delay,65,3,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240201,240201,passenger_ready,delay,60,6,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240201,240201,pedestrian_standard,no delay,5,1,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240201,240201,pedestrian_ready,no delay,1,5,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,230201,230201,passenger_standard,delay,60,1,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230201,230201,passenger_ready,delay,60,2,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230201,230201,passenger_sentri,no delay,0,1,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230301,230301,passenger_ready,delay,120,3,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230302,230302,passenger_standard,delay,120,3,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230302,230302,passenger_sentri,no delay,5,1,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230302,230302,commercial_standard,no delay,5,1,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,240202,240202,passenger_standard,delay,70,1,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240202,240202,passenger_ready,delay,65,3,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240202,240202,passenger_sentri,no delay,3,1,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240202,240202,pedestrian_standard,no delay,8,5,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240204,240204,passenger_sentri,no delay,3,2,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,l24501,l24501,passenger_standard,no delay,5,1,En 1:00 pm MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,230503,230503,passenger_standard,delay,65,2,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230503,230503,passenger_ready,delay,60,4,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230501,230501,passenger_standard,delay,60,1,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230501,230501,passenger_ready,delay,55,2,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230501,230501,passenger_sentri,no delay,5,2,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230501,230501,pedestrian_standard,no delay,5,3,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230502,230502,commercial_standard,delay,10,5,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230502,230502,commercial_fast,no delay,5,1,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,260201,260201,passenger_standard,delay,20,4,En 11:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260201,260201,passenger_ready,delay,20,1,En 11:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240401,240401,passenger_standard,delay,30,3,En Mediodía MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240401,240401,pedestrian_standard,no delay,0,2,En Mediodía MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260305,260301,passenger_standard,delay,20,2,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,260305,260301,pedestrian_standard,no delay,1,1,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,260401,260401,passenger_standard,delay,40,4,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260401,260401,passenger_sentri,delay,10,1,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260401,260401,pedestrian_standard,delay,25,2,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260402,260402,passenger_standard,delay,45,5,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260402,260402,pedestrian_standard,no delay,0,2,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260402,260402,commercial_standard,no delay,0,2,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260402,260402,commercial_fast,no delay,0,1,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,260403,260403,pedestrian_standard,no delay,0,2,En 10:00 am MST,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,250601,250601,passenger_standard,delay,110,2,En 10:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250601,250601,passenger_ready,delay,110,4,En 10:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250601,250601,passenger_sentri,delay,25,3,En 10:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250601,250601,pedestrian_standard,delay,35,6,En 10:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,240301,240301,passenger_standard,delay,40,3,En Mediodía CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,240301,240301,pedestrian_standard,no delay,0,1,En Mediodía CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,230701,230701,passenger_standard,no delay,5,2,En 1:00 pm CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,231001,231001,passenger_standard,delay,10,3,En Mediodía CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,231001,231001,commercial_standard,no delay,0,1,En Mediodía CDT,6/14/2026 13:06:10,Open
+2026-06-14T18:13:05.152Z,250401,250401,passenger_standard,delay,110,4,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250401,250401,passenger_ready,delay,105,11,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250401,250401,passenger_sentri,delay,30,13,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250401,250401,pedestrian_standard,delay,30,18,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250401,250401,pedestrian_ready,no delay,1,5,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,240801,240801,passenger_standard,delay,55,1,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,240801,240801,passenger_ready,delay,50,2,En 11:00 am MDT,6/14/2026 12:06:10,Open
+2026-06-14T18:13:05.152Z,250501,250501,passenger_standard,delay,180,2,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T18:13:05.152Z,250501,250501,pedestrian_standard,no delay,5,3,En 11:00 am PDT,6/14/2026 11:06:10,Open
+2026-06-14T19:59:23.431Z,250201,250201,passenger_standard,delay,100,1,At 9:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250201,250201,pedestrian_standard,no delay,0,1,At 9:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,240201,240201,passenger_standard,delay,75,3,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240201,240201,passenger_ready,delay,70,6,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240201,240201,pedestrian_standard,no delay,5,1,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240201,240201,pedestrian_ready,no delay,1,5,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,535501,535501,passenger_standard,delay,20,3,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,535504,535504,passenger_standard,no delay,0,3,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,535504,535504,pedestrian_standard,no delay,0,2,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,535502,535502,passenger_standard,delay,20,3,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,535502,535502,passenger_sentri,no delay,5,1,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,535502,535502,pedestrian_standard,no delay,0,1,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,250301,250301,passenger_standard,delay,45,1,At 1:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250301,250301,passenger_ready,delay,100,2,At 1:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250301,250301,passenger_sentri,delay,20,3,At 1:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250301,250301,pedestrian_standard,no delay,5,4,At 1:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250302,250302,passenger_standard,delay,60,2,At 11:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250302,250302,passenger_ready,delay,60,2,At 11:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250302,250302,passenger_sentri,no delay,5,3,At 11:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250302,250302,pedestrian_standard,no delay,5,2,At 11:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250302,250302,pedestrian_ready,no delay,3,5,At 11:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,240601,240601,passenger_standard,no delay,0,1,At 10:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240601,240601,pedestrian_standard,no delay,0,1,At 10:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,230201,230201,passenger_standard,delay,60,1,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230201,230201,passenger_ready,delay,60,3,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230201,230201,passenger_sentri,no delay,0,1,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,260101,260101,passenger_standard,delay,120,2,At 9:00 pm PST,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,260101,260101,passenger_sentri,no delay,1,1,At 9:00 pm PST,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,260101,260101,pedestrian_standard,no delay,1,2,At 9:00 pm PST,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,230301,230301,passenger_ready,delay,120,3,At 1:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230302,230302,passenger_standard,delay,120,3,At 1:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230302,230302,passenger_sentri,no delay,5,1,At 1:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230302,230302,commercial_standard,no delay,5,1,At 1:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,240202,240202,passenger_standard,delay,80,1,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240202,240202,passenger_ready,delay,75,3,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240202,240202,passenger_sentri,no delay,3,1,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240202,240202,pedestrian_standard,delay,10,5,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240204,240204,passenger_sentri,no delay,5,2,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240203,240104,passenger_ready,delay,75,2,At 11:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240203,240104,passenger_sentri,no delay,5,2,At 11:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240203,240104,pedestrian_standard,delay,30,2,At 11:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,l24501,l24501,passenger_standard,delay,15,1,At 3:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,l24501,l24501,pedestrian_standard,no delay,0,1,At 3:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,230503,230503,passenger_standard,delay,35,2,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230503,230503,passenger_ready,delay,30,4,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230501,230501,passenger_standard,delay,65,1,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230501,230501,passenger_ready,delay,60,3,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230501,230501,passenger_sentri,no delay,5,2,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230501,230501,pedestrian_standard,delay,20,4,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230502,230502,commercial_standard,delay,10,2,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230502,230502,commercial_fast,no delay,5,1,At 2:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230401,230401,passenger_sentri,no delay,5,4,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230401,230401,pedestrian_standard,no delay,5,2,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230401,230401,pedestrian_ready,no delay,3,5,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230402,230402,passenger_standard,delay,45,7,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230402,230402,passenger_ready,delay,40,7,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230403,230403,passenger_standard,no delay,0,1,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230403,230403,passenger_sentri,no delay,0,1,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230403,230403,commercial_fast,no delay,0,2,At 11:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230404,230404,commercial_standard,no delay,0,12,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230404,230404,commercial_fast,no delay,0,3,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,260201,260201,passenger_standard,delay,20,4,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260201,260201,passenger_ready,delay,20,1,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240401,240401,passenger_standard,delay,30,3,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240401,240401,pedestrian_standard,no delay,0,2,At 1:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260305,260301,passenger_standard,delay,15,2,At 1:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,260305,260301,pedestrian_standard,no delay,1,1,At 1:00 pm PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,260401,260401,passenger_standard,delay,60,3,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260401,260401,passenger_sentri,delay,15,2,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260401,260401,pedestrian_standard,delay,20,2,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260402,260402,passenger_standard,delay,75,5,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260402,260402,pedestrian_standard,no delay,0,2,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260402,260402,commercial_standard,no delay,0,2,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260402,260402,commercial_fast,no delay,0,1,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260403,260403,pedestrian_standard,delay,10,2,At Noon MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,250601,250601,passenger_standard,delay,110,2,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250601,250601,passenger_ready,delay,110,4,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250601,250601,passenger_sentri,delay,25,3,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250601,250601,pedestrian_standard,delay,35,6,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,240301,240301,passenger_standard,delay,40,3,At 3:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,240301,240301,pedestrian_standard,no delay,0,1,At 3:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230902,230902,passenger_standard,delay,15,1,At 8:00 am CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230902,230902,pedestrian_standard,delay,15,1,At 8:00 am CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230901,230901,passenger_standard,delay,30,1,At 10:00 am CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230901,230901,pedestrian_standard,no delay,0,1,At 10:00 am CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,230701,230701,passenger_standard,delay,10,2,At 3:00 pm CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,231001,231001,passenger_standard,delay,10,3,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,231001,231001,commercial_standard,no delay,0,1,At Noon CDT,6/14/2026 14:53:14,Open
+2026-06-14T19:59:23.431Z,260801,260801,passenger_standard,delay,70,1,At 11:00 pm MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260801,260801,passenger_ready,delay,60,3,At 11:00 pm MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260801,260801,passenger_sentri,delay,25,3,At 11:00 pm MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,260801,260801,pedestrian_standard,no delay,5,2,At 11:00 pm MST,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,250401,250401,passenger_standard,delay,120,4,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250401,250401,passenger_ready,delay,115,11,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250401,250401,passenger_sentri,delay,30,13,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250401,250401,pedestrian_standard,delay,30,22,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250401,250401,pedestrian_ready,no delay,1,5,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,240801,240801,passenger_standard,delay,70,1,At 2:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240801,240801,passenger_ready,delay,65,2,At 2:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,240801,240801,pedestrian_standard,no delay,0,1,At 2:00 pm MDT,6/14/2026 13:53:14,Open
+2026-06-14T19:59:23.431Z,250501,250501,passenger_standard,delay,210,2,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T19:59:23.431Z,250501,250501,pedestrian_standard,no delay,5,3,At Noon PDT,6/14/2026 12:53:14,Open
+2026-06-14T21:22:42.952Z,250201,250201,passenger_standard,delay,100,1,En 9:00 pm PDT,6/14/2026 14:12:03,Open
+2026-06-14T21:22:42.952Z,250201,250201,pedestrian_standard,no delay,0,1,En 9:00 pm PDT,6/14/2026 14:12:03,Open
+2026-06-14T21:22:42.952Z,240201,240201,passenger_standard,delay,70,3,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240201,240201,passenger_ready,delay,70,5,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240201,240201,pedestrian_standard,no delay,5,1,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240201,240201,pedestrian_ready,no delay,1,5,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,535501,535501,passenger_standard,delay,20,3,En 11:00 pm CDT,6/14/2026 16:12:03,Open
+2026-06-14T21:22:42.952Z,535504,535504,passenger_standard,no delay,0,3,En 11:00 pm CDT,6/14/2026 16:12:03,Open
+2026-06-14T21:22:42.952Z,535504,535504,pedestrian_standard,no delay,0,2,En 11:00 pm CDT,6/14/2026 16:12:03,Open
+2026-06-14T21:22:42.952Z,535502,535502,passenger_standard,delay,20,3,En 11:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,535502,535502,passenger_sentri,no delay,5,1,En 11:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,535502,535502,pedestrian_standard,no delay,0,1,En 11:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,250301,250301,passenger_standard,delay,50,1,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250301,250301,passenger_ready,delay,100,2,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250301,250301,passenger_sentri,delay,20,3,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250301,250301,pedestrian_standard,no delay,5,4,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250302,250302,passenger_standard,delay,60,2,En 11:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250302,250302,passenger_ready,delay,60,2,En 11:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250302,250302,passenger_sentri,no delay,5,3,En 11:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250302,250302,pedestrian_standard,no delay,5,2,En 11:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250302,250302,pedestrian_ready,no delay,3,5,En 11:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,240601,240601,passenger_standard,no delay,0,1,En 10:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240601,240601,pedestrian_standard,no delay,0,1,En 10:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,230201,230201,passenger_standard,delay,60,1,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230201,230201,passenger_ready,delay,60,3,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230201,230201,passenger_sentri,no delay,0,1,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,260101,260101,passenger_standard,delay,120,2,En 9:00 pm PST,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,260101,260101,passenger_sentri,no delay,1,1,En 9:00 pm PST,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,260101,260101,pedestrian_standard,no delay,1,2,En 9:00 pm PST,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,230301,230301,passenger_ready,delay,90,2,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230302,230302,passenger_standard,delay,120,2,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230302,230302,passenger_sentri,no delay,5,1,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,240202,240202,passenger_standard,delay,75,1,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240202,240202,passenger_ready,delay,60,7,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240202,240202,passenger_sentri,no delay,8,1,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240202,240202,pedestrian_standard,delay,10,7,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240204,240204,passenger_sentri,no delay,3,2,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240203,240104,passenger_ready,delay,75,2,En 11:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240203,240104,passenger_sentri,no delay,5,2,En 11:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240203,240104,pedestrian_standard,delay,30,2,En 11:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,l24501,l24501,passenger_standard,delay,15,1,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,l24501,l24501,pedestrian_standard,no delay,0,1,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,230503,230503,passenger_standard,delay,30,2,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230503,230503,passenger_ready,delay,25,4,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230501,230501,passenger_standard,delay,90,2,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230501,230501,passenger_ready,delay,85,3,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230501,230501,passenger_sentri,no delay,0,1,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230501,230501,pedestrian_standard,no delay,5,4,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230502,230502,commercial_standard,no delay,1,2,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230502,230502,commercial_fast,no delay,0,1,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230401,230401,passenger_sentri,no delay,5,4,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230401,230401,pedestrian_standard,no delay,5,2,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230401,230401,pedestrian_ready,no delay,3,5,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230402,230402,passenger_standard,delay,45,7,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230402,230402,passenger_ready,delay,40,7,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230403,230403,passenger_standard,no delay,0,1,En 11:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230403,230403,passenger_sentri,no delay,0,1,En 11:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230403,230403,commercial_fast,no delay,0,2,En 11:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230404,230404,commercial_standard,no delay,0,12,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230404,230404,commercial_fast,no delay,0,3,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,260201,260201,passenger_standard,delay,20,4,En Mediodía MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260201,260201,passenger_ready,delay,20,1,En Mediodía MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240401,240401,passenger_standard,delay,35,4,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240401,240401,pedestrian_standard,no delay,0,2,En 3:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260305,260301,passenger_standard,delay,20,2,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,260305,260301,pedestrian_standard,no delay,1,1,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,260401,260401,passenger_standard,delay,60,3,En 2:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260401,260401,passenger_sentri,delay,20,2,En 2:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260401,260401,pedestrian_standard,delay,15,2,En 2:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260402,260402,passenger_standard,delay,60,5,En 2:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260402,260402,pedestrian_standard,no delay,0,2,En 2:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260403,260403,pedestrian_standard,no delay,0,2,En 2:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,250601,250601,passenger_standard,delay,110,3,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250601,250601,passenger_ready,delay,110,5,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250601,250601,passenger_sentri,delay,25,3,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250601,250601,pedestrian_standard,delay,35,6,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,240301,240301,passenger_standard,delay,45,4,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,240301,240301,pedestrian_standard,delay,10,1,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230902,230902,passenger_standard,delay,45,3,En 4:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230901,230901,passenger_standard,delay,30,1,En 10:00 am CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230901,230901,pedestrian_standard,no delay,0,1,En 10:00 am CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,230701,230701,passenger_standard,delay,10,2,En 3:00 pm CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,231001,231001,passenger_standard,delay,10,3,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,231001,231001,commercial_standard,no delay,0,1,En Mediodía CDT,6/14/2026 16:12:04,Open
+2026-06-14T21:22:42.952Z,260801,260801,passenger_standard,delay,70,1,En 11:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260801,260801,passenger_ready,delay,60,3,En 11:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260801,260801,passenger_sentri,delay,25,3,En 11:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,260801,260801,pedestrian_standard,no delay,5,2,En 11:00 pm MST,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,250401,250401,passenger_standard,delay,140,3,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250401,250401,passenger_ready,delay,125,10,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250401,250401,passenger_sentri,delay,40,15,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250401,250401,pedestrian_standard,delay,15,22,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250401,250401,pedestrian_ready,no delay,1,5,En 2:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,240801,240801,passenger_standard,delay,70,1,En 2:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240801,240801,passenger_ready,delay,65,2,En 2:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,240801,240801,pedestrian_standard,no delay,0,1,En 2:00 pm MDT,6/14/2026 15:12:04,Open
+2026-06-14T21:22:42.952Z,250501,250501,passenger_standard,delay,240,2,En 1:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T21:22:42.952Z,250501,250501,pedestrian_standard,no delay,5,3,En 1:00 pm PDT,6/14/2026 14:12:04,Open
+2026-06-14T22:40:18.004Z,240201,240201,passenger_standard,delay,75,3,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240201,240201,passenger_ready,delay,70,5,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240201,240201,pedestrian_standard,no delay,5,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240201,240201,pedestrian_ready,no delay,1,5,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,250301,250301,passenger_standard,delay,60,1,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250301,250301,passenger_ready,delay,90,4,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250301,250301,passenger_sentri,delay,20,3,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250301,250301,pedestrian_standard,no delay,5,4,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,230201,230201,passenger_standard,delay,60,1,En 6:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230201,230201,passenger_ready,delay,60,3,En 6:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230201,230201,passenger_sentri,no delay,0,1,En 6:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230301,230301,passenger_ready,delay,90,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230302,230302,passenger_standard,delay,120,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230302,230302,passenger_sentri,no delay,5,1,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,240202,240202,passenger_standard,delay,65,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240202,240202,passenger_ready,delay,60,7,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240202,240202,passenger_sentri,no delay,8,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240202,240202,pedestrian_standard,delay,12,7,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240204,240204,passenger_sentri,no delay,5,2,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,l24501,l24501,passenger_standard,delay,10,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,l24501,l24501,pedestrian_standard,no delay,0,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,230503,230503,passenger_standard,delay,75,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230503,230503,passenger_ready,delay,70,3,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230501,230501,passenger_standard,delay,80,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230501,230501,passenger_ready,delay,75,3,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230501,230501,passenger_sentri,no delay,5,1,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230501,230501,pedestrian_standard,no delay,5,4,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230502,230502,passenger_standard,delay,55,1,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230502,230502,passenger_ready,delay,50,3,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230401,230401,passenger_sentri,no delay,0,4,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230401,230401,pedestrian_standard,no delay,0,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230402,230402,passenger_standard,delay,55,6,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230402,230402,passenger_ready,delay,60,8,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,260201,260201,passenger_standard,delay,40,3,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260201,260201,passenger_ready,delay,40,1,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240401,240401,passenger_standard,delay,35,4,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240401,240401,pedestrian_standard,no delay,0,2,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260305,260301,passenger_standard,delay,15,2,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,260305,260301,pedestrian_standard,no delay,1,1,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,260401,260401,passenger_standard,delay,135,3,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260401,260401,passenger_sentri,delay,15,2,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260401,260401,pedestrian_standard,delay,25,2,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260402,260402,passenger_standard,delay,60,5,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260402,260402,pedestrian_standard,no delay,0,2,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,260403,260403,pedestrian_standard,no delay,0,2,En 3:00 pm MST,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,250601,250601,passenger_standard,delay,110,2,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250601,250601,passenger_ready,delay,110,5,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250601,250601,passenger_sentri,delay,30,3,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250601,250601,pedestrian_standard,delay,20,6,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,240301,240301,passenger_standard,delay,55,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,240301,240301,pedestrian_standard,delay,10,1,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230901,230901,passenger_standard,delay,40,2,En 4:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230901,230901,pedestrian_standard,no delay,5,2,En 4:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,230701,230701,passenger_standard,no delay,0,2,En 5:00 pm CDT,6/14/2026 17:31:36,Open
+2026-06-14T22:40:18.004Z,250401,250401,passenger_standard,delay,145,6,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250401,250401,passenger_ready,delay,135,10,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250401,250401,passenger_sentri,delay,35,15,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250401,250401,pedestrian_standard,delay,25,21,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250401,250401,pedestrian_ready,no delay,1,5,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,240801,240801,passenger_standard,delay,75,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240801,240801,passenger_ready,delay,70,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,240801,240801,pedestrian_standard,no delay,5,1,En 4:00 pm MDT,6/14/2026 16:31:36,Open
+2026-06-14T22:40:18.004Z,250501,250501,passenger_standard,delay,320,2,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T22:40:18.004Z,250501,250501,pedestrian_standard,no delay,5,3,En 3:00 pm PDT,6/14/2026 15:31:36,Open
+2026-06-14T23:50:07.454Z,240201,240201,passenger_standard,delay,65,3,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240201,240201,passenger_ready,delay,62,5,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240201,240201,pedestrian_standard,no delay,5,2,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240201,240201,pedestrian_ready,Update Pending,,0,,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,250301,250301,passenger_standard,delay,30,1,En 4:00 pm PDT,6/14/2026 16:43:53,Open
+2026-06-14T23:50:07.454Z,250301,250301,passenger_ready,delay,90,5,En 4:00 pm PDT,6/14/2026 16:43:53,Open
+2026-06-14T23:50:07.454Z,250301,250301,passenger_sentri,no delay,5,2,En 4:00 pm PDT,6/14/2026 16:43:53,Open
+2026-06-14T23:50:07.454Z,250301,250301,pedestrian_standard,no delay,5,4,En 4:00 pm PDT,6/14/2026 16:43:53,Open
+2026-06-14T23:50:07.454Z,230201,230201,passenger_standard,delay,45,1,En 7:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230201,230201,passenger_ready,delay,45,3,En 7:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230201,230201,passenger_sentri,no delay,0,1,En 7:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230301,230301,passenger_ready,delay,120,2,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230302,230302,passenger_standard,delay,180,3,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230302,230302,passenger_sentri,no delay,5,1,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,240202,240202,passenger_standard,delay,53,1,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240202,240202,passenger_ready,delay,49,4,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240202,240202,passenger_sentri,no delay,6,1,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240202,240202,pedestrian_standard,no delay,3,2,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240202,240202,pedestrian_ready,no delay,5,3,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240204,240204,passenger_sentri,no delay,4,2,En 6:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,l24501,l24501,passenger_standard,delay,15,1,En 5:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,l24501,l24501,pedestrian_standard,no delay,0,1,En 5:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,230503,230503,passenger_standard,delay,75,2,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230503,230503,passenger_ready,delay,70,3,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230501,230501,passenger_standard,delay,80,2,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230501,230501,passenger_ready,delay,75,3,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230501,230501,passenger_sentri,no delay,5,1,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230501,230501,pedestrian_standard,no delay,5,4,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230502,230502,passenger_standard,delay,50,1,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230502,230502,passenger_ready,delay,45,3,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230401,230401,passenger_sentri,no delay,0,4,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230401,230401,pedestrian_standard,no delay,0,2,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230402,230402,passenger_standard,delay,55,6,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230402,230402,passenger_ready,delay,60,6,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,260201,260201,passenger_standard,delay,45,3,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,260201,260201,passenger_ready,delay,45,1,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240401,240401,passenger_standard,delay,35,4,En 5:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240401,240401,pedestrian_standard,no delay,0,2,En 5:00 pm MDT,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,260305,260301,passenger_standard,no delay,5,2,En 4:00 pm PDT,6/14/2026 16:43:53,Open
+2026-06-14T23:50:07.454Z,260305,260301,pedestrian_standard,no delay,1,1,En 4:00 pm PDT,6/14/2026 16:43:53,Open
+2026-06-14T23:50:07.454Z,260401,260401,passenger_standard,delay,135,3,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,260401,260401,passenger_sentri,delay,30,2,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,260401,260401,pedestrian_standard,delay,45,2,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,260402,260402,passenger_standard,delay,60,5,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,260402,260402,pedestrian_standard,no delay,0,2,En 4:00 pm MST,6/14/2026 17:43:53,Open
+2026-06-14T23:50:07.454Z,240301,240301,passenger_standard,delay,35,2,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,240301,240301,pedestrian_standard,delay,10,1,En 6:00 pm CDT,6/14/2026 18:43:53,Open
+2026-06-14T23:50:07.454Z,230901,230901,passenger_standard,delay,30,3,En 5:00 pm CDT,6/14/2026 18:43:54,Open
+2026-06-14T23:50:07.454Z,230901,230901,pedestrian_standard,delay,10,2,En 5:00 pm CDT,6/14/2026 18:43:54,Open
+2026-06-14T23:50:07.454Z,250401,250401,passenger_standard,delay,150,5,En 4:00 pm PDT,6/14/2026 16:43:54,Open
+2026-06-14T23:50:07.454Z,250401,250401,passenger_ready,delay,140,13,En 4:00 pm PDT,6/14/2026 16:43:54,Open
+2026-06-14T23:50:07.454Z,250401,250401,passenger_sentri,delay,25,13,En 4:00 pm PDT,6/14/2026 16:43:54,Open
+2026-06-14T23:50:07.454Z,250401,250401,pedestrian_standard,delay,30,16,En 4:00 pm PDT,6/14/2026 16:43:54,Open
+2026-06-14T23:50:07.454Z,250401,250401,pedestrian_ready,no delay,1,5,En 4:00 pm PDT,6/14/2026 16:43:54,Open
+2026-06-14T23:50:07.454Z,240801,240801,passenger_standard,delay,80,1,En 5:00 pm MDT,6/14/2026 17:43:54,Open
+2026-06-14T23:50:07.454Z,240801,240801,passenger_ready,delay,75,1,En 5:00 pm MDT,6/14/2026 17:43:54,Open
+2026-06-14T23:50:07.454Z,240801,240801,pedestrian_standard,no delay,5,1,En 5:00 pm MDT,6/14/2026 17:43:54,Open
+2026-06-14T23:50:07.454Z,250501,250501,passenger_standard,delay,320,2,En 4:00 pm PDT,6/14/2026 16:43:54,Open
+2026-06-14T23:50:07.454Z,250501,250501,pedestrian_standard,no delay,5,3,En 4:00 pm PDT,6/14/2026 16:43:54,Open
