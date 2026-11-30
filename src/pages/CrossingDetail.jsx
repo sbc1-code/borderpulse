@@ -35,6 +35,7 @@ import { track } from '@/lib/analytics';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort } from '@/lib/sponsors';
+import TripGuideLinks from '@/components/TripGuideLinks';
 
 const DAY_LABELS = {
   en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -669,6 +670,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           )}
         </p>
       )}
+      <TripGuideLinks city={cityForPort(crossing.port_number)} lang={language} className="-mt-5 mb-6" />
 
       {aggregate && aggregate.by_hour && aggregate.by_hour.length > 0 && (
         <section id="trends" className="mb-6 scroll-mt-20">

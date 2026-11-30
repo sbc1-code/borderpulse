@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-11-30 - Destination guides: day trips within two hours of the El Paso / Juárez crossings (EN/ES)
+
+- New content line in `traveler-tips`: one guide per side of a crossing. Pilot: `day-trips-from-el-paso` / `paseos-de-un-dia-desde-el-paso` (Franklin Mountains, Mesilla, Hueco Tanks, Dripping Springs, White Sands, Guadalupe Mountains) and `day-trips-from-ciudad-juarez` / `paseos-de-un-dia-desde-ciudad-juarez` (MUREF, Misión de Guadalupe, El Chamizal museum, Médanos de Samalayuca, with Paquimé as a longer trip).
+- Drive times measured on Google Maps on 2026-11-30 from the bridge, without the crossing wait. Hours, fees and rules from each official page, with anything unverified marked in the text.
+- Frontmatter gains `places` (name, official URL, country, region, optional coordinates) and `travelAdvisory`. Prerender emits an ItemList of TouristAttraction JSON-LD for guides with places.
+- Any guide with a place in Mexico must carry `travelAdvisory` (State Department, date checked) and open with an `<OfficialSource>` to travel.state.gov before its first section. `scripts/test-destination-guides.mjs` enforces both.
+- `tripGuides` on a city in `src/lib/sponsors.js` links the guides from that city's crossing pages and city page (`src/components/TripGuideLinks.jsx`). Juárez is the first.
+- Template and scaling steps: `docs/DESTINATION-GUIDES.md`. Guides use the default single ad spot; no sponsor card.
+
 ## 2026-11-30 - One ad spot on the tool pages that had none
 
 - Added `src/components/ads/PageAdSlot.jsx` and placed the existing Adsterra native unit once, below the answer, on `/best-time/` and `/best-time/:slug/`, `/compare/:pair/`, `/walk-or-drive/:slug/`, `/lane-flip/`, `/atlas/` and `/es/atlas/`, and the `/blog/` guide index. On best-time and walk-or-drive pages a port sponsor replaces the ad, as on crossing pages. Embeds, city directories, the sponsor sales page, trust pages and the corridor pilot stay ad-free. No new provider or script.

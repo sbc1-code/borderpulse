@@ -1,0 +1,48 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+import matter from 'gray-matter';
+import { frontmatterSchema } from '../src/lib/blog-schema.js';
+import { advisoryLeads, placesJsonLd } from '../src/lib/destinationGuides.js';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const blogDir = path.join(root, 'src/content/blog');
+const base = {
+  title: 'Day trips', slug: 'day-trips', date: '2026-11-30', author: 'sebastian', pillar: 'traveler-tips', lang: 'en',
+  description: 'Places worth a trip within about two hours of the crossing, with drive times, hours, costs and official sources.',
+};
+const mx = { name: 'Médanos de Samalayuca', url: 'https://www.gob.mx/conanp', country: 'MX', region: 'Chihuahua', lat: 31.3, lng: -106.5 };
+const advisory = { state: 'Chihuahua', level: 3, checked: '2026-11-30', url: 'https://travel.state.gov/content/travel/en/traveladvisories/traveladvisories/mexico-travel-advisory.html' };
+
+test('a place in Mexico requires the State Department advisory', () => {
+  assert.equal(frontmatterSchema.safeParse({ ...base, places: [mx] }).success, false);
+  assert.equal(frontmatterSchema.safeParse({ ...base, places: [mx], travelAdvisory: advisory }).success, true);
+  assert.equal(frontmatterSchema.safeParse({ ...base, places: [mx], travelAdvisory: { ...advisory, url: 'https://example.com/' } }).success, false);
+});
+
+test('places become TouristAttraction items with coordinates', () => {
+  const ld = placesJsonLd({ title: 'T', places: [mx] }, 'https://borderpulse.com/blog/x/');
+  assert.equal(ld['@type'], 'ItemList');
+  assert.equal(ld.itemListElement[0].item['@type'], 'TouristAttraction');
+  assert.equal(ld.itemListElement[0].item.geo.latitude, 31.3);
+  const noGeo = placesJsonLd({ title: 't', places: [{ ...mx, lat: undefined, lng: undefined }] }, 'https://x');
+  assert.equal(noGeo.itemListElement[0].item.geo, undefined);
+  assert.equal(placesJsonLd({ title: 'T' }, 'x'), null);
+});
+
+test('advisory must come before the first section', () => {
+  const box = '<OfficialSource agency="U.S. Department of State" url="https://travel.state.gov/x">Level 3</OfficialSource>';
+  assert.equal(advisoryLeads(`Intro\n\n${box}\n\n## Places`), true);
+  assert.equal(advisoryLeads(`Intro\n\n## Places\n\n${box}`), false);
+});
+
+test('every published guide with a Mexico place leads with the advisory', () => {
+  for (const file of fs.readdirSync(blogDir).filter((f) => f.endsWith('.mdx'))) {
+    const { data, content } = matter(fs.readFileSync(path.join(blogDir, file), 'utf8'));
+    const fm = frontmatterSchema.parse(data);
+    if (!(fm.places || []).some((p) => p.country === 'MX')) continue;
+    assert.ok(advisoryLeads(content), `${file} must open with the travel.state.gov advisory before its first section`);
+  }
+});

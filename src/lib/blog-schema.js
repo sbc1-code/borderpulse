@@ -8,6 +8,27 @@ export const officialSourceSchema = z.object({
   url: z.string().url(),
 });
 
+// Destination guides: places worth a trip within about two hours of a
+// crossing. Each place feeds TouristAttraction structured data at prerender.
+export const placeSchema = z.object({
+  name: z.string().min(1),
+  url: z.string().url(),
+  country: z.enum(['US', 'MX']),
+  region: z.string().min(1),
+  // Coordinates only from an official source; leave both out otherwise.
+  lat: z.number().min(-90).max(90).optional(),
+  lng: z.number().min(-180).max(180).optional(),
+});
+
+// Required when any place is in Mexico: the U.S. State Department advisory for
+// that state, as read on `checked`. The guide must also lead with it.
+export const travelAdvisorySchema = z.object({
+  state: z.string().min(1),
+  level: z.number().int().min(1).max(4),
+  checked: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  url: z.string().url().refine((u) => new URL(u).hostname === 'travel.state.gov', 'must be a travel.state.gov page'),
+});
+
 export const SOURCES = ['human', 'auto-a', 'auto-b', 'curated', 'daily-pilot', 'ai-editorial'];
 
 export const frontmatterSchema = z.object({
@@ -25,6 +46,8 @@ export const frontmatterSchema = z.object({
   translationKey: z.string().optional(),
   relatedCrossings: z.array(z.string()).optional().default([]),
   officialSources: z.array(officialSourceSchema).optional().default([]),
+  places: z.array(placeSchema).max(12).optional(),
+  travelAdvisory: travelAdvisorySchema.optional(),
   draft: z.boolean().optional().default(false),
   source: z.enum(SOURCES).optional().default('human'),
   editorialReceipt: z.string().regex(/^[a-z0-9-]+\.json$/).optional(),
@@ -33,4 +56,7 @@ export const frontmatterSchema = z.object({
   evidenceReceipt: z.string().regex(/^[a-z0-9-]+\.json$/).optional(),
   evidenceFingerprint: z.string().regex(/^[a-f0-9]{64}$/).optional(),
   humanEdited: z.boolean().optional().default(true),
-});
+}).refine(
+  (fm) => !(fm.places || []).some((p) => p.country === 'MX') || Boolean(fm.travelAdvisory),
+  { message: 'A guide with a place in Mexico needs travelAdvisory (U.S. State Department, with the date checked).', path: ['travelAdvisory'] },
+);

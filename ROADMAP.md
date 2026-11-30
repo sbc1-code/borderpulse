@@ -383,3 +383,9 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - [x] **Crossing Atlas production integration:** Native accessible `/atlas/` and `/es/atlas/` React routes live in main navigation (`src/pages/Atlas.jsx`) combining live US–Mexico CBP lane waits, saved favorites sync, city directory links, two-direction Canada–US pilot, and opt-in `$10/mo`-capped Google Maps support with zero-cost globe fallback (shipped 2026-11-25).
 - [ ] **Content & SEO growth:** Continue upgrading high-impression bilingual guides with search-intent titles and `<CrossingWaitLinks />`, plus corridor/city guides targeting medical and commuter traffic.
 - [ ] **Monetization progression (Adsterra -> AdSense):** Keep Adsterra + direct sponsors active (1 commercial spot per page), track Search Console CTR and Umami slot visibility, and transition high-intent guides to Google AdSense once traffic and policy readiness justify higher-RPM placements.
+
+## Destination guides (added 2026-11-30)
+
+- Shipped on branch: El Paso / Juárez pilot, both sides, EN/ES. Template in `docs/DESTINATION-GUIDES.md`.
+- Next cities, by crossing-page search impressions (Search Console, Nov 1-28, 2026): Nogales (Mariposa 4,406 + DeConcini 4,013), Rio Grande Valley (Progreso/Donna 4,034, Hidalgo 2,452), Eagle Pass (4,193 + 1,703), then Tijuana / San Diego. Destination keyword volume not yet measured.
+- Open: a monthly re-check of each Mexico guide's advisory date; measured search demand for destination terms.

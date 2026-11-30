@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
+import TripGuideLinks from '@/components/TripGuideLinks';
 import { CITIES, CATEGORIES, checkoutFor, cityById, sponsorFor } from '@/lib/sponsors';
 
 // One page per border city: the crossings that serve it, then one section per
@@ -125,6 +126,8 @@ export default function CityGuide({ lang = 'en' }) {
             : 'Businesses on this page are sponsored listings. Border Pulse does not rate or recommend businesses. '}
           <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
         </p>
+
+        <TripGuideLinks city={city} lang={l} />
 
         <nav aria-label={es ? 'Otras ciudades' : 'Other cities'} className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
           {others.map(c => (

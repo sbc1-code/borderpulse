@@ -9,6 +9,7 @@ import EditorialArticle from '../src/components/blog/EditorialArticle.js';
 import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
+import { placesJsonLd } from '../src/lib/destinationGuides.js';
 import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { crossingSearchDescription, crossingSearchTitle } from '../src/lib/crossingSeo.js';
@@ -214,6 +215,9 @@ function renderBlogPostHead(post, author, allPosts) {
       })),
     });
   }
+
+  const places = placesJsonLd(post, canonical);
+  if (places) jsonLd.push(places);
 
   return {
     lang: post.lang === 'es' ? 'es' : 'en',

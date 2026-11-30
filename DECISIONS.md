@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · Destination guides lead with the travel advisory and never call a place safe
+
+Destination guides cover places within about two hours of a crossing, one guide per side. A guide with any place in Mexico opens with the current U.S. State Department advisory for that state (level, date issued, date checked, link) before its first section, advises daytime travel and the advisory's own precautions, and says plainly where a place falls outside what the advisory allows. Border Pulse never rates a place as safe or unsafe. The schema and tests block a Mexico guide without the advisory. Facts come from official pages or are marked unverified; drive times are measured and dated.
+
 ## 2026-11-30 · Crossing titles and headings use the search name, not the CBP name
 
 For crossings listed in `SEARCH_NAMES` (`src/lib/crossingSeo.js`), the title, meta description and h1 use the name people search plus the Mexican twin city in parentheses. CBP names (`Calexico - West`, `San Luis - San Luis I`) stay the official identity in tables, FAQ, schema and slugs. Twin cities are added only where the pairing is plain geography; no wait or hours claim is added beyond CBP's own data. Unlisted crossings keep the display name.

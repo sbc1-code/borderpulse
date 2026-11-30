@@ -16,6 +16,12 @@ export const CITIES = [
       ['ysleta', 'Ysleta (Zaragoza)'],
       ['el-paso-stanton-dcl', 'Stanton DCL'],
     ],
+    // Blog slugs of the destination guides for each side of the crossing,
+    // linked from its crossing and city pages. See docs/DESTINATION-GUIDES.md.
+    tripGuides: {
+      us: { en: 'day-trips-from-el-paso', es: 'paseos-de-un-dia-desde-el-paso' },
+      mx: { en: 'day-trips-from-ciudad-juarez', es: 'paseos-de-un-dia-desde-ciudad-juarez' },
+    },
   },
   {
     id: 'tijuana', name: 'Tijuana', from: { en: 'San Diego', es: 'San Diego' },
