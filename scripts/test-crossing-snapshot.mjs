@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
 import { crossingDisplayName, crossingSearchTerms } from '../src/lib/crossingNames.js';
 import { PORT_SEARCH_TERMS } from '../src/lib/sisterCitySearch.js';
-import { crossingSearchTitle } from '../src/lib/crossingSeo.js';
+import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { getCrossingCoords } from '../src/lib/geo.js';
 import { mapAppLinks } from '../src/lib/mapLinks.js';
 
@@ -38,6 +38,22 @@ test('single-crossing snapshot has local name and an official camera path', () =
   assert.match(html, /Santa Fe · Paso del Norte border wait times/);
   assert.match(html, /puentesfronterizos.gob.mx\/camaras-en-vivo.php/);
   assert.doesNotMatch(html, /Choose a crossing area/);
+});
+test('top crossings use the names searchers use, with the Mexican twin city', () => {
+  const otay = { port_number: '250601', name: 'Otay Mesa', hours: '24 hrs/day' };
+  assert.match(crossingSearchTitle(otay, 'en', 'approach'), /^Otay Mesa \(Tijuana\) border wait times today & road cameras/);
+  assert.match(crossingSearchTitle(otay, 'es', 'approach'), /^Tiempos de espera en la garita de Otay \(Tijuana\) hoy y cámaras viales/);
+  const luke = { port_number: '260201', name: 'Lukeville', hours: '6 am-8 pm' };
+  assert.equal(crossingSearchHeading(luke, 'en'), 'Lukeville (Sonoyta) border wait times');
+  assert.match(crossingSearchDescription(luke, 'en', { bestHour: 7 }), /^Current Lukeville \(Sonoyta\) wait time from CBP, by lane, posted hours 6 am-8 pm\. .*around 7 AM\.$/);
+  assert.match(crossingSearchDescription(luke, 'es'), /^Fila y tiempo de espera actual en Lukeville \(Sonoyta\)/);
+  const bota = { port_number: '240201', name: 'El Paso - Bridge of the Americas (BOTA)', hours: '24 hrs/day' };
+  assert.equal(crossingSearchHeading(bota, 'en'), 'Bridge of the Americas (BOTA) El Paso-Juárez wait times');
+  assert.match(crossingSearchDescription(bota, 'en'), /open 24 hours/);
+  const html = snapshotHtml([luke], { '260201': 'lukeville' }, stamp, true);
+  assert.match(html, /<h1>Lukeville \(Sonoyta\) border wait times<\/h1>/);
+  assert.match(html, /published CBP northbound report for Lukeville \(Sonoyta\).*\(6 am-8 pm\)/);
+  assert.doesNotMatch(html, /\blive page\b/);
 });
 test('San Diego camera metadata and snapshots identify U.S. roads rather than the Mexico queue', () => {
   const port = { ...crossing, port_number: '250401', name: 'San Ysidro' };
