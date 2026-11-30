@@ -9,9 +9,17 @@
 - `tripGuides` on a city in `src/lib/sponsors.js` links the guides from that city's crossing pages and city page (`src/components/TripGuideLinks.jsx`). Juárez is the first.
 - Template and scaling steps: `docs/DESTINATION-GUIDES.md`. Guides use the default single ad spot; no sponsor card.
 
+## 2026-11-30 - Permanent wait-time archive
+
+- New `scripts/build-wait-archive.mjs` runs inside the 15-minute collector and keeps every lane report in `data/archive/YYYY/MM/YYYY-MM-DD.csv` (one file per UTC day, a row only when a lane's report changes) plus `data/archive/index.json`. Until now nothing read past the rolling 30 days in `snapshot-history.json`.
+- History back to the first collector commit (April 2026) is backfilled from Git, 30 days per run, so no run gets slow. Completed days are never rewritten. Shallow clones are refused.
+- `publishGeneratedData` takes `optionalDirs` so the collector can stage day files whose names change; `publish-vercel.yml` ignores `data/archive/**`, so archive commits do not deploy. A failed archive build logs and writes nothing; the CBP snapshot still publishes.
+- Measured on Nov 26-29: about 2,900 rows and 305 KB per day (17 KB gzipped). Roughly 110 MB per year on disk, about 6 MB per year in Git's compressed history. No new service or cost.
+
 ## 2026-11-30 - One ad spot on the tool pages that had none
 
 - Added `src/components/ads/PageAdSlot.jsx` and placed the existing Adsterra native unit once, below the answer, on `/best-time/` and `/best-time/:slug/`, `/compare/:pair/`, `/walk-or-drive/:slug/`, `/lane-flip/`, `/atlas/` and `/es/atlas/`, and the `/blog/` guide index. On best-time and walk-or-drive pages a port sponsor replaces the ad, as on crossing pages. Embeds, city directories, the sponsor sales page, trust pages and the corridor pilot stay ad-free. No new provider or script.
+
 ## 2026-11-30 - Free wait-time widget: city widgets, backlink code, how-to page
 
 - Added `/widget/` and `/es/widget/` (`src/pages/WidgetGuide.jsx`): pick one crossing or a whole border city, theme, language and size, preview it, and copy the code. In the sitemap, prerendered, hreflang-paired, and linked from the footer.
