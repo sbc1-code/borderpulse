@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-11-30 - Permanent wait-time archive
+
+- New `scripts/build-wait-archive.mjs` runs inside the 15-minute collector and keeps every lane report in `data/archive/YYYY/MM/YYYY-MM-DD.csv` (one file per UTC day, a row only when a lane's report changes) plus `data/archive/index.json`. Until now nothing read past the rolling 30 days in `snapshot-history.json`.
+- History back to the first collector commit (April 2026) is backfilled from Git, 30 days per run, so no run gets slow. Completed days are never rewritten. Shallow clones are refused.
+- `publishGeneratedData` takes `optionalDirs` so the collector can stage day files whose names change; `publish-vercel.yml` ignores `data/archive/**`, so archive commits do not deploy. A failed archive build logs and writes nothing; the CBP snapshot still publishes.
+- Measured on Nov 26-29: about 2,900 rows and 305 KB per day (17 KB gzipped). Roughly 110 MB per year on disk, about 6 MB per year in Git's compressed history. No new service or cost.
+
 ## 2026-11-30 - Prescription guide answers the controlled-medication question (EN/ES)
 
 - Rewrote the title and description of `bringing-prescription-medication-back-from-mexico` and `traer-medicamentos-con-receta-de-mexico` around the queries the page already ranks for (tramadol, testosterone, Xanax, "how much medication"), added `updated: "2026-11-30"`, and added a sourced section near the top on 21 CFR 1301.26: original dispensed container, declaration to CBP, and the 50-dosage-unit combined limit for U.S. residents.
