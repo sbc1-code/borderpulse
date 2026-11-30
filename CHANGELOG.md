@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-11-30 - City reports add each crossing's historical lightest hour for today's weekday (EN/ES)
+
+- Every city report (`/city/:id/`, `/ciudad/:id/`) now lists, per crossing, the standard car hour with the lowest 30-day median for the city's current local weekday, with that median (`Hora con menos fila los lunes, últimos 30 días`). Same statistic and filters as the crossing cards: `pickLightestHour`, the 5-sample floor and posted hours.
+- The note under it says it covers the whole local day, the hour may already have passed, and it is not a forecast. Crossings without enough samples say so; the block is hidden when no crossing has data.
+- The prerendered snapshot carries the same table, read from `public/data/aggregates` at build time. Tests added to `scripts/test-city-reports.mjs`.
+
 ## 2026-11-30 - City pages are live wait reports, and six more cities have one (EN/ES)
 
 - `/city/:id/` and `/ciudad/:id/` now open with what CBP reports right now for every crossing from that city, by lane (cars standard, Ready Lane, SENTRI, on foot), with lanes open and each lane's CBP report time. Before, the section only linked out to the crossing pages. The page refreshes with the shared live subscription, dims and warns when the snapshot is stale, and marks the shortest reported standard car wait only while fresh, with two or more reports and no tie.
