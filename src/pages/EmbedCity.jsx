@@ -110,9 +110,9 @@ export default function EmbedCity() {
           </span>
         </div>
 
-        <ul className={`divide-y ${isDark ? 'divide-gray-800' : 'divide-slate-100'}`}>
+        <ul>
           {rows.map((row) => (
-            <li key={row.slug} className="h-[30px] flex items-center justify-between gap-2 min-w-0" title={reportTimeLabel(row.reportTime, lang)}>
+            <li key={row.slug} className={`h-8 border-b ${border} flex items-center justify-between gap-2 min-w-0`} title={reportTimeLabel(row.reportTime, lang)}>
               <a
                 href={crossingLink(row.slug)}
                 target="_blank"
@@ -141,11 +141,11 @@ export default function EmbedCity() {
           ))}
         </ul>
 
-        <div className={`mt-auto flex flex-col gap-0.5 text-[10px] ${subtext}`}>
+        <div className={`mt-auto flex flex-col text-[10px] ${subtext}`}>
           <span>CBP · {laneLabel(DEFAULT_LANE, lang)}</span>
           <span
             role={usable ? undefined : 'status'}
-            className={usable ? undefined : `font-medium ${isDark ? 'text-amber-300' : 'text-amber-800'}`}
+            className={usable ? undefined : `font-medium ${isDark ? 'text-amber-400' : 'text-amber-800'}`}
           >
             {fetchLabel(freshness.state, freshness.age, lang)}
             {!usable && (es ? ' · Revisa borderpulse.com' : ' · Check borderpulse.com')}

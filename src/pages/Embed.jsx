@@ -198,7 +198,7 @@ export default function Embed() {
             )}
             <span
               role={stale ? 'status' : undefined}
-              className={stale ? `font-medium ${isDark ? 'text-amber-300' : 'text-amber-800'}` : undefined}
+              className={stale ? `font-medium ${isDark ? 'text-amber-400' : 'text-amber-800'}` : undefined}
             >
               {fetchLabel(freshness.state, freshness.age, lang)}
               {stale && (lang === 'es' ? ' · Revisa borderpulse.com' : ' · Check borderpulse.com')}

@@ -32,7 +32,7 @@ export const CROSSING_SIZES = [
 // One row per crossing, plus the header, the source/freshness lines and the
 // attribution bar, sized from the widget's fixed row and bar heights.
 export function cityWidgetHeight(rowCount) {
-  return 128 + 30 * Math.max(1, rowCount);
+  return 128 + 32 * Math.max(1, rowCount);
 }
 
 export function sizesFor(kind, rowCount = 1) {

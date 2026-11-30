@@ -8,6 +8,7 @@ import { buildSlugMap } from '@/lib/slugs';
 import { crossingDisplayName } from '@/lib/crossingNames';
 import { CITIES } from '@/lib/sponsors';
 import { buildEmbedSnippet, embedPath, sizesFor, WIDGET_GUIDE_PATH, WIDGET_META } from '@/lib/embedWidget';
+import { Button } from '@/components/ui/button';
 
 const WIDGET_COPY = {
   en: {
@@ -250,17 +251,13 @@ export default function WidgetGuide({ lang = 'en' }) {
               id="widget-code"
               readOnly
               value={snippet}
-              className="h-28 w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 dark:border-gray-700 dark:bg-gray-900 dark:text-slate-200"
+              className="h-20 w-full rounded-md border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-xs text-slate-800 dark:border-gray-700 dark:bg-gray-900 dark:text-slate-200"
               onClick={(e) => e.target.select()}
             />
-            <button
-              type="button"
-              onClick={copy}
-              className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
-            >
+            <Button type="button" onClick={copy} className="mt-2 w-full gap-2">
               {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
               {copied ? t.copied : t.copy}
-            </button>
+            </Button>
           </div>
         </section>
 
