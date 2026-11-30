@@ -21,6 +21,8 @@ export const CITIES = [
     id: 'tijuana', name: 'Tijuana', from: { en: 'San Diego', es: 'San Diego' },
     ports: ['250401', '250601'],
     crossings: [['san-ysidro', 'San Ysidro'], ['otay-mesa', 'Otay Mesa']],
+    // Blog slugs of the city's medical trip guide, linked from its crossing and city pages.
+    medicalGuide: { en: 'medical-trip-to-tijuana-from-san-diego', es: 'viaje-medico-a-tijuana-desde-san-diego' },
   },
   {
     id: 'algodones', name: 'Los Algodones', from: { en: 'Yuma', es: 'Yuma' },
@@ -118,6 +120,7 @@ export const SPONSORS = [
     guides: [
       'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
       'dentist-in-juarez-from-el-paso-new-mexico', 'dentista-en-juarez-desde-el-paso-nuevo-mexico',
+      'medical-trip-to-juarez-from-el-paso', 'viaje-medico-a-juarez-desde-el-paso',
       'coming-back-from-juarez-to-el-paso', 'regresar-de-juarez-a-el-paso',
     ],
     since: '2026-11-10',

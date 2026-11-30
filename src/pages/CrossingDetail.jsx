@@ -659,6 +659,14 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           <Link to={`/${language === 'es' ? 'ciudad' : 'city'}/${cityForPort(crossing.port_number).id}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
             {language === 'es' ? `Negocios en ${cityForPort(crossing.port_number).name}` : `Businesses in ${cityForPort(crossing.port_number).name}`}
           </Link>
+          {cityForPort(crossing.port_number).medicalGuide && (
+            <>
+              <span aria-hidden="true" className="mx-2 text-slate-400">·</span>
+              <Link to={`/blog/${cityForPort(crossing.port_number).medicalGuide[language === 'es' ? 'es' : 'en']}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
+                {language === 'es' ? `Dentista, farmacia o médico en ${cityForPort(crossing.port_number).name}` : `Dentist, pharmacy or doctor in ${cityForPort(crossing.port_number).name}`}
+              </Link>
+            </>
+          )}
         </p>
       )}
 
@@ -956,6 +964,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
         open={embedOpen}
         onOpenChange={setEmbedOpen}
         slug={canonicalSlug}
+        label={crossing.name}
         language={language}
       />
     </div>
