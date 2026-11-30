@@ -21,6 +21,8 @@ export const CITIES = [
     id: 'tijuana', name: 'Tijuana', from: { en: 'San Diego', es: 'San Diego' },
     ports: ['250401', '250601'],
     crossings: [['san-ysidro', 'San Ysidro'], ['otay-mesa', 'Otay Mesa']],
+    // Blog slugs of the city's medical trip guide, linked from its crossing and city pages.
+    medicalGuide: { en: 'medical-trip-to-tijuana-from-san-diego', es: 'viaje-medico-a-tijuana-desde-san-diego' },
   },
   {
     id: 'algodones', name: 'Los Algodones', from: { en: 'Yuma', es: 'Yuma' },
