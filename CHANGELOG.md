@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-11-30 - Destination guides for Nogales, the Rio Grande Valley and Eagle Pass / Piedras Negras (EN/ES)
+
+- Eight new guides on the El Paso template: `day-trips-from-nogales-arizona` (Tumacácori, Tubac, Patagonia Lake, Madera Canyon, San Xavier, Kartchner, Desert Museum), `day-trips-from-nogales-sonora` (downtown corridor, Magdalena de Kino), `day-trips-from-the-rio-grande-valley` (Estero Llano Grande, Santa Ana, Quinta Mazatlán, Bentsen, Palo Alto, Laguna Atascosa), `day-trips-from-eagle-pass` (Fort Clark, Whitehead Museum, Amistad, Kickapoo Cavern, Seminole Canyon) and `day-trips-from-piedras-negras` (Gran Plaza museums, Paseo del Río, Guerrero as a longer trip), each with its Spanish pair.
+- Drive times measured on Google Maps on 2026-11-30 from the bridge, without the crossing wait. Hours and fees from official pages; anything unverified is marked in the text.
+- Mexico-side guides open with the Sonora (Level 3) and Coahuila advisories as read on travel.state.gov on 2026-11-30. No Mexico-side guide for Reynosa or Nuevo Progreso: Tamaulipas is Level 4.
+- `TRIP_GUIDE_CORRIDORS` and `tripGuideCityForPort` in `src/lib/sponsors.js` link guides from crossing pages in corridors without a sponsor city (Eagle Pass, Hidalgo/Pharr/Anzalduas). `tripGuides.mx.place` overrides the link label ("Nogales, Sonora").
+- `scripts/test-destination-guides.mjs` now checks every linked guide exists in both languages and that crossing pages resolve guides for sponsor cities and guide-only corridors.
+- Fixed the weekday in the El Paso guides' drive-time note (November 30, 2026 is a Monday).
+
 ## 2026-11-30 - Destination guides: day trips within two hours of the El Paso / Juárez crossings (EN/ES)
 
 - New content line in `traveler-tips`: one guide per side of a crossing. Pilot: `day-trips-from-el-paso` / `paseos-de-un-dia-desde-el-paso` (Franklin Mountains, Mesilla, Hueco Tanks, Dripping Springs, White Sands, Guadalupe Mountains) and `day-trips-from-ciudad-juarez` / `paseos-de-un-dia-desde-ciudad-juarez` (MUREF, Misión de Guadalupe, El Chamizal museum, Médanos de Samalayuca, with Paquimé as a longer trip).
