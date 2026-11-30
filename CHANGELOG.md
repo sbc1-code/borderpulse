@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-11-30 - Prescription guide answers the controlled-medication question (EN/ES)
+
+- Rewrote the title and description of `bringing-prescription-medication-back-from-mexico` and `traer-medicamentos-con-receta-de-mexico` around the queries the page already ranks for (tramadol, testosterone, Xanax, "how much medication"), added `updated: "2026-11-30"`, and added a sourced section near the top on 21 CFR 1301.26: original dispensed container, declaration to CBP, and the 50-dosage-unit combined limit for U.S. residents.
+- Corrected the TL;DR, which said controlled substances are not allowed even with documentation, and the tramadol schedule (IV, not II/III).
+- Replaced the dead CBP "prohibited and restricted items" link (404) with the live CBP page in both prescription guides and both Los Algodones guides.
+
 ## 2026-11-25 - Multi-app map links (Google Maps, Apple Maps, Waze)
 
 - Added `src/lib/mapLinks.js` and 1-tap `Google Maps`, `Apple Maps`, and `Waze` deep links across `/atlas/`, `/es/atlas/` (for both US-Mexico and Canada-US ports), `/crossing/:slug/`, and `/cruce/:slug/`, respecting withheld location records and adding an approximate-location confirmation note.
