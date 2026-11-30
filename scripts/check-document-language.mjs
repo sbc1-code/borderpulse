@@ -65,7 +65,7 @@ export async function checkDocumentLanguage(page, context, baseUrl) {
     await inspect(crossingPath, 'es');
     assert.ok(aggregateRequests > 0, 'crossing must request the held aggregate');
     releaseAggregate();
-    await page.waitForFunction(() => document.querySelector('meta[name="description"]')?.content.includes('tendencias históricas'), null, { timeout: 5_000 });
+    await page.waitForFunction(() => document.querySelector('meta[name="description"]')?.content.includes('Fila y tiempo de espera'), null, { timeout: 5_000 });
     await inspect(crossingPath, 'es');
 
     crossing.port_status = 'Open';

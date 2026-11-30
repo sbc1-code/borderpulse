@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-11-30 - Prescription guide answers the controlled-medication question (EN/ES)
+
+- Rewrote the title and description of `bringing-prescription-medication-back-from-mexico` and `traer-medicamentos-con-receta-de-mexico` around the queries the page already ranks for (tramadol, testosterone, Xanax, "how much medication"), added `updated: "2026-11-30"`, and added a sourced section near the top on 21 CFR 1301.26: original dispensed container, declaration to CBP, and the 50-dosage-unit combined limit for U.S. residents.
+- Corrected the TL;DR, which said controlled substances are not allowed even with documentation, and the tramadol schedule (IV, not II/III).
+- Replaced the dead CBP "prohibited and restricted items" link (404) with the live CBP page in both prescription guides and both Los Algodones guides.
+
+## 2026-11-30 - Search names with twin cities on the 15 crossing pages that sit at positions 5 to 10
+
+- `src/lib/crossingSeo.js` now names 15 high-impression crossings the way searchers and the top Google results do, with the Mexican twin city (for example `Otay Mesa (Tijuana)`, `Calexico West (Mexicali)`, `Lukeville (Sonoyta)`, `Eagle Pass Bridge 2 (Piedras Negras)`), plus Spanish names where Spanish queries differ (`la garita de Otay`, `el puente Santa Teresa (San Jerónimo)`, `San Luis Río Colorado (San Luis, AZ)`).
+- Meta descriptions lead with the answer: current CBP wait by lane, posted hours (`open 24 hours` or `posted hours 6 am-8 pm`), and the 30-day quietest hour. Spanish descriptions open with `Fila y tiempo de espera`.
+- New `crossingSearchHeading` gives the crossing page h1 and the prerendered snapshot h1 the same search name, because Google was rewriting titles to the old CBP-style h1. The single-crossing snapshot intro now names the crossing and its posted hours without implying the snapshot is live.
+- Before numbers (Search Console, Nov 1-28, 2026) are in the PR; measure the same 15 pages 28 days after merge.
+
 ## 2026-11-25 - Multi-app map links (Google Maps, Apple Maps, Waze)
 
 - Added `src/lib/mapLinks.js` and 1-tap `Google Maps`, `Apple Maps`, and `Waze` deep links across `/atlas/`, `/es/atlas/` (for both US-Mexico and Canada-US ports), `/crossing/:slug/`, and `/cruce/:slug/`, respecting withheld location records and adding an approximate-location confirmation note.

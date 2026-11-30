@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · Crossing titles and headings use the search name, not the CBP name
+
+For crossings listed in `SEARCH_NAMES` (`src/lib/crossingSeo.js`), the title, meta description and h1 use the name people search plus the Mexican twin city in parentheses. CBP names (`Calexico - West`, `San Luis - San Luis I`) stay the official identity in tables, FAQ, schema and slugs. Twin cities are added only where the pairing is plain geography; no wait or hours claim is added beyond CBP's own data. Unlisted crossings keep the display name.
+
 ## 2026-11-25 · Google Maps API reactivation capped at $10/month; Crossing Atlas pilot staged; Adsterra -> AdSense path documented
 
 - Reactivating Google Maps Platform under Google Cloud Services is gated behind a strict **$10.00/month** spend ceiling enforced primarily via **GCP per-API daily/minute request quotas** (since billing budgets alert rather than stop usage), paired with HTTP referrer/API key restrictions, $10 budget alerts, and lazy-loaded client integration.
@@ -615,3 +619,4 @@ The roadmap said to wait for 2 to 3 paying sponsors before a self-serve page. Se
 
 City pages are directories, so they list one labeled sponsor per category instead of following the one-spot-per-page rule, and they carry no network ad. Each open spot has its own Stripe Payment Link with a one-purchase limit, so a spot cannot be sold twice without a server or webhook. After a sale, remove that slot from `SLOT_CHECKOUT` (it then shows as reserved), review the listing, then add the sponsor or refund. If a sponsor cancels, create a fresh link for the slot. Rare edge: two checkouts already open at the same moment can both complete; the second is refunded under the review promise.
 - 2026-11-14: GFM enabled in the MDX pipeline (`remark-gfm`, dev dependency, owner-approved) so markdown tables in guides render as tables. Before this, `| a | b |` rendered as literal text on six live guides.
+- 2026-11-30: Prescription guide CTR test. Before: 109 clicks, 9,286 impressions, 1.2% CTR, average position 6.6 (Search Console, Nov 1-28, 2026). Read the same URL over the 28 days after the merge; keep the new title if CTR is up and position held.
