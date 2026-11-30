@@ -92,15 +92,15 @@ async function main() {
     { loc: `${BASE}/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
     { loc: `${BASE}/es/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
   ];
-  const { CITIES } = await import('../src/lib/sponsors.js');
-  for (const city of CITIES) {
+  const { REPORT_CITIES } = await import('../src/lib/cityReports.js');
+  for (const city of REPORT_CITIES) {
     const alternates = [
       { lang: 'en', href: `${BASE}/city/${city.id}/` },
       { lang: 'es', href: `${BASE}/ciudad/${city.id}/` },
       { lang: 'x-default', href: `${BASE}/city/${city.id}/` },
     ];
-    urls.push({ loc: `${BASE}/city/${city.id}/`, changefreq: 'weekly', priority: '0.6', lastmod: today, alternates });
-    urls.push({ loc: `${BASE}/ciudad/${city.id}/`, changefreq: 'weekly', priority: '0.6', lastmod: today, alternates });
+    urls.push({ loc: `${BASE}/city/${city.id}/`, changefreq: 'daily', priority: '0.8', lastmod: today, alternates });
+    urls.push({ loc: `${BASE}/ciudad/${city.id}/`, changefreq: 'daily', priority: '0.8', lastmod: today, alternates });
   }
   for (const c of crossings) {
     const slug = portToSlug[c.port_number];

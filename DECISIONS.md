@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · City pages answer first; report cities are separate from sponsor cities
+
+A city page leads with the CBP wait report for that city's crossings, then the business listings. `REPORT_CITIES` (`src/lib/cityReports.js`) is the list of cities with a report; `CITIES` (`src/lib/sponsors.js`) stays the list with listings to sell. A city joins `CITIES` only when its checkout links exist, so a report-only city never shows a sold-out or reserved spot. One commercial spot per page still holds: listings on sponsor cities, one network ad below the report elsewhere. Single-crossing towns get no city page; their crossing page already answers the same question and a second page would duplicate it. The page title says "hoy" / "today" with no date, and the dated line is the snapshot fetch time, so the page cannot claim a day its data is not from. The shortest-wait label compares reported standard car waits only and is not a forecast or a trip-time comparison.
+
 ## 2026-11-30 · Keep every collected wait report, as daily CSVs in the repo
 
 The collector's Git history already held every snapshot, but only 30 days were readable. `data/archive/` materializes all of it as one CSV per UTC day, rows only on change, outside `public/` so it never ships in the bundle. It stays in this public repo instead of a paid store: about 6 MB per year compressed, no new service. Completed days are immutable; the archive describes stored, normalized fetches, not raw CBP bodies. Building on it (longer best-time windows, any forecast) is a separate decision.

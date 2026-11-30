@@ -383,3 +383,10 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - [x] **Crossing Atlas production integration:** Native accessible `/atlas/` and `/es/atlas/` React routes live in main navigation (`src/pages/Atlas.jsx`) combining live US–Mexico CBP lane waits, saved favorites sync, city directory links, two-direction Canada–US pilot, and opt-in `$10/mo`-capped Google Maps support with zero-cost globe fallback (shipped 2026-11-25).
 - [ ] **Content & SEO growth:** Continue upgrading high-impression bilingual guides with search-intent titles and `<CrossingWaitLinks />`, plus corridor/city guides targeting medical and commuter traffic.
 - [ ] **Monetization progression (Adsterra -> AdSense):** Keep Adsterra + direct sponsors active (1 commercial spot per page), track Search Console CTR and Umami slot visibility, and transition high-intent guides to Google AdSense once traffic and policy readiness justify higher-RPM placements.
+
+## City wait reports (added 2026-11-30)
+
+- [x] City pages lead with the live CBP report by lane; six report-only cities added (Mexicali, San Luis Río Colorado, Piedras Negras, Nuevo Laredo, Reynosa, Matamoros). See CHANGELOG 2026-11-30.
+- [ ] Measure the 22 city pages in Search Console 28 days after release (clicks, impressions, position for "garitas/puentes <city> hoy" and "<city> border wait times"). Baseline: the five existing city pages had no wait numbers and are not in the Nov 30 top pages.
+- [ ] Open listings in a report-only city only after its checkout links exist and Search Console shows readers there (Reynosa and Matamoros crossings already rank).
+- [ ] Southbound waits on city pages where the southbound feed covers the city.
