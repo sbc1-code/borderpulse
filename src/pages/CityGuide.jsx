@@ -1,22 +1,25 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
+import { subscribeToBorderData } from '@/lib/liveDataSubscription';
+import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trustState';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
-import { CITIES, CATEGORIES, checkoutFor, cityById, sponsorFor } from '@/lib/sponsors';
+import AdsterraBanner from '@/components/ads/AdsterraBanner';
+import { CATEGORIES, checkoutFor, sponsorFor } from '@/lib/sponsors';
+import {
+  REPORT_CITIES, cityReportMeta, cityReportRows, reportCityById, reportDateLabel, shortestStandard,
+} from '@/lib/cityReports';
 
-// One page per border city: the crossings that serve it, then one section per
-// business category. A category shows its sponsor (labeled) or an open spot.
-// No network ad on these pages; the listings are the commercial content.
+// One page per border city. The answer comes first: what CBP reports right now
+// for every crossing from that city, by lane. Sponsor cities then list local
+// businesses by category (labeled, one per category); the listings are that
+// page's commercial content, so it carries no network ad. Report-only cities
+// carry the one network ad instead, below the report.
 
 export function cityMeta(city, es) {
-  const title = es
-    ? `${city.name}: cruces y negocios locales | Border Pulse`
-    : `${city.name}: border crossings and local businesses | Border Pulse`;
-  const desc = es
-    ? `Tiempos de espera de los cruces a ${city.name} desde ${city.from.es}, y negocios locales por categoría.`
-    : `Wait times for the crossings into ${city.name} from ${city.from.en}, and local businesses by category.`;
+  const { title, desc } = cityReportMeta(city, es ? 'es' : 'en');
   return { title, desc };
 }
 
@@ -28,9 +31,11 @@ function checkoutHref(slot) {
 
 export default function CityGuide({ lang = 'en' }) {
   const { city: cityId } = useParams();
-  const city = cityById(cityId);
+  const city = reportCityById(cityId);
   const es = lang === 'es';
   const l = es ? 'es' : 'en';
+  const [feed, setFeed] = useState({ crossings: [], fetchedAt: null, loading: true });
+  const [now, setNow] = useState(() => Date.now());
 
   useEffect(() => {
     if (!city) return undefined;
@@ -40,10 +45,28 @@ export default function CityGuide({ lang = 'en' }) {
     return () => resetPageMeta();
   }, [city, es, l]);
 
+  useEffect(() => subscribeToBorderData(data => {
+    setFeed({ crossings: data.crossings || [], fetchedAt: data.timestamp || null, loading: false });
+  }), []);
+
+  // A page left open crosses into stale on its own.
+  useEffect(() => {
+    const tick = setInterval(() => setNow(Date.now()), 60_000);
+    return () => clearInterval(tick);
+  }, []);
+
   if (!city) return <Navigate to="/" replace />;
 
+  const meta = cityReportMeta(city, l);
+  const rows = cityReportRows(city, feed.crossings);
+  const { state, age } = freshnessOf(feed.fetchedAt, now);
+  const stale = state === FRESHNESS.STALE || state === FRESHNESS.UNKNOWN;
+  const shortest = stale ? null : shortestStandard(rows);
+  const dated = reportDateLabel(feed.fetchedAt, city, l);
+  const base = es ? 'cruce' : 'crossing';
+
   const section = 'rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5';
-  const others = CITIES.filter(c => c.id !== city.id);
+  const others = REPORT_CITIES.filter(c => c.id !== city.id);
 
   return (
     <div className="mx-auto max-w-[900px] p-4 sm:p-6">
@@ -54,42 +77,97 @@ export default function CityGuide({ lang = 'en' }) {
       </div>
 
       <header className="mb-6">
-        <h1 className="text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">
-          {es ? `${city.name}: cruces y negocios locales` : `${city.name}: crossings and local businesses`}
-        </h1>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-          {es
-            ? `Revisa la espera antes de salir de ${city.from.es}, y encuentra negocios en ${city.name} por categoría.`
-            : `Check the wait before you leave ${city.from.en}, and find businesses in ${city.name} by category.`}
-        </p>
+        <h1 className="text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">{meta.h1}</h1>
+        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{meta.intro}</p>
       </header>
 
       <div className="space-y-4">
-        <section className={section} aria-labelledby="crossings">
+        <section className={section} aria-labelledby="crossings" data-testid="city-report">
           <h2 id="crossings" className="font-semibold text-slate-900 dark:text-white">
-            {es ? 'Tiempos de espera ahora' : 'Wait times now'}
+            {es ? 'Espera reportada ahora' : 'Reported waits now'}
           </h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {city.crossings.map(([slug, label]) => (
-              <li key={slug}>
+          <p className="mt-1 text-xs text-slate-600 dark:text-slate-400" data-testid="city-report-fetched">
+            {feed.loading
+              ? (es ? 'Cargando el reporte de CBP…' : 'Loading the CBP report…')
+              : <>{dated ? `${es ? 'Consulta a CBP' : 'CBP feed checked'}: ${dated}. ` : ''}{fetchLabel(state, age, l)}.</>}
+          </p>
+          {!feed.loading && stale && (
+            <p role="status" className="mt-2 rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-200">
+              {es
+                ? 'Esta consulta ya no es reciente. Las cifras pueden no reflejar la fila actual.'
+                : 'This snapshot is no longer recent. The numbers may not reflect the current line.'}
+            </p>
+          )}
+
+          <ul className="mt-3 grid gap-3 sm:grid-cols-2">
+            {rows.map(row => (
+              <li key={row.slug} className={`rounded-lg border border-slate-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900 ${stale ? 'opacity-70' : ''}`}>
                 <Link
-                  to={`/${es ? 'cruce' : 'crossing'}/${slug}/`}
-                  onClick={() => track('city-to-waits', { city: city.id, crossing: slug })}
-                  className="flex min-h-11 items-center justify-between rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-900 hover:bg-slate-50 dark:border-gray-700 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800"
+                  to={`/${base}/${row.slug}/`}
+                  onClick={() => track('city-to-waits', { city: city.id, crossing: row.slug })}
+                  className="flex min-h-11 items-center justify-between gap-2 text-sm font-semibold text-slate-900 hover:underline dark:text-white"
                 >
-                  {label}<ArrowRight aria-hidden="true" className="h-4 w-4" />
+                  <span>{row.label}</span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
                 </Link>
+                {shortest === row.slug && (
+                  <p className="mb-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    {es ? 'Menor espera reportada en autos, fila normal' : 'Shortest reported standard car wait'}
+                  </p>
+                )}
+                {feed.loading ? null : row.closed ? (
+                  <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'CBP lo reporta cerrado en esta consulta.' : 'CBP reports it closed in this snapshot.'}</p>
+                ) : row.lanes.length === 0 ? (
+                  <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'Sin espera reportada por CBP en esta consulta.' : 'No wait reported by CBP in this snapshot.'}</p>
+                ) : (
+                  <dl className="divide-y divide-slate-100 text-sm dark:divide-gray-800">
+                    {row.lanes.map(lane => (
+                      <div key={lane.key} className="py-1.5" data-testid="city-lane">
+                        <div className="flex items-baseline justify-between gap-2">
+                          <dt className="text-slate-700 dark:text-slate-300">{lane[l]}</dt>
+                          <dd className="whitespace-nowrap font-semibold tabular-nums text-slate-950 dark:text-white">
+                            {lane.wait} min
+                            {lane.lanesOpen != null && (
+                              <span className="font-normal text-slate-600 dark:text-slate-400"> · {lane.lanesOpen} {es ? 'abiertas' : 'open'}</span>
+                            )}
+                          </dd>
+                        </div>
+                        <p className="text-xs text-slate-600 dark:text-slate-400">{reportTimeLabel(lane.updateTime, l)}</p>
+                      </div>
+                    ))}
+                  </dl>
+                )}
               </li>
             ))}
           </ul>
+
+          <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
+            {es
+              ? 'Son los reportes de CBP hacia Estados Unidos, no una medición propia. Considera tu carril, el manejo extra y tu destino: estas cifras no comparan el tiempo total del viaje. '
+              : 'These are CBP reports for entering the U.S., not our own measurement. Consider your lane, extra driving and destination: these numbers do not compare total trip time. '}
+            <Link to={es ? '/metodologia/' : '/methodology/'} className="underline">{es ? 'Metodología' : 'Methodology'}</Link>
+          </p>
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {city.crossings.map(([slug, label]) => (
+              <Link key={slug} to={`/best-time/${slug}/`} className="inline-flex min-h-11 items-center underline">
+                {es ? `Espera típica por hora: ${label}` : `Typical wait by hour: ${label}`}
+              </Link>
+            ))}
+          </p>
         </section>
 
-        {CATEGORIES.map(cat => {
+        {!city.listings && <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} />}
+
+        {city.listings && (
+          <h2 className="pt-2 text-lg font-semibold text-slate-900 dark:text-white">
+            {es ? `Negocios locales en ${city.name}` : `Local businesses in ${city.name}`}
+          </h2>
+        )}
+        {city.listings && CATEGORIES.map(cat => {
           const sponsor = sponsorFor(city.id, cat.id);
           const slot = `${city.id}-${cat.id}`;
           return (
             <section key={cat.id} aria-labelledby={`cat-${cat.id}`}>
-              <h2 id={`cat-${cat.id}`} className="font-semibold text-slate-900 dark:text-white">{cat[l]}</h2>
+              <h3 id={`cat-${cat.id}`} className="font-semibold text-slate-900 dark:text-white">{cat[l]}</h3>
               {sponsor ? (
                 <SponsoredCard sponsor={sponsor} placement={`city-${slot}`} language={l} />
               ) : !checkoutFor(slot) ? (
@@ -112,12 +190,14 @@ export default function CityGuide({ lang = 'en' }) {
           );
         })}
 
-        <p className="text-xs text-slate-600 dark:text-slate-400">
-          {es
-            ? 'Los negocios en esta página son anuncios patrocinados. Border Pulse no califica ni recomienda negocios. '
-            : 'Businesses on this page are sponsored listings. Border Pulse does not rate or recommend businesses. '}
-          <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
-        </p>
+        {city.listings && (
+          <p className="text-xs text-slate-600 dark:text-slate-400">
+            {es
+              ? 'Los negocios en esta página son anuncios patrocinados. Border Pulse no califica ni recomienda negocios. '
+              : 'Businesses on this page are sponsored listings. Border Pulse does not rate or recommend businesses. '}
+            <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
+          </p>
+        )}
 
         <nav aria-label={es ? 'Otras ciudades' : 'Other cities'} className="flex flex-wrap gap-x-3 gap-y-1 text-sm">
           {others.map(c => (

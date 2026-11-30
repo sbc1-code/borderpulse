@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-11-30 - City pages are live wait reports, and six more cities have one (EN/ES)
+
+- `/city/:id/` and `/ciudad/:id/` now open with what CBP reports right now for every crossing from that city, by lane (cars standard, Ready Lane, SENTRI, on foot), with lanes open and each lane's CBP report time. Before, the section only linked out to the crossing pages. The page refreshes with the shared live subscription, dims and warns when the snapshot is stale, and marks the shortest reported standard car wait only while fresh, with two or more reports and no tie.
+- Titles and headings follow how people search: `Garitas de Tijuana hoy`, `Puentes de Ciudad Juárez hoy`, `Tijuana border wait times today`. "Garitas" is used in Baja California and Sonora, "puentes" along the Rio Grande. No date in the title; the dated line on the page is the snapshot's own fetch time in the city's clock.
+- Six report-only cities added where a city has two or more crossings: Mexicali, San Luis Río Colorado, Piedras Negras, Nuevo Laredo, Reynosa and Matamoros (11 cities, 22 pages). They carry the one network ad below the report. The five sponsor cities keep their business listings below the report and no network ad.
+- Each page prerenders a visible table of the same rows (`scripts/lib/city-report-html.mjs`), labeled as a published snapshot. Sitemap, hreflang check and the crawlable link list read the same city list (`src/lib/cityReports.js`). Crossing pages in the six new cities link to their city report.
+- New unit tests in `scripts/test-city-reports.mjs`, run with `npm run test:metadata`.
+
 ## 2026-11-30 - Prescription guide answers the controlled-medication question (EN/ES)
 
 - Rewrote the title and description of `bringing-prescription-medication-back-from-mexico` and `traer-medicamentos-con-receta-de-mexico` around the queries the page already ranks for (tramadol, testosterone, Xanax, "how much medication"), added `updated: "2026-11-30"`, and added a sourced section near the top on 21 CFR 1301.26: original dispensed container, declaration to CBP, and the 50-dosage-unit combined limit for U.S. residents.

@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildSlugMap } from '../src/lib/slugs.js';
+import { REPORT_CITIES } from '../src/lib/cityReports.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://borderpulse.com';
@@ -29,7 +30,7 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     ['/anunciate/', pair('/feature-your-business/', '/anunciate/')],
     ['/atlas/', pair('/atlas/', '/es/atlas/')],
     ['/es/atlas/', pair('/atlas/', '/es/atlas/')],
-    ...['juarez', 'tijuana', 'algodones', 'nogales', 'progreso'].flatMap((c) => [
+    ...REPORT_CITIES.map((city) => city.id).flatMap((c) => [
       [`/city/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
       [`/ciudad/${c}/`, pair(`/city/${c}/`, `/ciudad/${c}/`)],
     ]),

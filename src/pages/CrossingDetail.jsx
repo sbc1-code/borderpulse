@@ -35,6 +35,7 @@ import { track } from '@/lib/analytics';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort } from '@/lib/sponsors';
+import { reportCityForSlug } from '@/lib/cityReports';
 
 const DAY_LABELS = {
   en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -654,6 +655,13 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
       {sponsorForPort(crossing.port_number)
         ? <SponsoredCard sponsor={sponsorForPort(crossing.port_number)} placement={`crossing-${canonicalSlug}`} language={language} />
         : <AdsterraBanner label={language === 'en' ? 'Advertisement' : 'Publicidad'} language={language} />}
+      {!cityForPort(crossing.port_number) && reportCityForSlug(canonicalSlug) && (
+        <p className="-mt-3 mb-6 text-sm">
+          <Link to={`/${language === 'es' ? 'ciudad' : 'city'}/${reportCityForSlug(canonicalSlug).id}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
+            {language === 'es' ? `Todos los cruces de ${reportCityForSlug(canonicalSlug).name} hoy` : `All ${reportCityForSlug(canonicalSlug).name} crossings today`}
+          </Link>
+        </p>
+      )}
       {cityForPort(crossing.port_number) && (
         <p className="-mt-3 mb-6 text-sm">
           <Link to={`/${language === 'es' ? 'ciudad' : 'city'}/${cityForPort(crossing.port_number).id}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">

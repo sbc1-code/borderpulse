@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-11-30 · City pages answer first; report cities are separate from sponsor cities
+
+A city page leads with the CBP wait report for that city's crossings, then the business listings. `REPORT_CITIES` (`src/lib/cityReports.js`) is the list of cities with a report; `CITIES` (`src/lib/sponsors.js`) stays the list with listings to sell. A city joins `CITIES` only when its checkout links exist, so a report-only city never shows a sold-out or reserved spot. One commercial spot per page still holds: listings on sponsor cities, one network ad below the report elsewhere. Single-crossing towns get no city page; their crossing page already answers the same question and a second page would duplicate it. The page title says "hoy" / "today" with no date, and the dated line is the snapshot fetch time, so the page cannot claim a day its data is not from. The shortest-wait label compares reported standard car waits only and is not a forecast or a trip-time comparison.
+
 ## 2026-11-30 · Crossing titles and headings use the search name, not the CBP name
 
 For crossings listed in `SEARCH_NAMES` (`src/lib/crossingSeo.js`), the title, meta description and h1 use the name people search plus the Mexican twin city in parentheses. CBP names (`Calexico - West`, `San Luis - San Luis I`) stay the official identity in tables, FAQ, schema and slugs. Twin cities are added only where the pairing is plain geography; no wait or hours claim is added beyond CBP's own data. Unlisted crossings keep the display name.
