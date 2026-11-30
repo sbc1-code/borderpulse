@@ -79,6 +79,13 @@ export default function CityGuide({ lang = 'en' }) {
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">{meta.h1}</h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{meta.intro}</p>
+        {city.medicalGuide && (
+          <p className="mt-2 text-sm">
+            <Link to={`/blog/${city.medicalGuide[es ? 'es' : 'en']}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
+              {es ? `Guía para ir al dentista, la farmacia o el médico en ${city.name}` : `Guide to a dentist, pharmacy or doctor visit in ${city.name}`}
+            </Link>
+          </p>
+        )}
       </header>
 
       <div className="space-y-4">

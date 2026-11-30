@@ -8,6 +8,17 @@
 - Each page prerenders a visible table of the same rows (`scripts/lib/city-report-html.mjs`), labeled as a published snapshot. Sitemap, hreflang check and the crawlable link list read the same city list (`src/lib/cityReports.js`). Crossing pages in the six new cities link to their city report.
 - New unit tests in `scripts/test-city-reports.mjs`, run with `npm run test:metadata`.
 
+## 2026-11-30 - One ad spot on the tool pages that had none
+
+- Added `src/components/ads/PageAdSlot.jsx` and placed the existing Adsterra native unit once, below the answer, on `/best-time/` and `/best-time/:slug/`, `/compare/:pair/`, `/walk-or-drive/:slug/`, `/lane-flip/`, `/atlas/` and `/es/atlas/`, and the `/blog/` guide index. On best-time and walk-or-drive pages a port sponsor replaces the ad, as on crossing pages. Embeds, city directories, the sponsor sales page, trust pages and the corridor pilot stay ad-free. No new provider or script.
+## 2026-11-30 - Free wait-time widget: city widgets, backlink code, how-to page
+
+- Added `/widget/` and `/es/widget/` (`src/pages/WidgetGuide.jsx`): pick one crossing or a whole border city, theme, language and size, preview it, and copy the code. In the sitemap, prerendered, hreflang-paired, and linked from the footer.
+- Added the city widget at `/embed/city/:city` (`src/pages/EmbedCity.jsx`) for the five sponsor cities: every crossing into the city, standard passenger lane, shortest marked only while the snapshot is fresh. Noindex, canonical to `/city/:id/`.
+- The copy-paste code (`src/lib/embedWidget.js`, shared with the crossing-page modal) is now the iframe plus one plain HTML link under it, so the embedding page credits Border Pulse in its own HTML. The iframe sends origin-only referrers.
+- Crossing widget: a stale or undated snapshot dims the number, hides the "vs typical" line and says so in amber, the Walk or Drive rule. Spanish widgets link to `/cruce/` and `/ciudad/`. Clicks from inside a widget carry `utm_source=widget&utm_medium=embed`.
+- Embeds stay ad-free. `scripts/test-embed-widget.mjs` covers the snippet, links and escaping.
+
 ## 2026-11-30 - Prescription guide answers the controlled-medication question (EN/ES)
 
 - Rewrote the title and description of `bringing-prescription-medication-back-from-mexico` and `traer-medicamentos-con-receta-de-mexico` around the queries the page already ranks for (tramadol, testosterone, Xanax, "how much medication"), added `updated: "2026-11-30"`, and added a sourced section near the top on 21 CFR 1301.26: original dispensed container, declaration to CBP, and the 50-dosage-unit combined limit for U.S. residents.

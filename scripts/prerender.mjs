@@ -691,6 +691,32 @@ async function main() {
     embedPageCount++;
   }
 
+  // /embed/city/:id — city widget, noindex like every embed. Canonical and
+  // alternates point at the city page it credits.
+  {
+    const { CITIES } = await import(path.resolve(root, 'src/lib/sponsors.js'));
+    for (const city of CITIES) {
+      const canonical = `${BASE}/city/${city.id}/`;
+      const head = {
+        title: `${city.name} border wait times | Border Pulse`,
+        desc: `Reported wait times at the crossings into ${city.name}, refreshed regularly.`,
+        canonical,
+        ogImage: `${BASE}/og-card.png`,
+        jsonLd: [],
+        hreflangs: [
+          { lang: 'en', href: canonical },
+          { lang: 'es', href: `${BASE}/ciudad/${city.id}/` },
+          { lang: 'x-default', href: canonical },
+        ],
+      };
+      const html = applyNoindex(rewriteIndex(indexWithLinks, head));
+      const outDir = path.resolve(distDir, 'embed', 'city', city.id);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
+      embedPageCount++;
+    }
+  }
+
   // /methodology + /metodologia — twin bilingual routes, hreflang-paired.
   {
     const enCanonical = `${BASE}/methodology/`;
@@ -836,6 +862,42 @@ async function main() {
     ];
     for (const [parts, head, body] of atlasPages) {
       let html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
+      if (head.lang === 'es') {
+        html = html
+          .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
+          .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
+      }
+      const outDir = path.resolve(distDir, ...parts);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
+    }
+  }
+
+  // /widget + /es/widget — how to embed the free wait-time widget, hreflang-paired.
+  {
+    const { WIDGET_META } = await import(path.resolve(root, 'src/lib/embedWidget.js'));
+    const enCanonical = `${BASE}/widget/`;
+    const esCanonical = `${BASE}/es/widget/`;
+    const hreflangs = [
+      { lang: 'en', href: enCanonical },
+      { lang: 'es', href: esCanonical },
+      { lang: 'x-default', href: enCanonical },
+    ];
+    const breadcrumb = (home, label, canonical) => ({
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: home },
+        { '@type': 'ListItem', position: 2, name: label, item: canonical },
+      ],
+    });
+    const body = (m, home) => `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>${esc(m.h1)}</h1><p>${esc(m.desc)}</p><p><a href="${home}">${home === '/' ? 'All crossings' : 'Todos los cruces'}</a></p></main>`;
+    const widgetPages = [
+      [['widget'], { lang: 'en', title: WIDGET_META.en.title, desc: WIDGET_META.en.desc, canonical: enCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [breadcrumb(`${BASE}/`, 'Free widget', enCanonical)], hreflangs }, body(WIDGET_META.en, '/')],
+      [['es', 'widget'], { lang: 'es', title: WIDGET_META.es.title, desc: WIDGET_META.es.desc, canonical: esCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [breadcrumb(`${BASE}/es/`, 'Widget gratis', esCanonical)], hreflangs }, body(WIDGET_META.es, '/es/')],
+    ];
+    for (const [parts, head, pageBody] of widgetPages) {
+      let html = injectSnapshot(rewriteIndex(indexWithLinks, head), pageBody);
       if (head.lang === 'es') {
         html = html
           .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
