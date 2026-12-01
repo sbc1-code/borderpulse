@@ -28,6 +28,7 @@ import { usePersistentLanguage } from '@/lib/useLanguage';
 import { readFavorites } from '@/lib/browserStorage';
 import HistoricalPattern from '@/components/dashboard/HistoricalPattern';
 import WaitForecast from '@/components/dashboard/WaitForecast';
+import WaitAlert from '@/components/dashboard/WaitAlert';
 import { recentTimelineEntries, RECENT_TIMELINE_DAYS } from '@/lib/timelineFreshness';
 import { isSparseCell } from '@/lib/aggregates';
 import { hasPedestrianLane } from '@/lib/crossingAvailability';
@@ -536,6 +537,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
         />
         {/* Value first: the gated next-hour call sits right under the live answer. */}
         <WaitForecast crossing={crossing} slug={canonicalSlug} language={language} lane={lane} snapshotAt={state.fetchedAt} />
+        <WaitAlert crossing={crossing} slug={canonicalSlug} language={language} lane={lane} displayName={crossingDisplayName(crossing, language)} />
         {favoriteError ? (
           <p className="mt-2 text-xs text-amber-700 dark:text-amber-300" role="status">
             {language === 'en'

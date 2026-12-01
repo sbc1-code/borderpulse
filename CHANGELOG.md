@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-01 - Wait alerts on crossing pages (EN/ES)
+
+- New card under the live answer on every crossing page: pick a level (10 to 60 minutes) for the lane being viewed. "Notify me while this page is open" works now with no account: it checks each live refresh, shows a browser notice and an on-page notice once, and ends after 12 hours. Nothing leaves the browser.
+- Built and tested but hidden until switched on: push to the device even when the page is closed (web push with VAPID, no dependency), and email with double opt-in and one-click stop links (Resend HTTP API). Both store the minimum in a private Vercel Blob store. Setup steps in `docs/WAIT-ALERTS.md`.
+- The 15-minute collector now hands lane drops to `/api/alerts` after it publishes, authenticated with the workflow's GitHub OIDC token (no stored secret). Readings more than 45 minutes apart never count as a drop. The step cannot fail the collector.
+- Limits: push once per alert per 3 hours; email once per alert per day, 3 confirmations per address per day, 48-hour confirmation expiry, daily email cap (default 90) under the free tier.
+- Privacy page: new "Wait alerts" section (EN/ES). Umami events: `wait-alert-set`, `wait-alert-fired`, `wait-alert-stop`, plus server-side `wait-alert-confirmed` and `wait-alert-sent`.
+- New dependency: `@vercel/blob` 2.4.0, pinned (2.9.0 pulls a zod version with a high advisory).
+
 ## 2026-12-01 - Destination guides for Douglas / Agua Prieta, Presidio and Columbus (EN/ES)
 
 - Eight new guides: `day-trips-from-douglas` (San Bernardino NWR, Bisbee Mining & Historical Museum, Queen Mine, Coronado, Tombstone Courthouse, Chiricahua, Kartchner Caverns), `day-trips-from-agua-prieta` (Plaza Azueta, the 1918 customs house), `day-trips-from-presidio` (Fort Leaton, Big Bend Ranch at Barton Warnock and Sauceda, Chinati, Fort Davis, Davis Mountains, McDonald Observatory) and `day-trips-from-columbus-new-mexico` (Pancho Villa State Park, the depot museum, Deming Luna Mimbres Museum, Rockhound, City of Rocks, Farm & Ranch Heritage Museum), each with its Spanish pair.

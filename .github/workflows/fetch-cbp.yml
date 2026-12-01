@@ -8,6 +8,8 @@ on:
 permissions:
   contents: write
   issues: write
+  # Lets the wait-alert step prove to /api/alerts that it is this workflow.
+  id-token: write
 
 # This workflow and anomaly-scan.yml both commit generated data to main. They
 # must share one writer queue or scheduled runs can race while pushing.
@@ -32,6 +34,14 @@ jobs:
       - name: Generate, validate and publish current data
         id: snapshot
         run: node scripts/write-data-snapshot.mjs cbp
+
+      # Wait alerts: hand lane drops to /api/alerts. Never fails the run; the
+      # function does nothing until push or email alerts are switched on.
+      - name: Send wait alerts
+        if: steps.snapshot.outputs.changed == 'true'
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node scripts/alert-events.mjs "${{ steps.snapshot.outputs.commit_sha }}"
 
       # Auto-file an issue on failure, dedup'd by label so we don't spam
       # every 15 min. Closes the loop on "I saw it in Gmail and forgot."

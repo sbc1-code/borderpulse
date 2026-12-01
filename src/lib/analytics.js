@@ -42,6 +42,13 @@
 //                          hello@borderpulse.com
 //   clinic-request-copy    "copy the request" fallback used; slug only
 //
+// Wait alerts (src/components/dashboard/WaitAlert.jsx, api/alerts.js):
+//   wait-alert-set        alert created; slug, lane, threshold, method=tab|push|email
+//   wait-alert-fired      in-browser alert shown; slug, lane, threshold, method=tab
+//   wait-alert-stop       alert stopped from the card; slug, lane, method
+//   wait-alert-confirmed  (server) email alert confirmed; method, lane, threshold
+//   wait-alert-sent       (server) one dispatch run; push and email counts
+//
 // Diagnostics (not audited ad-network statistics):
 //   ad-slot-diagnostic  slot=dashboard-native; state=script-ready|script-error|
 //                       container-populated|slot-visible. At most once per

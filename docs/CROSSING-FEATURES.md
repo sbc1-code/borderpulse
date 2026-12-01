@@ -91,6 +91,10 @@ snapshots use the correct source and distinguish road approaches from queues.
 
 ## Next: real email threshold alerts
 
+**Built 2026-12-01:** see `docs/WAIT-ALERTS.md`. Push and email stay hidden until
+their settings exist. Not yet built from the list below: bounce and complaint
+suppression. Kept here as the original contract.
+
 The existing product has no database or email delivery provider. Do not collect
 addresses or show a signup success until the full path exists. Prepare an
 explicit provider/storage choice and cost cap before provisioning anything.

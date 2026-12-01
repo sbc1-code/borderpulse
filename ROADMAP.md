@@ -63,11 +63,14 @@ cross-border experience; it is a product hypothesis, not a claim of demand.
 - [ ] Verify permissible camera sources for Calexico–Mexicali, Brownsville and
   Progreso, and real playback of the prepared viewers. Public source directories
   and road approaches do not establish inspection-queue or live-stream coverage.
-- [ ] Real email threshold alerts and community crossing reports: implement
-  only with a working delivery channel and shared storage. See
-  `docs/CROSSING-FEATURES.md` for the concrete follow-up contract, source receipts,
-  operating costs and validation requirements. No signup/report form until the
-  service actually accepts and delivers it.
+- [x] Wait alerts (2026-12-01): open-tab watch live; push and email built and
+  hidden until their settings exist. See `docs/WAIT-ALERTS.md`.
+- [ ] Switch on push alerts: private Blob store + VAPID/secret env (no spend).
+- [ ] Switch on email alerts: Resend account, DNS records, API key; then add
+  bounce/complaint suppression before scaling.
+- [ ] Community crossing reports: implement only with a working delivery
+  channel and shared storage. See `docs/CROSSING-FEATURES.md`. No report form
+  until the service actually accepts and delivers it.
 
 - [x] Correct route hreflangs and bound metadata-navigation checks (PR129/130).
   Production was verified on October 12 at `2b40cb2b`, including reciprocal
