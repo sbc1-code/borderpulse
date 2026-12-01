@@ -115,7 +115,17 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
   const [busy, setBusy] = useState(false);
   const honeypot = useRef(null);
 
-  useEffect(() => { let live = true; loadAlertConfig().then((c) => { if (live) setConfig(c); }); return () => { live = false; }; }, []);
+  // Ask which delivery methods are on only once the visitor touches or tabs into the
+  // card (or already has a device or email alert), so a plain page view never
+  // calls the alerts function.
+  const [wantConfig, setWantConfig] = useState(() => parseServerAlerts(readStorage(SERVER_ALERTS_KEY)).length > 0);
+  const engage = useCallback(() => setWantConfig(true), []);
+  useEffect(() => {
+    if (!wantConfig) return undefined;
+    let live = true;
+    loadAlertConfig().then((c) => { if (live) setConfig(c); });
+    return () => { live = false; };
+  }, [wantConfig]);
 
   const saveWatches = useCallback((next) => { setWatches(next); writeStorage(TAB_WATCH_KEY, next); }, []);
   const saveServer = useCallback((next) => { const clean = cleanServerAlerts(next); setServerAlerts(clean); writeStorage(SERVER_ALERTS_KEY, clean); }, []);
@@ -234,7 +244,7 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
   };
 
   return (
-    <section data-testid="wait-alert" aria-labelledby="wait-alert-title" className="mt-3 rounded-lg border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900">
+    <section data-testid="wait-alert" aria-labelledby="wait-alert-title" onPointerDown={engage} onFocusCapture={engage} className="mt-3 rounded-lg border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900">
       <div className="flex items-start gap-2">
         <Bell aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
         <div className="min-w-0 flex-1">

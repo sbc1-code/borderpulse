@@ -10,7 +10,9 @@ above that level to at or under it. Three ways, in order of what they need:
 | Notify this device (web push) | Yes | Private Vercel Blob store + 4 env vars | Hidden until set |
 | Email (double opt-in) | Yes | The above + a Resend account and DNS records | Hidden until set |
 
-The card only shows a way that works right now (`GET /api/alerts?action=config`).
+The card only shows a way that works right now (`GET /api/alerts?action=config`,
+asked only after the visitor taps or tabs into the card, so page views never call
+the function).
 No form asks for an email address until email can actually be delivered
 (ROADMAP rule). The open-tab watch is never called an alert in the UI.
 
