@@ -23,7 +23,7 @@ export async function checkBrowserResilience(owner, context, baseUrl) {
   try {
     for (const language of ['en', 'es']) {
       const searchName = language === 'en' ? 'Search crossings by name or city' : 'Buscar cruces por nombre o ciudad';
-      const add = language === 'en' ? 'Add to favorites' : 'Agregar a favoritos';
+      const add = language === 'en' ? 'Save as my crossing' : 'Guardar como mi cruce';
       const failedMessage = language === 'en'
         ? 'Your browser could not save this change. Allow site storage and try again.'
         : 'Tu navegador no pudo guardar este cambio. Permite el almacenamiento del sitio e inténtalo de nuevo.';
@@ -80,7 +80,7 @@ export async function checkBrowserResilience(owner, context, baseUrl) {
         await page.getByRole('button', { name: add, exact: true }).first().click();
         assert.deepEqual(await page.evaluate(() => JSON.parse(localStorage.getItem('borderPulse_favorites'))), ['250401']);
         await page.reload();
-        await page.getByRole('button', { name: language === 'en' ? 'Remove from favorites' : 'Quitar de favoritos', exact: true }).first().waitFor();
+        await page.getByRole('button', { name: language === 'en' ? 'Remove my crossing' : 'Quitar mi cruce', exact: true }).first().waitFor();
 
         await page.goto(new URL('/crossing/san-ysidro/', baseUrl).href);
         const crossingCanonical = 'https://borderpulse.com/crossing/san-ysidro/';

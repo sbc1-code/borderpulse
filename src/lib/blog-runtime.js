@@ -1,27 +1,24 @@
 import authors from '@/content/authors.json';
+import index from 'virtual:blog-index';
+import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
-const modules = import.meta.glob('/src/content/blog/*.mdx', { eager: true });
+// One chunk per guide, loaded when that guide is opened. The eager glob this
+// replaced compiled all guides into a single 232 KB (gzip) chunk that every
+// guide page and the blog index downloaded before showing anything.
+const loaders = import.meta.glob('/src/content/blog/*.mdx');
+const bodies = new Map();
 
-function buildPosts() {
-  return Object.entries(modules)
-    .map(([filepath, mod]) => {
-      const fm = mod.frontmatter || {};
-      const fileSlug = filepath.split('/').pop().replace(/\.mdx$/, '');
-      return {
-        slug: fm.slug || fileSlug,
-        Component: mod.default,
-        frontmatter: fm,
-      };
-    })
-    .filter((p) => p.frontmatter && !p.frontmatter.draft)
-    .sort((a, b) => {
-      const da = a.frontmatter.date || '';
-      const db = b.frontmatter.date || '';
-      return db.localeCompare(da);
-    });
+const posts = index
+  .filter((p) => p.frontmatter && !p.frontmatter.draft)
+  .sort((a, b) => (b.frontmatter.date || '').localeCompare(a.frontmatter.date || ''));
+
+// The guide body as a lazy component. Render it inside <Suspense>.
+export function postBody(slug) {
+  const post = posts.find((p) => p.slug === slug);
+  if (!post || !loaders[post.file]) return null;
+  if (!bodies.has(slug)) bodies.set(slug, lazyWithRetry(loaders[post.file]));
+  return bodies.get(slug);
 }
-
-const posts = buildPosts();
 
 export function listPosts({ lang = 'en' } = {}) {
   return posts.filter((p) => p.frontmatter.lang === lang);

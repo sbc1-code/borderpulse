@@ -31,6 +31,8 @@ export async function checkLaneContext(browser, baseUrl, viewport = { width: 390
     const errors = []; page.on('pageerror', error => errors.push(error.message));
     const laneLabel = language === 'es' ? 'Tu carril' : 'Your lane';
     const lane = () => page.getByLabel(laneLabel, { exact: true });
+    // Crossing pages list every lane as a row; choosing one is a tap on it.
+    const pickLane = key => page.locator(`[data-lane-option="${key}"]`).click();
     const primary = () => page.getByTestId('border-crossing-card').first();
     const waitForPrimary = async (label, value) => {
       await page.waitForFunction(({ label, value }) => document.querySelector('[data-testid="primary-lane"]')?.textContent === label && document.querySelector('[data-testid="primary-wait"]')?.textContent === value, { label, value });
@@ -64,11 +66,13 @@ export async function checkLaneContext(browser, baseUrl, viewport = { width: 390
       assert.equal(copied, 'https://borderpulse.com/crossing/san-ysidro/?lane=passenger_sentri');
       const whatsapp = await page.getByRole('link', { name: 'WhatsApp', exact: true }).getAttribute('href');
       assert.ok(decodeURIComponent(whatsapp).includes(copied));
-      await lane().selectOption('passenger_ready');
+      await pickLane('passenger_ready');
+      // A lane tap changes the URL, and the router commits that in a transition: wait for the pressed state.
+      await page.locator('[data-lane-option="passenger_ready"][aria-pressed="true"]').waitFor();
       await waitForPrimary('Ready Lane', '—');
       await page.goBack(); await waitForPrimary('SENTRI', '30');
       await page.goForward(); await waitForPrimary('Ready Lane', '—');
-      await lane().selectOption('pedestrian_standard');
+      await pickLane('pedestrian_standard');
       await waitForPrimary(language === 'es' ? 'Peatones' : 'Pedestrian', '0');
       await page.goto(new URL('/crossing/san-ysidro-pedwest/?lane=passenger_sentri#cameras', baseUrl).href);
       await page.waitForURL(url => url.pathname === '/crossing/san-ysidro/');
@@ -79,7 +83,7 @@ export async function checkLaneContext(browser, baseUrl, viewport = { width: 390
       await page.goto(new URL('/crossing/san-ysidro/?lane=not-a-lane', baseUrl).href);
       await waitForPrimary(language === 'es' ? 'Auto estándar' : 'Standard passenger', '115');
       await page.goto(new URL('/crossing/san-ysidro/?lane=passenger_sentri#cameras', baseUrl).href);
-      await lane().selectOption('pedestrian_standard');
+      await pickLane('pedestrian_standard');
       assert.equal(new URL(page.url()).hash, '#cameras');
       sy.port_status = 'Closed';
       await page.reload(); await waitForPrimary(language === 'es' ? 'Peatones' : 'Pedestrian', '—');

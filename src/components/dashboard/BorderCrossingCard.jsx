@@ -281,8 +281,8 @@ export default function BorderCrossingCard({
                   onToggleFavorite?.(crossing.port_number);
                 }}
                 aria-label={isFavorite
-                  ? (language === 'en' ? 'Remove from favorites' : 'Quitar de favoritos')
-                  : (language === 'en' ? 'Add to favorites' : 'Agregar a favoritos')}
+                  ? (language === 'en' ? 'Remove my crossing' : 'Quitar mi cruce')
+                  : (language === 'en' ? 'Save as my crossing' : 'Guardar como mi cruce')}
                 className="flex h-11 w-11 items-center justify-center rounded-md text-slate-600 hover:bg-slate-100 focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 <Star

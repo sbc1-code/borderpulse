@@ -12,7 +12,7 @@ export async function checkShareLoading(browser, baseUrl, viewport) {
     await page.route(chunkPattern, async route => { await hold; await route.abort('failed'); });
     const share = () => page.getByRole('button', { name: language === 'es' ? 'Compartir' : 'Share', exact: true });
     try {
-      await page.goto(new URL('/?area=san-diego-tijuana&lane=passenger_sentri', baseUrl).href);
+      await page.goto(new URL('/?area=san-diego-tijuana&lane=passenger_sentri&display=list', baseUrl).href);
       await Promise.all([page.waitForRequest('**/assets/ShareModalContent-*.js', { timeout: 10_000 }), share().click()]);
       const dialog = page.getByRole('dialog');
       await dialog.getByRole('status').filter({ hasText: language === 'es' ? 'Cargando opciones' : 'Loading sharing' }).waitFor();
@@ -26,8 +26,12 @@ export async function checkShareLoading(browser, baseUrl, viewport) {
       await dialog.waitFor({ state: 'hidden' });
       await page.getByLabel(language === 'es' ? 'Tu carril' : 'Your lane', { exact: true }).selectOption('passenger_ready');
       await share().click();
+      // Keep the failing route in place until the failure is on screen. Removing it right after the
+      // click was a race under load: the retry button sometimes never appeared (2 of 12 runs on main).
+      const retry = dialog.getByRole('button', { name: language === 'es' ? 'Recargar para reintentar' : 'Reload to retry' });
+      await retry.waitFor();
       await page.unroute(chunkPattern);
-      await dialog.getByRole('button', { name: language === 'es' ? 'Recargar para reintentar' : 'Reload to retry' }).click();
+      await retry.click();
       await page.waitForLoadState();
       await share().click();
       await dialog.getByRole('button', { name: language === 'es' ? 'Copiar para WhatsApp' : 'Copy for WhatsApp' }).waitFor();

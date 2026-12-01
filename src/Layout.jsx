@@ -1,28 +1,78 @@
 import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { BookOpen, Menu, X, Moon, Sun, Clock3, MapPin } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { BookOpen, Building2, Menu, Moon, Search, Star, Sun, X } from 'lucide-react';
 import BorderPulseLogo from '@/components/BorderPulseLogo';
 import { themeValue, readStorage, writeStorage } from '@/lib/browserStorage';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { normalizeLane, withLane } from '@/lib/laneContext';
+import { useMyCrossing } from '@/lib/myCrossing';
+import { REPORT_CITY_LINKS } from '@/lib/reportCityLinks';
+import { track } from '@/lib/analytics';
 
-function LaneIcon({ className }) {
+// The border mark from the logo, as a tab icon: two posts and the crossing point.
+function WaitsIcon({ className }) {
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <path d="M4 7h16M4 12h10M4 17h16" />
+    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 3v6M12 15v6" />
+      <circle cx="12" cy="12" r="2.2" />
     </svg>
   );
 }
 
-function GlobeIcon({ className }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18" />
-    </svg>
-  );
-}
+const COPY = {
+  en: {
+    skip: 'Skip to content',
+    home: 'Border Pulse home',
+    main: 'Main navigation',
+    tabs: 'Shortcuts',
+    waits: 'Waits',
+    mine: 'My crossing',
+    cities: 'Cities',
+    guides: 'Guides',
+    best: 'Best time',
+    flips: 'Lane flips',
+    atlas: 'Atlas',
+    menu: 'Menu',
+    openMenu: 'Open menu',
+    closeMenu: 'Close menu',
+    search: 'Search crossings and cities',
+    widget: 'Free widget',
+    about: 'About',
+    methodology: 'Methodology',
+    privacy: 'Privacy',
+    feature: 'Feature your business',
+    bestLong: 'Best time to cross',
+    source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
+    cityReports: 'City reports',
+    site: 'Border Pulse',
+  },
+  es: {
+    skip: 'Ir al contenido',
+    home: 'Inicio de Border Pulse',
+    main: 'Navegación principal',
+    tabs: 'Atajos',
+    waits: 'La línea',
+    mine: 'Mi cruce',
+    cities: 'Ciudades',
+    guides: 'Guías',
+    best: 'Mejor hora',
+    flips: 'Carril rápido',
+    atlas: 'Atlas',
+    menu: 'Menú',
+    openMenu: 'Abrir menú',
+    closeMenu: 'Cerrar menú',
+    search: 'Buscar cruces y ciudades',
+    widget: 'Widget gratis',
+    about: 'Acerca de',
+    methodology: 'Metodología',
+    privacy: 'Privacidad',
+    feature: 'Anuncia tu negocio',
+    bestLong: 'Mejor hora para cruzar',
+    source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
+    cityReports: 'Reportes por ciudad',
+    site: 'Border Pulse',
+  },
+};
 
 export default function Layout({ children }) {
   const location = useLocation();
@@ -33,18 +83,21 @@ export default function Layout({ children }) {
   const spanishAtlas = /^\/es\/atlas\/?$/.test(location.pathname);
   const spanishWidget = /^\/es\/widget\/?$/.test(location.pathname);
   const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget ? 'es' : storedLanguage;
+  const es = language === 'es';
+  const t = COPY[es ? 'es' : 'en'];
   useEffect(() => {
     if (!spanishHome) return;
     writeStorage('borderPulse_language', 'es');
     window.dispatchEvent(new StorageEvent('storage', { key: 'borderPulse_language', newValue: 'es' }));
   }, [spanishHome]);
   const [theme, setTheme] = useState(() => themeValue(readStorage('borderPulse_theme')));
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef(null);
+  const { crossing: myCrossing, lane: savedLane } = useMyCrossing();
 
-  const applyTheme = useCallback((t) => {
+  const applyTheme = useCallback((value) => {
     if (typeof document === 'undefined') return;
-    document.documentElement.classList.toggle('dark', t === 'dark');
+    document.documentElement.classList.toggle('dark', value === 'dark');
   }, []);
 
   useEffect(() => { applyTheme(theme); }, [theme, applyTheme]);
@@ -64,6 +117,19 @@ export default function Layout({ children }) {
     if (pageOwnsLanguage) return;
     document.documentElement.lang = language;
   }, [language, location.pathname]);
+
+  // The menu sits above the tab bar. Escape closes it from anywhere and hands
+  // focus back to the button that opened it.
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKey = (event) => {
+      if (event.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -88,197 +154,225 @@ export default function Layout({ children }) {
     if (lang === 'es' && /^\/widget\/?$/.test(location.pathname)) navigate({ pathname: '/es/widget/', search: location.search, hash: location.hash });
   };
 
-  const nav = [
+  const isDark = theme === 'dark';
+  const homePath = spanishHome ? '/es/' : '/';
+  const onHome = location.pathname === '/' || spanishHome;
+  const homeView = onHome ? new URLSearchParams(location.search).get('display') : null;
+  const pageId = `page${location.pathname.replace(/[^a-zA-Z0-9]+/g, '-').replace(/-$/, '') || '-home'}${homeView === 'map' || homeView === 'list' ? `-${homeView}` : ''}`;
+  const urlLane = normalizeLane(new URLSearchParams(location.search).get('lane'));
+  const cityBase = es ? '/ciudad' : '/city';
+  const cityHref = `${cityBase}/${myCrossing?.city || 'tijuana'}/`;
+  // One tap back to the saved crossing, in the lane last chosen there.
+  const myCrossingHref = myCrossing
+    ? withLane(`${es ? '/cruce' : '/crossing'}/${myCrossing.slug}/`, savedLane)
+    : `${homePath}#my-crossing`;
+  const onMyCrossing = Boolean(myCrossing) && new RegExp(`^/(crossing|cruce)/${myCrossing.slug}/?$`).test(location.pathname);
+
+  const sections = [
     {
-      name: language === 'en' ? 'Crossings' : 'Cruces',
-      href: withLane(`${spanishHome ? '/es/' : '/'}?area=all`, normalizeLane(new URLSearchParams(location.search).get('lane'))),
-      icon: MapPin,
-      current: location.pathname === '/' || /^\/es\/?$/.test(location.pathname) || location.pathname.startsWith('/corridor/'),
+      key: 'waits',
+      name: t.waits,
+      href: withLane(homePath, urlLane),
+      icon: WaitsIcon,
+      current: onHome || (/^\/(crossing|cruce)\//.test(location.pathname) && !onMyCrossing) || location.pathname.startsWith('/corridor/'),
     },
-    {
-      name: 'Atlas',
-      href: language === 'es' ? '/es/atlas/' : '/atlas/',
-      icon: GlobeIcon,
-      current: /^\/(es\/)?atlas(\/|$)/.test(location.pathname),
-    },
-    {
-      name: 'Blog',
-      href: '/blog/',
-      icon: BookOpen,
-      current: location.pathname.startsWith('/blog'),
-    },
-    {
-      name: language === 'en' ? 'Best time' : 'Mejor hora',
-      href: '/best-time/',
-      icon: Clock3,
-      current: location.pathname.startsWith('/best-time'),
-    },
-    {
-      name: language === 'en' ? 'Lane flips' : 'Carril rápido',
-      href: '/lane-flip/',
-      icon: LaneIcon,
-      current: location.pathname.startsWith('/lane-flip'),
-    },
+    { key: 'cities', name: t.cities, href: cityHref, icon: Building2, current: /^\/(city|ciudad)\//.test(location.pathname) },
+    { key: 'guides', name: t.guides, href: '/blog/', icon: BookOpen, current: location.pathname.startsWith('/blog') },
+    { key: 'best', name: t.best, href: '/best-time/', current: location.pathname.startsWith('/best-time') },
+    { key: 'flips', name: t.flips, href: '/lane-flip/', current: location.pathname.startsWith('/lane-flip') },
+    { key: 'atlas', name: t.atlas, href: es ? '/es/atlas/' : '/atlas/', current: /^\/(es\/)?atlas(\/|$)/.test(location.pathname) },
+  ];
+  const secondary = [
+    { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
+    { name: t.about, href: '/about/' },
+    { name: t.methodology, href: es ? '/metodologia/' : '/methodology/' },
+    { name: t.privacy, href: es ? '/privacidad/' : '/privacy/' },
+    { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
   ];
 
-  const isDark = theme === 'dark';
-  const bgShell = isDark ? 'bp-shell bp-shell-dark' : 'bp-shell';
-  const sidebarClasses = isDark
-    ? 'bg-gray-900/80 border-gray-800'
-    : 'bg-white/80 border-slate-200';
-  const textClass = isDark ? 'text-slate-100' : 'text-slate-900';
+  const focusSearch = (event) => {
+    if (!onHome) return;
+    const field = document.getElementById('crossing-search');
+    if (!field) return;
+    event.preventDefault();
+    field.scrollIntoView({ block: 'center' });
+    field.focus();
+  };
+
+  const iconButton = 'inline-flex h-11 w-11 items-center justify-center rounded-full text-slate-700 hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 dark:text-slate-200 dark:hover:bg-slate-800';
+  const langButton = (active) => `min-h-11 min-w-10 rounded-md px-2 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${active
+    ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900'
+    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`;
+  // Five tabs share the width: on a 320 px phone each gets 64 px, so the label uses all of it there.
+  const tabClass = (current) => `flex h-16 min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-[11px] leading-tight max-[359px]:px-0 max-[359px]:text-[10px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600 ${current
+    ? 'font-bold text-emerald-800 dark:text-emerald-300'
+    : 'font-medium text-slate-600 dark:text-slate-300'}`;
 
   return (
-    <div className={`min-h-screen ${bgShell} ${textClass}`}>
-      {/* Skip to content - accessibility */}
+    <div className={`min-h-screen ${isDark ? 'bp-shell bp-shell-dark text-slate-100' : 'bp-shell text-slate-900'}`}>
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-100 focus:bg-white focus:text-slate-900 focus:px-4 focus:py-2 focus:rounded-lg focus:shadow-lg focus:text-sm focus:font-medium"
       >
-        {language === 'en' ? 'Skip to content' : 'Ir al contenido'}
+        {t.skip}
       </a>
-      {/* Mobile header */}
-      <header onKeyDown={event => {
-        if (event.key === 'Escape' && mobileOpen) {
-          setMobileOpen(false);
-          menuButton.current?.focus();
-        }
-      }} className={`lg:hidden w-screen max-w-full ${isDark ? 'bg-gray-900/80 border-gray-800' : 'bg-white/80 border-slate-200'} backdrop-blur-md border-b sticky top-0 z-40`}>
-        <div className="flex items-center justify-between px-4 py-3">
-          <Link to={spanishHome ? `/es/${location.search}` : "/"} aria-label="Border Pulse home" className="flex min-h-11 min-w-11 items-center gap-2 rounded-md">
-            <BorderPulseLogo size={32} />
-            <span className={`hidden truncate text-base font-bold sm:inline sm:text-lg ${isDark ? 'text-white' : 'text-slate-900'}`}>
-              Border Pulse
-            </span>
+
+      <header className="sticky top-0 z-40 w-screen max-w-full border-b border-slate-200 bg-white/95 backdrop-blur-md dark:border-slate-800 dark:bg-slate-950/95">
+        <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-1 px-2 sm:px-4">
+          <Link to={spanishHome ? `/es/${location.search}` : '/'} aria-label={t.home} className="flex min-h-11 shrink-0 items-center gap-2 rounded-md pl-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+            <BorderPulseLogo size={28} />
+            <span className="hidden text-base font-bold tracking-tight text-slate-900 min-[360px]:inline dark:text-white">Border Pulse</span>
           </Link>
-          <div className="flex shrink-0 items-center gap-1">
-            <div className={`flex items-center ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-slate-200'} border rounded-lg p-0.5`}>
-              <Button variant={language === 'en' ? 'default' : 'ghost'} size="sm" onClick={() => changeLanguage('en')} className="min-h-11 min-w-11 px-2 text-sm" aria-label="EN, Switch to English" aria-pressed={language === 'en'}>EN</Button>
-              <Button variant={language === 'es' ? 'default' : 'ghost'} size="sm" onClick={() => changeLanguage('es')} className="min-h-11 min-w-11 px-2 text-sm" aria-label="ES, Cambiar a español" aria-pressed={language === 'es'}>ES</Button>
-            </div>
-            <Button variant="ghost" size="icon" onClick={toggleTheme} className="min-h-11 min-w-11 rounded-full" aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
-              {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-            </Button>
-            <Button ref={menuButton} variant="ghost" size="icon" onClick={() => setMobileOpen((v) => !v)} className="min-h-11 min-w-11 rounded-full" aria-label={mobileOpen ? (language === 'es' ? 'Cerrar menú' : 'Close menu') : (language === 'es' ? 'Abrir menú' : 'Open menu')} aria-expanded={mobileOpen} aria-controls={mobileOpen ? 'mobile-navigation' : undefined}>
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </Button>
-          </div>
-        </div>
-        {mobileOpen && (
-          <nav id="mobile-navigation" aria-label={language === 'en' ? 'Main navigation' : 'Navegación principal'} className={`border-t ${isDark ? 'border-gray-800 bg-gray-900' : 'border-slate-200 bg-white'} px-4 py-2 space-y-1`}>
-            {nav.map((item) => (
+
+          <nav aria-label={t.main} className="ml-3 hidden items-center gap-0.5 lg:flex">
+            {sections.map((item) => (
               <Link
-                key={item.name}
+                key={item.key}
                 to={item.href}
-                onClick={() => setMobileOpen(false)}
                 aria-current={item.current ? 'page' : undefined}
-                className={`flex min-h-11 items-center gap-3 px-3 py-2 rounded-lg ${item.current ? isDark ? 'bg-emerald-900/30 text-emerald-300' : 'bg-emerald-50 text-emerald-800' : isDark ? 'text-slate-300 hover:bg-gray-800' : 'text-slate-700 hover:bg-slate-100'}`}
+                className={`inline-flex min-h-11 items-center rounded-md px-3 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600 ${item.current
+                  ? 'font-semibold text-emerald-800 dark:text-emerald-300'
+                  : 'font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'}`}
               >
-                <item.icon className="w-5 h-5" />
                 {item.name}
               </Link>
             ))}
           </nav>
-        )}
+
+          <div className="ml-auto flex shrink-0 items-center gap-0.5">
+            {myCrossing && (
+              <Link
+                to={myCrossingHref}
+                onClick={() => track('my-crossing-open', { slug: myCrossing.slug, source: 'header' })}
+                className="mr-1 hidden min-h-11 max-w-[220px] items-center gap-1.5 rounded-full border border-slate-300 px-3 text-sm font-semibold text-slate-900 hover:bg-slate-50 xl:inline-flex dark:border-slate-600 dark:text-white dark:hover:bg-slate-800"
+              >
+                <Star className="h-4 w-4 shrink-0 fill-amber-400 text-amber-500" aria-hidden="true" />
+                <span className="truncate">{myCrossing.name || t.mine}</span>
+              </Link>
+            )}
+            <Link to={`${homePath}#find`} onClick={focusSearch} aria-label={t.search} className={iconButton}>
+              <Search className="h-5 w-5" aria-hidden="true" />
+            </Link>
+            <div className="flex items-center rounded-lg border border-slate-200 p-0.5 dark:border-slate-700">
+              <button type="button" onClick={() => changeLanguage('en')} className={langButton(language === 'en')} aria-label="EN, Switch to English" aria-pressed={language === 'en'}>EN</button>
+              <button type="button" onClick={() => changeLanguage('es')} className={langButton(language === 'es')} aria-label="ES, Cambiar a español" aria-pressed={language === 'es'}>ES</button>
+            </div>
+            <button type="button" onClick={toggleTheme} className={iconButton} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
+              {isDark ? <Sun className="h-4 w-4" aria-hidden="true" /> : <Moon className="h-4 w-4" aria-hidden="true" />}
+            </button>
+          </div>
+        </div>
       </header>
 
-      <div className="lg:flex min-h-screen">
-        <aside aria-label={language === 'en' ? 'Site navigation' : 'Navegación del sitio'} className={`hidden lg:flex w-60 shrink-0 ${sidebarClasses} backdrop-blur-md border-r flex-col`}>
-          <div className={`p-5 border-b ${isDark ? 'border-gray-800' : 'border-slate-200'}`}>
-            <Link to={spanishHome ? `/es/${location.search}` : "/"} className="flex items-center gap-3">
-              <BorderPulseLogo size={40} />
-              <div>
-                {/* Not an <h1>: the sidebar is `hidden lg:flex` but stays in
-                    the DOM at every width, so a heading here gave every page a
-                    second h1 (including on mobile). The wrapping <Link>
-                    supplies the accessible name. */}
-                <span className={`block text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>
-                  Border Pulse
-                </span>
-                <p className={`text-[11px] ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
-                  {language === 'en' ? 'Border wait times' : 'Tiempos de espera'}
-                </p>
-              </div>
+      {/* Chrome reopens a page at the element that was on screen when it was reloaded, found again
+          through a saved CSS path. On Back it resolves that path while the page being left is still
+          on screen, so a path that starts at the shared #main-content can match a look-alike there
+          (a reloaded crossing page came back 1,000 px down). An id per page scopes each saved path
+          to its own page; the wrapper has no box of its own. */}
+      {/* At least one screen tall: while a page is still loading, the footer stays below the fold
+          instead of showing and then jumping down (measured as a 0.4 to 0.5 layout shift on every page). */}
+      <main id="main-content" tabIndex={-1} className="min-h-screen overflow-auto">
+        <div id={pageId} className="contents">{children}</div>
+      </main>
+
+      {/* Footer: source, every city report, site pages. Clears the tab bar on phones. */}
+      <footer className="border-t border-slate-200 bg-white/70 pb-20 lg:pb-0 dark:border-slate-800 dark:bg-slate-950/60">
+        <div className="mx-auto max-w-[1200px] space-y-3 px-4 py-5 text-xs text-slate-600 dark:text-slate-300">
+          <p>
+            {t.source}{' '}
+            <Link to={es ? '/metodologia/' : '/methodology/'} className="font-medium text-emerald-800 underline underline-offset-2 dark:text-emerald-300">
+              {t.methodology}
             </Link>
-            {/* Language toggle in the sidebar header so it's always visible
-                regardless of viewport / sidebar scroll. Mirrors the mobile
-                header. The bottom-of-sidebar version was below the fold
-                on tall pages. */}
-            <div className="mt-3 flex items-center gap-2">
-              <div className={`flex items-center ${isDark ? 'bg-gray-800 border-gray-700' : 'bg-white border-slate-200'} border rounded-lg p-0.5`}>
-                <Button variant={language === 'en' ? 'default' : 'ghost'} size="sm" onClick={() => changeLanguage('en')} className="min-h-11 min-w-11 px-2 text-sm" aria-label="EN, Switch to English" aria-pressed={language === 'en'}>EN</Button>
-                <Button variant={language === 'es' ? 'default' : 'ghost'} size="sm" onClick={() => changeLanguage('es')} className="min-h-11 min-w-11 px-2 text-sm" aria-label="ES, Cambiar a español" aria-pressed={language === 'es'}>ES</Button>
-              </div>
-              <Button variant="ghost" size="icon" onClick={toggleTheme} className="min-h-11 min-w-11 rounded-full" aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
-                {isDark ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
-              </Button>
-            </div>
-          </div>
-          <nav aria-label={language === 'en' ? 'Main navigation' : 'Navegación principal'} className="flex-1 p-3 space-y-1">
-            {nav.map((item) => (
-              <Link
-                key={item.name}
-                to={item.href}
-                aria-current={item.current ? 'page' : undefined}
-                className={`flex min-h-11 items-center gap-3 px-3 py-2 rounded-lg text-sm font-medium ${item.current
-                  ? isDark ? 'bg-emerald-900/30 text-emerald-300' : 'bg-emerald-50 text-emerald-800'
-                  : isDark ? 'text-slate-300 hover:bg-gray-800/60' : 'text-slate-700 hover:bg-slate-100'}`}
-              >
-                <item.icon className="w-4 h-4" />
+          </p>
+          <p className="flex flex-wrap items-center gap-x-1 gap-y-0">
+            <span className="mr-1 font-semibold text-slate-800 dark:text-slate-100">{t.cityReports}:</span>
+            {REPORT_CITY_LINKS.map((city) => (
+              <Link key={city.id} to={`${cityBase}/${city.id}/`} className="inline-flex min-h-9 items-center px-1.5 underline-offset-2 hover:text-slate-900 hover:underline dark:hover:text-white">
+                {city.name}
+              </Link>
+            ))}
+          </p>
+          <p className="flex flex-wrap items-center gap-x-1 gap-y-0">
+            <span className="mr-1 font-semibold text-slate-800 dark:text-slate-100">{t.site}:</span>
+            {[
+              { name: t.bestLong, href: '/best-time/' },
+              { name: t.flips, href: '/lane-flip/' },
+              { name: t.guides, href: '/blog/' },
+              { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
+              { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
+              { name: t.about, href: '/about/' },
+              { name: t.privacy, href: es ? '/privacidad/' : '/privacy/' },
+            ].map((item) => (
+              <Link key={item.href} to={item.href} className="inline-flex min-h-9 items-center px-1.5 underline-offset-2 hover:text-slate-900 hover:underline dark:hover:text-white">
                 {item.name}
               </Link>
             ))}
-          </nav>
-        </aside>
-        <main id="main-content" tabIndex={-1} className="flex-1 overflow-auto">{children}</main>
-      </div>
-
-      {/* Footer (all viewports) */}
-      <footer className={`border-t ${isDark ? 'border-gray-800 bg-gray-900/60' : 'border-slate-200 bg-white/60'} backdrop-blur-xs`}>
-        <div className="max-w-[1600px] mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
-          <div className="flex items-center gap-2 flex-wrap justify-center sm:justify-start">
-            <span>
-              {language === 'en' ? 'Data: U.S. Customs and Border Protection' : 'Datos: Aduanas y Protección Fronteriza EE.UU.'}
-            </span>
-            <span>·</span>
-            <Link to="/best-time/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-              {language === 'en' ? 'Best time to cross' : 'Mejor hora para cruzar'}
-            </Link>
-            <Link to="/lane-flip/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-              {language === 'en' ? 'Lane flips' : 'Carril rápido'}
-            </Link>
-            <Link to="/about/" className="hover:text-slate-900 dark:hover:text-white transition-colors">
-              {language === 'en' ? 'About' : 'Acerca de'}
-            </Link>
-            <Link
-              to={language === 'es' ? '/ciudad/tijuana/' : '/city/tijuana/'}
-              className="hover:text-slate-900 dark:hover:text-white transition-colors"
-            >
-              {language === 'es' ? 'Ciudades' : 'Cities'}
-            </Link>
-            <Link
-              to={language === 'es' ? '/anunciate/' : '/feature-your-business/'}
-              className="hover:text-slate-900 dark:hover:text-white transition-colors"
-            >
-              {language === 'es' ? 'Anuncia tu negocio' : 'Feature your business'}
-            </Link>
-            <Link
-              to={language === 'es' ? '/es/widget/' : '/widget/'}
-              className="hover:text-slate-900 dark:hover:text-white transition-colors"
-            >
-              {language === 'es' ? 'Widget gratis' : 'Free widget'}
-            </Link>
-            <span>·</span>
-            <Link
-              to={language === 'es' ? '/metodologia/' : '/methodology/'}
-              className="hover:text-slate-900 dark:hover:text-white transition-colors"
-            >
-              {language === 'es' ? 'Metodología' : 'Methodology'}
-            </Link>
-          </div>
-          <span>© {new Date().getFullYear()} Border Pulse</span>
+          </p>
+          <p>© {new Date().getFullYear()} Border Pulse</p>
         </div>
       </footer>
+
+      {/* Phones and tablets: the places people go, within thumb reach. */}
+      <div className="fixed inset-x-0 bottom-0 z-40 lg:hidden">
+        <nav aria-label={t.tabs} className="grid grid-cols-5 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] dark:border-slate-800 dark:bg-slate-950">
+          <Link to={sections[0].href} aria-current={sections[0].current ? 'page' : undefined} className={tabClass(sections[0].current)}>
+            <WaitsIcon className="h-[22px] w-[22px]" />
+            <span className="max-w-full truncate">{t.waits}</span>
+          </Link>
+          <Link
+            to={myCrossingHref}
+            aria-current={onMyCrossing ? 'page' : undefined}
+            onClick={() => { if (myCrossing) track('my-crossing-open', { slug: myCrossing.slug, source: 'tab' }); }}
+            className={tabClass(onMyCrossing)}
+          >
+            <Star className={`h-[22px] w-[22px] ${myCrossing ? 'fill-amber-400 text-amber-500' : ''}`} aria-hidden="true" />
+            <span className="max-w-full truncate">{t.mine}</span>
+          </Link>
+          <Link to={sections[1].href} aria-current={sections[1].current ? 'page' : undefined} className={tabClass(sections[1].current)}>
+            <Building2 className="h-[22px] w-[22px]" aria-hidden="true" />
+            <span className="max-w-full truncate">{t.cities}</span>
+          </Link>
+          <Link to={sections[2].href} aria-current={sections[2].current ? 'page' : undefined} className={tabClass(sections[2].current)}>
+            <BookOpen className="h-[22px] w-[22px]" aria-hidden="true" />
+            <span className="max-w-full truncate">{t.guides}</span>
+          </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? t.closeMenu : t.openMenu}
+            aria-expanded={menuOpen}
+            aria-controls={menuOpen ? 'mobile-navigation' : undefined}
+            className={tabClass(menuOpen)}
+          >
+            {menuOpen ? <X className="h-[22px] w-[22px]" aria-hidden="true" /> : <Menu className="h-[22px] w-[22px]" aria-hidden="true" />}
+            <span className="max-w-full truncate">{t.menu}</span>
+          </button>
+        </nav>
+        {menuOpen && (
+          <nav
+            id="mobile-navigation"
+            aria-label={t.main}
+            className="bp-panel-enter absolute inset-x-0 bottom-full max-h-[62vh] overflow-y-auto border-t border-slate-200 bg-white px-3 py-2 shadow-[0_-8px_24px_rgba(15,23,42,0.12)] dark:border-slate-800 dark:bg-slate-950"
+          >
+            <div className="grid grid-cols-2 gap-x-2">
+              {[...sections, ...secondary].map((item) => (
+                <Link
+                  key={item.href}
+                  to={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  aria-current={item.current ? 'page' : undefined}
+                  className={`flex min-h-11 items-center rounded-lg px-3 text-sm ${item.current
+                    ? 'bg-emerald-50 font-semibold text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-300'
+                    : 'font-medium text-slate-800 hover:bg-slate-100 dark:text-slate-200 dark:hover:bg-slate-800'}`}
+                >
+                  {item.name}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
     </div>
   );
 }
