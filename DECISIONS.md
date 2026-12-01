@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · A Mexico-side guide needs official pages for its places, or it is not published
+
+Where no official Mexican tourism, municipal or federal page describes places in a border town (Los Algodones), the corridor gets a US-side guide only, and the crossing pages link that. A thin page made of advisory text and "not verified" lines does not help a reader and duplicates existing posts. Precautions in every Mexico guide separate the advisory's own country-wide rules (no travel between cities after dark, dispatched taxis or apps, not alone, not border-to-interior by road, comply at checkpoints) from Border Pulse's suggestions. Drive times may start a few blocks from the port when starting at the port itself makes the map route through Mexico; the guide names the starting point.
+
 ## 2026-12-01 · A gated next-hour direction call replaces the blanket no-forecast rule
 
 Crossing pages may show whether the standard car line is likely to get longer or may ease in the next hour. This reverses the no-forecast stance of 2026-10-27 for this one card only; historical lightest-hour lines everywhere else stay labeled "not a forecast". It is a direction, never minutes: on the archive, no minute estimate beat "the wait stays as reported". A crossing shows a direction only when its last 4 weeks of out-of-sample calls in that direction were right at least 60% of the time over 20+ calls; failing directions are never published. Shown only with a fresh snapshot (45 minutes or less) and the standard lane selected, directly under the live CBP answer, labeled as an estimate from stored reports and not a promise. Built in the data job from `data/archive/`, not per visitor. Method and numbers: docs/WAIT-FORECAST.md.

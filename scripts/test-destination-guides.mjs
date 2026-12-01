@@ -62,5 +62,12 @@ test('crossing pages find guides for sponsor cities and guide-only corridors', (
   assert.equal(tripGuideCityForPort('240202').id, 'juarez');
   assert.equal(tripGuideCityForPort('230301').id, 'eagle-pass');
   assert.equal(tripGuideCityForPort('230503').tripGuides.us.en, 'day-trips-from-the-rio-grande-valley');
-  assert.equal(tripGuideCityForPort('250401'), null);
+  assert.equal(tripGuideCityForPort('250401').tripGuides.mx.en, 'day-trips-from-tijuana');
+  assert.equal(tripGuideCityForPort('250501').id, 'tecate');
+  assert.equal(tripGuideCityForPort('250302').tripGuides.mx.en, 'day-trips-from-mexicali');
+  assert.equal(tripGuideCityForPort('260801').tripGuides.us.en, 'day-trips-from-yuma');
+  assert.equal(tripGuideCityForPort('250201').tripGuides.mx, undefined);
+  assert.equal(tripGuideCityForPort('240801').tripGuides.us.en, 'day-trips-from-el-paso');
+  assert.equal(tripGuideCityForPort('535503').tripGuides.us.en, 'day-trips-from-the-rio-grande-valley');
+  assert.equal(tripGuideCityForPort('230402'), null);
 });
