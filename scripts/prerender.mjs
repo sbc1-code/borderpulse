@@ -17,7 +17,8 @@ import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { crossingSearchDescription, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { googlePrivacyNotice } from '../src/lib/googlePrivacyNotice.js';
-import { privacyParagraphs } from '../src/lib/privacyParagraphs.js';
+import { privacyParagraphs, privacyRightsSections } from '../src/lib/privacyParagraphs.js';
+import { LEGAL_ROUTES, legalPage } from '../src/lib/legalPages.js';
 import { CONSOLE_PATH } from '../src/lib/crossingConsole.js';
 import { laneFlipEntries } from '../src/lib/laneFlips.js';
 import { archiveCaveat, eligibilityNote, historyNotice, checkNote, detailDescription, detailTitle, indexDescription, indexTitle, laneLabel } from '../src/lib/laneFlipCopy.js';
@@ -964,7 +965,7 @@ async function main() {
       const es = head.lang === 'es';
       const notice = privacyParagraphs(head.lang);
       const google = googlePrivacyNotice(head.lang);
-      const section = (id, title, paragraphs, links = []) => `<section id="${esc(id)}" class="my-6"><h2 class="text-xl font-semibold">${esc(title)}</h2>${paragraphs.map(text => `<p class="my-3">${esc(text)}</p>`).join('')}${links.map(link => `<p><a class="underline" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a></p>`).join('')}</section>`;
+      const section = (id, title, paragraphs, links = []) => `<section id="${esc(id)}" class="my-6"><h2 class="text-xl font-semibold">${esc(title)}</h2>${paragraphs.map(text => `<p class="my-3">${esc(text)}</p>`).join('')}${links.map(link => `<p><a class="underline" href="${esc(link.href)}"${/^https?:/.test(link.href) ? ' target="_blank" rel="noopener noreferrer"' : ''}>${esc(link.label)}</a></p>`).join('')}</section>`;
       const body = `<main class="mx-auto max-w-[900px] p-4 sm:p-6">
         <a href="/">${es ? 'Todos los cruces' : 'All crossings'}</a>
         <h1 class="text-2xl font-bold">${es ? 'Privacidad y datos' : 'Privacy and data'}</h1>
@@ -976,11 +977,51 @@ async function main() {
           { href: 'https://adsterra.com/cookies/', label: es ? 'Política de cookies de Adsterra' : 'Adsterra Cookies Policy' },
         ])}
         ${section('google-advertising', google.title, google.paragraphs, google.links)}
+        ${privacyRightsSections(head.lang).map(s => section(s.id, s.heading, s.paragraphs, s.links)).join('\n        ')}
         <p>${es ? 'Actualizado: 1 de diciembre de 2026.' : 'Updated: December 1, 2026.'}</p>
       </main>`;
       const html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
     }
+  }
+
+  // Terms, disclosures and accessibility: bilingual twins written from the
+  // same module the React pages render (src/lib/legalPages.js).
+  for (const route of LEGAL_ROUTES) {
+    const page = legalPage(route.key, route.lang);
+    const enPath = page.paths.en;
+    const esPath = page.paths.es;
+    const head = {
+      lang: page.lang,
+      title: page.title,
+      desc: page.description,
+      canonical: `${BASE}${page.path}`,
+      ogImage: `${BASE}/og-card.png`,
+      jsonLd: [],
+      hreflangs: [
+        { lang: 'en', href: `${BASE}${enPath}` },
+        { lang: 'es', href: `${BASE}${esPath}` },
+        { lang: 'x-default', href: `${BASE}${enPath}` },
+      ],
+    };
+    const es = page.lang === 'es';
+    const sections = page.sections.map((s) => `<section id="${esc(s.id)}" class="my-6"><h2 class="text-xl font-semibold">${esc(s.heading)}</h2>${s.paragraphs.map((text) => `<p class="my-3">${esc(text)}</p>`).join('')}${(s.links || []).map((link) => `<p><a class="underline" href="${esc(link.href)}" target="_blank" rel="noopener noreferrer">${esc(link.label)}</a></p>`).join('')}</section>`).join('\n        ');
+    const body = `<main class="mx-auto max-w-[900px] p-4 sm:p-6">
+        <a href="${es ? '/es/' : '/'}">${es ? 'Todos los cruces' : 'All crossings'}</a>
+        <h1 class="text-2xl font-bold">${esc(page.h1)}</h1>
+        <p>${esc(page.intro)}</p>
+        ${sections}
+        <p>${esc(page.updated)}</p>
+      </main>`;
+    let html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
+    if (es) {
+      html = html
+        .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
+        .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
+    }
+    const outDir = path.resolve(distDir, page.path.replace(/^\/|\/$/g, ''));
+    fs.mkdirSync(outDir, { recursive: true });
+    fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
   }
 
   // /best-time index hub — links to every generated best-time page.

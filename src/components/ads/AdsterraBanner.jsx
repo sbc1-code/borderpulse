@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { observeAdSlot } from '@/lib/adSlotDiagnostics';
 import { networkAdsAllowed } from '@/lib/adRegion';
+import { saleOptOut } from '@/lib/adChoice';
 
 /**
  * AdsterraBanner — lazy-injects the Adsterra Native Banner script.
@@ -17,7 +18,9 @@ import { networkAdsAllowed } from '@/lib/adRegion';
  * script fails or leaves the container empty.
  *
  * The script is not requested at all in EU, EEA, UK and Swiss time zones
- * (src/lib/adRegion.js): there is no consent banner for it there.
+ * (src/lib/adRegion.js): there is no consent banner for it there. It is also
+ * not requested after a "do not sell or share" opt-out or with a Global
+ * Privacy Control signal (src/lib/adChoice.js).
  */
 const EMPTY_AFTER_MS = 6000;
 // borderpulse.com Adsterra site 5724428, Native Banner placement 29055831.
@@ -34,7 +37,7 @@ export default function AdsterraBanner({
   const containerRef = useRef(null);
   const scriptRef = useRef(null);
   const diagnosticsRef = useRef(new Set());
-  const [allowed] = useState(() => networkAdsAllowed());
+  const [allowed] = useState(() => networkAdsAllowed() && !saleOptOut());
   const [reserve, setReserve] = useState(true);
 
   useEffect(() => {

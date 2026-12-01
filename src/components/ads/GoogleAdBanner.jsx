@@ -1,10 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { saleOptOut } from '@/lib/adChoice';
 import { GOOGLE_PUBLISHER, GOOGLE_SLOT, requestGoogleAd, reopenGooglePrivacy } from '@/lib/googleAds';
 
 export default function GoogleAdBanner({ language = 'en' }) {
   const slot = useRef(null);
   const [privacyReady, setPrivacyReady] = useState(false);
-  useEffect(() => requestGoogleAd(slot.current, setPrivacyReady), []);
+  // A do-not-sell opt-out or Global Privacy Control keeps this script off too.
+  const [optedOut] = useState(() => saleOptOut());
+  useEffect(() => (optedOut ? undefined : requestGoogleAd(slot.current, setPrivacyReady)), [optedOut]);
+  if (optedOut) return null;
   const es = language === 'es';
   return (
     <aside aria-label={es ? 'Publicidad' : 'Advertisement'} className="w-full my-6 border-t border-slate-200 pt-4">

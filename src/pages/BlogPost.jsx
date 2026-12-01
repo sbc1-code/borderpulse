@@ -11,6 +11,7 @@ import { track } from '@/lib/analytics';
 import { blogHreflangs } from '@/lib/hreflang';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { sponsorForGuide } from '@/lib/sponsors';
+import { isMedicalGuide } from '@/lib/medicalGuide';
 
 const STRINGS = {
   en: {
@@ -27,6 +28,12 @@ const STRINGS = {
     copyLink: 'Copy guide link',
     copied: 'Guide link copied.',
     copyFailed: 'Copy failed. You can share this page from your browser.',
+    madeByPerson: 'Researched and drafted with AI tools from the sources linked in this guide, and reviewed before publishing.',
+    madeByAi: 'Written by AI, or from AI-assisted templates, using CBP data and recorded sources, and published without individual human review.',
+    howMade: 'How guides are made',
+    medicalTitle: 'Travel information, not medical advice',
+    medicalBody: 'Border Pulse does not examine, rate or recommend any clinic, dentist, doctor or pharmacy, and the businesses named or listed here are independent. Check a provider’s license, talk with your own doctor before treatment, and check official rules for bringing medicine back.',
+    terms: 'Terms of use',
   },
   es: {
     allPosts: 'Todos los posts',
@@ -42,6 +49,12 @@ const STRINGS = {
     copyLink: 'Copiar enlace de la guía',
     copied: 'Enlace de la guía copiado.',
     copyFailed: 'No se pudo copiar. Puedes compartir esta página desde tu navegador.',
+    madeByPerson: 'Investigada y redactada con herramientas de IA a partir de las fuentes enlazadas en esta guía, y revisada antes de publicarse.',
+    madeByAi: 'Escrito por IA, o con plantillas asistidas por IA, con datos de CBP y fuentes registradas, y publicado sin revisión humana individual.',
+    howMade: 'Cómo se hacen las guías',
+    medicalTitle: 'Información de viaje, no consejo médico',
+    medicalBody: 'Border Pulse no examina, califica ni recomienda ninguna clínica, dentista, médico o farmacia, y los negocios mencionados o anunciados aquí son independientes. Revisa la cédula del proveedor, habla con tu propio médico antes de un tratamiento y consulta las reglas oficiales para traer medicamentos.',
+    terms: 'Términos de uso',
   },
 };
 
@@ -157,6 +170,15 @@ export default function BlogPost() {
           </MDXProvider>
         </LangContext.Provider>
       </div>
+      {isMedicalGuide(fm.tags) && (
+        <aside aria-label={t.medicalTitle} className="mt-8 rounded-xl border border-amber-300 bg-amber-50/70 p-4 text-sm text-slate-800 dark:border-amber-800 dark:bg-amber-950/20 dark:text-slate-200 sm:p-5">
+          <p className="font-semibold text-slate-900 dark:text-white">{t.medicalTitle}</p>
+          <p className="mt-1">
+            {t.medicalBody}{' '}
+            <Link to={lang === 'es' ? '/terminos/#medical' : '/terms/#medical'} className="underline">{t.terms}</Link>
+          </p>
+        </aside>
+      )}
       <section className="mt-8 rounded-xl border border-emerald-200 bg-emerald-50/60 p-4 dark:border-emerald-900 dark:bg-emerald-950/20 sm:p-5" aria-label={t.crossingSoon}>
         <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t.crossingSoon}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.nextStep}</p>
@@ -194,6 +216,10 @@ export default function BlogPost() {
           travel.state.gov
         </a>{' '}
         {t.beforeTravel}
+        <p className="mt-2">
+          {author.type === 'Organization' ? t.madeByAi : t.madeByPerson}{' '}
+          <Link to={lang === 'es' ? '/avisos/#how-guides-are-made' : '/disclosures/#how-guides-are-made'} className="underline">{t.howMade}</Link>
+        </p>
       </footer>
     </article>
   );
