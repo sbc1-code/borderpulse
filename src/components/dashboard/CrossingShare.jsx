@@ -1,9 +1,14 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Copy, Share2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { ArrowRight, Copy, MessageCircle, Share2 } from 'lucide-react';
 import { DEFAULT_LANE, laneLabel, withLane } from '@/lib/laneContext';
 import { track } from '@/lib/analytics';
+
+// Shared look for the action row, so the page's own tiles match.
+const TILE_BASE = 'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 text-center text-xs font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600';
+export const ACTION_TILE = `${TILE_BASE} border-slate-300 bg-white text-slate-900 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800`;
+export const ACTION_TILE_PRIMARY = `${TILE_BASE} border-emerald-800 bg-emerald-800 text-white hover:bg-emerald-900 dark:border-emerald-600 dark:bg-emerald-700`;
+export const ACTION_TEXT = 'inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-slate-700 underline underline-offset-4 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white';
 
 const getShareApi = () => {
   try {
@@ -27,14 +32,23 @@ const getClipboardWriteText = () => {
   }
 };
 
-export default function CrossingShare({ name, slug, language = 'en', lane = DEFAULT_LANE, crossingBase = '/crossing' }) {
+// The row of actions under the live answer: WhatsApp first, then the phone's
+// own share sheet, with copy as the fallback. `summary` is the message with
+// the wait in it (src/lib/shareText.js); without one the plain invitation is
+// sent, so a lane with no report never shares a number.
+// `leading`, `trailing` and `secondary` let the page put its own controls
+// (save, map, embed) in the same row without this component knowing them.
+export default function CrossingShare({
+  name, slug, language = 'en', lane = DEFAULT_LANE, crossingBase = '/crossing',
+  summary = null, leading = null, trailing = null, secondary = null, planLink = true,
+}) {
   const es = language === 'es';
   const [status, setStatus] = useState('');
   const base = crossingBase === '/cruce' ? '/cruce' : '/crossing';
   const url = `https://borderpulse.com${withLane(`${base}/${slug}/`, lane)}`;
-  const text = es
+  const text = summary || (es
     ? `Consulta los tiempos de espera y horarios de ${name} (${laneLabel(lane, language)}) en BorderPulse.`
-    : `Check ${name} (${laneLabel(lane, language)}) wait times and crossing hours on BorderPulse.`;
+    : `Check ${name} (${laneLabel(lane, language)}) wait times and crossing hours on BorderPulse.`);
 
   const contextKey = `${slug}|${lane}|${language}|${name}|${url}|${text}`;
   const contextTokenRef = useRef(null);
@@ -117,24 +131,35 @@ export default function CrossingShare({ name, slug, language = 'en', lane = DEFA
   };
 
   return (
-    <section aria-label={es ? 'Comparte este cruce' : 'Share this crossing'} className="mb-6 rounded-xl border border-blue-100 bg-blue-50/60 p-4 dark:border-blue-900 dark:bg-blue-950/20 sm:p-5">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
-        {es ? '¿Alguien más va a cruzar?' : 'Someone else making the crossing?'}
-      </h2>
-      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-        {es ? 'Comparte esta página para que consulten el reporte antes de salir.' : 'Send them this page so they can check the report before leaving.'}
-      </p>
-      <div className="mt-3 flex flex-wrap gap-2">
-        <Button onClick={share} className="min-h-11 gap-2"><Share2 aria-hidden="true" className="h-4 w-4" />{es ? 'Compartir cruce' : 'Share crossing'}</Button>
-        <Button asChild variant="outline" className="min-h-11">
-          <a href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`} target="_blank" rel="noopener noreferrer" onClick={() => track('crossing-share', { slug, method: 'whatsapp' })}>WhatsApp</a>
-        </Button>
-        <Button onClick={copy} variant="ghost" className="min-h-11 gap-2"><Copy aria-hidden="true" className="h-4 w-4" />{es ? 'Copiar enlace' : 'Copy link'}</Button>
+    <section aria-label={es ? 'Comparte este cruce' : 'Share this crossing'}>
+      <div className="flex gap-2">
+        {leading}
+        <a
+          href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('crossing-share', { slug, method: 'whatsapp' })}
+          className={ACTION_TILE}
+        >
+          <MessageCircle aria-hidden="true" className="h-5 w-5" />WhatsApp
+        </a>
+        <button type="button" onClick={share} className={ACTION_TILE}>
+          <Share2 aria-hidden="true" className="h-5 w-5" />{es ? 'Compartir' : 'Share'}
+        </button>
+        {trailing}
       </div>
-      <p role="status" className="mt-2 text-xs text-slate-600 dark:text-slate-300">{status}</p>
-      <Link to={withLane(`/best-time/${slug}/`, lane)} onClick={() => track('best-time-open', { slug, source: 'crossing-share' })} className="mt-2 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-blue-700 underline underline-offset-4 dark:text-blue-300">
-        {es ? `Planea tu cruce por ${name}` : `Plan your crossing at ${name}`}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
-      </Link>
+      <div className="mt-1 flex flex-wrap items-center gap-x-4">
+        <button type="button" onClick={copy} className={ACTION_TEXT}>
+          <Copy aria-hidden="true" className="h-4 w-4" />{es ? 'Copiar enlace' : 'Copy link'}
+        </button>
+        {secondary}
+      </div>
+      <p role="status" className="text-xs text-slate-600 empty:hidden dark:text-slate-300">{status}</p>
+      {planLink && (
+        <Link to={withLane(`/best-time/${slug}/`, lane)} onClick={() => track('best-time-open', { slug, source: 'crossing-share' })} className="mt-1 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-emerald-800 underline underline-offset-4 dark:text-emerald-300">
+          {es ? `Planea tu cruce por ${name}` : `Plan your crossing at ${name}`}<ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+        </Link>
+      )}
     </section>
   );
 }

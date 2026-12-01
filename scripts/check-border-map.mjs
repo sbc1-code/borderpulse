@@ -99,7 +99,7 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
         localStorage.setItem('borderPulse_corridor', 'san-diego-tijuana');
         localStorage.setItem('borderPulse_region', 'CA');
       }, lang);
-      await page.goto(new URL('/?area=all', baseUrl).href);
+      await page.goto(new URL('/?area=all&display=map', baseUrl).href);
       await explorer().waitFor();
       assert.equal(await page.locator('.crossingResultList li').count(), document.crossings.length, 'All crossings defeats saved regional preferences');
       const states = await page.locator('.crossingResultList button small').allTextContents();
@@ -247,6 +247,16 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
         name: es ? 'Todos los cruces' : 'All crossings',
         exact: true
       }).click();
+      // "All crossings" opens the by-city list; the map is one tap from it.
+      await page.getByTestId('crossing-directory').waitFor();
+      assert.equal(await page.getByTestId('crossing-row').count(), document.crossings.length, 'by-city list carries every crossing');
+      await page.getByRole('group', {
+        name: es ? 'Vista de cruces' : 'Crossing view',
+        exact: true
+      }).getByRole('button', {
+        name: es ? 'Mapa' : 'Map',
+        exact: true
+      }).click();
       await explorer().waitFor();
       assert.equal(await page.locator('.crossingResultList li').count(), document.crossings.length);
       assert.equal(await lane().inputValue(), 'passenger_ready');
@@ -256,7 +266,7 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
       assert.equal(await lane().inputValue(), 'passenger_ready');
       await fits();
     }
-    await page.goto(new URL('/?area=all', baseUrl).href);
+    await page.goto(new URL('/?area=all&display=map', baseUrl).href);
     await explorer().waitFor();
     for (const id of ['240204', '260801', '250601', '230404', '260403', '260802', '240221']) {
       await page.locator(`#map-result-${id}`).click();
@@ -278,7 +288,7 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
       await page.locator(`#map-result-${id}`).waitFor();
     }
     for (const [id, query, asset] of [['250601', 'Otay', 'CA0267'], ['230404', 'World Trade', 'TX0730']]) {
-      await page.goto(new URL(`/?area=all&q=${encodeURIComponent(query)}`, baseUrl).href);
+      await page.goto(new URL(`/?area=all&display=map&q=${encodeURIComponent(query)}`, baseUrl).href);
       const marker = page.locator(`[data-map-node][data-port="${id}"]`);
       await marker.waitFor();
       const location = crossingMapLocation({ port_number: id });
@@ -294,7 +304,7 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
       await fits();
     }
     // Theme paint and intermediate resize use actual SVG computed colors/CTMs.
-    await page.goto(new URL('/?area=all', baseUrl).href);
+    await page.goto(new URL('/?area=all&display=map', baseUrl).href);
     await explorer().waitFor();
     const light = await page.locator('.country-US').evaluate(n => getComputedStyle(n).fill);
     await page.getByRole('button', {
@@ -350,7 +360,7 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
     await expectWait('80');
     allFailed = false;
     historyFailed = true;
-    await page.goto(new URL('/?area=all&mode=history', baseUrl).href);
+    await page.goto(new URL('/?area=all&display=map&mode=history', baseUrl).href);
     await explorer().waitFor();
     await page.getByText(/Recorded history unavailable\.|Historial registrado no disponible\./).waitFor();
     assert.equal(await page.locator('#map-result-250401 strong').innerText(), '—', 'failed history cannot fall back to a current wait');
@@ -374,7 +384,7 @@ export async function checkReportFocus(browser, baseUrl, viewport) {
     await context.route('**/*', r => new URL(r.request().url()).origin === baseUrl.origin ? r.continue() : r.abort());
     const page = await context.newPage();
     try {
-      await page.goto(new URL('/?area=all', baseUrl).href);
+      await page.goto(new URL('/?area=all&display=map', baseUrl).href);
       await page.locator('.crossingResultList button').last().waitFor();
       await page.evaluate(() => document.fonts.ready);
       for (const close of ['Escape', 'button', 'history']) {

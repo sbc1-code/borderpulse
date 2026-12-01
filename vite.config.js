@@ -5,9 +5,46 @@ import remarkGfm from 'remark-gfm';
 import remarkMdxFrontmatter from './scripts/remark-mdx-frontmatter-local.mjs';
 import { defineConfig } from 'vite';
 import path from 'node:path';
+import fs from 'node:fs';
+import matter from 'gray-matter';
+
+// Guide metadata without the guide bodies. The blog index and each guide's
+// header need titles, dates and translation pairs for all guides; the bodies
+// load one at a time (see src/lib/blog-runtime.js). Reading the frontmatter
+// here keeps both from importing every compiled guide into one chunk.
+const BLOG_INDEX_FIELDS = [
+  'title', 'description', 'slug', 'date', 'updated', 'lang', 'pillar', 'author', 'translationKey',
+  'hero', 'ogImage', 'inArticleAd', 'draft', 'tags', 'relatedCrossings', 'source',
+];
+
+function blogIndexPlugin() {
+  const id = 'virtual:blog-index';
+  const resolved = `\0${id}`;
+  const dir = path.resolve(__dirname, 'src/content/blog');
+  return {
+    name: 'borderpulse-blog-index',
+    resolveId(source) {
+      return source === id ? resolved : null;
+    },
+    load(loaded) {
+      if (loaded !== resolved) return null;
+      const posts = fs.readdirSync(dir).filter((file) => file.endsWith('.mdx')).sort().map((file) => {
+        const full = path.join(dir, file);
+        this.addWatchFile(full);
+        const data = matter(fs.readFileSync(full, 'utf8')).data || {};
+        // Only what the index and a guide's header read. Sources, receipts
+        // and fingerprints stay in the guide's own chunk.
+        const frontmatter = Object.fromEntries(BLOG_INDEX_FIELDS.filter((key) => data[key] !== undefined).map((key) => [key, data[key]]));
+        return { file: `/src/content/blog/${file}`, slug: data.slug || file.replace(/\.mdx$/, ''), frontmatter };
+      });
+      return `export default ${JSON.stringify(posts)};`;
+    },
+  };
+}
 
 export default defineConfig({
   plugins: [
+    blogIndexPlugin(),
     {
       enforce: 'pre',
       ...mdx({
@@ -29,38 +66,13 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          recharts: ['recharts'],
-          'framer-motion': ['framer-motion'],
-          'radix-ui': [
-            '@radix-ui/react-accordion',
-            '@radix-ui/react-alert-dialog',
-            '@radix-ui/react-aspect-ratio',
-            '@radix-ui/react-avatar',
-            '@radix-ui/react-checkbox',
-            '@radix-ui/react-collapsible',
-            '@radix-ui/react-context-menu',
-            '@radix-ui/react-dialog',
-            '@radix-ui/react-dropdown-menu',
-            '@radix-ui/react-hover-card',
-            '@radix-ui/react-label',
-            '@radix-ui/react-menubar',
-            '@radix-ui/react-navigation-menu',
-            '@radix-ui/react-popover',
-            '@radix-ui/react-progress',
-            '@radix-ui/react-radio-group',
-            '@radix-ui/react-scroll-area',
-            '@radix-ui/react-select',
-            '@radix-ui/react-separator',
-            '@radix-ui/react-slider',
-            '@radix-ui/react-slot',
-            '@radix-ui/react-switch',
-            '@radix-ui/react-tabs',
-            '@radix-ui/react-toast',
-            '@radix-ui/react-toggle',
-            '@radix-ui/react-toggle-group',
-            '@radix-ui/react-tooltip',
-          ],
+        // One long-lived chunk for the framework, nothing else by hand.
+        // The old map listed every Radix package and recharts by name, which
+        // forced all of them (unused ones too) into two chunks that the entry
+        // imported, so every page downloaded 176 KB gzip it never ran.
+        manualChunks(id) {
+          if (/node_modules\/(react|react-dom|scheduler|react-router|react-router-dom|@mdx-js\/react)\//.test(id)) return 'react-vendor';
+          return undefined;
         },
       },
     },

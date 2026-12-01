@@ -19,10 +19,12 @@ export async function checkGrowthInteractions(page, context, baseUrl) {
     await page.evaluate((value) => {
       localStorage.setItem('borderPulse_language', value);
       localStorage.setItem('borderPulse_favorites', '[]');
+      localStorage.removeItem('borderPulse_myCrossing');
+      window.testEvents = [];
       localStorage.setItem('borderPulse_region', 'ALL');
     }, lang);
-    const add = lang === 'en' ? 'Add to favorites' : 'Agregar a favoritos';
-    const remove = lang === 'en' ? 'Remove from favorites' : 'Quitar de favoritos';
+    const add = lang === 'en' ? 'Save as my crossing' : 'Guardar como mi cruce';
+    const remove = lang === 'en' ? 'Remove my crossing' : 'Quitar mi cruce';
     await page.goto(new URL('/crossing/san-ysidro/', baseUrl).href);
     await page.getByRole('button', { name: add, exact: true }).click();
     await page.getByRole('button', { name: remove, exact: true }).waitFor();
@@ -30,6 +32,14 @@ export async function checkGrowthInteractions(page, context, baseUrl) {
     assert.equal(await page.evaluate(() => window.testEvents.filter(e => e.event === 'favorite-toggle' && e.data.action === 'add').length), 1);
     // Follow the actual client-side route back to the dashboard.
     await page.getByRole('link', { name: lang === 'en' ? 'All crossings' : 'Todos los cruces', exact: true }).click();
+    // Home now opens with the saved crossing's own answer, and the shell's
+    // My crossing shortcut points at it.
+    const mine = page.getByTestId('my-crossing');
+    await mine.getByTestId('primary-wait').waitFor();
+    assert.match(await mine.innerText(), /San Ysidro/);
+    assert.deepEqual(await page.evaluate(() => { const v = JSON.parse(localStorage.getItem('borderPulse_myCrossing')); return [v.port, v.slug]; }), ['250401', 'san-ysidro']);
+    assert.equal(await page.evaluate(() => window.testEvents.filter(e => e.event === 'my-crossing-save' && e.data.slug === 'san-ysidro' && e.data.rank === 'first').length), 1);
+    // The detailed list keeps the saved crossing's card and its remove control.
     await page.getByRole('group', { name: lang === 'en' ? 'Crossing view' : 'Vista de cruces', exact: true }).getByRole('button', { name: lang === 'en' ? 'List' : 'Lista', exact: true }).click();
     await page.getByRole('button', { name: remove, exact: true }).waitFor();
     await page.reload();

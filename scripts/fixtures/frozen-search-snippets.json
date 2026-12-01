@@ -1,0 +1,289 @@
+{
+  "note": "Titles, meta descriptions and page headings held unchanged for a search measurement window. See scripts/test-frozen-search-snippets.mjs.",
+  "frozen_until": "2026-12-28",
+  "best_hour_used": 4,
+  "bridges": [
+    {
+      "slug": "nogales-mariposa",
+      "input": {
+        "port_number": "260402",
+        "name": "Nogales - Mariposa",
+        "hours": "6 am-10 pm"
+      },
+      "en": {
+        "title": "Nogales Mariposa border wait times today & camera sources | Border Pulse",
+        "description": "Current Nogales Mariposa wait time from CBP, by lane, posted hours 6 am-10 pm. Shortest typical wait in the last 30 days: around 4 AM. Nearby cameras.",
+        "h1": "Nogales Mariposa border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en Nogales Mariposa hoy y fuentes de cámaras | Border Pulse",
+        "description": "Fila y tiempo de espera actual en Nogales Mariposa según CBP, por carril, horario publicado 6 am-10 pm. Espera típica más corta en 30 días: cerca de las 4 AM. Con cámaras.",
+        "h1": "Tiempos de espera en Nogales Mariposa"
+      }
+    },
+    {
+      "slug": "eagle-pass-bridge-ii",
+      "input": {
+        "port_number": "230302",
+        "name": "Eagle Pass - Bridge II",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "Eagle Pass Bridge 2 (Piedras Negras) wait times today & cameras | Border Pulse",
+        "description": "Current Eagle Pass Bridge 2 (Piedras Negras) wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM. Nearby cameras.",
+        "h1": "Eagle Pass Bridge 2 (Piedras Negras) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el Puente 2 Piedras Negras-Eagle Pass hoy y cámaras | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el Puente 2 Piedras Negras-Eagle Pass según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM. Con cámaras.",
+        "h1": "Tiempos de espera en el Puente 2 Piedras Negras-Eagle Pass"
+      }
+    },
+    {
+      "slug": "progreso-donna-international-bridge",
+      "input": {
+        "port_number": "230902",
+        "name": "Progreso - Donna International Bridge",
+        "hours": "6 am-10 pm"
+      },
+      "en": {
+        "title": "Donna International Bridge (Río Bravo) wait times today | Border Pulse",
+        "description": "Current Donna International Bridge (Río Bravo) wait time from CBP, by lane, posted hours 6 am-10 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Donna International Bridge (Río Bravo) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el puente Donna (Río Bravo) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el puente Donna (Río Bravo) según CBP, por carril, horario publicado 6 am-10 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en el puente Donna (Río Bravo)"
+      }
+    },
+    {
+      "slug": "nogales-deconcini",
+      "input": {
+        "port_number": "260401",
+        "name": "Nogales - Deconcini",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "Nogales DeConcini border wait times today & camera sources | Border Pulse",
+        "description": "Current Nogales DeConcini wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM. Nearby cameras.",
+        "h1": "Nogales DeConcini border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en Nogales DeConcini hoy y fuentes de cámaras | Border Pulse",
+        "description": "Fila y tiempo de espera actual en Nogales DeConcini según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM. Con cámaras.",
+        "h1": "Tiempos de espera en Nogales DeConcini"
+      }
+    },
+    {
+      "slug": "otay-mesa",
+      "input": {
+        "port_number": "250601",
+        "name": "Otay Mesa",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "Otay Mesa (Tijuana) border wait times today & road cameras | Border Pulse",
+        "description": "Current Otay Mesa (Tijuana) wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM. Nearby cameras.",
+        "h1": "Otay Mesa (Tijuana) border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en la garita de Otay (Tijuana) hoy y cámaras viales | Border Pulse",
+        "description": "Fila y tiempo de espera actual en la garita de Otay (Tijuana) según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM. Con cámaras.",
+        "h1": "Tiempos de espera en la garita de Otay (Tijuana)"
+      }
+    },
+    {
+      "slug": "santa-teresa-santa-teresa-port-of-entry",
+      "input": {
+        "port_number": "240801",
+        "name": "Santa Teresa - Santa Teresa Port of Entry",
+        "hours": "6 am-10 pm"
+      },
+      "en": {
+        "title": "Santa Teresa Port of Entry (San Jerónimo) wait times today | Border Pulse",
+        "description": "Current Santa Teresa Port of Entry (San Jerónimo) wait time from CBP, by lane, posted hours 6 am-10 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Santa Teresa Port of Entry (San Jerónimo) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el puente Santa Teresa (San Jerónimo) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el puente Santa Teresa (San Jerónimo) según CBP, por carril, horario publicado 6 am-10 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en el puente Santa Teresa (San Jerónimo)"
+      }
+    },
+    {
+      "slug": "san-luis-san-luis-i",
+      "input": {
+        "port_number": "260801",
+        "name": "San Luis - San Luis I",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "San Luis, AZ (San Luis Río Colorado) border wait times today | Border Pulse",
+        "description": "Current San Luis, AZ (San Luis Río Colorado) wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "San Luis, AZ (San Luis Río Colorado) border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en San Luis Río Colorado (San Luis, AZ) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en San Luis Río Colorado (San Luis, AZ) según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en San Luis Río Colorado (San Luis, AZ)"
+      }
+    },
+    {
+      "slug": "hidalgo-pharr-anzalduas-international-bridge",
+      "input": {
+        "port_number": "230503",
+        "name": "Hidalgo/Pharr - Anzalduas International Bridge",
+        "hours": "6 am-10 pm"
+      },
+      "en": {
+        "title": "Anzalduas International Bridge (Mission-Reynosa) wait times today | Border Pulse",
+        "description": "Current Anzalduas International Bridge (Mission-Reynosa) wait time from CBP, by lane, posted hours 6 am-10 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Anzalduas International Bridge (Mission-Reynosa) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el puente Anzaldúas (Mission-Reynosa) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el puente Anzaldúas (Mission-Reynosa) según CBP, por carril, horario publicado 6 am-10 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en el puente Anzaldúas (Mission-Reynosa)"
+      }
+    },
+    {
+      "slug": "brownsville-los-indios",
+      "input": {
+        "port_number": "535503",
+        "name": "Brownsville - Los Indios",
+        "hours": "6 am-10 pm"
+      },
+      "en": {
+        "title": "Los Indios International Bridge (Lucio Blanco) wait times today | Border Pulse",
+        "description": "Current Los Indios International Bridge (Lucio Blanco) wait time from CBP, by lane, posted hours 6 am-10 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Los Indios International Bridge (Lucio Blanco) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el puente Los Indios (Lucio Blanco) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el puente Los Indios (Lucio Blanco) según CBP, por carril, horario publicado 6 am-10 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en el puente Los Indios (Lucio Blanco)"
+      }
+    },
+    {
+      "slug": "calexico-west",
+      "input": {
+        "port_number": "250302",
+        "name": "Calexico - West",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "Calexico West (Mexicali) border wait times today | Border Pulse",
+        "description": "Current Calexico West (Mexicali) wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Calexico West (Mexicali) border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en Calexico West (Mexicali) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en Calexico West (Mexicali) según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en Calexico West (Mexicali)"
+      }
+    },
+    {
+      "slug": "hidalgo-pharr-hidalgo",
+      "input": {
+        "port_number": "230501",
+        "name": "Hidalgo/Pharr - Hidalgo",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "Hidalgo International Bridge (McAllen-Reynosa) wait times today | Border Pulse",
+        "description": "Current Hidalgo International Bridge (McAllen-Reynosa) wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Hidalgo International Bridge (McAllen-Reynosa) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el puente Hidalgo (McAllen-Reynosa) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el puente Hidalgo (McAllen-Reynosa) según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en el puente Hidalgo (McAllen-Reynosa)"
+      }
+    },
+    {
+      "slug": "tecate",
+      "input": {
+        "port_number": "250501",
+        "name": "Tecate",
+        "hours": "6 am-10 pm"
+      },
+      "en": {
+        "title": "Tecate border wait times today | Border Pulse",
+        "description": "Current Tecate wait time from CBP, by lane, posted hours 6 am-10 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Tecate border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en Tecate hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en Tecate según CBP, por carril, horario publicado 6 am-10 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en Tecate"
+      }
+    },
+    {
+      "slug": "lukeville",
+      "input": {
+        "port_number": "260201",
+        "name": "Lukeville",
+        "hours": "6 am-8 pm"
+      },
+      "en": {
+        "title": "Lukeville (Sonoyta) border wait times today | Border Pulse",
+        "description": "Current Lukeville (Sonoyta) wait time from CBP, by lane, posted hours 6 am-8 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Lukeville (Sonoyta) border wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en Lukeville (Sonoyta) hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en Lukeville (Sonoyta) según CBP, por carril, horario publicado 6 am-8 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en Lukeville (Sonoyta)"
+      }
+    },
+    {
+      "slug": "el-paso-bridge-of-the-americas-bota",
+      "input": {
+        "port_number": "240201",
+        "name": "El Paso - Bridge of the Americas (BOTA)",
+        "hours": "24 hrs/day"
+      },
+      "en": {
+        "title": "Bridge of the Americas (BOTA) El Paso-Juárez wait times today & cameras | Border Pulse",
+        "description": "Current Bridge of the Americas (BOTA) El Paso-Juárez wait time from CBP, by lane, open 24 hours. Shortest typical wait in the last 30 days: around 4 AM. Nearby cameras.",
+        "h1": "Bridge of the Americas (BOTA) El Paso-Juárez wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el Puente de las Américas (BOTA) Juárez-El Paso hoy y cámaras | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el Puente de las Américas (BOTA) Juárez-El Paso según CBP, por carril, abierto 24 horas. Espera típica más corta en 30 días: cerca de las 4 AM. Con cámaras.",
+        "h1": "Tiempos de espera en el Puente de las Américas (BOTA) Juárez-El Paso"
+      }
+    },
+    {
+      "slug": "eagle-pass-bridge-i",
+      "input": {
+        "port_number": "230301",
+        "name": "Eagle Pass - Bridge I",
+        "hours": "7 am-11 pm"
+      },
+      "en": {
+        "title": "Eagle Pass Bridge 1 (Piedras Negras) wait times today | Border Pulse",
+        "description": "Current Eagle Pass Bridge 1 (Piedras Negras) wait time from CBP, by lane, posted hours 7 am-11 pm. Shortest typical wait in the last 30 days: around 4 AM.",
+        "h1": "Eagle Pass Bridge 1 (Piedras Negras) wait times"
+      },
+      "es": {
+        "title": "Tiempos de espera en el Puente 1 Piedras Negras-Eagle Pass hoy | Border Pulse",
+        "description": "Fila y tiempo de espera actual en el Puente 1 Piedras Negras-Eagle Pass según CBP, por carril, horario publicado 7 am-11 pm. Espera típica más corta en 30 días: cerca de las 4 AM.",
+        "h1": "Tiempos de espera en el Puente 1 Piedras Negras-Eagle Pass"
+      }
+    }
+  ],
+  "guides": [
+    {
+      "slug": "bringing-prescription-medication-back-from-mexico",
+      "title": "Bringing medication back from Mexico: tramadol, testosterone, 50-unit limit",
+      "description": "What CBP allows: tramadol, Xanax, testosterone and other controlled drugs are capped at 50 dosage units total, original container, declared. Most others: 90 days."
+    },
+    {
+      "slug": "traer-medicamentos-con-receta-de-mexico",
+      "title": "Traer medicamentos de México: tramadol, testosterona y el límite de 50",
+      "description": "Lo que CBP permite: tramadol, Xanax, testosterona y otras sustancias controladas tienen tope de 50 unidades en total, envase original y declaradas. La mayoría: 90 días."
+    }
+  ]
+}

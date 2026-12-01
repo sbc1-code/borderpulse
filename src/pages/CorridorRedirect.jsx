@@ -7,6 +7,6 @@ export default function CorridorRedirect() {
   const [params] = useSearchParams();
   const next = new URLSearchParams(params);
   next.set('area', 'san-diego-tijuana');
-  next.delete('display');
+  next.set('display', 'map');
   return <Navigate to={`/?${next}`} replace />;
 }

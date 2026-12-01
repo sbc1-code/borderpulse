@@ -6,6 +6,83 @@
 - Each place gives the drive from both bridges, measured on Google Maps on 2026-11-30 (evening, current traffic), without the crossing wait.
 - No Camargo or Miguel Alemán guide: Tamaulipas is Level 4, and the guide quotes the advisory and says why. Salineño, Fort Ringgold and the Roma Historical Museum were left out as stops because no official page posts visiting hours.
 - Linking: guide-only corridors for Rio Grande City (230701) and Roma (231001). Every passenger port now links a guide. Tests updated.
+## 2026-12-01 - Answer-first redesign: shell, home, crossing page, My crossing
+
+Design approved by the owner on 2026-11-30 (brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`). Every URL is unchanged. Titles, h1 text, canonicals, hreflang and robots tags are identical to main on all 413 generated pages, before and after JavaScript runs; meta descriptions differ only where a 30-day figure moved between two builds. `scripts/test-frozen-search-snippets.mjs` pins the 15 bridge pages and the prescription guide until the Search Console read on 2026-12-28.
+
+**Crossing page**
+- The wait for the chosen lane leads: one card with the number, how it compares with a usual day at this hour, CBP's report clock, when Border Pulse last checked, and the source. On a 390 px phone the San Ysidro number starts 208 px down (was 503; Spanish Bridge of the Americas 284, was 601) with 2 controls above it (was 7).
+- Every lane is a tappable row inside the card. The lane menu is gone from crossing pages; the lane stays in the URL (`?lane=`).
+- The next-hour estimate sits under the number as one line marked Estimate; its basis and accuracy open on tap. Same events as before.
+- Under the card: My crossing, WhatsApp, Share, Map, then Copy link and Embed. WhatsApp and Share now send the number, the other lanes and CBP's report clock with the link.
+- One ad, right after the answer and the buttons: 819 px down on San Ysidro (was 2,752). A sponsored crossing shows the sponsor card there instead: 865 px on Bridge of the Americas (was 2,479).
+- Then other crossings in the same city with their waits and compare links, the usual-day chart, cameras, the 30-day pattern, lane reports, "Plan around the wait" (city report, walk or drive, medical and prescription guides, day trips), FAQ, widget.
+- `#wait-alerts`, an empty element under the buttons, is where the alerts signup from PR #238 mounts.
+
+**Home**
+- Opens on every crossing grouped by city, west to east, each city linking to its report. First wait about 440 px down a phone (was about 650); the map no longer downloads unless asked for.
+- The map (`?display=map`) and the detailed card list (`?display=list`) are one tap away. Links with `port` or `mode` still open the map, and `/corridor/:id` redirects to it.
+- A visitor with a saved crossing gets it first, as the same answer card, with other saved crossings under it.
+
+**Shell**
+- Phones: a bottom tab bar (Waits / La línea, My crossing, Cities, Guides, Menu). Desktop: a top bar replaces the sidebar. The footer links every city report.
+- The menu says Waits / La línea and Guides / Guías (was Crossings and Blog).
+- Dark mode covers the wait card and the new shell.
+
+**Return visits**
+- My crossing: the first saved crossing and the lane last chosen, kept in the browser (`borderPulse_myCrossing`, `borderPulse_lane`), one tap from any page.
+- Installable: PNG, maskable and Apple touch icons, a manifest that starts on home, and an install card that appears after a save, with the Share, Add to Home Screen steps on iPhone.
+
+**Trust**
+- A CBP report whose clock is at least 3 hours behind the port's local time is labeled "Older report", drawn in grey, with the minimum age ("at least 21 h ago").
+- One status scale everywhere: Light under 15 minutes, Moderate 15 to 44, Heavy 45 or more. Hourly charts used 30 and 60.
+- The answer card's "checked N min ago" counts every minute between refreshes.
+- A lane CBP marks "Update Pending" says so (it carries 0 open lanes and would have read "Lanes closed").
+- Spanish crossing FAQ: the current-wait answer no longer says "número en vivo"; it matches the English answer.
+
+**Ads and privacy**
+- The Adsterra script is not requested when the browser's time zone is in the EU, EEA, UK or Switzerland. The privacy page says so, and now lists the saved crossing and lane and the new events.
+- The ad slot reserves its height (430 px on phones, 260 px wider) and releases it if nothing fills it.
+- Sponsor cities with no live sponsor show the network ad below the report, and their open spots as one compact block instead of six boxes.
+- A second ad position at the end of the crossing page and of home is wired and empty (`src/lib/adSlots.js`).
+
+**Performance**
+- JavaScript a page downloads before it can run, gzip, same measure on both builds: crossing page 267.0 to 129.5 KB, home 238.4 to 119.7, city report 250.5 to 102.7, guide 486.0 to 116.0 plus its own text (6.2 KB at most), guide index 477.4 to 107.3, best time 250.0 to 102.7. CSS 20.0 to 16.4 KB.
+- How: no shared vendor chunk (it carried the chart library and the whole UI kit onto every page), home is a lazy route, each guide is its own chunk (all 102 used to load together), each prerendered page preloads its route's files, Tailwind skips 40 unused UI kit files.
+- `scripts/check-bundle-size.mjs` now budgets what each page downloads up front, plus the largest guide body. The old gate measured the entry file alone.
+- Lighthouse 12, phone preset (slow 4G, 4x CPU), median of 3 runs, main and this branch measured the same night on the same machine and data, ad and analytics scripts not counted:
+
+  | Page | Score | LCP | TBT | CLS |
+  |---|---|---|---|---|
+  | Home | 72 to 92 | 3.3 to 2.5 s | 214 to 181 ms | 0.283 to 0 |
+  | Home, Spanish | 76 to 93 | 3.2 to 2.5 s | 240 to 168 ms | 0.237 to 0 |
+  | Crossing, San Ysidro | 81 to 89 | 3.7 to 2.9 s | 320 to 208 ms | 0.018 to 0 |
+  | Crossing, Spanish, Nogales Mariposa | 74 to 92 | 3.8 to 2.5 s | 462 to 188 ms | 0 to 0 |
+  | City report, Spanish, Tijuana | 82 to 96 | 3.0 to 2.4 s | 160 to 76 ms | 0.174 to 0 |
+  | Guide, prescription | 77 to 97 | 4.3 to 2.1 s | 143 to 32 ms | 0 to 0 |
+
+  First paint on crossing pages is 0.2 s later (2.3 to 2.5 s): the page now preloads its route's 30 small files alongside the stylesheet. Not fixed here.
+- Pages this change did not rework still shift while they load, as they do on main: best time for one crossing 0.41 (main 0.50), best time index 0.29 (0.27), lane flips 0.18 (0.11, the reserved ad height adds to it), about 0.16 (0.15). See ROADMAP.
+- Layout shift: the footer no longer shows and jumps while a page loads (main is a screen tall), the city report draws once its feed has answered, the list and map views reserve a screen while they load, and the crossing page's loading screen no longer shares boxes with the page.
+
+**Fixed**
+- Back to a reloaded page could land about 1,000 px down: Chrome restores a saved CSS path to what was on screen and resolves it against the page being left. Each page now scopes that path with its own id.
+- The share-loading check raced its own route removal under load (2 of 12 runs failed on main too). It now waits for the failure to show first.
+
+**Measurement**
+- New events: `my-crossing-save`, `my-crossing-open`, `guide-open`, `install-prompt-view`, `install-prompt-accept`, `install-prompt-dismiss`, `app-installed`. `compare-open` now reports `source=crossing-neighbors`, `best-time-open` adds `source=answer-card`, `crossing-open` adds `directory`, `saved` and `neighbors`. The list in `src/lib/analytics.js` matches what the code sends; `direction-toggle` is gone from it (nothing sent it).
+
+**Removed**
+- The San Ysidro or Otay decision panel. The other-crossings rows and compare links on every crossing page replace it.
+
+**Not in this change**
+- City report as one table, guides index grouped by topic, current waits at the top of medical guides. Second PR, see ROADMAP.
+## 2026-12-01 - React Router patch release (clears the publish gate)
+
+- `react-router` and `react-router-dom` 7.18.4 to 7.18.7, lockfile only: 7.18.7 is inside the `^7.18.4` range `package.json` already declares. `set-cookie-parser` 2.7.2 to 2.7.3 comes with it.
+- Why: on 2026-12-01 `npm audit` began reporting two high advisories against React Router 7.0.0 to 7.18.4 (GHSA-2rq8-3rm6-2w8f, denial of service during SSR document rendering; GHSA-qhgm-jj2j-75wj, prototype pollution in the vendored turbo-stream deserializer). `npm run test:audit` fails on any new high advisory, and both the PR check and the publish workflow run `npm test`, so no build could publish until the patch was in.
+- Entry budget 62.7 to 62.9 KB gzip in `scripts/check-bundle-size.mjs`: the patch release adds 0.17 KB of router code to the entry chunk (62.60 to 62.77). No app code changed.
+- Reachability in this app was not assessed (the site is a client-rendered app with no server rendering): the fix is a patch release in range, so it is taken as is. `npm audit` now reports 0 vulnerabilities.
 
 ## 2026-12-01 - Destination guides for Douglas / Agua Prieta, Presidio and Columbus (EN/ES)
 

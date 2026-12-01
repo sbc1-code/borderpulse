@@ -4,11 +4,12 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import ScrollToTop from '@/components/ScrollToTop';
 import Layout from '@/Layout';
 import ErrorBoundary from '@/components/ErrorBoundary';
-import Dashboard from '@/pages/Dashboard';
 
-// Leaf routes are code-split: no reason to ship Blog/Embed/BestTime
-// JS for someone who lands on the dashboard. The dashboard is the hot path,
-// everything else loads on demand.
+// Every route is code-split, the home dashboard included. Most visits land on
+// a crossing page or a guide from search, and none of them should download the
+// dashboard first. Each prerendered page preloads its own route chunk (see
+// scripts/prerender.mjs), so the split does not add a request waterfall.
+const Dashboard = lazy(() => import('@/pages/Dashboard'));
 const CrossingDetail = lazy(() => import('@/pages/CrossingDetail'));
 const Blog = lazy(() => import('@/pages/Blog'));
 const BlogPost = lazy(() => import('@/pages/BlogPost'));

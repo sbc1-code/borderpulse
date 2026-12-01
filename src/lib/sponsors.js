@@ -16,6 +16,8 @@ export const CITIES = [
       ['ysleta', 'Ysleta (Zaragoza)'],
       ['el-paso-stanton-dcl', 'Stanton DCL'],
     ],
+    // Blog slugs of the city's medical trip guide, linked from its crossing and city pages.
+    medicalGuide: { en: 'medical-trip-to-juarez-from-el-paso', es: 'viaje-medico-a-juarez-desde-el-paso' },
     // Blog slugs of the destination guides for each side of the crossing,
     // linked from its crossing and city pages. See docs/DESTINATION-GUIDES.md.
     tripGuides: {
