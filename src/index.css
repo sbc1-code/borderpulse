@@ -5,6 +5,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Tailwind reads class names from every file under src/, imported or not.
+   These shadcn/ui components sit in the repo but nothing imports them, so
+   their classes were shipped in the stylesheet for no one. Take a name off
+   this list when its component starts being used. */
+@source not "./components/ui/{accordion,alert-dialog,alert,aspect-ratio,avatar,breadcrumb,calendar,carousel,chart,checkbox,collapsible,command,context-menu,drawer,form,hover-card,input-otp,input,label,menubar,navigation-menu,pagination,popover,progress,radio-group,resizable,scroll-area,select,separator,sheet,skeleton,slider,sonner,switch,table,tabs,textarea,toggle-group,tooltip,use-toast}.jsx";
+
 @theme {
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -113,7 +119,13 @@
 }
 
 @utility bp-shell {
-  background-color: #f6f8f7;
+  background-color: #f4f6f5;
+}
+
+/* Phones and tablets have a fixed tab bar (src/Layout.jsx). Keep focus moves
+   and scrollIntoView from parking a control underneath it. */
+@media (max-width: 1023.98px) {
+  html { scroll-padding-bottom: 5rem; }
 }
 
 /* Short, interruptible presentation feedback. Report numerals, status colors

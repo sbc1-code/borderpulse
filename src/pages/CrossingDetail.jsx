@@ -1,43 +1,45 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams, useLocation, useSearchParams, useNavigate, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, Clock, MapPin, RefreshCw, ArrowRight, Code, Car, User, Truck, ExternalLink } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import LaneSelector from '@/components/dashboard/LaneSelector';
-import { normalizeLane, withLane } from '@/lib/laneContext';
-import BorderCrossingCard from '@/components/dashboard/BorderCrossingCard';
+import { ArrowLeft, RefreshCw, ChevronRight, Code, Car, User, Truck, ExternalLink, MapPin, Star } from 'lucide-react';
+import { normalizeLane, withLane, laneLabel } from '@/lib/laneContext';
+import AnswerCard from '@/components/crossing/AnswerCard';
 import LaneRow from '@/components/dashboard/LaneRow';
-import EmbedSnippetModal from '@/components/dashboard/EmbedSnippetModal';
-import CrossingShare from '@/components/dashboard/CrossingShare';
+import CrossingShare, { ACTION_TILE, ACTION_TILE_PRIMARY, ACTION_TEXT } from '@/components/dashboard/CrossingShare';
 const CrossingPhotoCard = React.lazy(() => import('@/components/dashboard/CrossingPhotoCard'));
+// The embed dialog brings the dialog library with it; load it on first use.
+const EmbedSnippetModal = React.lazy(() => import('@/components/dashboard/EmbedSnippetModal'));
 import CrossingCameras from '@/components/dashboard/CrossingCameras';
 import { cameraSourceFor } from '@/lib/cameras';
 import { crossingDisplayName } from '@/lib/crossingNames';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '@/lib/crossingSeo';
 import SantaTeresaActions from '@/components/dashboard/SantaTeresaActions';
-import SanYsidroDecision from '@/components/dashboard/SanYsidroDecision';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
-import { getHoursSummary, nowInPortTz } from '@/components/utils/crossingMeta';
-import { getWaitMinutes } from '@/components/utils/crossingDirection';
+import { getHoursSummary, getPortTimezone, nowInPortTz } from '@/components/utils/crossingMeta';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { nearestCrossings, kmToMiles, getCrossingCoords } from '@/lib/geo';
+import { nearestCrossings, getCrossingCoords } from '@/lib/geo';
 import { mapAppLinks } from '@/lib/mapLinks';
 import { comparePairsFor } from '@/lib/comparePairs';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { readFavorites } from '@/lib/browserStorage';
 import HistoricalPattern from '@/components/dashboard/HistoricalPattern';
 import WaitForecast from '@/components/dashboard/WaitForecast';
+import InstallPrompt from '@/components/dashboard/InstallPrompt';
 import { recentTimelineEntries, RECENT_TIMELINE_DAYS } from '@/lib/timelineFreshness';
 import { isSparseCell } from '@/lib/aggregates';
-import { hasPedestrianLane } from '@/lib/crossingAvailability';
+import { availableLaneWait, hasPedestrianLane } from '@/lib/crossingAvailability';
 import { pickLightestHour } from '@/lib/recommendations';
 import { track } from '@/lib/analytics';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
+import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
-import TripGuideLinks from '@/components/TripGuideLinks';
 import { reportCityForSlug } from '@/lib/cityReports';
+import { reportAge } from '@/lib/reportAge';
+import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
+import { crossingShareText } from '@/lib/shareText';
+import { syncMyCrossing, writeSavedLane } from '@/lib/myCrossing';
+import { missingWaitReason } from '@/lib/laneState';
 
 const DAY_LABELS = {
   en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -62,34 +64,10 @@ function formatHourCompact(h) {
   return `${h12}${h < 12 ? 'a' : 'p'}`;
 }
 
-// Three-tier semantic color for the heatmap. Matches the per-hour bar
-// scheme used in BestTime.jsx so the visual language is consistent across
-// the per-crossing detail and the /best-time hub. Lay readers should be
-// able to skim and see green = good without reading the legend.
+// The hourly chart uses the same scale and words as the live number
+// (src/lib/waitStatus.js): under 15 light, 15 to 44 moderate, 45 or more heavy.
 function tierFor(val) {
-  if (val == null) return 'sparse';
-  if (val < 30) return 'good';
-  if (val < 60) return 'typical';
-  return 'heavy';
-}
-
-const TIER_BG = {
-  sparse: 'rgb(241 245 249)',  // slate-100
-  good: 'rgb(16 185 129)',     // emerald-500
-  typical: 'rgb(245 158 11)',  // amber-500
-  heavy: 'rgb(190 18 60)',     // rose-700: white chart labels remain legible
-};
-
-function formatDistance(km, lang) {
-  if (km == null || !Number.isFinite(km)) return '';
-  if (lang === 'es') {
-    if (km < 10) return `${km.toFixed(1)} km`;
-    return `${Math.round(km)} km`;
-  }
-  const mi = kmToMiles(km);
-  if (mi == null) return '';
-  if (mi < 10) return `${mi.toFixed(1)} mi`;
-  return `${Math.round(mi)} mi`;
+  return val == null ? 'unknown' : waitStatusKey(val);
 }
 
 function faqItems(crossing, aggregate, lang) {
@@ -101,7 +79,7 @@ function faqItems(crossing, aggregate, lang) {
     q: lang === 'en' ? `What are the current wait times at ${name}?` : `¿Cuáles son los tiempos de espera actuales en ${name}?`,
     a: lang === 'en'
       ? `Border Pulse pulls the latest wait time for ${name} from U.S. Customs and Border Protection on a regular schedule. Check the lane report clock and retrieval age shown above.`
-      : `Border Pulse toma el tiempo de espera más reciente de ${name} de U.S. Customs and Border Protection con regularidad. Consulta la tarjeta arriba para ver el número en vivo.`,
+      : `Border Pulse toma el tiempo de espera más reciente de ${name} de U.S. Customs and Border Protection con regularidad. Consulta arriba la hora del reporte de CBP por carril y hace cuánto se consultó.`,
   });
 
   out.push({
@@ -150,92 +128,88 @@ function faqItems(crossing, aggregate, lang) {
   return out;
 }
 
-// Find the median for a given day+hour out of an aggregate.by_hour list.
-// Returns { median, samples } or null.
-function lookupSlot(byHour, dayIdx, hour) {
-  if (!Array.isArray(byHour)) return null;
-  const slot = byHour.find((x) => x.day === dayIdx && x.hour === hour);
-  if (!slot || slot.median == null) return null;
-  return { median: slot.median, samples: slot.samples || 0 };
+const DAY_FULL = {
+  en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+  es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
+};
+
+const RX_GUIDE = {
+  en: 'bringing-prescription-medication-back-from-mexico',
+  es: 'traer-medicamentos-con-receta-de-mexico',
+};
+
+// CBP writes "At 5:00 pm PST". In a tight row the "At" is noise.
+const shortClock = (updateTime) => String(updateTime || '').replace(/^\s*at\s+/i, '').trim();
+
+function SectionTitle({ children, sub }) {
+  return (
+    <div className="mb-2">
+      <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">{children}</h2>
+      {sub && <p className="mt-0.5 text-xs leading-5 text-slate-600 dark:text-slate-300">{sub}</p>}
+    </div>
+  );
 }
 
-function CompareRow({ entry, language, slug, lane, crossingBase = '/crossing' }) {
-  const { crossing, distanceKm, currentWait, vsTypical } = entry;
-
-  let deltaLine = null;
-  if (vsTypical && Number.isFinite(vsTypical.delta)) {
-    const d = vsTypical.delta;
-    if (Math.abs(d) < 5) {
-      deltaLine = language === 'en'
-        ? `near typical (median ${vsTypical.median} min)`
-        : `cerca del típico (mediana ${vsTypical.median} min)`;
-    } else if (d > 0) {
-      deltaLine = language === 'en'
-        ? `+${d} min vs typical (median ${vsTypical.median} min)`
-        : `+${d} min vs. típico (mediana ${vsTypical.median} min)`;
-    } else {
-      deltaLine = language === 'en'
-        ? `${d} min vs typical (median ${vsTypical.median} min)`
-        : `${d} min vs. típico (mediana ${vsTypical.median} min)`;
-    }
-  }
-
+// One row of the "other crossings" list: the same lane the reader is viewing.
+function NeighborRow({ neighbor, lane, language, crossingBase }) {
+  const es = language === 'es';
+  const { crossing: c, slug, label } = neighbor;
+  const wait = availableLaneWait(c, lane);
+  const report = c.lanes?.[lane];
+  const older = wait != null && Boolean(reportAge(report?.update_time, getPortTimezone(c))?.older);
+  const status = WAIT_STATUS[waitStatusKey(wait, { older })];
+  const detail = wait == null
+    ? `${laneLabel(lane, language)}: ${missingWaitReason(c, lane, language).toLowerCase()}`
+    : [
+      report?.update_time ? `CBP ${shortClock(report.update_time)}` : null,
+      older ? (es ? 'reporte anterior' : 'older report') : null,
+      typeof report?.lanes_open === 'number' ? `${report.lanes_open} ${es ? (report.lanes_open === 1 ? 'abierta' : 'abiertas') : 'open'}` : null,
+    ].filter(Boolean).join(' · ');
   return (
     <Link
       to={withLane(`${crossingBase}/${slug}/`, lane)}
-      className="block group"
+      onClick={() => track('crossing-open', { slug, source: 'neighbors', direction: 'northbound' })}
+      className="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0 dark:border-slate-800"
     >
-      <div className="flex items-center justify-between gap-3 p-3 rounded-md border border-slate-200 dark:border-gray-700 hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors">
-        <div className="min-w-0 flex-1">
-          <div className="font-medium text-sm text-slate-900 dark:text-white truncate group-hover:underline">
-            {crossing.name}
-          </div>
-          <div className="text-xs text-slate-500 mt-0.5 flex items-center gap-2 flex-wrap">
-            <span>{crossing.state}</span>
-            <span aria-hidden="true">·</span>
-            <span>{formatDistance(distanceKm, language)}</span>
-            {deltaLine && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span className={
-                  vsTypical && vsTypical.delta > 5
-                    ? 'text-rose-600 dark:text-rose-400'
-                    : vsTypical && vsTypical.delta < -5
-                    ? 'text-emerald-600 dark:text-emerald-400'
-                    : 'text-slate-500'
-                }>
-                  {deltaLine}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <div className="text-right">
-            <div className="text-base font-semibold text-slate-900 dark:text-white tabular-nums">
-              {currentWait == null ? '—' : currentWait}
-            </div>
-            <div className="text-[10px] uppercase tracking-wide text-slate-500">
-              {currentWait == null
-                ? (language === 'en' ? 'no data' : 'sin datos')
-                : (language === 'en' ? 'min' : 'min')}
-            </div>
-          </div>
-          <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200" />
-        </div>
-      </div>
+      <span className="min-w-0">
+        <span className="block truncate text-[15px] font-semibold text-slate-900 dark:text-white">{label}</span>
+        <span className="block truncate text-xs text-slate-600 dark:text-slate-300">{detail}</span>
+      </span>
+      <span className="flex shrink-0 items-center gap-1">
+        {wait == null
+          ? <span className="text-sm text-slate-500 dark:text-slate-400">—</span>
+          : <span className={`text-lg font-extrabold tabular-nums ${status.text}`}>{wait} min</span>}
+        <ChevronRight aria-hidden="true" className="h-4 w-4 text-slate-400" />
+      </span>
     </Link>
   );
 }
+
+function PlanLink({ to, title, sub, onClick }) {
+  return (
+    <Link to={to} onClick={onClick} className="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0 dark:border-slate-800">
+      <span className="min-w-0">
+        <span className="block text-[15px] font-semibold text-slate-900 dark:text-white">{title}</span>
+        {sub && <span className="block text-xs text-slate-600 dark:text-slate-300">{sub}</span>}
+      </span>
+      <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400" />
+    </Link>
+  );
+}
+
+const PANEL = 'rounded-2xl border border-slate-200 bg-white px-4 py-3 dark:border-slate-700 dark:bg-slate-900';
 
 export default function CrossingDetail({ forcedLang = null } = {}) {
   const { slug } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
+  const { hash, search } = useLocation();
   const lane = normalizeLane(searchParams.get('lane'));
-  const changeLane = value => {
+  const changeLane = (value) => {
     const next = new URLSearchParams(searchParams);
     next.set('lane', normalizeLane(value));
+    // Remembered for the My crossing shortcut only; a plain URL stays standard.
+    writeSavedLane(normalizeLane(value));
     navigate({ search: next.toString(), hash });
   };
   const [state, setState] = useState({
@@ -247,31 +221,17 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
   const [aggregate, setAggregate] = useState(null);
   const [timeline, setTimeline] = useState(null);
   const recentEntries = recentTimelineEntries(timeline?.entries);
-  const [nearbyAggregates, setNearbyAggregates] = useState({}); // { port_number: aggregate|null }
   const [embedOpen, setEmbedOpen] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
   const [anomalies, setAnomalies] = useState(null);
   const storedLanguage = usePersistentLanguage();
   const isSpanishRoute = forcedLang === 'es';
   const language = forcedLang || storedLanguage;
+  const es = language === 'es';
   const crossingBase = isSpanishRoute ? '/cruce' : '/crossing';
+  const homePath = isSpanishRoute ? '/es/' : '/';
   const [favoriteError, setFavoriteError] = useState(false);
   const [favorites, setFavorites] = useState(readFavorites);
-
-  const toggleFavorite = (portNumber) => {
-    const adding = !favorites.includes(portNumber);
-    const next = adding
-      ? [...favorites, portNumber]
-      : favorites.filter((number) => number !== portNumber);
-    try {
-      localStorage.setItem('borderPulse_favorites', JSON.stringify(next));
-    } catch {
-      setFavoriteError(true);
-      return;
-    }
-    setFavorites(next);
-    setFavoriteError(false);
-    track('favorite-toggle', { action: adding ? 'add' : 'remove', source: 'crossing-detail' });
-  };
 
   // Initial guess is browser-local; once the crossing loads, todayIdx below
   // switches to the port's timezone and the reset effect re-syncs selectedDay.
@@ -299,16 +259,15 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
     return () => { cancelled = true; };
   }, []);
 
-  const { crossing, portToSlug } = useMemo(() => {
-    if (!state.crossings.length) return { crossing: null, portToSlug: {} };
-    const { slugToPort, portToSlug } = buildSlugMap(state.crossings);
-    const port = slugToPort[slug];
+  const { crossing, portToSlug, slugToPort } = useMemo(() => {
+    if (!state.crossings.length) return { crossing: null, portToSlug: {}, slugToPort: {} };
+    const maps = buildSlugMap(state.crossings);
+    const port = maps.slugToPort[slug];
     const c = port ? state.crossings.find((x) => x.port_number === port) : null;
-    return { crossing: c, portToSlug };
+    return { crossing: c, portToSlug: maps.portToSlug, slugToPort: maps.slugToPort };
   }, [state.crossings, slug]);
 
   const canonicalSlug = crossing ? (portToSlug[crossing.port_number] || slug) : slug;
-  const { hash, search } = useLocation();
   const loadedPort = crossing?.port_number;
   useEffect(() => {
     const target = hash === '#cameras' || hash === '#trends' ? hash.slice(1) : null;
@@ -365,41 +324,36 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
     };
   }, [canonicalSlug, crossing, slug]);
 
-  // Find the 2 nearest crossings (memoized) and fetch their aggregates.
-  const nearestPicks = useMemo(() => {
+  const city = reportCityForSlug(canonicalSlug);
+
+  // Other crossings from the same city, then the nearest ones, in the lane
+  // being viewed. No extra requests: all of it is in the feed already loaded.
+  const neighbors = useMemo(() => {
     if (!crossing || !state.crossings.length) return [];
-    return nearestCrossings(crossing, state.crossings, 2);
-  }, [crossing, state.crossings]);
-
-  useEffect(() => {
-    if (!nearestPicks.length) {
-      setNearbyAggregates({});
-      return undefined;
+    const out = [];
+    const seen = new Set([crossing.port_number]);
+    for (const [citySlug, label] of city?.crossings || []) {
+      const c = state.crossings.find((row) => row.port_number === slugToPort[citySlug]);
+      if (!c || seen.has(c.port_number)) continue;
+      seen.add(c.port_number);
+      out.push({ crossing: c, slug: citySlug, label });
     }
-    let cancelled = false;
-    setNearbyAggregates({});
+    if (out.length < 2) {
+      for (const { crossing: c } of nearestCrossings(crossing, state.crossings, 3)) {
+        const nearSlug = portToSlug[c.port_number];
+        if (!nearSlug || seen.has(c.port_number) || out.length >= 2) continue;
+        seen.add(c.port_number);
+        out.push({ crossing: c, slug: nearSlug, label: c.name });
+      }
+    }
+    return out;
+  }, [city, crossing, portToSlug, slugToPort, state.crossings]);
 
-    Promise.all(
-      nearestPicks.map(async ({ crossing: c }) => {
-        const s = portToSlug[c.port_number];
-        if (!s) return [c.port_number, null];
-        try {
-          const r = await fetch(`/data/aggregates/${s}.json`);
-          if (!r.ok) return [c.port_number, null];
-          return [c.port_number, await r.json()];
-        } catch {
-          return [c.port_number, null];
-        }
-      }),
-    ).then((entries) => {
-      if (cancelled) return;
-      setNearbyAggregates(Object.fromEntries(entries));
-    });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [nearestPicks, portToSlug]);
+  // Keep the site shell's "My crossing" shortcut in step with the saved list.
+  useEffect(() => {
+    if (!state.crossings.length) return;
+    syncMyCrossing(favorites, state.crossings, portToSlug, (s) => reportCityForSlug(s)?.id || null);
+  }, [favorites, portToSlug, state.crossings]);
 
   useEffect(() => {
     if (!crossing) return;
@@ -413,8 +367,10 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
   }, [aggregate, canonicalSlug, crossing, crossingBase, isSpanishRoute, language]);
 
   if (state.isLoading) {
+    // Keyed so the page that follows is drawn fresh: React would otherwise reuse the spinner's
+    // boxes for the back link, and the browser scores that move as a layout shift (0.016).
     return (
-      <div className="flex items-center justify-center h-[60vh]">
+      <div key="loading" className="flex items-center justify-center h-[60vh]">
         <div className="text-center">
           <RefreshCw className="w-8 h-8 animate-spin mx-auto mb-3 text-slate-400" />
           <p className="text-sm text-slate-500">
@@ -433,553 +389,618 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
     return <Navigate to={`${crossingBase}/${canonicalSlug}/${search}${hash}`} replace />;
   }
 
+  const port = crossing.port_number;
+  const saved = favorites.includes(port);
+  const isMain = favorites[0] === port;
+  const mainName = !isMain && favorites.length
+    ? state.crossings.find((row) => row.port_number === favorites[0])?.name || null
+    : null;
+
+  const storeFavorites = (next) => {
+    try {
+      localStorage.setItem('borderPulse_favorites', JSON.stringify(next));
+    } catch {
+      setFavoriteError(true);
+      return false;
+    }
+    setFavorites(next);
+    setFavoriteError(false);
+    return true;
+  };
+  const toggleSaved = () => {
+    const adding = !saved;
+    const next = adding ? [...favorites, port] : favorites.filter((number) => number !== port);
+    if (!storeFavorites(next)) return;
+    track('favorite-toggle', { action: adding ? 'add' : 'remove', source: 'crossing-detail' });
+    if (adding) track('my-crossing-save', { slug: canonicalSlug, rank: next.length === 1 ? 'first' : 'also', source: 'crossing' });
+  };
+  const makeMain = () => {
+    if (!storeFavorites([port, ...favorites.filter((number) => number !== port)])) return;
+    track('my-crossing-save', { slug: canonicalSlug, rank: 'first', source: 'crossing' });
+  };
+
   const hoursSummary = getHoursSummary(crossing, language);
   const faqs = faqItems(crossing, aggregate, language);
+  const sponsor = sponsorForPort(port);
+  const sponsorCity = cityForPort(port);
+  const tripCity = tripGuideCityForPort(port);
+  const isSanYsidro = canonicalSlug === 'san-ysidro';
+  const isSantaTeresa = String(port) === '240801';
+  const comparePairs = comparePairsFor(canonicalSlug);
+  const selectedWait = availableLaneWait(crossing, lane);
+  const selectedOlder = selectedWait != null && Boolean(reportAge(crossing.lanes?.[lane]?.update_time, getPortTimezone(crossing))?.older);
+  const shareSummary = crossingShareText(crossing, lane, language, { older: selectedOlder });
 
   // Hourly chart data for the selected day.
   const dayHours = aggregate?.by_hour?.filter((h) => h.day === selectedDay) || [];
   const bestForSelected = pickLightestHour(crossing, aggregate?.by_hour, selectedDay);
   const isViewingToday = selectedDay === todayIdx;
+  const nowSlot = dayHours.find((x) => x.hour === currentHour);
 
-  // Build the 2 nearby compare entries with current wait + vs-typical delta.
-  const compareEntries = nearestPicks.map(({ crossing: c, distanceKm }) => {
-    const wait = getWaitMinutes(c, 'northbound');
-    const agg = nearbyAggregates[c.port_number];
-    const slot = lookupSlot(agg?.by_hour, todayIdx, currentHour);
-    let vsTypical = null;
-    if (slot && !isSparseCell(slot) && wait != null) {
-      vsTypical = { median: slot.median, samples: slot.samples, delta: wait - slot.median };
-    }
-    return {
-      crossing: c,
-      distanceKm,
-      currentWait: wait,
-      vsTypical,
-    };
-  });
-  const isSanYsidro = canonicalSlug === 'san-ysidro';
-  const isSantaTeresa = String(crossing.port_number) === '240801';
-  const lowerCompareEntries = isSanYsidro
-    ? compareEntries.filter(({ crossing: c }) => portToSlug[c.port_number] !== 'otay-mesa')
-    : compareEntries;
-  const lowerComparePairs = comparePairsFor(canonicalSlug)
-    .filter(({ otherSlug }) => !isSanYsidro || otherSlug !== 'otay-mesa');
-  const otayMesa = isSanYsidro
-    ? state.crossings.find((c) => portToSlug[c.port_number] === 'otay-mesa')
-    : null;
+  const coords = getCrossingCoords(crossing);
+  const externalMaps = coords ? mapAppLinks(coords.lat, coords.lng, crossingDisplayName(crossing, language)) : [];
+  const cityTerm = city ? `${city.term.charAt(0).toUpperCase()}${city.term.slice(1)}` : '';
+  // "Bridge of the Americas (BOTA)", not CBP's "El Paso - Bridge of the Americas (BOTA)".
+  const shortName = city?.crossings.find(([citySlug]) => citySlug === canonicalSlug)?.[1] || crossing.name;
+  const cityHref = city ? `/${es ? 'ciudad' : 'city'}/${city.id}/` : null;
+  const guideClick = (guide, source) => () => track('guide-open', { slug: guide, source });
+
+  // "Latest lane reports": always-on per-lane breakout for this port. Lanes
+  // CBP currently reports with a real delay value; "Update Pending" stubs and
+  // lanes that do not apply here are left out.
+  const L = crossing.lanes || {};
+  const isReporting = (d) => d && typeof d.delay_minutes === 'number' && d.status !== 'Update Pending';
+  const laneRows = [
+    { key: 'passenger_standard', icon: Car, label: { en: 'Standard', es: 'Estándar' }, data: L.passenger_standard },
+    { key: 'passenger_ready', icon: Car, label: { en: 'Ready Lane', es: 'Ready Lane' }, data: L.passenger_ready },
+    { key: 'passenger_sentri', icon: Car, label: { en: 'SENTRI', es: 'SENTRI' }, data: L.passenger_sentri },
+    { key: 'pedestrian_standard', icon: User, label: { en: 'Pedestrian', es: 'Peatones' }, data: L.pedestrian_standard },
+    { key: 'pedestrian_ready', icon: User, label: { en: 'Pedestrian Ready', es: 'Peatones Ready' }, data: L.pedestrian_ready },
+    { key: 'commercial_standard', icon: Truck, label: { en: 'Commercial', es: 'Comercial' }, data: L.commercial_standard },
+    { key: 'commercial_fast', icon: Truck, label: { en: 'FAST', es: 'FAST' }, data: L.commercial_fast },
+  ].filter((r) => isReporting(r.data));
 
   return (
-    <div className="p-3 sm:p-4 lg:p-6 max-w-[1100px] mx-auto">
-      <div className="mb-3 flex items-center justify-between gap-2">
-        <Button asChild variant="ghost" size="sm" className="gap-1 min-h-11 -ml-2">
-          <Link to={withLane(`${isSpanishRoute ? '/es/' : '/'}?area=all`, lane)}>
-            <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="text-xs">
-              {language === 'en' ? 'All crossings' : 'Todos los cruces'}
-            </span>
-          </Link>
-        </Button>
-        <div className="flex items-center gap-2">
-          {canonicalSlug && (
-            <Button asChild variant="outline" size="sm" className="min-h-11 text-xs">
-              <Link to={withLane(`/${isSpanishRoute ? 'crossing' : 'cruce'}/${canonicalSlug}/`, lane)}>
-                {isSpanishRoute ? 'English' : 'Español'}
-              </Link>
-            </Button>
-          )}
-          <Button
-            variant="outline"
-            size="sm"
-            className="gap-1 min-h-11 text-xs"
-            onClick={() => setEmbedOpen(true)}
-          >
-            <Code className="w-3.5 h-3.5" />
-            {language === 'en' ? 'Embed this' : 'Insertar'}
-          </Button>
-        </div>
+    <div key="page" className="mx-auto max-w-[1100px] px-3 pb-8 pt-1 sm:px-4 lg:px-6 lg:pt-3">
+      <div className="flex items-center">
+        <Link
+          to={withLane(homePath, lane)}
+          className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-md px-2 text-sm font-medium text-slate-700 hover:text-slate-950 dark:text-slate-300 dark:hover:text-white"
+        >
+          <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+          {es ? 'Todos los cruces' : 'All crossings'}
+        </Link>
       </div>
 
-      <header className="mb-4">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+      <header className="mb-3">
+        <h1 className="text-[22px] font-extrabold leading-7 tracking-tight text-slate-900 sm:text-3xl sm:leading-9 dark:text-white">
           {crossingSearchHeading(crossing, language)}
         </h1>
-        <p className="text-xs sm:text-sm text-slate-500 mt-1 flex items-center gap-3 flex-wrap">
-          <span className="inline-flex items-center gap-1">
-            <MapPin className="w-3.5 h-3.5" />
-            {crossing.state} · {crossing.border}
-          </span>
-          <span className="inline-flex items-center gap-1">
-            <Clock className="w-3.5 h-3.5" />
-            {hoursSummary}
-          </span>
-        </p>
-        <p className="text-xs text-slate-500 mt-2">
-          {language === 'en'
-            ? `Northbound wait times at ${crossing.name} are pulled from U.S. Customs and Border Protection on a regular schedule. Southbound estimates are currently paused.`
-            : `Los tiempos de espera hacia EE.UU. en ${crossing.name} se obtienen de U.S. Customs and Border Protection con regularidad. Las estimaciones hacia México están pausadas.`}
+        <p className="mt-1 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+          {hoursSummary}
+          <span aria-hidden="true"> · </span>
+          {es ? 'Hacia EE. UU.' : 'To the U.S.'}
+          {cityHref && (
+            <>
+              <span aria-hidden="true"> · </span>
+              <Link to={cityHref} className="font-medium text-emerald-800 underline underline-offset-2 dark:text-emerald-300">
+                {es ? `${cityTerm} de ${city.name}` : `${city.name} report`}
+              </Link>
+            </>
+          )}
         </p>
       </header>
 
       {isSantaTeresa && <SantaTeresaActions slug={canonicalSlug} language={language} />}
 
-      <div className="mb-3"><LaneSelector lane={lane} onChange={changeLane} language={language} /></div>
-      <div className="mb-6">
-        <BorderCrossingCard
-          selectedLane={lane}
-          crossing={crossing}
-          language={language}
-          index={0}
-          selectedDirection="northbound"
-          snapshotAt={state.fetchedAt}
-          isFavorite={favorites.includes(crossing.port_number)}
-          onToggleFavorite={toggleFavorite}
-        />
-        {/* Value first: the gated next-hour call sits right under the live answer. */}
-        <WaitForecast crossing={crossing} slug={canonicalSlug} language={language} lane={lane} snapshotAt={state.fetchedAt} />
-        {favoriteError ? (
-          <p className="mt-2 text-xs text-amber-700 dark:text-amber-300" role="status">
-            {language === 'en'
-              ? 'Your browser could not save this change. Allow site storage and try again.'
-              : 'Tu navegador no pudo guardar este cambio. Permite el almacenamiento del sitio e inténtalo de nuevo.'}
-          </p>
-        ) : favorites.includes(crossing.port_number) && (
-          <p className="mt-2 text-xs text-emerald-700 dark:text-emerald-300" role="status">
-            {language === 'en'
-              ? 'Saved on this device. This crossing appears first on the dashboard.'
-              : 'Guardado en este dispositivo. Este cruce aparece primero en el panel principal.'}
-          </p>
-        )}
-      </div>
-
-      <div className="mb-4 flex flex-wrap items-center gap-4">
-        <Link to={withLane(`${isSpanishRoute ? '/es/' : '/'}?area=all&port=${encodeURIComponent(crossing.port_number)}`, lane)} className="inline-flex min-h-11 max-w-full items-center gap-1 text-sm font-medium text-emerald-700 hover:underline dark:text-emerald-400">
-          {language === 'es' ? 'Ver en el mapa fronterizo' : 'View on the border map'}
-          <ArrowRight className="w-3 h-3 shrink-0" />
-        </Link>
-        <Link to={`${isSpanishRoute ? '/es/atlas/' : '/atlas/'}?corridor=mx&port=${encodeURIComponent(crossing.port_number)}`} className="inline-flex min-h-11 max-w-full items-center gap-1 text-sm font-medium text-slate-700 hover:underline dark:text-slate-300">
-          {language === 'es' ? 'Ver en el Atlas 3D' : 'Explore on 3D Atlas'}
-          <ArrowRight className="w-3 h-3 shrink-0" />
-        </Link>
-      </div>
-
-      {(() => {
-        const coords = getCrossingCoords(crossing);
-        const externalMaps = coords ? mapAppLinks(coords.lat, coords.lng, crossingDisplayName(crossing, language)) : [];
-        if (!externalMaps.length) return null;
-        return (
-          <div className="mb-5">
-            <div className="flex flex-wrap items-center gap-2" role="group" aria-label={language === 'es' ? 'Abrir en tu app de mapas' : 'Open in your map app'}>
-              <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
-                {language === 'es' ? 'Abrir en:' : 'Open in:'}
-              </span>
-              {externalMaps.map((app) => (
-                <Button key={app.id} asChild variant="outline" size="sm" className="min-h-11 text-xs">
-                  <a href={app.href} target="_blank" rel="noopener noreferrer">
-                    <span>{app.name}</span>
-                    <ExternalLink className="h-3.5 w-3.5 ml-1.5" aria-hidden="true" />
-                  </a>
-                </Button>
-              ))}
-            </div>
-            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              {language === 'es'
-                ? 'Ubicación aproximada de la garita. Verifica el acceso a tu carril en tu app de mapas.'
-                : 'Approximate port location. Confirm your lane approach in your map app.'}
-            </p>
-          </div>
-        );
-      })()}
-
-      {isSanYsidro && (
-        <SanYsidroDecision
-          sanYsidro={crossing}
-          otayMesa={otayMesa}
-          fetchedAt={state.fetchedAt}
-          language={language}
-        />
-      )}
-
-      <CrossingShare lane={lane} crossingBase={crossingBase} key={`${canonicalSlug}:${lane}:${language}`} name={crossing.name} slug={canonicalSlug} language={language} />
-
-      <Suspense fallback={null}>
-        <CrossingPhotoCard
-          crossing={crossing}
-          slug={canonicalSlug}
-          language={language}
-          lane={lane}
-          crossingBase={crossingBase}
-          aggregate={aggregate}
-          fetchedAt={state.fetchedAt}
-        />
-      </Suspense>
-
-      <div id="cameras" className="scroll-mt-20">
-        <CrossingCameras key={canonicalSlug} crossing={crossing} language={language} />
-      </div>
-
-      <HistoricalPattern feed={anomalies} slug={canonicalSlug} crossing={crossing} language={language} />
-
-      {(() => {
-        // "Latest lane reports" — always-on per-lane breakout for this port.
-        // Filters to lanes CBP currently reports with a real delay value;
-        // hides "Update Pending" stubs and null lanes that don't apply here.
-        const L = crossing.lanes || {};
-        const isReporting = (d) =>
-          d && typeof d.delay_minutes === 'number' && d.status !== 'Update Pending';
-        const rows = [
-          { key: 'passenger_standard', icon: Car,   label: { en: 'Standard',     es: 'Estándar' },     data: L.passenger_standard },
-          { key: 'passenger_ready',    icon: Car,   label: { en: 'Ready Lane',   es: 'Ready Lane' },   data: L.passenger_ready },
-          { key: 'passenger_sentri',   icon: Car,   label: { en: 'SENTRI',       es: 'SENTRI' },       data: L.passenger_sentri },
-          { key: 'pedestrian_standard',icon: User,  label: { en: 'Pedestrian',   es: 'Peatones' },     data: L.pedestrian_standard },
-          { key: 'pedestrian_ready',   icon: User,  label: { en: 'Pedestrian Ready', es: 'Peatones Ready' }, data: L.pedestrian_ready },
-          { key: 'commercial_standard',icon: Truck, label: { en: 'Commercial',   es: 'Comercial' },    data: L.commercial_standard },
-          { key: 'commercial_fast',    icon: Truck, label: { en: 'FAST',         es: 'FAST' },         data: L.commercial_fast },
-        ].filter((r) => isReporting(r.data));
-        if (rows.length === 0) return null;
-        return (
-          <section className="mb-6">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">
-              {language === 'en' ? 'Latest lane reports' : 'Últimos reportes por carril'}
-            </h2>
-            <p className="text-xs text-slate-500 mb-3">
-              {language === 'en'
-                ? `Per-lane delay and number of lanes open at ${crossing.name}, as reported by CBP. Report times may differ from the data fetch time. Northbound only.`
-                : `Demora por carril y número de carriles abiertos en ${crossing.name}, según CBP. La hora del reporte puede diferir de la hora de consulta. Solo hacia EE.UU.`}
-            </p>
-            <div className="rounded-md border border-slate-200 bg-slate-50 p-2.5 divide-y divide-slate-200">
-              {rows.map((r) => (
-                <LaneRow key={r.key} icon={r.icon} label={r.label} data={r.data} language={language} />
-              ))}
-            </div>
-          </section>
-        );
-      })()}
-
-      {/* One commercial spot per page: a sponsor replaces the network ad. */}
-      {sponsorForPort(crossing.port_number)
-        ? <SponsoredCard sponsor={sponsorForPort(crossing.port_number)} placement={`crossing-${canonicalSlug}`} language={language} />
-        : <AdsterraBanner label={language === 'en' ? 'Advertisement' : 'Publicidad'} language={language} />}
-      {!cityForPort(crossing.port_number) && reportCityForSlug(canonicalSlug) && (
-        <p className="-mt-3 mb-6 text-sm">
-          <Link to={`/${language === 'es' ? 'ciudad' : 'city'}/${reportCityForSlug(canonicalSlug).id}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
-            {language === 'es' ? `Todos los cruces de ${reportCityForSlug(canonicalSlug).name} hoy` : `All ${reportCityForSlug(canonicalSlug).name} crossings today`}
-          </Link>
-        </p>
-      )}
-      {cityForPort(crossing.port_number) && (
-        <p className="-mt-3 mb-6 text-sm">
-          <Link to={`/${language === 'es' ? 'ciudad' : 'city'}/${cityForPort(crossing.port_number).id}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
-            {language === 'es' ? `Negocios en ${cityForPort(crossing.port_number).name}` : `Businesses in ${cityForPort(crossing.port_number).name}`}
-          </Link>
-          {cityForPort(crossing.port_number).medicalGuide && (
-            <>
-              <span aria-hidden="true" className="mx-2 text-slate-400">·</span>
-              <Link to={`/blog/${cityForPort(crossing.port_number).medicalGuide[language === 'es' ? 'es' : 'en']}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
-                {language === 'es' ? `Dentista, farmacia o médico en ${cityForPort(crossing.port_number).name}` : `Dentist, pharmacy or doctor in ${cityForPort(crossing.port_number).name}`}
-              </Link>
-            </>
-          )}
-        </p>
-      )}
-      <TripGuideLinks city={tripGuideCityForPort(crossing.port_number)} lang={language} className={cityForPort(crossing.port_number) ? '-mt-5 mb-6' : '-mt-3 mb-6'} />
-
-      {aggregate && aggregate.by_hour && aggregate.by_hour.length > 0 && (
-        <section id="trends" className="mb-6 scroll-mt-20">
-          <div className="flex items-baseline justify-between gap-3 flex-wrap mb-2">
-            <h2 className="text-lg font-semibold text-slate-900 dark:text-white">
-              {language === 'en'
-                ? `Typical wait by hour (${DAY_LABELS.en[selectedDay]})`
-                : `Espera típica por hora (${DAY_LABELS.es[selectedDay]})`}
-            </h2>
-            <Link
-              to={`/best-time/${canonicalSlug}/`}
-              className="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 font-medium hover:underline inline-flex items-center gap-1"
+      <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:gap-8">
+        {/* Phones read one column in the order below; from lg up these two
+            wrappers become the main column and the side column. */}
+        <div className="contents lg:block lg:min-w-0 lg:flex-1 lg:space-y-5">
+          <div className="order-1">
+            <AnswerCard
+              crossing={crossing}
+              slug={canonicalSlug}
+              language={language}
+              lane={lane}
+              onLaneChange={changeLane}
+              snapshotAt={state.fetchedAt}
+              aggregate={aggregate}
+              sourceUrl={state.source?.url || 'https://bwt.cbp.gov/'}
             >
-              {language === 'en' ? 'Best time to cross →' : 'Mejor hora para cruzar →'}
-            </Link>
+              {/* The gated next-hour call sits inside the answer, under the CBP report. */}
+              <WaitForecast crossing={crossing} slug={canonicalSlug} language={language} lane={lane} snapshotAt={state.fetchedAt} />
+            </AnswerCard>
           </div>
-          {bestForSelected && (
-            <p className="text-xs sm:text-sm text-emerald-700 dark:text-emerald-400 font-medium mb-2">
-              {language === 'en'
-                ? `Historical lightest hour (${DAY_LABELS.en[selectedDay]}): ${formatHour12(bestForSelected.hour, 'en')} (median ${bestForSelected.median} min)`
-                : `Hora histórica más ligera (${DAY_LABELS.es[selectedDay]}): ${formatHour12(bestForSelected.hour, 'es')} (mediana ${bestForSelected.median} min)`}
-            </p>
-          )}
-          <p className="text-xs text-slate-500 mb-3">
-            {language === 'en'
-              ? `Median standard-passenger wait by hour, last 30 days at ${crossing.name}. Full local weekday, including hours already passed—not a forecast for the rest of today.`
-              : `Mediana de espera de auto estándar por hora, últimos 30 días en ${crossing.name}. Día local completo, incluidas horas que ya pasaron; no es un pronóstico para lo que queda de hoy.`}
-          </p>
 
-          <div
-            role="tablist"
-            aria-label={language === 'en' ? 'Day of week' : 'Día de la semana'}
-            className="flex flex-wrap gap-1.5 mb-3"
-          >
-            {DAY_PILL_ORDER.map((dIdx) => {
-              const isActive = dIdx === selectedDay;
-              const isToday = dIdx === todayIdx;
-              return (
+          <div className="order-2">
+            <CrossingShare
+              key={`${canonicalSlug}:${lane}:${language}`}
+              lane={lane}
+              crossingBase={crossingBase}
+              name={crossing.name}
+              slug={canonicalSlug}
+              language={language}
+              summary={shareSummary}
+              planLink={false}
+              leading={(
                 <button
-                  key={dIdx}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  onClick={() => setSelectedDay(dIdx)}
-                  className={[
-                    'min-h-11 min-w-11 px-2.5 rounded-full text-xs font-medium border transition-colors',
-                    isActive
-                      ? 'bg-emerald-700 text-white border-emerald-700'
-                      : 'bg-white dark:bg-gray-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-gray-700 hover:bg-slate-50 dark:hover:bg-gray-800',
-                  ].join(' ')}
+                  onClick={toggleSaved}
+                  aria-label={saved ? (es ? 'Quitar mi cruce' : 'Remove my crossing') : (es ? 'Guardar como mi cruce' : 'Save as my crossing')}
+                  className={saved ? ACTION_TILE : ACTION_TILE_PRIMARY}
                 >
-                  {DAY_LABELS[language][dIdx]}
-                  {isToday && (
-                    <span className="ml-1 text-xs">
-                      {language === 'en' ? '·today' : '·hoy'}
-                    </span>
-                  )}
+                  <Star aria-hidden="true" className={`h-5 w-5 ${saved ? 'fill-amber-400 text-amber-500' : ''}`} />
+                  {es ? 'Mi cruce' : 'My crossing'}
                 </button>
-              );
-            })}
+              )}
+              trailing={externalMaps.length > 0 && (
+                <button type="button" onClick={() => setMapOpen((open) => !open)} aria-expanded={mapOpen} aria-controls="crossing-map-links" className={ACTION_TILE}>
+                  <MapPin aria-hidden="true" className="h-5 w-5" />
+                  {es ? 'Mapa' : 'Map'}
+                </button>
+              )}
+              secondary={(
+                <button type="button" onClick={() => setEmbedOpen(true)} className={ACTION_TEXT}>
+                  <Code aria-hidden="true" className="h-4 w-4" />
+                  {es ? 'Insertar en tu sitio' : 'Embed this wait'}
+                </button>
+              )}
+            />
+            {mapOpen && (
+              <div id="crossing-map-links" className={`bp-panel-enter mt-1 ${PANEL}`}>
+                <div className="flex flex-wrap items-center gap-2" role="group" aria-label={es ? 'Abrir en tu app de mapas' : 'Open in your map app'}>
+                  {externalMaps.map((app) => (
+                    <a key={app.id} href={app.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-slate-300 px-3 text-sm font-medium text-slate-900 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800">
+                      {app.name}
+                      <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    </a>
+                  ))}
+                </div>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-300">
+                  {es
+                    ? 'Ubicación aproximada de la garita. Verifica el acceso a tu carril en tu app de mapas.'
+                    : 'Approximate port location. Confirm your lane approach in your map app.'}
+                </p>
+                <div className="flex flex-wrap gap-x-5">
+                  <Link to={withLane(`${homePath}?display=map&port=${encodeURIComponent(port)}`, lane)} className={ACTION_TEXT}>
+                    {es ? 'Ver en el mapa fronterizo' : 'View on the border map'}
+                  </Link>
+                  <Link to={`${isSpanishRoute ? '/es/atlas/' : '/atlas/'}?corridor=mx&port=${encodeURIComponent(port)}`} className={ACTION_TEXT}>
+                    {es ? 'Ver en el Atlas 3D' : 'Explore on 3D Atlas'}
+                  </Link>
+                </div>
+              </div>
+            )}
+            {favoriteError ? (
+              <p className="text-xs text-amber-700 dark:text-amber-300" role="status">
+                {es
+                  ? 'Tu navegador no pudo guardar este cambio. Permite el almacenamiento del sitio e inténtalo de nuevo.'
+                  : 'Your browser could not save this change. Allow site storage and try again.'}
+              </p>
+            ) : saved && (
+              <p className="text-xs text-emerald-800 dark:text-emerald-300" role="status">
+                {isMain
+                  ? (es ? 'Guardado en este dispositivo. Se abre desde Mi cruce.' : 'Saved on this device. It opens from My crossing.')
+                  : (es
+                    ? `Guardado en este dispositivo.${mainName ? ` ${mainName} sigue como tu cruce principal.` : ''}`
+                    : `Saved on this device.${mainName ? ` ${mainName} is still your main crossing.` : ''}`)}
+                {!isMain && (
+                  <button type="button" onClick={makeMain} className="ml-2 inline-flex min-h-11 items-center font-semibold underline underline-offset-2">
+                    {es ? 'Hacerlo mi cruce principal' : 'Make this my main crossing'}
+                  </button>
+                )}
+              </p>
+            )}
+            <InstallPrompt language={language} ready={saved} />
           </div>
 
-          <Card>
-            <CardContent className="p-3 sm:p-4">
-              <div className="grid grid-cols-6 sm:grid-cols-12 gap-1">
-                {Array.from({ length: 24 }, (_, h) => {
-                  const slot = dayHours.find((x) => x.hour === h);
-                  const samples = slot?.samples || 0;
-                  const sparse = isSparseCell(slot);
-                  const val = sparse ? null : slot.median;
-                  const isBest = !sparse && bestForSelected && bestForSelected.hour === h;
-                  const isCurrent = isViewingToday && h === currentHour;
+          {/* Wait alerts mount here. The signup card from the alerts work (PR #238) goes
+              inside this element, under the actions and above the ad:
+              <WaitAlert crossing={crossing} slug={canonicalSlug} language={language}
+                lane={lane} displayName={crossingDisplayName(crossing, language)} />
+              Empty, the element takes no space. */}
+          <div id="wait-alerts" className="order-3 empty:hidden" />
 
-                  // Three-tier semantic color: green = quick (under 30m),
-                  // amber = typical (30-60m), red = heavy (60m+). Matches
-                  // the bars on /best-time. Mono-red gradient was hard to
-                  // skim — every cell looked alarming regardless of value.
-                  const tier = tierFor(val);
-                  const bg = TIER_BG[tier];
-                  const textColor = sparse ? 'text-slate-600' : tier === 'heavy' ? 'text-white' : 'text-slate-950';
+          {/* One commercial spot after the answer: the network ad sits here,
+              a sponsor card takes its place in the side column instead. */}
+          {!sponsor && (
+            <div className="order-4">
+              <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={language} />
+            </div>
+          )}
 
-                  // Ring layering: current hour (sky) wins; otherwise best (emerald).
-                  const ringClass = isCurrent
-                    ? 'ring-2 ring-offset-1 ring-sky-500 dark:ring-offset-gray-900'
-                    : isBest
-                    ? 'ring-2 ring-slate-900 dark:ring-white'
-                    : '';
+          {aggregate && aggregate.by_hour && aggregate.by_hour.length > 0 && (
+            <section id="trends" className="order-6 scroll-mt-20">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                  {es
+                    ? `Un ${DAY_FULL.es[selectedDay]} normal en ${shortName}`
+                    : `A usual ${DAY_FULL.en[selectedDay]} at ${shortName}`}
+                </h2>
+                <Link
+                  to={`/best-time/${canonicalSlug}/`}
+                  className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-emerald-800 hover:underline dark:text-emerald-300"
+                >
+                  {es ? 'Mejor hora para cruzar' : 'Best time to cross'}
+                  <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              </div>
+              <p className="mb-2 text-xs leading-5 text-slate-600 dark:text-slate-300">
+                {es
+                  ? `Mediana de espera de auto estándar por hora, últimos 30 días en ${crossing.name}. Día local completo, incluidas horas que ya pasaron; no es un pronóstico para lo que queda de hoy.`
+                  : `Median standard-passenger wait by hour, last 30 days at ${crossing.name}. Full local weekday, including hours already passed—not a forecast for the rest of today.`}
+              </p>
 
-                  // Name the smoothing window in the tooltip when one was used.
-                  // The cell is labelled with a single hour but the estimate can
-                  // pool up to two hours either side, and the number of samples
-                  // only makes sense next to the span it was drawn from.
-                  const w = slot?.window_hours || 0;
-                  const span = w > 0
-                    ? `${formatHour12((h - w + 24) % 24, language)}-${formatHour12((h + w) % 24, language)}`
-                    : formatHour12(h, language);
-                  const title = sparse
-                    ? (language === 'en' ? 'Not enough data' : 'Datos insuficientes')
-                    : `${formatHour12(h, language)} · ${language === 'en' ? 'median' : 'mediana'} ${val} min · n=${samples}${w > 0 ? ` (${span})` : ''}`;
-
+              <div
+                role="tablist"
+                aria-label={es ? 'Día de la semana' : 'Day of week'}
+                className="mb-3 flex flex-wrap gap-1.5"
+              >
+                {DAY_PILL_ORDER.map((dIdx) => {
+                  const isActive = dIdx === selectedDay;
+                  const isToday = dIdx === todayIdx;
                   return (
-                    <div key={h} className="flex flex-col items-center gap-1">
-                      <div
-                        className={`w-full h-10 rounded flex items-center justify-center ${ringClass}`}
-                        style={{ background: bg }}
-                        title={title}
-                        role="img"
-                        aria-label={title}
-                      >
-                        <span className={`text-xs font-semibold tabular-nums ${textColor}`}>
-                          {sparse ? '' : `${val}m`}
+                    <button
+                      key={dIdx}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => setSelectedDay(dIdx)}
+                      className={[
+                        'min-h-11 min-w-11 px-2.5 rounded-full text-xs font-medium border transition-colors',
+                        isActive
+                          ? 'bg-emerald-800 text-white border-emerald-800'
+                          : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800',
+                      ].join(' ')}
+                    >
+                      {DAY_LABELS[language][dIdx]}
+                      {isToday && (
+                        <span className="ml-1 text-xs">
+                          {es ? '·hoy' : '·today'}
                         </span>
-                      </div>
-                      <span
-                        className={`text-xs tabular-nums ${
-                          isCurrent
-                            ? 'text-sky-700 dark:text-sky-400 font-semibold'
-                            : 'text-slate-600 dark:text-slate-300'
-                        }`}
-                      >
-                        {formatHourCompact(h)}
-                      </span>
-                    </div>
+                      )}
+                    </button>
                   );
                 })}
               </div>
 
-              <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded" style={{ background: TIER_BG.good }} />
-                  {language === 'en' ? 'Quick (under 30m)' : 'Rápido (menos de 30m)'}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded" style={{ background: TIER_BG.typical }} />
-                  {language === 'en' ? 'Typical (30 to 60m)' : 'Típico (30 a 60m)'}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded" style={{ background: TIER_BG.heavy }} />
-                  {language === 'en' ? 'Heavy (60m+)' : 'Pesado (60m+)'}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded bg-slate-200 dark:bg-gray-700" />
-                  {language === 'en' ? 'Not enough data' : 'Datos insuficientes'}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded ring-2 ring-sky-500" />
-                  {language === 'en' ? 'Now' : 'Ahora'}
-                </span>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="inline-block w-3 h-3 rounded ring-2 ring-slate-900 dark:ring-white" />
-                  {language === 'en' ? 'Lightest' : 'Más ligero'}
-                </span>
-              </div>
-            </CardContent>
-          </Card>
-        </section>
-      )}
+              <div className={PANEL}>
+                <div className="grid grid-cols-6 gap-1 sm:grid-cols-12">
+                  {Array.from({ length: 24 }, (_, h) => {
+                    const slot = dayHours.find((x) => x.hour === h);
+                    const samples = slot?.samples || 0;
+                    const sparse = isSparseCell(slot);
+                    const val = sparse ? null : slot.median;
+                    const isBest = !sparse && bestForSelected && bestForSelected.hour === h;
+                    const isCurrent = isViewingToday && h === currentHour;
+                    const tier = tierFor(val);
+                    const textColor = sparse ? 'text-slate-600' : tier === 'heavy' ? 'text-white' : 'text-slate-950';
 
-      {recentEntries.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">
-            {language === 'en' ? 'Recent at this crossing' : 'Reciente en este cruce'}
-          </h2>
-          <p className="text-xs text-slate-500 mb-3">
-            {language === 'en'
-              ? `From public news and government feeds, published within the past ${RECENT_TIMELINE_DAYS} days. ${recentEntries.length} item${recentEntries.length === 1 ? '' : 's'}.`
-              : `De noticias públicas y fuentes gubernamentales, publicadas en los últimos ${RECENT_TIMELINE_DAYS} días. ${recentEntries.length} entrada${recentEntries.length === 1 ? '' : 's'}.`}
-          </p>
-          <div className="space-y-3">
-            {recentEntries.map((e) => (
-              <Card key={e.id || e.url}>
-                <CardContent className="p-4">
-                  <div className="flex items-baseline justify-between gap-3 mb-1">
-                    <span className="text-[11px] uppercase tracking-wide text-emerald-700 dark:text-emerald-400 font-semibold">
-                      {e.source_name}
-                    </span>
-                    {e.published_at && (
-                      <span className="text-xs tabular-nums text-slate-600 dark:text-slate-300">
-                        {new Date(e.published_at).toLocaleDateString(
-                          language === 'es' ? 'es-MX' : 'en-US',
-                          { year: 'numeric', month: 'short', day: 'numeric' },
-                        )}
-                      </span>
-                    )}
-                  </div>
-                  <h3 className="font-medium text-sm text-slate-900 dark:text-white mb-1 leading-snug">
-                    <a
-                      href={e.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="hover:underline"
-                    >
-                      {e.title}
-                    </a>
-                  </h3>
-                  {e.summary && (
-                    <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                      {e.summary}
+                    // Ring layering: current hour (sky) wins; otherwise lightest.
+                    const ringClass = isCurrent
+                      ? 'ring-2 ring-offset-1 ring-sky-500 dark:ring-offset-slate-900'
+                      : isBest
+                      ? 'ring-2 ring-slate-900 dark:ring-white'
+                      : '';
+
+                    // Name the smoothing window in the tooltip when one was used.
+                    // The cell is labelled with a single hour but the estimate can
+                    // pool up to two hours either side, and the number of samples
+                    // only makes sense next to the span it was drawn from.
+                    const w = slot?.window_hours || 0;
+                    const span = w > 0
+                      ? `${formatHour12((h - w + 24) % 24, language)}-${formatHour12((h + w) % 24, language)}`
+                      : formatHour12(h, language);
+                    const title = sparse
+                      ? (es ? 'Datos insuficientes' : 'Not enough data')
+                      : `${formatHour12(h, language)} · ${es ? 'mediana' : 'median'} ${val} min · n=${samples}${w > 0 ? ` (${span})` : ''}`;
+
+                    return (
+                      <div key={h} className="flex flex-col items-center gap-1">
+                        <div
+                          className={`flex h-10 w-full items-center justify-center rounded ${ringClass}`}
+                          style={{ background: WAIT_STATUS[tier].fill }}
+                          title={title}
+                          role="img"
+                          aria-label={title}
+                        >
+                          <span className={`text-xs font-semibold tabular-nums ${textColor}`}>
+                            {sparse ? '' : `${val}m`}
+                          </span>
+                        </div>
+                        <span
+                          className={`text-xs tabular-nums ${
+                            isCurrent
+                              ? 'font-semibold text-sky-700 dark:text-sky-400'
+                              : 'text-slate-600 dark:text-slate-300'
+                          }`}
+                        >
+                          {formatHourCompact(h)}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+
+                <div className="mt-3 space-y-1 text-[13px] leading-5 text-slate-800 dark:text-slate-100">
+                  {isViewingToday && nowSlot && !isSparseCell(nowSlot) && (
+                    <p>
+                      {es
+                        ? `Ahora, ${formatHour12(currentHour, 'es')}: normalmente ${nowSlot.median} min`
+                        : `Now, ${formatHour12(currentHour, 'en')}: usually ${nowSlot.median} min`}
                     </p>
                   )}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </section>
-      )}
+                  {bestForSelected && (
+                    <p className="font-medium text-emerald-800 dark:text-emerald-300">
+                      {es
+                        ? `Hora histórica más ligera (${DAY_LABELS.es[selectedDay]}): ${formatHour12(bestForSelected.hour, 'es')} (mediana ${bestForSelected.median} min)`
+                        : `Historical lightest hour (${DAY_LABELS.en[selectedDay]}): ${formatHour12(bestForSelected.hour, 'en')} (median ${bestForSelected.median} min)`}
+                    </p>
+                  )}
+                </div>
 
-      <section className="mb-6">
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">
-          {language === 'en' ? 'Frequently asked' : 'Preguntas frecuentes'}
-        </h2>
-        <div className="space-y-3">
-          {faqs.map((f, i) => (
-            <Card key={i}>
-              <CardContent className="p-4">
-                <h3 className="font-medium text-sm text-slate-900 dark:text-white mb-1">{f.q}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300">{f.a}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      {lowerCompareEntries.length > 0 && (
-        <section className="mb-6">
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">
-            {language === 'en' ? 'Compare with nearby crossings' : 'Compara con cruces cercanos'}
-          </h2>
-          <p className="text-xs text-slate-500 mb-3">
-            {language === 'en'
-              ? 'Closest by straight-line distance. Standard-passenger wait times.'
-              : 'Más cercanos en línea recta. Esperas de auto estándar.'}
-          </p>
-          <div className="space-y-2">
-            {lowerCompareEntries.map((entry) => {
-              const s = portToSlug[entry.crossing.port_number];
-              if (!s) return null;
-              return (
-                <CompareRow
-                  key={entry.crossing.port_number}
-                  entry={entry}
-                  language={language}
-                  slug={s}
-                  lane={lane}
-                  crossingBase={crossingBase}
-                />
-              );
-            })}
-          </div>
-          {lowerComparePairs.length > 0 && (
-            <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs">
-              <span className="text-slate-500">
-                {language === 'en' ? 'Side-by-side comparisons:' : 'Comparaciones lado a lado:'}
-              </span>
-              {lowerComparePairs.map(({ otherSlug, path }) => {
-                const other = state.crossings.find((c) => portToSlug[c.port_number] === otherSlug);
-                if (!other) return null;
-                return (
-                  <Link
-                    key={path}
-                    to={path}
-                    className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium hover:underline"
-                  >
-                    {language === 'en' ? 'vs' : 'vs'} {other.name}
-                    <ArrowRight className="w-3 h-3" />
-                  </Link>
-                );
-              })}
-            </div>
+                <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-slate-600 dark:text-slate-300">
+                  {['good', 'moderate', 'heavy'].map((key) => (
+                    <span key={key} className="inline-flex items-center gap-1.5">
+                      <span className="inline-block h-3 w-3 rounded" style={{ background: WAIT_STATUS[key].fill }} />
+                      {WAIT_STATUS[key][es ? 'es' : 'en']} ({WAIT_STATUS[key].range[es ? 'es' : 'en']})
+                    </span>
+                  ))}
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-3 w-3 rounded bg-slate-200 dark:bg-slate-700" />
+                    {es ? 'Datos insuficientes' : 'Not enough data'}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-3 w-3 rounded ring-2 ring-sky-500" />
+                    {es ? 'Ahora' : 'Now'}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-block h-3 w-3 rounded ring-2 ring-slate-900 dark:ring-white" />
+                    {es ? 'Más ligero' : 'Lightest'}
+                  </span>
+                </div>
+              </div>
+            </section>
           )}
-          {hasPedestrianLane(crossing) && !isSanYsidro && !isSantaTeresa && (
-            <div className="mt-2 text-xs">
-              <Link
-                to={`/walk-or-drive/${canonicalSlug}/`}
-                className="inline-flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-medium hover:underline"
+
+          <div id="cameras" className="order-7 scroll-mt-20 empty:hidden">
+            <CrossingCameras key={canonicalSlug} crossing={crossing} language={language} />
+          </div>
+
+          <div className="order-8 empty:hidden">
+            <HistoricalPattern feed={anomalies} slug={canonicalSlug} crossing={crossing} language={language} />
+          </div>
+
+          {laneRows.length > 0 && (
+            <section className="order-9">
+              <SectionTitle
+                sub={es
+                  ? `Demora por carril y número de carriles abiertos en ${crossing.name}, según CBP. La hora del reporte puede diferir de la hora de consulta. Solo hacia EE.UU.`
+                  : `Per-lane delay and number of lanes open at ${crossing.name}, as reported by CBP. Report times may differ from the data fetch time. Northbound only.`}
               >
-                {language === 'en' ? `Walk or drive across ${crossing.name}?` : `¿Cruzar a pie o en auto en ${crossing.name}?`}
-                <ArrowRight className="w-3 h-3" />
-              </Link>
+                {es ? 'Últimos reportes por carril' : 'Latest lane reports'}
+              </SectionTitle>
+              <div className="rounded-2xl border border-slate-200 bg-slate-50 px-3 py-1.5 divide-y divide-slate-200">
+                {laneRows.map((r) => (
+                  <LaneRow key={r.key} icon={r.icon} label={r.label} data={r.data} language={language} />
+                ))}
+              </div>
+            </section>
+          )}
+
+          {recentEntries.length > 0 && (
+            <section className="order-11">
+              <SectionTitle
+                sub={es
+                  ? `De noticias públicas y fuentes gubernamentales, publicadas en los últimos ${RECENT_TIMELINE_DAYS} días. ${recentEntries.length} entrada${recentEntries.length === 1 ? '' : 's'}.`
+                  : `From public news and government feeds, published within the past ${RECENT_TIMELINE_DAYS} days. ${recentEntries.length} item${recentEntries.length === 1 ? '' : 's'}.`}
+              >
+                {es ? 'Reciente en este cruce' : 'Recent at this crossing'}
+              </SectionTitle>
+              <div className={`${PANEL} divide-y divide-slate-100 dark:divide-slate-800`}>
+                {recentEntries.map((e) => (
+                  <article key={e.id || e.url} className="py-2.5 first:pt-0 last:pb-0">
+                    <div className="mb-0.5 flex items-baseline justify-between gap-3">
+                      <span className="text-[11px] font-semibold uppercase tracking-wide text-emerald-800 dark:text-emerald-300">
+                        {e.source_name}
+                      </span>
+                      {e.published_at && (
+                        <span className="text-xs tabular-nums text-slate-600 dark:text-slate-300">
+                          {new Date(e.published_at).toLocaleDateString(
+                            es ? 'es-MX' : 'en-US',
+                            { year: 'numeric', month: 'short', day: 'numeric' },
+                          )}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="text-sm font-medium leading-snug text-slate-900 dark:text-white">
+                      <a href={e.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                        {e.title}
+                      </a>
+                    </h3>
+                    {e.summary && (
+                      <p className="mt-0.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+                        {e.summary}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section className="order-12">
+            <SectionTitle>{es ? `Preguntas sobre ${shortName}` : `Questions about ${shortName}`}</SectionTitle>
+            <div className={`${PANEL} divide-y divide-slate-100 py-0 dark:divide-slate-800`}>
+              {faqs.map((f, i) => (
+                <details key={i} className="group">
+                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[15px] font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
+                    <h3 className="text-[15px] font-semibold">{f.q}</h3>
+                    <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-90" />
+                  </summary>
+                  <p className="pb-3 text-sm leading-6 text-slate-700 dark:text-slate-200">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+
+          <section className="order-13">
+            <SectionTitle
+              sub={es
+                ? 'Para grupos de WhatsApp, historias o tu propio sitio.'
+                : 'For WhatsApp groups, stories or your own site.'}
+            >
+              {es ? 'Comparte esta espera' : 'Share this wait'}
+            </SectionTitle>
+            <div className={PANEL}>
+              <PlanLink
+                to={es ? '/es/widget/' : '/widget/'}
+                title={es ? 'Widget gratis para tu sitio' : 'Free widget for your site'}
+                sub={es ? 'Muestra esta espera en cualquier página. Sin anuncios.' : 'Show this wait on any page. No ads.'}
+              />
+            </div>
+            <Suspense fallback={null}>
+              <CrossingPhotoCard
+                crossing={crossing}
+                slug={canonicalSlug}
+                language={language}
+                lane={lane}
+                crossingBase={crossingBase}
+                aggregate={aggregate}
+                fetchedAt={state.fetchedAt}
+              />
+            </Suspense>
+            <p className="mt-4 text-xs leading-5 text-slate-600 dark:text-slate-300">
+              {es
+                ? `Los tiempos de espera hacia EE.UU. en ${crossing.name} se obtienen de U.S. Customs and Border Protection con regularidad. Las estimaciones hacia México están pausadas.`
+                : `Northbound wait times at ${crossing.name} are pulled from U.S. Customs and Border Protection on a regular schedule. Southbound estimates are currently paused.`}
+            </p>
+            <footer className="mt-2 border-t border-slate-200 pt-3 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
+              {es ? 'Fuente: ' : 'Source: '}
+              <a href={state.source?.url || 'https://bwt.cbp.gov/'} className="underline" target="_blank" rel="noopener noreferrer">
+                {state.source?.name || 'U.S. Customs and Border Protection'}
+              </a>
+            </footer>
+          </section>
+
+          {/* Second ad position, at the very end. Empty until src/lib/adSlots.js names a placement. */}
+          <div className="order-14 empty:hidden">
+            <BottomAdSlot language={language} sponsored={Boolean(sponsor)} />
+          </div>
+        </div>
+
+        <div className="contents lg:block lg:w-[340px] lg:shrink-0 lg:space-y-5">
+          {sponsor && (
+            <div className="order-4 [&>aside]:my-0">
+              <SponsoredCard sponsor={sponsor} placement={`crossing-${canonicalSlug}`} language={language} />
             </div>
           )}
-        </section>
+
+          {neighbors.length > 0 && (
+            <section className="order-5">
+              <SectionTitle>
+                {city
+                  ? (es ? `${city.term.startsWith('garita') ? 'Otras' : 'Otros'} ${city.term} de ${city.name} ahora` : `Other ${city.name} crossings now`)
+                  : (es ? 'Cruces cercanos ahora' : 'Nearby crossings now')}
+              </SectionTitle>
+              <div className={`${PANEL} py-1`}>
+                {neighbors.map((neighbor) => (
+                  <NeighborRow key={neighbor.slug} neighbor={neighbor} lane={lane} language={language} crossingBase={crossingBase} />
+                ))}
+              </div>
+              {comparePairs.length > 0 && (
+                <p className="mt-1 flex flex-wrap gap-x-4 text-sm">
+                  {comparePairs.map(({ otherSlug, path }) => {
+                    const other = state.crossings.find((c) => portToSlug[c.port_number] === otherSlug);
+                    if (!other) return null;
+                    return (
+                      <Link
+                        key={path}
+                        to={path}
+                        onClick={() => track('compare-open', { slug: canonicalSlug, source: 'crossing-neighbors' })}
+                        className="inline-flex min-h-11 items-center gap-1 font-semibold text-emerald-800 hover:underline dark:text-emerald-300"
+                      >
+                        {es ? `Compara con ${other.name}` : `Compare with ${other.name}`}
+                        <ChevronRight aria-hidden="true" className="h-4 w-4" />
+                      </Link>
+                    );
+                  })}
+                </p>
+              )}
+              <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
+                {es
+                  ? `${laneLabel(lane, 'es')}, según CBP. No es el tiempo total del viaje.`
+                  : `${laneLabel(lane, 'en')}, as reported by CBP. Not total trip time.`}
+              </p>
+            </section>
+          )}
+
+          <section className="order-10">
+            <SectionTitle>{es ? 'Planea alrededor de la espera' : 'Plan around the wait'}</SectionTitle>
+            <div className={`${PANEL} py-1`}>
+              {cityHref && (
+                <PlanLink
+                  to={cityHref}
+                  title={es ? `${cityTerm} de ${city.name} hoy` : `${city.name} border report`}
+                  sub={es ? 'Todos los cruces, cada carril' : 'Every crossing, every lane'}
+                />
+              )}
+              {hasPedestrianLane(crossing) && !isSantaTeresa && (
+                <PlanLink
+                  to={`/walk-or-drive/${canonicalSlug}/`}
+                  title={es ? '¿A pie o en auto?' : 'Walk or drive?'}
+                  sub={es ? 'La fila de autos frente a la fila a pie' : 'Car line against the line on foot'}
+                />
+              )}
+              {sponsorCity?.medicalGuide && (
+                <PlanLink
+                  to={`/blog/${sponsorCity.medicalGuide[es ? 'es' : 'en']}/`}
+                  onClick={guideClick(sponsorCity.medicalGuide[es ? 'es' : 'en'], 'crossing-plan')}
+                  title={es ? `Dentista, farmacia o médico en ${sponsorCity.name}` : `Dentist, pharmacy or doctor in ${sponsorCity.name}`}
+                  sub={es ? 'Guía de cruce' : 'Crossing guide'}
+                />
+              )}
+              <PlanLink
+                to={`/blog/${RX_GUIDE[es ? 'es' : 'en']}/`}
+                onClick={guideClick(RX_GUIDE[es ? 'es' : 'en'], 'crossing-plan')}
+                title={es ? 'Traer medicamentos de regreso' : 'Bringing medication back'}
+                sub={es ? 'Lo que permite CBP, con fuentes' : 'What CBP allows, with sources'}
+              />
+              {tripCity?.tripGuides?.us && (
+                <PlanLink
+                  to={`/blog/${tripCity.tripGuides.us[es ? 'es' : 'en']}/`}
+                  onClick={guideClick(tripCity.tripGuides.us[es ? 'es' : 'en'], 'crossing-plan')}
+                  title={es ? `Paseos de un día desde ${tripCity.from.es}` : `Day trips from ${tripCity.from.en}`}
+                  sub={es ? 'A menos de dos horas del cruce' : 'Within two hours of the crossing'}
+                />
+              )}
+              {tripCity?.tripGuides?.mx && (
+                <PlanLink
+                  to={`/blog/${tripCity.tripGuides.mx[es ? 'es' : 'en']}/`}
+                  onClick={guideClick(tripCity.tripGuides.mx[es ? 'es' : 'en'], 'crossing-plan')}
+                  title={es
+                    ? `Paseos de un día desde ${tripCity.tripGuides.mx.place ? tripCity.tripGuides.mx.place.es : tripCity.name}`
+                    : `Day trips from ${tripCity.tripGuides.mx.place ? tripCity.tripGuides.mx.place.en : tripCity.name}`}
+                  sub={es ? 'Empieza con la alerta de viaje de EE. UU.' : 'Opens with the U.S. travel advisory'}
+                />
+              )}
+            </div>
+          </section>
+        </div>
+      </div>
+
+      {embedOpen && (
+        <Suspense fallback={null}>
+          <EmbedSnippetModal
+            open={embedOpen}
+            onOpenChange={setEmbedOpen}
+            slug={canonicalSlug}
+            label={crossing.name}
+            language={language}
+          />
+        </Suspense>
       )}
-
-      <footer className="text-xs text-slate-500 border-t border-slate-200 dark:border-gray-700 pt-3">
-        {language === 'en' ? 'Source: ' : 'Fuente: '}
-        <a href={state.source?.url || 'https://bwt.cbp.gov/'} className="underline" target="_blank" rel="noopener noreferrer">
-          {state.source?.name || 'U.S. Customs and Border Protection'}
-        </a>
-      </footer>
-
-      <EmbedSnippetModal
-        open={embedOpen}
-        onOpenChange={setEmbedOpen}
-        slug={canonicalSlug}
-        label={crossing.name}
-        language={language}
-      />
     </div>
   );
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 
 export async function checkCrossingSearch(page, baseUrl, language) {
   const home = language === 'es' ? '/es/' : '/';
-  await page.goto(new URL(home + '?notrack&lane=passenger_ready', baseUrl).href, { waitUntil: 'domcontentloaded' });
+  await page.goto(new URL(home + '?notrack&lane=passenger_ready&display=map', baseUrl).href, { waitUntil: 'domcontentloaded' });
   const input = page.getByRole('searchbox');
   const clear = page.getByRole('button', { name: language === 'es' ? 'Borrar búsqueda' : 'Clear search', exact: true });
   const lane = page.getByRole('combobox', { name: language === 'es' ? 'Tu carril' : 'Your lane', exact: true });
@@ -63,6 +63,28 @@ export async function checkRouterNavigation(owner, context, baseUrl) {
       await page.getByTestId('compare-summary').waitFor();
       assert.equal(await page.locator('html').getAttribute('lang'), language);
       assert.equal(new URL(page.url()).origin, baseUrl.origin);
+      // Chrome reopens a reloaded page through a saved CSS path to what was on screen, and on Back
+      // it resolves that path against the page being left. Each page scopes its paths with its own id.
+      const pageIdOf = () => page.evaluate(() => document.querySelector('#main-content > [id^="page-"]')?.id);
+      const compareId = await pageIdOf();
+      const walkPath = '/walk-or-drive/santa-teresa-santa-teresa-port-of-entry/';
+      const santaTeresa = '/crossing/santa-teresa-santa-teresa-port-of-entry/';
+      await page.goto(new URL(santaTeresa, baseUrl).href);
+      const walkLink = page.locator(`#root a[href="${walkPath}"]`);
+      await walkLink.waitFor();
+      const crossingId = await pageIdOf();
+      assert.ok(compareId && crossingId && compareId !== crossingId, 'every page scopes its saved scroll path with its own id');
+      await page.reload();
+      await walkLink.waitFor();
+      assert.equal(await page.evaluate(() => scrollY), 0);
+      await walkLink.click();
+      await page.waitForURL(url => url.pathname === walkPath);
+      await page.locator('#root h1').waitFor();
+      await page.goBack();
+      await page.waitForURL(url => url.pathname === santaTeresa);
+      await walkLink.waitFor();
+      await page.waitForTimeout(250);
+      assert.equal(await page.evaluate(() => Math.round(scrollY)), 0, 'Back to a reloaded page returns to where the reader left it');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
       // Unknown targets are either rejected by the host (404) or handled by
       // the app's existing Navigate-to-home fallback, never a foreign origin.

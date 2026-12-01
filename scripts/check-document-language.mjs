@@ -127,7 +127,7 @@ export async function checkDocumentLanguage(page, context, baseUrl) {
       const menu = page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ });
       if (await menu.isVisible()) await menu.click();
       await page.getByRole('navigation', { name: 'Navegación principal', exact: true }).filter({ visible: true })
-        .getByRole('link', { name: 'Cruces', exact: true }).waitFor();
+        .getByRole('link', { name: 'La línea', exact: true }).waitFor();
       await switchTo('en');
       await inspect('/', 'en');
       assert.equal(new URL(page.url()).search, '?area=all&lane=sentri&display=list');

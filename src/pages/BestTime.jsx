@@ -41,12 +41,13 @@ function HourBar({ entry, max, lang, isCurrentHour, isLightestHour }) {
   const widthPct = sparse || max === 0 ? 0 : Math.max(8, Math.round((median / max) * 100));
   const filledColor = sparse
     ? 'bg-slate-200 dark:bg-gray-700'
-    : median < 30
+    // Same scale as the live number (src/lib/waitStatus.js): 15 and 45 minutes.
+    : median < 15
       ? 'bg-emerald-500'
-      : median < 60
+      : median < 45
       ? 'bg-amber-500'
         : 'bg-rose-700';
-  const valueColor = median < 60 ? 'text-slate-950' : 'text-white';
+  const valueColor = median < 45 ? 'text-slate-950' : 'text-white';
   const ringClass = isLightestHour
     ? 'ring-2 ring-emerald-500'
     : isCurrentHour
@@ -465,15 +466,15 @@ export default function BestTime() {
         <div className="flex flex-wrap gap-3 mt-2 text-[10px] text-slate-500 dark:text-slate-400">
           <span className="inline-flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            {language === 'en' ? '< 30 min' : '< 30 min'}
+            {language === 'en' ? 'Light, under 15 min' : 'Corta, menos de 15 min'}
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-amber-500" />
-            {language === 'en' ? '30–59 min' : '30–59 min'}
+            {language === 'en' ? 'Moderate, 15 to 44 min' : 'Moderada, 15 a 44 min'}
           </span>
           <span className="inline-flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-rose-500" />
-            {language === 'en' ? '60+ min' : '60+ min'}
+            <span className="w-2 h-2 rounded-full bg-rose-700" />
+            {language === 'en' ? 'Heavy, 45 min or more' : 'Larga, 45 min o más'}
           </span>
           <span className="inline-flex items-center gap-1">
             <span className="w-2 h-2 rounded-full bg-slate-300 dark:bg-gray-600" />

@@ -308,11 +308,14 @@ Work top to bottom; restore product trust before expanding the URL inventory.
 Snapshot of features live on borderpulse.com today.
 
 ### Pages
-- `/` — Dashboard with 44 wait cards, vs-typical comparison, geo prompt,
-  region filters, search, direction toggle, right-rail stats + USD/MXN
-- `/crossing/:slug` — Per-crossing detail with hourly chart (7-day
-  selector), lightest-hour callout, recent advisories timeline,
-  FAQs, nearby crossings compare, "Embed this" snippet generator
+- `/` — Every crossing grouped by city, west to east, with My crossing
+  first for a returning visitor; search, state tabs, area and lane menus;
+  the map (`?display=map`) and the detailed card list (`?display=list`)
+  on request (2026-12-01 redesign)
+- `/crossing/:slug` — Answer card first (wait for the chosen lane, usual-day
+  comparison, CBP report clock, every lane as a row), then actions, one ad or
+  sponsor card, other crossings in the city, usual-day chart, cameras,
+  30-day pattern, lane reports, planning links, FAQ, widget
 - `/best-time` — Hub table sorted by lightest-hour median across all 44
   crossings
 - `/best-time/:slug` — Per-crossing landing page targeting "best time
@@ -406,3 +409,19 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - [ ] Measure the 22 city pages in Search Console 28 days after release (clicks, impressions, position for "garitas/puentes <city> hoy" and "<city> border wait times"). Baseline: the five existing city pages had no wait numbers and are not in the Nov 30 top pages.
 - [ ] Open listings in a report-only city only after its checkout links exist and Search Console shows readers there (Reynosa and Matamoros crossings already rank).
 - [ ] Southbound waits on city pages where the southbound feed covers the city.
+
+## Answer-first redesign (added 2026-12-01)
+
+Brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`. Shipped work: CHANGELOG 2026-12-01. Decisions: DECISIONS 2026-12-01.
+
+- [x] Shell (phone tab bar, desktop top bar, footer with city reports), answer-first crossing page, by-city home, My crossing, install card, WhatsApp share with the numbers, older-report label, one status scale, per-page download budgets.
+- [ ] Read the result on 2026-12-29: 28 days of Umami (`my-crossing-save`, `my-crossing-open`, `install-prompt-*`, `app-installed`, `crossing-share`, `embed-copy`, `guide-open`, pageviews per visit) against the baseline in the project doc (3,360 visitors and 6,160 views in the 30 days to Nov 30), and the Search Console window for the 15 bridge pages and the prescription guide that closes 2026-12-28. Titles, descriptions and h1 on those pages stay frozen until then; `scripts/test-frozen-search-snippets.mjs` turns itself off after that date and should be deleted or re-pinned.
+- [ ] Second pass, own PR: city report as one table (lanes down, crossings across), guides index grouped by topic (it is one list of 102 posts, about 25,000 px on a phone), current waits for a medical guide's bridges at its top, and the Spanish leftovers the audit lists ("1 abiertas" on city reports, "esperas en vivo" in the Atlas description).
+- [ ] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.
+- [ ] Second ad position (end of the crossing page and of home) needs its own Adsterra placement in `src/lib/adSlots.js`, or the Google switch. Empty until then.
+- [ ] When AdSense is approved: `GOOGLE_ADS_ENABLED` covers home only by design (`googleAdsAllowed`, `scripts/check-google-ads.mjs`). Extending it to crossing pages is a deliberate change to that list and its check, not a flag flip.
+- [ ] Pedestrian Ready is shown on the answer card but cannot be chosen as the lane: `LOCAL_LANES` has four keys and every lane-aware link validates against it. Adding a fifth touches Best time, Compare, share text and the lane checks.
+- [ ] Fort Hancock is on Mountain time (CBP prints `MST` on its reports, port `l24501`) but `getPortTimezone` returns Central for it: it is missing from `MOUNTAIN_TZ_PORTS` in `src/components/utils/crossingMeta.js`. Predates this work. The older-report label is not affected (both clock readings must agree); the usual-day comparison and Best time for that port are an hour off. Fix in its own change and rebuild the aggregates.
+- [ ] No `/cities` hub: the Cities tab opens the saved crossing's city report, or Tijuana. A hub page would be a new URL and needs its own title and description.
+- [ ] Layout shift on pages this pass did not rework, measured under phone throttling (main in brackets): best time for one crossing 0.41 (0.50), best time index 0.29 (0.27), lane flips 0.18 (0.11), about 0.16 (0.15). Same cause on each: the page draws before its data and then grows. The fix used on the city report (draw once the data has answered) applies.
+- [ ] First paint on crossing pages is 0.2 s later than main (2.3 to 2.5 s in Lighthouse) because the route's files are preloaded alongside the stylesheet. Try a lower fetch priority on the route preloads.
