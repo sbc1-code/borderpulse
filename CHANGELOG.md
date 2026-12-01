@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-01 - Next-hour wait forecast on crossing pages (EN/ES)
+
+- New card under the live CBP answer: "Next hour: likely to get longer" / "Next hour: may ease" (ES: "Próxima hora: probablemente aumente" / "podría bajar"), for the standard car lane only, when the snapshot is fresh.
+- `scripts/build-wait-forecast.mjs` (in `prebuild`) reads `data/archive/` and writes `public/data/wait-forecast.json`; `src/lib/waitForecast.js` looks up one cell in the browser; `src/components/dashboard/WaitForecast.jsx` renders it.
+- Each crossing is backtested on 4 weekly out-of-sample windows; a direction shows only at 60%+ right over 20+ calls. At build time 18 of 42 crossings show at least one direction.
+- Analytics: `wait-forecast-view`, `wait-forecast-expand`. Tests: `scripts/test-wait-forecast.mjs` (in `test:trust`). `npm run forecast:validate` repeats the gate check.
+- Reverses the 2026-10-27 no-forecast stance for this card only. See DECISIONS.md and docs/WAIT-FORECAST.md.
+
 ## 2026-12-01 - Production health check (nightly and after every publish)
 
 - New `.github/workflows/production-health.yml` runs `scripts/check-production-health.mjs` at 10:05 UTC, after each "Publish bundled data to Vercel" run on main, on demand, and on PRs that change it. It only reads; no new secrets or services.

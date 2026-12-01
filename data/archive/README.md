@@ -20,5 +20,6 @@ size and first/last fetch time.
 - **Completed days are written once.** Today and yesterday are rebuilt each run.
   Older missing days are backfilled from Git history, 30 per run.
 
-Nothing on the site reads this yet. The site's charts still use the rolling
-30-day `public/data/snapshot-history.json`.
+The next-hour forecast reads it at build time (`scripts/build-wait-forecast.mjs`,
+see docs/WAIT-FORECAST.md). The site's charts still use the rolling 30-day
+`public/data/snapshot-history.json`.

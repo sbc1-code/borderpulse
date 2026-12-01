@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · A gated next-hour direction call replaces the blanket no-forecast rule
+
+Crossing pages may show whether the standard car line is likely to get longer or may ease in the next hour. This reverses the no-forecast stance of 2026-10-27 for this one card only; historical lightest-hour lines everywhere else stay labeled "not a forecast". It is a direction, never minutes: on the archive, no minute estimate beat "the wait stays as reported". A crossing shows a direction only when its last 4 weeks of out-of-sample calls in that direction were right at least 60% of the time over 20+ calls; failing directions are never published. Shown only with a fresh snapshot (45 minutes or less) and the standard lane selected, directly under the live CBP answer, labeled as an estimate from stored reports and not a promise. Built in the data job from `data/archive/`, not per visitor. Method and numbers: docs/WAIT-FORECAST.md.
+
 ## 2026-11-30 · No Mexico-side guide in Level 4 states; the stricter advisory reading wins
 
 Tamaulipas is Level 4 ("Do not travel"), so the Rio Grande Valley gets a US-side guide only, with a section saying why; Reynosa and Nuevo Progreso get no destination guide. The Coahuila section reads "Reconsider travel" (Level 3 wording) while the page groups the state with Level 2; the Piedras Negras guide records level 3 and says so. Places outside the advisory's permitted areas for U.S. government employees (Magdalena de Kino in Sonora, Guerrero in Coahuila) may appear, clearly labeled as outside them, as Border Pulse's reading of the text. Corridors without a sponsor city (Eagle Pass, Hidalgo/Pharr) link their guides from crossing pages through `TRIP_GUIDE_CORRIDORS`, without creating city pages.
@@ -578,7 +582,8 @@ thresholds and fallback timestamps remain unchanged.
 A lowest median over the complete port-local weekday may identify a past hour.
 Keep that statistic and its existing sample/operating-hours filters, but label
 it historical, say that it may have passed, and offer current reports nearby.
-Do not imply a forecast or a best remaining departure time. All-week prerender
+Do not imply a forecast or a best remaining departure time (narrowed on
+2026-12-01: a gated next-hour direction card is allowed). All-week prerender
 aggregates keep their distinct scope; no browser-local weekday labels on the
 multi-port index. This copy/UX candidate awaits exact-head release approval.
 

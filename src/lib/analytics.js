@@ -20,6 +20,8 @@
 //   show-all-crossings  whether the mobile collapse hides too much
 //   compare-open        San Ysidro decision-panel click; slug and source only
 //   compare-feedback    stated usefulness of a pair; answer=yes|no|still-deciding
+//   wait-forecast-view  next-hour call seen (>=50% on screen); slug, direction=rising|easing
+//   wait-forecast-expand "How accurate is this?" opened; slug, direction
 //
 // Distribution:
 //   embed-copy          distribution / backlink funnel
