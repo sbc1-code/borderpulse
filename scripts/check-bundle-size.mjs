@@ -20,7 +20,10 @@ const ASSETS = path.resolve(process.cwd(), 'dist', 'assets');
 // entry chunk (index-*.js) and the single stylesheet
 const BUDGETS = [
   // 62 -> 62.25 (2026-11-09): fresher fallback feed + honest "could not load" state, +0.19 KB.
-  { label: 'entry js', pattern: /^index-.*\.js$/, maxGzipKb: 62.25 },
+  // 62.25 -> 62.7 (2026-11-30): chunk-load fallback (retry a failed route import, then show
+  // the prerendered article instead of the error screen), +0.45 KB. It must live in the
+  // entry because it runs exactly when the other chunks fail to load.
+  { label: 'entry js', pattern: /^index-.*\.js$/, maxGzipKb: 62.7 },
   { label: 'css', pattern: /^index-.*\.css$/, maxGzipKb: 20 },
 ];
 
