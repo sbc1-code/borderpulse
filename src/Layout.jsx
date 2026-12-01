@@ -40,6 +40,11 @@ const COPY = {
     about: 'About',
     methodology: 'Methodology',
     privacy: 'Privacy',
+    terms: 'Terms',
+    disclosures: 'Ads and AI disclosure',
+    accessibility: 'Accessibility',
+    doNotSell: 'Do not sell or share my info',
+    legal: 'Legal',
     feature: 'Feature your business',
     bestLong: 'Best time to cross',
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
@@ -66,6 +71,11 @@ const COPY = {
     about: 'Acerca de',
     methodology: 'Metodología',
     privacy: 'Privacidad',
+    terms: 'Términos',
+    disclosures: 'Avisos de publicidad e IA',
+    accessibility: 'Accesibilidad',
+    doNotSell: 'No vender ni compartir mis datos',
+    legal: 'Legal',
     feature: 'Anuncia tu negocio',
     bestLong: 'Mejor hora para cruzar',
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
@@ -113,7 +123,7 @@ export default function Layout({ children }) {
   useEffect(() => {
     const pageOwnsLanguage =
       /^\/(blog|city|ciudad|cruce)\/[^/]+\/?$/.test(location.pathname) ||
-      /^\/(methodology|metodologia|privacy|privacidad|feature-your-business|anunciate|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
+      /^\/(methodology|metodologia|privacy|privacidad|terms|terminos|disclosures|avisos|accessibility|accesibilidad|feature-your-business|anunciate|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
     if (pageOwnsLanguage) return;
     document.documentElement.lang = language;
   }, [language, location.pathname]);
@@ -187,6 +197,7 @@ export default function Layout({ children }) {
     { name: t.about, href: '/about/' },
     { name: t.methodology, href: es ? '/metodologia/' : '/methodology/' },
     { name: t.privacy, href: es ? '/privacidad/' : '/privacy/' },
+    { name: t.terms, href: es ? '/terminos/' : '/terms/' },
     { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
   ];
 
@@ -301,7 +312,20 @@ export default function Layout({ children }) {
               { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
               { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
               { name: t.about, href: '/about/' },
+            ].map((item) => (
+              <Link key={item.href} to={item.href} className="inline-flex min-h-9 items-center px-1.5 underline-offset-2 hover:text-slate-900 hover:underline dark:hover:text-white">
+                {item.name}
+              </Link>
+            ))}
+          </p>
+          <p className="flex flex-wrap items-center gap-x-1 gap-y-0">
+            <span className="mr-1 font-semibold text-slate-800 dark:text-slate-100">{t.legal}:</span>
+            {[
               { name: t.privacy, href: es ? '/privacidad/' : '/privacy/' },
+              { name: t.terms, href: es ? '/terminos/' : '/terms/' },
+              { name: t.disclosures, href: es ? '/avisos/' : '/disclosures/' },
+              { name: t.accessibility, href: es ? '/accesibilidad/' : '/accessibility/' },
+              { name: t.doNotSell, href: es ? '/privacidad/#do-not-sell' : '/privacy/#do-not-sell' },
             ].map((item) => (
               <Link key={item.href} to={item.href} className="inline-flex min-h-9 items-center px-1.5 underline-offset-2 hover:text-slate-900 hover:underline dark:hover:text-white">
                 {item.name}

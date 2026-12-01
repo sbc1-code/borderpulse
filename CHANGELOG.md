@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-01 - Terms, disclosures, accessibility and California privacy rights
+
+- New bilingual pages: Terms of use (`/terms/`, `/terminos/`), Ads, sponsors and AI disclosure (`/disclosures/`, `/avisos/`) and Accessibility (`/accessibility/`, `/accesibilidad/`). Text lives in `src/lib/legalPages.js` and is shared by the React page (`src/pages/Legal.jsx`), the prerender and the sitemap.
+- Privacy notice: new sections for services that handle data, California and other U.S. state rights, Do not sell or share, Europe and the UK, retention, children, requests (including ARCO in Mexico) and changes.
+- Do not sell or share: a switch on the privacy page (`borderPulse_adOptOut` in local storage) and a Global Privacy Control signal both keep the Adsterra and prepared Google ad scripts from loading on that browser. Sponsor cards still show.
+- Footer: a Legal row on every page in both languages (Privacy, Terms, Ads and AI disclosure, Accessibility, Do not sell or share). The menu adds Terms.
+- Guides: a line on how each guide was made, linking to the disclosure; the 14 dental, medical and pharmacy guides get a short "travel information, not medical advice" notice linking to the terms. Sponsor cards link to "How sponsorships work".
+- Prepared, not rendered: draft text for paid-plan refunds and cancellation and for wait-alert consent (`src/lib/preparedLegalText.js`). A test fails if anything imports it.
+- No titles or meta descriptions changed on existing pages. Not reviewed by a lawyer.
+
 ## 2026-12-01 - Answer-first redesign: shell, home, crossing page, My crossing
 
 Design approved by the owner on 2026-11-30 (brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`). Every URL is unchanged. Titles, h1 text, canonicals, hreflang and robots tags are identical to main on all 413 generated pages, before and after JavaScript runs; meta descriptions differ only where a 30-day figure moved between two builds. `scripts/test-frozen-search-snippets.mjs` pins the 15 bridge pages and the prescription guide until the Search Console read on 2026-12-28.

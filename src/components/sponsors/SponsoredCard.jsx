@@ -76,6 +76,10 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
           <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline hover:text-slate-900 dark:hover:text-white">
             {es ? 'Anuncia tu negocio' : 'Feature your business'}
           </Link>
+          {' · '}
+          <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline hover:text-slate-900 dark:hover:text-white">
+            {es ? 'Cómo funcionan los patrocinios' : 'How sponsorships work'}
+          </Link>
         </p>
       </div>
     </aside>

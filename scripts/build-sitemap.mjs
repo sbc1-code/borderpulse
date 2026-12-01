@@ -92,6 +92,18 @@ async function main() {
     { loc: `${BASE}/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
     { loc: `${BASE}/es/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
   ];
+  // Terms, disclosures and accessibility, each with its Spanish twin.
+  const { LEGAL_PAGES } = await import('../src/lib/legalPages.js');
+  for (const page of Object.values(LEGAL_PAGES)) {
+    const alternates = [
+      { lang: 'en', href: `${BASE}${page.paths.en}` },
+      { lang: 'es', href: `${BASE}${page.paths.es}` },
+      { lang: 'x-default', href: `${BASE}${page.paths.en}` },
+    ];
+    for (const lang of ['en', 'es']) {
+      urls.push({ loc: `${BASE}${page.paths[lang]}`, changefreq: 'yearly', priority: '0.2', lastmod: today, alternates });
+    }
+  }
   const { REPORT_CITIES } = await import('../src/lib/cityReports.js');
   for (const city of REPORT_CITIES) {
     const alternates = [

@@ -2,13 +2,15 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Database, Megaphone } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { privacyParagraphs } from '@/lib/privacyParagraphs';
+import { privacyParagraphs, privacyRightsSections } from '@/lib/privacyParagraphs';
 import { googlePrivacyNotice } from '@/lib/googlePrivacyNotice';
+import AdOptOut from '@/components/privacy/AdOptOut';
 
 export default function Privacy({ lang = 'en' }) {
   const es = lang === 'es';
   const google = googlePrivacyNotice(lang);
   const notice = privacyParagraphs(lang);
+  const rights = privacyRightsSections(lang);
 
   useEffect(() => {
     const title = es ? 'Privacidad | Border Pulse' : 'Privacy | Border Pulse';
@@ -85,6 +87,20 @@ export default function Privacy({ lang = 'en' }) {
             ))}</p>
           </div>
         </section>
+        {rights.map(section => (
+          <section key={section.id} id={section.id} className="scroll-mt-20 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
+            <h2 className="font-semibold text-slate-900 dark:text-white">{section.heading}</h2>
+            <div className="mt-3 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
+              {section.paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              {section.id === 'do-not-sell' && <AdOptOut lang={lang} />}
+              {section.links.length > 0 && (
+                <p className="flex flex-wrap gap-x-4 gap-y-1">{section.links.map(link => (
+                  <Link key={link.href} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400" to={link.href}>{link.label}</Link>
+                ))}</p>
+              )}
+            </div>
+          </section>
+        ))}
       </div>
 
       <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
