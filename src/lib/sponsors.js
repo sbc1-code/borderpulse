@@ -161,6 +161,37 @@ export const TRIP_GUIDE_CORRIDORS = [
       us: { en: 'day-trips-from-lukeville', es: 'paseos-de-un-dia-desde-lukeville' },
       mx: { en: 'day-trips-from-sonoyta', es: 'paseos-de-un-dia-desde-sonoyta' },
     },
+  },  {
+    id: 'douglas', name: 'Agua Prieta', from: { en: 'Douglas', es: 'Douglas' },
+    ports: ['260101'],
+    tripGuides: {
+      us: { en: 'day-trips-from-douglas', es: 'paseos-de-un-dia-desde-douglas' },
+      mx: { en: 'day-trips-from-agua-prieta', es: 'paseos-de-un-dia-desde-agua-prieta' },
+    },
+  },
+  {
+    // US side only: the advisory does not name Naco, Sonora. The Douglas guide covers Bisbee from Naco.
+    id: 'naco', name: 'Naco', from: { en: 'Douglas', es: 'Douglas' },
+    ports: ['260301'],
+    tripGuides: {
+      us: { en: 'day-trips-from-douglas', es: 'paseos-de-un-dia-desde-douglas' },
+    },
+  },
+  {
+    // US side only: no official Mexican page with current detail on places in Ojinaga.
+    id: 'presidio', name: 'Ojinaga', from: { en: 'Presidio', es: 'Presidio' },
+    ports: ['240301'],
+    tripGuides: {
+      us: { en: 'day-trips-from-presidio', es: 'paseos-de-un-dia-desde-presidio' },
+    },
+  },
+  {
+    // US side only: no official Mexican page with current detail on places in Puerto Palomas.
+    id: 'columbus', name: 'Puerto Palomas', from: { en: 'Columbus', es: 'Columbus' },
+    ports: ['240601'],
+    tripGuides: {
+      us: { en: 'day-trips-from-columbus-new-mexico', es: 'paseos-de-un-dia-desde-columbus-nuevo-mexico' },
+    },
   },
 ];
 

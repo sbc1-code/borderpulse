@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-01 - Destination guides for Douglas / Agua Prieta, Presidio and Columbus (EN/ES)
+
+- Eight new guides: `day-trips-from-douglas` (San Bernardino NWR, Bisbee Mining & Historical Museum, Queen Mine, Coronado, Tombstone Courthouse, Chiricahua, Kartchner Caverns), `day-trips-from-agua-prieta` (Plaza Azueta, the 1918 customs house), `day-trips-from-presidio` (Fort Leaton, Big Bend Ranch at Barton Warnock and Sauceda, Chinati, Fort Davis, Davis Mountains, McDonald Observatory) and `day-trips-from-columbus-new-mexico` (Pancho Villa State Park, the depot museum, Deming Luna Mimbres Museum, Rockhound, City of Rocks, Farm & Ranch Heritage Museum), each with its Spanish pair.
+- The Agua Prieta guide opens with the Sonora advisory and applies its daylight-only rule to Agua Prieta as the stricter reading, saying so. Naco, Sonora is not named in the advisory, so the Naco port links the Douglas guide only.
+- No Ojinaga or Puerto Palomas guide: no official Mexican page with enough current detail on places there. The Presidio and Columbus guides quote the advisory's rule for each town and say why.
+- Drive times measured on Google Maps on 2026-11-30 (evening, current traffic) from a point just north of each port, without the crossing wait. The Columbus guide notes that Google routed around an NM 11 closure that evening.
+- Linking: guide-only corridors for Douglas, Naco, Presidio and Columbus. Tests updated.
+
 ## 2026-12-01 - Destination guides for Laredo, Del Rio / Acuña and Lukeville / Sonoyta (EN/ES)
 
 - Ten new guides: `day-trips-from-laredo` (Republic of the Rio Grande Museum, Border Heritage Museum, San Agustín Cathedral, LBV Environmental Science Center, Lake Casa Blanca, San Ygnacio, Falcon State Park), `day-trips-from-del-rio` (Whitehead Museum, Val Verde Winery, Amistad, Seminole Canyon, Devils River, Langtry, Kickapoo Cavern), `day-trips-from-ciudad-acuna` (historic center, two municipal museums), `day-trips-from-lukeville` (Organ Pipe visitor center, Ajo Mountain Drive, Ajo plaza, Cabeza Prieta, Painted Rock) and `day-trips-from-sonoyta` (Highway 8 to Puerto Peñasco, CEDO, El Pinacate), each with its Spanish pair.
