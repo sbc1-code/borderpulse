@@ -13,13 +13,13 @@ function revealPrerenderedArticle() {
   if (!article) return null;
   article.removeAttribute('aria-hidden');
   article.removeAttribute('inert');
-  article.setAttribute('style', 'max-width:760px;margin:0 auto;padding:16px 24px;line-height:1.6');
-  return article.getAttribute('lang') === 'es' ? 'es' : 'en';
+  article.setAttribute('style', 'max-width:760px;margin:0 auto;padding:16px 24px');
+  return article.lang === 'es' ? 'es' : 'en';
 }
 
 const PARTIAL_COPY = {
-  en: { text: "Part of this page didn't load. Reload to see the full page.", button: 'Reload' },
-  es: { text: 'Parte de esta página no cargó. Recarga para ver la página completa.', button: 'Recargar' },
+  en: "Part of this page didn't load. Reload to see the full page.",
+  es: 'Parte de esta página no cargó. Recarga para ver la página completa.',
 };
 
 export default class ErrorBoundary extends React.Component {
@@ -46,15 +46,14 @@ export default class ErrorBoundary extends React.Component {
 
   render() {
     if (this.state.hasError && this.state.fallbackLang) {
-      const copy = PARTIAL_COPY[this.state.fallbackLang];
+      // Inline layout so this fallback adds no new CSS to the entry stylesheet.
       return (
-        <div role="status" className="max-w-[760px] mx-auto px-6 pt-4 text-sm text-slate-500 dark:text-slate-400 flex items-center gap-3">
-          <span>{copy.text}</span>
-          <Button onClick={() => window.location.reload()} variant="outline" size="sm" className="gap-2">
-            <RefreshCw className="w-4 h-4" />
-            {copy.button}
-          </Button>
-        </div>
+        <p role="status" className="text-sm text-slate-500 dark:text-slate-400" style={{ maxWidth: 760, margin: '0 auto', padding: '16px 24px 0' }}>
+          {PARTIAL_COPY[this.state.fallbackLang]}{' '}
+          <a href={window.location.href} className="underline">
+            {this.state.fallbackLang === 'es' ? 'Recargar' : 'Reload'}
+          </a>
+        </p>
       );
     }
     if (this.state.hasError) {

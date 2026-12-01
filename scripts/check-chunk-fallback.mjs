@@ -23,7 +23,8 @@ export async function checkChunkFallback(context, baseUrl) {
     try {
       await page.goto(new URL(`/blog/${post.slug}/`, baseUrl).href);
       const article = page.locator('article[data-prerender="blog-post"]');
-      await page.getByRole('status').getByText(post.notice, { exact: true }).waitFor();
+      const status = page.getByRole('status').filter({ hasText: post.notice });
+      await status.waitFor();
       assert.ok(blocked >= 2, `${post.slug}: chunk import should be retried once (saw ${blocked} request(s))`);
       assert.equal(await article.getAttribute('aria-hidden'), null, `${post.slug}: article must not stay aria-hidden`);
       assert.equal(await article.getAttribute('inert'), null, `${post.slug}: article must not stay inert`);
