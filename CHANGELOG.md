@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-01 - Publish workflow uploads the prebuilt output as one archive
+
+- `vercel deploy --prebuilt` now runs with `--archive=tgz`, so the ~830 files in `.vercel/output` go up as one compressed archive instead of one request per file.
+- Why: every publish run from #220 (2026-11-30 20:37Z) on finished the per-file upload, then got no answer from Vercel and aborted at exactly 5 minutes ("fetch failed" / "AbortError"). No deployment was ever created, so borderpulse.com stayed on #219. The #220 change itself was two MDX guides and small page edits; the last good run uploaded 29.1 MB the same way.
+- No change to the data gates, release checks or production target.
+
 ## 2026-11-30 - Destination guides for Nogales, the Rio Grande Valley and Eagle Pass / Piedras Negras (EN/ES)
 
 - Eight new guides on the El Paso template: `day-trips-from-nogales-arizona` (Tumacácori, Tubac, Patagonia Lake, Madera Canyon, San Xavier, Kartchner, Desert Museum), `day-trips-from-nogales-sonora` (downtown corridor, Magdalena de Kino), `day-trips-from-the-rio-grande-valley` (Estero Llano Grande, Santa Ana, Quinta Mazatlán, Bentsen, Palo Alto, Laguna Atascosa), `day-trips-from-eagle-pass` (Fort Clark, Whitehead Museum, Amistad, Kickapoo Cavern, Seminole Canyon) and `day-trips-from-piedras-negras` (Gran Plaza museums, Paseo del Río, Guerrero as a longer trip), each with its Spanish pair.
