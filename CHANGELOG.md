@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-01 - React Router patch release (clears the publish gate)
+
+- `react-router` and `react-router-dom` 7.18.4 to 7.18.7, lockfile only: 7.18.7 is inside the `^7.18.4` range `package.json` already declares. `set-cookie-parser` 2.7.2 to 2.7.3 comes with it.
+- Why: on 2026-12-01 `npm audit` began reporting two high advisories against React Router 7.0.0 to 7.18.4 (GHSA-2rq8-3rm6-2w8f, denial of service during SSR document rendering; GHSA-qhgm-jj2j-75wj, prototype pollution in the vendored turbo-stream deserializer). `npm run test:audit` fails on any new high advisory, and both the PR check and the publish workflow run `npm test`, so no build could publish until the patch was in.
+- Reachability in this app was not assessed (the site is a client-rendered app with no server rendering): the fix is a patch release in range, so it is taken as is. `npm audit` now reports 0 vulnerabilities.
+
 ## 2026-12-01 - Destination guides for Douglas / Agua Prieta, Presidio and Columbus (EN/ES)
 
 - Eight new guides: `day-trips-from-douglas` (San Bernardino NWR, Bisbee Mining & Historical Museum, Queen Mine, Coronado, Tombstone Courthouse, Chiricahua, Kartchner Caverns), `day-trips-from-agua-prieta` (Plaza Azueta, the 1918 customs house), `day-trips-from-presidio` (Fort Leaton, Big Bend Ranch at Barton Warnock and Sauceda, Chinati, Fort Davis, Davis Mountains, McDonald Observatory) and `day-trips-from-columbus-new-mexico` (Pancho Villa State Park, the depot museum, Deming Luna Mimbres Museum, Rockhound, City of Rocks, Farm & Ranch Heritage Museum), each with its Spanish pair.
