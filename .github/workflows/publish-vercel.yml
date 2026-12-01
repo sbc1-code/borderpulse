@@ -79,7 +79,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          args=(deploy --prebuilt --token="$VERCEL_TOKEN")
+          # One tgz upload instead of ~830 per-file uploads: since 2026-11-30 20:51Z every
+          # per-file upload run stalled after 100% and aborted at 5 minutes.
+          args=(deploy --prebuilt --archive=tgz --token="$VERCEL_TOKEN")
           if [ "$PUBLISH_TARGET" = production ]; then args+=(--prod); fi
           deployment_url=$(vercel "${args[@]}")
           echo "url=$deployment_url" >> "$GITHUB_OUTPUT"
