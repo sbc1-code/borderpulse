@@ -63,11 +63,18 @@ cross-border experience; it is a product hypothesis, not a claim of demand.
 - [ ] Verify permissible camera sources for Calexico–Mexicali, Brownsville and
   Progreso, and real playback of the prepared viewers. Public source directories
   and road approaches do not establish inspection-queue or live-stream coverage.
-- [ ] Real email threshold alerts and community crossing reports: implement
-  only with a working delivery channel and shared storage. See
-  `docs/CROSSING-FEATURES.md` for the concrete follow-up contract, source receipts,
-  operating costs and validation requirements. No signup/report form until the
-  service actually accepts and delivers it.
+- [x] Wait alerts (2026-12-01): open-tab watch live; push and email built and
+  hidden until their settings exist. See `docs/WAIT-ALERTS.md`.
+- [ ] Switch on push alerts: private Blob store + VAPID/secret env (no spend).
+  Before either switch: add alert delivery (best effort, no guarantee) to the
+  terms, and Vercel Blob, Resend and the browser push services to the privacy
+  page's services and retention sections (`src/lib/legalPages.js`,
+  `src/lib/privacyParagraphs.js`, EN and ES).
+- [ ] Switch on email alerts: Resend account, DNS records, API key; then add
+  bounce/complaint suppression before scaling.
+- [ ] Community crossing reports: implement only with a working delivery
+  channel and shared storage. See `docs/CROSSING-FEATURES.md`. No report form
+  until the service actually accepts and delivers it.
 
 - [x] Correct route hreflangs and bound metadata-navigation checks (PR129/130).
   Production was verified on October 12 at `2b40cb2b`, including reciprocal
@@ -417,7 +424,7 @@ Brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`. Shippe
 - [x] Shell (phone tab bar, desktop top bar, footer with city reports), answer-first crossing page, by-city home, My crossing, install card, WhatsApp share with the numbers, older-report label, one status scale, per-page download budgets.
 - [ ] Read the result on 2026-12-29: 28 days of Umami (`my-crossing-save`, `my-crossing-open`, `install-prompt-*`, `app-installed`, `crossing-share`, `embed-copy`, `guide-open`, pageviews per visit) against the baseline in the project doc (3,360 visitors and 6,160 views in the 30 days to Nov 30), and the Search Console window for the 15 bridge pages and the prescription guide that closes 2026-12-28. Titles, descriptions and h1 on those pages stay frozen until then; `scripts/test-frozen-search-snippets.mjs` turns itself off after that date and should be deleted or re-pinned.
 - [ ] Second pass, own PR: city report as one table (lanes down, crossings across), guides index grouped by topic (it is one list of 102 posts, about 25,000 px on a phone), current waits for a medical guide's bridges at its top, and the Spanish leftovers the audit lists ("1 abiertas" on city reports, "esperas en vivo" in the Atlas description).
-- [ ] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.
+- [x] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.
 - [ ] Second ad position (end of the crossing page and of home) needs its own Adsterra placement in `src/lib/adSlots.js`, or the Google switch. Empty until then.
 - [ ] When AdSense is approved: `GOOGLE_ADS_ENABLED` covers home only by design (`googleAdsAllowed`, `scripts/check-google-ads.mjs`). Extending it to crossing pages is a deliberate change to that list and its check, not a flag flip.
 - [ ] Pedestrian Ready is shown on the answer card but cannot be chosen as the lane: `LOCAL_LANES` has four keys and every lane-aware link validates against it. Adding a fifth touches Best time, Compare, share text and the lane checks.

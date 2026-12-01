@@ -25,6 +25,7 @@ import { readFavorites } from '@/lib/browserStorage';
 import HistoricalPattern from '@/components/dashboard/HistoricalPattern';
 import WaitForecast from '@/components/dashboard/WaitForecast';
 import InstallPrompt from '@/components/dashboard/InstallPrompt';
+import WaitAlert from '@/components/dashboard/WaitAlert';
 import { recentTimelineEntries, RECENT_TIMELINE_DAYS } from '@/lib/timelineFreshness';
 import { isSparseCell } from '@/lib/aggregates';
 import { availableLaneWait, hasPedestrianLane } from '@/lib/crossingAvailability';
@@ -595,12 +596,10 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             <InstallPrompt language={language} ready={saved} />
           </div>
 
-          {/* Wait alerts mount here. The signup card from the alerts work (PR #238) goes
-              inside this element, under the actions and above the ad:
-              <WaitAlert crossing={crossing} slug={canonicalSlug} language={language}
-                lane={lane} displayName={crossingDisplayName(crossing, language)} />
-              Empty, the element takes no space. */}
-          <div id="wait-alerts" className="order-3 empty:hidden" />
+          {/* Wait alerts: under the actions, above the ad. Empty (alerts unavailable), the element takes no space. */}
+          <div id="wait-alerts" className="order-3 empty:hidden">
+            <WaitAlert crossing={crossing} slug={canonicalSlug} language={language} lane={lane} displayName={crossingDisplayName(crossing, language)} />
+          </div>
 
           {/* One commercial spot after the answer: the network ad sits here,
               a sponsor card takes its place in the side column instead. */}

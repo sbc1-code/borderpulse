@@ -3,7 +3,9 @@
 // that do not exist yet, so the legal copy is ready when the code is:
 //
 //   paidAccess    a paid plan for visitors (none today)
-//   alertsConsent wait alerts by browser push or email (PR 238, on hold)
+//   alertsConsent wait alerts by browser push or email (code merged 2026-12-01,
+//                 hidden until their settings exist; the privacy page's
+//                 wait-alerts paragraph already describes what they store)
 //
 // Before using either: match every sentence to what the code does, add the
 // section to the terms or privacy page in both languages, and have a lawyer

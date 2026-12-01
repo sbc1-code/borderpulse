@@ -30,7 +30,9 @@ const ASSETS = path.join(DIST, 'assets');
 const ROUTE_BUDGETS = [
   { label: 'shell (every page)', route: null, maxGzipKb: 84 },
   { label: 'home', route: 'Dashboard', maxGzipKb: 124 },
-  { label: 'crossing page', route: 'CrossingDetail', maxGzipKb: 134 },
+  // 134 -> 139 (2026-12-01): the wait-alert card adds 5.1 KB (129.5 to 134.6). It sits right under
+  // the answer, so it ships with the page: loading it late would push the ad down as it arrived.
+  { label: 'crossing page', route: 'CrossingDetail', maxGzipKb: 139 },
   { label: 'city report', route: 'CityGuide', maxGzipKb: 107 },
   { label: 'guide', route: 'BlogPost', maxGzipKb: 120 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 111 },

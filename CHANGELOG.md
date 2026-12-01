@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-01 - Wait alerts on crossing pages (EN/ES)
+
+- New card under the live answer on every crossing page: pick a level (10 to 60 minutes) for the lane being viewed. "Notify me while this page is open" works now with no account: it checks each live refresh, shows a browser notice and an on-page notice once, and ends after 12 hours. Nothing leaves the browser.
+- After the 2026-12-01 redesign landed first: the card mounts in the redesign's `#wait-alerts` spot (under the action buttons, above the ad) and is one line until tapped, so the ad stays about 890 px down a phone instead of about 1,190. It opens by itself while an alert is running. Crossing page download budget 134 to 139 KB for the card's 5 KB.
+- Built and tested but hidden until switched on: push to the device even when the page is closed (web push with VAPID, no dependency), and email with double opt-in and one-click stop links (Resend HTTP API). Both store the minimum in a private Vercel Blob store. Setup steps in `docs/WAIT-ALERTS.md`.
+- The 15-minute collector now hands lane drops to `/api/alerts` after it publishes, authenticated with the workflow's GitHub OIDC token (no stored secret). Readings more than 45 minutes apart never count as a drop. The step cannot fail the collector.
+- Limits: push once per alert per 3 hours; email once per alert per day, 3 confirmations per address per day, 48-hour confirmation expiry, daily email cap (default 90) under the free tier.
+- Privacy page: new "Wait alerts" section (EN/ES). Umami events: `wait-alert-set`, `wait-alert-fired`, `wait-alert-stop`, plus server-side `wait-alert-confirmed` and `wait-alert-sent`.
+- New dependency: `@vercel/blob` 2.4.0, pinned (2.9.0 pulls a zod version with a high advisory).
+
 ## 2026-12-01 - Terms, disclosures, accessibility and California privacy rights
 
 - New bilingual pages: Terms of use (`/terms/`, `/terminos/`), Ads, sponsors and AI disclosure (`/disclosures/`, `/avisos/`) and Accessibility (`/accessibility/`, `/accesibilidad/`). Text lives in `src/lib/legalPages.js` and is shared by the React page (`src/pages/Legal.jsx`), the prerender and the sitemap.
