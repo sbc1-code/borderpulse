@@ -1,0 +1,95 @@
+name: Production health check
+run-name: Health check - ${{ github.event_name }}
+
+# Watches borderpulse.com from the outside so a stalled publication, stale data
+# or a broken page cannot sit unnoticed. Read-only: it never deploys, retries or
+# changes the site. See scripts/check-production-health.mjs for each check.
+#
+# Runs:
+#   - nightly at 10:05 UTC (2:05 AM PT), after the 08:17 UTC publication
+#   - right after every "Publish bundled data to Vercel" run on main
+#   - on demand (Actions tab, "Run workflow")
+#   - on pull requests that change this check, against the live site, without
+#     touching issues
+#
+# Alerting, no extra services or secrets: on failure the run goes red and one
+# issue titled "[ops] Production health check failing" is opened and assigned
+# to the repository owner, so GitHub emails them. Later failures add a comment;
+# the first passing run comments "Recovered" and closes it.
+
+on:
+  schedule:
+    - cron: '5 10 * * *'
+  workflow_run:
+    workflows: ['Publish bundled data to Vercel']
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - '.github/workflows/production-health.yml'
+      - 'scripts/check-production-health.mjs'
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: production-health
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - name: Give a fresh deployment a minute to reach the CDN
+        if: github.event_name == 'workflow_run'
+        run: sleep 60
+      - name: Check production
+        id: health
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/check-production-health.mjs
+      - name: Open, update or close the alert issue
+        if: always() && github.event_name != 'pull_request'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const title = '[ops] Production health check failing';
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            let report = null;
+            try { report = JSON.parse(fs.readFileSync('health-report.json', 'utf8')); } catch {}
+            const failed = !report || !report.ok;
+            const details = report
+              ? report.results.filter(r => !r.ok).map(r => `**${r.name}**\n${r.problems.map(p => `- ${p}`).join('\n')}`).join('\n\n')
+              : 'The check did not produce a report. Open the run for the error.';
+            const {data: issues} = await github.rest.issues.listForRepo({
+              owner: context.repo.owner, repo: context.repo.repo, state: 'open', creator: 'github-actions[bot]', per_page: 100,
+            });
+            const existing = issues.find(issue => issue.title === title);
+            if (failed && !existing) {
+              await github.rest.issues.create({
+                owner: context.repo.owner, repo: context.repo.repo, title,
+                assignees: [context.repo.owner],
+                body: `The production health check failed (${context.eventName}).\n\n${details}\n\nRun: ${runUrl}\n\nThis issue closes itself on the next passing check.`,
+              });
+            } else if (failed && existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number,
+                body: `Still failing (${context.eventName}).\n\n${details}\n\nRun: ${runUrl}`,
+              });
+            } else if (!failed && existing) {
+              await github.rest.issues.createComment({owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, body: `Recovered: ${runUrl}`});
+              await github.rest.issues.update({owner: context.repo.owner, repo: context.repo.repo, issue_number: existing.number, state: 'closed'});
+            }
