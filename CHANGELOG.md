@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-01 - Destination guides for Laredo, Del Rio / Acuña and Lukeville / Sonoyta (EN/ES)
+
+- Ten new guides: `day-trips-from-laredo` (Republic of the Rio Grande Museum, Border Heritage Museum, San Agustín Cathedral, LBV Environmental Science Center, Lake Casa Blanca, San Ygnacio, Falcon State Park), `day-trips-from-del-rio` (Whitehead Museum, Val Verde Winery, Amistad, Seminole Canyon, Devils River, Langtry, Kickapoo Cavern), `day-trips-from-ciudad-acuna` (historic center, two municipal museums), `day-trips-from-lukeville` (Organ Pipe visitor center, Ajo Mountain Drive, Ajo plaza, Cabeza Prieta, Painted Rock) and `day-trips-from-sonoyta` (Highway 8 to Puerto Peñasco, CEDO, El Pinacate), each with its Spanish pair.
+- No Nuevo Laredo guide: Tamaulipas is Level 4, and the Laredo guide says why. The Acuña guide opens with the Coahuila advisory (Del Rio port only, midnight to 6 a.m. curfew); the Sonoyta guide with the Sonora advisory (Highway 8 only, no taxis or ride-share in Puerto Peñasco) and the Lukeville port's 6 a.m. to 8 p.m. hours.
+- Drive times measured on Google Maps on 2026-11-30 (evening, current traffic) from a point just north of each port, without the crossing wait.
+- Eagle Pass guides (EN/ES): Seminole Canyon hunt closures updated to the dates on the TPWD alerts page on 2026-12-01; Amistad "card only" now cites the 2022 NPS release and is marked not verified.
+- Linking: guide-only corridors for Laredo (Bridges I, II and Colombia; not World Trade), Del Rio and Lukeville. Tests updated.
+
 ## 2026-12-01 - Destination guides for San Diego / Tijuana, Calexico / Mexicali and Yuma (EN/ES)
 
 - Ten new guides on the same template: `day-trips-from-san-diego` (Tijuana Estuary, Cabrillo, Old Town, Balboa Park, Mission San Diego, Mission Trails, Cuyamaca), `day-trips-from-tijuana` (CECUT, Rosarito, Valle de Guadalupe, Tecate), `day-trips-from-calexico` (Pioneers Museum, Imperial Sand Dunes, Sonny Bono NWR, Salvation Mountain, Salton Sea SRA, Anza-Borrego), `day-trips-from-mexicali` (historic center and La Chinesca, Museo Sol del Niño, Museo UABC) and `day-trips-from-yuma` (Territorial Prison, Colorado River SHP, East Wetlands, Mittry Lake, Imperial Sand Dunes, Imperial NWR), each with its Spanish pair.

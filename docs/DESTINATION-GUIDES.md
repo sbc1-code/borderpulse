@@ -65,7 +65,8 @@ sponsor is attached in `src/lib/sponsors.js` (`sponsorForGuide`).
 4. Write EN, then ES (same facts, natural Spanish, not a word-for-word copy).
 5. Add the guide slugs to the city's `tripGuides` in `src/lib/sponsors.js` so
    the crossing and city pages link to it. Where the corridor has no sponsor
-   city (Eagle Pass, Hidalgo/Pharr, Tecate, Calexico, San Luis, Brownsville),
+   city (Eagle Pass, Hidalgo/Pharr, Tecate, Calexico, San Luis, Brownsville,
+   Laredo, Del Rio, Lukeville),
    add it to `TRIP_GUIDE_CORRIDORS` instead,
    with its port numbers; `tripGuideCityForPort` picks it up on the crossing
    pages. Set `tripGuides.mx.place` when the city name alone is ambiguous

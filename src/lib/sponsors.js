@@ -138,6 +138,30 @@ export const TRIP_GUIDE_CORRIDORS = [
       us: { en: 'day-trips-from-el-paso', es: 'paseos-de-un-dia-desde-el-paso' },
     },
   },
+  {
+    // US side only: Tamaulipas is Level 4. World Trade Bridge (230404) is commercial.
+    id: 'laredo', name: 'Nuevo Laredo', from: { en: 'Laredo', es: 'Laredo' },
+    ports: ['230401', '230402', '230403'],
+    tripGuides: {
+      us: { en: 'day-trips-from-laredo', es: 'paseos-de-un-dia-desde-laredo' },
+    },
+  },
+  {
+    id: 'del-rio', name: 'Ciudad Acuña', from: { en: 'Del Rio', es: 'Del Rio' },
+    ports: ['230201'],
+    tripGuides: {
+      us: { en: 'day-trips-from-del-rio', es: 'paseos-de-un-dia-desde-del-rio' },
+      mx: { en: 'day-trips-from-ciudad-acuna', es: 'paseos-de-un-dia-desde-ciudad-acuna' },
+    },
+  },  {
+    // The Sonoyta guide covers Highway 8 to Puerto Peñasco, the route the advisory allows.
+    id: 'lukeville', name: 'Sonoyta', from: { en: 'Lukeville', es: 'Lukeville' },
+    ports: ['260201'],
+    tripGuides: {
+      us: { en: 'day-trips-from-lukeville', es: 'paseos-de-un-dia-desde-lukeville' },
+      mx: { en: 'day-trips-from-sonoyta', es: 'paseos-de-un-dia-desde-sonoyta' },
+    },
+  },
 ];
 
 export const CATEGORIES = [

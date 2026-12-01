@@ -69,5 +69,9 @@ test('crossing pages find guides for sponsor cities and guide-only corridors', (
   assert.equal(tripGuideCityForPort('250201').tripGuides.mx, undefined);
   assert.equal(tripGuideCityForPort('240801').tripGuides.us.en, 'day-trips-from-el-paso');
   assert.equal(tripGuideCityForPort('535503').tripGuides.us.en, 'day-trips-from-the-rio-grande-valley');
-  assert.equal(tripGuideCityForPort('230402'), null);
+  assert.equal(tripGuideCityForPort('230402').tripGuides.us.en, 'day-trips-from-laredo');
+  assert.equal(tripGuideCityForPort('230402').tripGuides.mx, undefined);
+  assert.equal(tripGuideCityForPort('230404'), null);
+  assert.equal(tripGuideCityForPort('230201').tripGuides.mx.en, 'day-trips-from-ciudad-acuna');
+  assert.equal(tripGuideCityForPort('260201').tripGuides.mx.en, 'day-trips-from-sonoyta');
 });

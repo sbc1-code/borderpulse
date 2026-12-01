@@ -392,7 +392,7 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - Shipped on branch: El Paso / Juárez pilot, both sides, EN/ES. Template in `docs/DESTINATION-GUIDES.md`.
 - Next cities, by crossing-page search impressions (Search Console, Nov 1-28, 2026): Nogales (Mariposa 4,406 + DeConcini 4,013), Rio Grande Valley (Progreso/Donna 4,034, Hidalgo 2,452), Eagle Pass (4,193 + 1,703), then Tijuana / San Diego. Destination keyword volume not yet measured.
 - Nogales, Rio Grande Valley and Eagle Pass / Piedras Negras drafted 2026-11-30 (stacked on the El Paso PR). Next: Tijuana / San Diego, then Del Rio / Acuña and Laredo.
-- San Diego / Tijuana, Calexico / Mexicali and Yuma shipped on branch 2026-12-01 (ranked by Search Console impressions and BTS 2025 crossings). Drafted next: Laredo (US only), Del Rio / Acuña, Lukeville / Sonoyta; then Douglas / Agua Prieta, Presidio (US only), Columbus (US only).
+- San Diego / Tijuana, Calexico / Mexicali and Yuma shipped on branch 2026-12-01 (ranked by Search Console impressions and BTS 2025 crossings). Laredo (US only), Del Rio / Acuña and Lukeville / Sonoyta shipped on branch the same day. Drafted next: Douglas / Agua Prieta, Presidio (US only), Columbus (US only).
 - Open: a monthly re-check of each Mexico guide's advisory date; measured search demand for destination terms.
 
 ## City wait reports (added 2026-11-30)
