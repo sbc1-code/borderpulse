@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-01 - Section links land on their section
+
+### Fixed
+- A link to a section (for example the footer's "Do not sell or share my info", which points at `/privacy/#do-not-sell`) opened the page at the top, 1,500 to 2,200 px above the section on a phone, both from a link inside the site and on a direct load. Pages load on demand, so the section was not on the page yet when the address changed. `src/components/ScrollToTop.jsx` now holds the section in place until the page stops changing, and the reader's first touch, wheel, key or click ends that. Back, Forward and reload keep the browser's own position.
+- The older privacy sections (clinic requests, wait alerts, advertising) get the same offset as the new ones, so the sticky bar does not cover their headings.
+- `scripts/check-router-navigation.mjs` checks the footer link and a direct load in both languages, that the reader can scroll on, and that a link with no section still opens at the top. It fails on the previous code.
+
 ## 2026-12-01 - Wait alerts on crossing pages (EN/ES)
 
 - New card under the live answer on every crossing page: pick a level (10 to 60 minutes) for the lane being viewed. "Notify me while this page is open" works now with no account: it checks each live refresh, shows a browser notice and an on-page notice once, and ends after 12 hours. Nothing leaves the browser.

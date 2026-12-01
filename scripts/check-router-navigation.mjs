@@ -86,6 +86,38 @@ export async function checkRouterNavigation(owner, context, baseUrl) {
       await page.waitForTimeout(250);
       assert.equal(await page.evaluate(() => Math.round(scrollY)), 0, 'Back to a reloaded page returns to where the reader left it');
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+      // A link to a section lands on that section, in the app and on a direct load, below the sticky bar.
+      const privacyPath = language === 'en' ? '/privacy/' : '/privacidad/';
+      const sectionTop = () => page.evaluate(() => {
+        const section = document.getElementById('do-not-sell');
+        const bar = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0;
+        return section ? { top: Math.round(section.getBoundingClientRect().top), bar: Math.round(bar) } : null;
+      });
+      const landsOnSection = async (how) => {
+        await page.locator('#do-not-sell [role="switch"]').waitFor();
+        await page.waitForFunction(() => {
+          const section = document.getElementById('do-not-sell');
+          return section && section.getBoundingClientRect().top < 200;
+        }, null, { timeout: 6000 }).catch(() => {});
+        const at = await sectionTop();
+        assert.ok(at && at.top >= at.bar - 1 && at.top < 200, `${how}: the section is at the top, under the bar (${JSON.stringify(at)})`);
+      };
+      await page.locator(`footer a[href="${privacyPath}#do-not-sell"]`).click();
+      await page.waitForURL(url => url.pathname === privacyPath && url.hash === '#do-not-sell');
+      await landsOnSection('footer link');
+      await page.waitForTimeout(1100);
+      await page.mouse.wheel(0, 600);
+      await page.waitForTimeout(300);
+      assert.ok((await sectionTop()).top < 0, 'the reader can scroll on from the section');
+      await page.goto(new URL('/about/', baseUrl).href);
+      await page.goto(new URL(`${privacyPath}#do-not-sell`, baseUrl).href);
+      await landsOnSection('direct load');
+      await page.locator(`footer a[href="${language === 'en' ? '/terms/' : '/terminos/'}"]`).click();
+      await page.waitForURL(url => /^\/(terms|terminos)\/$/.test(url.pathname));
+      // The address changes before the new page is drawn, so wait for its own heading.
+      await page.locator('#root h1', { hasText: language === 'en' ? 'Terms of use' : 'Términos de uso' }).waitFor();
+      await page.waitForTimeout(250);
+      assert.equal(await page.evaluate(() => Math.round(scrollY)), 0, 'a link with no section opens the page at its top');
       // Unknown targets are either rejected by the host (404) or handled by
       // the app's existing Navigate-to-home fallback, never a foreign origin.
       for (const input of ['/crossing/not-a-port-for-router-test/', '/crossing/%5C%5Cbp-router.invalid/', '/crossing/%2F%5Cbp-router.invalid/', '/%5C', '/not-a-route?returnTo=https%3A%2F%2Fbp-router.invalid']) {

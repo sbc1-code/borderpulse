@@ -58,17 +58,17 @@ export default function Privacy({ lang = 'en' }) {
           </div>
         </section>
 
-        <section id="clinic-requests" className="rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
+        <section id="clinic-requests" className="scroll-mt-20 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
           <h2 className="font-semibold text-slate-900 dark:text-white">{es ? 'Solicitudes a clínicas' : 'Clinic requests'}</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300">{notice.clinicRequests}</p>
         </section>
 
-        <section id="wait-alerts" className="rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
+        <section id="wait-alerts" className="scroll-mt-20 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
           <h2 className="font-semibold text-slate-900 dark:text-white">{es ? 'Alertas de espera' : 'Wait alerts'}</h2>
           <p className="mt-3 text-sm leading-6 text-slate-700 dark:text-slate-300">{notice.waitAlerts}</p>
         </section>
 
-        <section id="advertising" className="rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
+        <section id="advertising" className="scroll-mt-20 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
             <Megaphone className="h-4 w-4 text-emerald-600" />
             {es ? 'Publicidad' : 'Advertising'}
