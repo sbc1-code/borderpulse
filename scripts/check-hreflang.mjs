@@ -129,7 +129,7 @@ export async function checkHreflangNavigation(page, baseUrl) {
   await inspect('/compare/san-ysidro-vs-otay-mesa/');
   const menu = page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ });
   if (await menu.isVisible()) await menu.click();
-  await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Blog', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Guides', exact: true }).click();
   await page.getByRole('heading', { level: 1, name: 'Border Pulse Blog', exact: true }).waitFor();
   await inspect('/blog/');
   await click(enArticle);

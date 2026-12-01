@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Smartphone, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { canPromptInstall, installPlatform, isStandalone, onInstallAvailability, promptInstall } from '@/lib/installPrompt';
+import { track } from '@/lib/analytics';
 
 const DISMISS_KEY = 'borderPulse_installDismissed';
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -9,8 +10,7 @@ function isDismissed() {
   try {
     const raw = localStorage.getItem(DISMISS_KEY);
     if (!raw) return false;
-    const ts = Number(raw);
-    return Date.now() - ts < THIRTY_DAYS_MS;
+    return Date.now() - Number(raw) < THIRTY_DAYS_MS;
   } catch {
     return false;
   }
@@ -24,95 +24,89 @@ function setDismissed() {
   }
 }
 
-function isStandalone() {
-  return (
-    window.matchMedia('(display-mode: standalone)').matches ||
-    window.navigator.standalone === true
-  );
-}
+const COPY = {
+  en: {
+    title: 'Your crossing, one tap away',
+    add: 'Add Border Pulse to your home screen.',
+    ios: 'Tap Share in your browser, then Add to Home Screen.',
+    button: 'Add',
+    later: 'Not now',
+    dismiss: 'Dismiss',
+  },
+  es: {
+    title: 'Tu cruce a un toque',
+    add: 'Agrega Border Pulse a tu pantalla de inicio.',
+    ios: 'Toca Compartir en tu navegador y luego Agregar a inicio.',
+    button: 'Agregar',
+    later: 'Ahora no',
+    dismiss: 'Cerrar',
+  },
+};
 
 /**
- * InstallPrompt — PWA install banner.
- * Captures the `beforeinstallprompt` event and shows a dismissable card
- * inviting the user to add BorderPulse to their home screen.
- * Hidden for 30 days after dismiss/install, and never shown in standalone mode.
+ * InstallPrompt: the card that offers the home-screen shortcut.
+ *
+ * Android and desktop Chrome get a one-tap Add button (the browser's own
+ * install dialog). iPhone and iPad get the two manual steps, because Safari
+ * has no install event; until this card they never saw an offer at all.
+ * `ready` lets a page hold the card until the moment it makes sense (right
+ * after someone saves their crossing). Hidden for 30 days after a dismissal
+ * or an install, and never shown inside the installed app.
  */
-export default function InstallPrompt({ language = 'en' }) {
-  const deferredPrompt = useRef(null);
-  const [visible, setVisible] = useState(false);
+export default function InstallPrompt({ language = 'en', ready = true }) {
+  const platform = useRef(installPlatform());
+  const [available, setAvailable] = useState(() => canPromptInstall());
+  const [hidden, setHidden] = useState(() => isStandalone() || isDismissed());
+  const viewed = useRef(false);
+
+  useEffect(() => onInstallAvailability(() => setAvailable(canPromptInstall())), []);
+
+  const ios = platform.current === 'ios';
+  const visible = ready && !hidden && (available || ios);
 
   useEffect(() => {
-    // Never show if already installed or recently dismissed
-    if (isStandalone() || isDismissed()) return;
-
-    const handler = (e) => {
-      e.preventDefault();
-      deferredPrompt.current = e;
-      setVisible(true);
-    };
-
-    window.addEventListener('beforeinstallprompt', handler);
-    return () => window.removeEventListener('beforeinstallprompt', handler);
-  }, []);
+    if (!visible || viewed.current) return;
+    viewed.current = true;
+    track('install-prompt-view', { platform: platform.current });
+  }, [visible]);
 
   const handleInstall = useCallback(async () => {
-    const prompt = deferredPrompt.current;
-    if (!prompt) return;
-
-    prompt.prompt();
-    const result = await prompt.userChoice;
-
-    // Whether accepted or dismissed, hide and record timestamp
-    deferredPrompt.current = null;
-    setVisible(false);
+    const outcome = await promptInstall();
+    setHidden(true);
     setDismissed();
-
-    if (result.outcome === 'accepted') {
-      console.log('[InstallPrompt] App installed');
-    }
+    track(outcome === 'accepted' ? 'install-prompt-accept' : 'install-prompt-dismiss', { platform: platform.current });
   }, []);
 
   const handleDismiss = useCallback(() => {
-    setVisible(false);
+    setHidden(true);
     setDismissed();
-    deferredPrompt.current = null;
+    track('install-prompt-dismiss', { platform: platform.current });
   }, []);
 
   if (!visible) return null;
+  const t = COPY[language === 'es' ? 'es' : 'en'];
 
   return (
-    <div className="w-full max-w-3xl mx-auto my-6">
-      <div className="relative rounded-lg border border-slate-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/40 px-4 py-3">
-        <button
-          onClick={handleDismiss}
-          aria-label="Dismiss"
-          className="absolute top-2 right-2 p-2 rounded-md text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-gray-800"
-        >
-          <X className="w-3.5 h-3.5" />
-        </button>
-        <div className="flex items-center gap-3 pr-6">
-          <Smartphone className="w-5 h-5 text-slate-400 shrink-0" />
-          <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-slate-900 dark:text-white">
-              {language === 'en'
-                ? 'Add BorderPulse to your home screen'
-                : 'Agrega BorderPulse a tu pantalla de inicio'}
-            </p>
-            <p className="text-xs text-slate-500 mt-0.5">
-              {language === 'en'
-                ? 'Quick access to real-time border wait times, no app store needed.'
-                : 'Acceso rápido a tiempos de espera en la frontera, sin tienda de apps.'}
-            </p>
-          </div>
-          <Button
-            size="sm"
-            onClick={handleInstall}
-            className="shrink-0 text-xs h-8 px-4"
-          >
-            {language === 'en' ? 'Install' : 'Instalar'}
-          </Button>
-        </div>
+    <div data-testid="install-prompt" className="mt-3 flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-3 py-2.5 dark:border-slate-700 dark:bg-slate-900">
+      <Smartphone aria-hidden="true" className="h-5 w-5 shrink-0 text-emerald-800 dark:text-emerald-300" />
+      <div className="min-w-0 flex-1">
+        <p className="text-sm font-semibold text-slate-900 dark:text-white">{t.title}</p>
+        <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">{ios && !available ? t.ios : t.add}</p>
       </div>
+      {available ? (
+        <button type="button" onClick={handleInstall} className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-emerald-800 px-4 text-sm font-semibold text-white hover:bg-emerald-900">
+          {t.button}
+        </button>
+      ) : (
+        <button type="button" onClick={handleDismiss} className="inline-flex min-h-11 shrink-0 items-center rounded-full border border-slate-300 px-3 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-100 dark:hover:bg-slate-800">
+          {t.later}
+        </button>
+      )}
+      {available && (
+        <button type="button" onClick={handleDismiss} aria-label={t.dismiss} className="inline-flex h-11 w-9 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800">
+          <X aria-hidden="true" className="h-4 w-4" />
+        </button>
+      )}
     </div>
   );
 }

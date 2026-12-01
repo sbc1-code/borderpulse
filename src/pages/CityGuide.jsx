@@ -8,7 +8,7 @@ import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trust
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import TripGuideLinks from '@/components/TripGuideLinks';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
-import { CATEGORIES, checkoutFor, sponsorFor } from '@/lib/sponsors';
+import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
   REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportCityById, reportDateLabel,
   shortestStandard, weekdayPlural,
@@ -16,9 +16,10 @@ import {
 
 // One page per border city. The answer comes first: what CBP reports right now
 // for every crossing from that city, by lane. Sponsor cities then list local
-// businesses by category (labeled, one per category); the listings are that
-// page's commercial content, so it carries no network ad. Report-only cities
-// carry the one network ad instead, below the report.
+// businesses by category (labeled, one per category). One commercial spot per
+// page: a city with a live sponsor shows that sponsor and no network ad; a
+// city with none (every report-only city, and a sponsor city whose spots are
+// all still open) carries the network ad below the report instead.
 
 export function cityMeta(city, es) {
   const { title, desc } = cityReportMeta(city, es ? 'es' : 'en');
@@ -83,6 +84,10 @@ export default function CityGuide({ lang = 'en' }) {
   const hasBest = best.rows.some(row => row.hour != null);
 
   const section = 'rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5';
+  const listings = city.listings ? CATEGORIES.map(cat => ({ cat, slot: `${city.id}-${cat.id}`, sponsor: sponsorFor(city.id, cat.id) })) : [];
+  const liveSponsors = listings.filter(item => item.sponsor);
+  const reserved = listings.filter(item => !item.sponsor && !checkoutFor(item.slot));
+  const openSpots = listings.filter(item => !item.sponsor && checkoutFor(item.slot));
   const others = REPORT_CITIES.filter(c => c.id !== city.id);
 
   return (
@@ -123,6 +128,9 @@ export default function CityGuide({ lang = 'en' }) {
             </p>
           )}
 
+          {/* Nothing below the heading is drawn until the feed has answered: cards that grow from
+              one line to a full report pushed the page down while it was being read (0.18 layout shift). */}
+          {!feed.loading && (<>
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {rows.map(row => (
               <li key={row.slug} className={`rounded-lg border border-slate-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900 ${stale ? 'opacity-70' : ''}`}>
@@ -138,7 +146,7 @@ export default function CityGuide({ lang = 'en' }) {
                     {es ? 'Menor espera reportada en autos, fila normal' : 'Shortest reported standard car wait'}
                   </p>
                 )}
-                {feed.loading ? null : row.closed ? (
+                {row.closed ? (
                   <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'CBP lo reporta cerrado en esta consulta.' : 'CBP reports it closed in this snapshot.'}</p>
                 ) : row.lanes.length === 0 ? (
                   <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'Sin espera reportada por CBP en esta consulta.' : 'No wait reported by CBP in this snapshot.'}</p>
@@ -203,42 +211,55 @@ export default function CityGuide({ lang = 'en' }) {
               </Link>
             ))}
           </p>
+          </>)}
         </section>
 
-        {!city.listings && <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} />}
+        {!feed.loading && (<>
+        {liveSponsors.length === 0 && <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} />}
 
         {city.listings && (
-          <h2 className="pt-2 text-lg font-semibold text-slate-900 dark:text-white">
-            {es ? `Negocios locales en ${city.name}` : `Local businesses in ${city.name}`}
-          </h2>
-        )}
-        {city.listings && CATEGORIES.map(cat => {
-          const sponsor = sponsorFor(city.id, cat.id);
-          const slot = `${city.id}-${cat.id}`;
-          return (
-            <section key={cat.id} aria-labelledby={`cat-${cat.id}`}>
-              <h3 id={`cat-${cat.id}`} className="font-semibold text-slate-900 dark:text-white">{cat[l]}</h3>
-              {sponsor ? (
+          <section aria-labelledby="local-businesses" className="space-y-3">
+            <h2 id="local-businesses" className="pt-2 text-lg font-semibold text-slate-900 dark:text-white">
+              {es ? `Negocios locales en ${city.name}` : `Local businesses in ${city.name}`}
+            </h2>
+            {liveSponsors.map(({ cat, slot, sponsor }) => (
+              <div key={cat.id}>
+                <h3 className="font-semibold text-slate-900 dark:text-white">{cat[l]}</h3>
                 <SponsoredCard sponsor={sponsor} placement={`city-${slot}`} language={l} />
-              ) : !checkoutFor(slot) ? (
-                <p className="mt-2 rounded-md border border-slate-200 px-3 py-3 text-sm text-slate-600 dark:border-gray-800 dark:text-slate-400">
-                  {es ? 'Espacio reservado. El anuncio está en revisión.' : 'Spot reserved. The listing is in review.'}
-                </p>
-              ) : (
-                <a
-                  href={checkoutHref(slot)}
-                  onClick={() => track('sponsor-checkout', { slot, placement: 'city' })}
-                  className="mt-2 flex min-h-11 items-center gap-2 rounded-md border border-dashed border-slate-300 px-3 py-3 text-sm text-slate-700 hover:bg-slate-50 dark:border-gray-700 dark:text-slate-300 dark:hover:bg-gray-800"
-                >
-                  <Plus aria-hidden="true" className="h-4 w-4 shrink-0" />
+              </div>
+            ))}
+            {reserved.length > 0 && (
+              <p className="rounded-md border border-slate-200 px-3 py-3 text-sm text-slate-600 dark:border-gray-800 dark:text-slate-400">
+                {es ? 'Espacio reservado, anuncio en revisión: ' : 'Spot reserved, listing in review: '}
+                {reserved.map(item => item.cat[l]).join(', ')}.
+              </p>
+            )}
+            {openSpots.length > 0 && (
+              <div className={section} data-testid="open-spots">
+                <p className="text-sm text-slate-800 dark:text-slate-200">
                   {es
-                    ? `Espacio libre: ${cat.es} en ${city.name}. Anúnciate aquí.`
-                    : `Open spot: ${cat.en} in ${city.name}. Get listed here.`}
-                </a>
-              )}
-            </section>
-          );
-        })}
+                    ? `Un negocio por categoría, ${LISTING_PRICE_USD} USD al mes. Estas categorías están libres en ${city.name}:`
+                    : `One business per category, $${LISTING_PRICE_USD} USD a month. These categories are open in ${city.name}:`}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {openSpots.map(({ cat, slot }) => (
+                    <li key={cat.id}>
+                      <a
+                        href={checkoutHref(slot)}
+                        onClick={() => track('sponsor-checkout', { slot, placement: 'city' })}
+                        aria-label={es ? `Espacio libre: ${cat.es} en ${city.name}. Anúnciate aquí.` : `Open spot: ${cat.en} in ${city.name}. Get listed here.`}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-slate-400 px-3 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-gray-600 dark:text-slate-200 dark:hover:bg-gray-800"
+                      >
+                        <Plus aria-hidden="true" className="h-4 w-4 shrink-0" />
+                        {cat[l]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </section>
+        )}
 
         {city.listings && (
           <p className="text-xs text-slate-600 dark:text-slate-400">
@@ -256,6 +277,7 @@ export default function CityGuide({ lang = 'en' }) {
             <Link key={c.id} to={`/${es ? 'ciudad' : 'city'}/${c.id}/`} className="inline-flex min-h-11 items-center underline">{c.name}</Link>
           ))}
         </nav>
+        </>)}
       </div>
     </div>
   );

@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Copy, MessageCircle } from 'lucide-react';
 import { MDXProvider } from '@mdx-js/react';
 import { Button } from '@/components/ui/button';
-import { getPost, getAuthor, pillarLabel, listPosts } from '@/lib/blog-runtime';
+import { getPost, getAuthor, pillarLabel, listPosts, postBody } from '@/lib/blog-runtime';
 import { mdxComponents } from '@/components/blog/MdxComponents';
 import { LangContext } from '@/lib/LangContext';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
@@ -89,7 +89,7 @@ export default function BlogPost() {
   const lang = fm.lang || 'en';
   const t = STRINGS[lang] || STRINGS.en;
   const author = getAuthor(fm.author);
-  const Body = post.Component;
+  const Body = postBody(slug);
 
   // Find translation twin
   const allPosts = [...listPosts({ lang: 'en' }), ...listPosts({ lang: 'es' })];
@@ -150,7 +150,10 @@ export default function BlogPost() {
       <div className="prose prose-slate dark:prose-invert max-w-none prose-headings:scroll-mt-20 prose-a:text-emerald-700 dark:prose-a:text-emerald-400 prose-a:underline">
         <LangContext.Provider value={lang}>
           <MDXProvider components={mdxComponents}>
-            <Body />
+            {/* The header above renders at once; the body is this guide's own chunk. */}
+            <Suspense fallback={<p className="text-sm text-slate-500">{lang === 'es' ? 'Cargando la guía…' : 'Loading the guide…'}</p>}>
+              {Body && <Body />}
+            </Suspense>
           </MDXProvider>
         </LangContext.Provider>
       </div>

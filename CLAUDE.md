@@ -57,11 +57,14 @@ If the user just says **"what's new"** or **"catch me up"** or
   and can use shallow clones. Never regenerate history from a shallow clone.
   The daily Vercel publisher is independent of the 15-minute data writer;
   see `docs/REFRESH-OPERATIONS.md` for activation and rollback gates.
-- **Vite + React + Tailwind + shadcn/ui.** Code-split leaf routes
-  via `React.lazy`. The eager entry chunk is budgeted in
+- **Vite + React + Tailwind + shadcn/ui.** Every route is code-split
+  via `React.lazy`, home included. What a page downloads up front (entry,
+  its imports, the route's chunk) is budgeted per route in
   `scripts/check-bundle-size.mjs` and enforced by `npm test` — check
-  there for the current number rather than trusting a figure in prose,
-  which is how it drifted 16 KB unnoticed.
+  there for the current numbers rather than trusting a figure in prose,
+  which is how it drifted 16 KB unnoticed. Do not add a shared vendor
+  chunk in `vite.config.js`: one carried the chart library onto every
+  page (DECISIONS.md 2026-12-01).
 - **Public JSON feeds** at `/data/crossings.json`, `/data/aggregates/{slug}.json`,
   `/data/timelines/...`, `/data/blog/...`, `/data/stats.json`.
 - **Vercel production adds one cached official-CBP function.** No auth, database,

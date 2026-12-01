@@ -11,28 +11,55 @@
 // event that was never implemented.
 //
 // Decision funnel (#60):
-//   direction-toggle    northbound vs southbound demand
-//   region-filter       which border section people care about
-//   crossing-open       the conversion, with source=card|popular|borderline
-//   best-time-open      historical-planning intent vs live-wait intent
+//   region-filter       which border section people care about; region
+//   corridor-filter     area menu on home; corridor id or "all"
+//   crossing-open       the conversion; slug, source=directory|saved|card|popular|
+//                       neighbors|atlas ("directory" is the by-city home list,
+//                       "saved" the also-saved rows under My crossing,
+//                       "neighbors" the other-crossings rows on a crossing page)
+//   best-time-open      historical-planning intent vs live-wait intent; slug,
+//                       source=answer-card|crossing-share|card
 //   borderline-select   whether the border visualization is actually used
-//   favorite-toggle     repeat-use signal (commuters vs one-off visitors)
-//   show-all-crossings  whether the mobile collapse hides too much
-//   compare-open        San Ysidro decision-panel click; slug and source only
+//   favorite-toggle     repeat-use signal (commuters vs one-off visitors);
+//                       action=add|remove, source=crossing-detail|atlas (none on home)
+//   show-all-crossings  whether the mobile collapse in List view hides too much
+//   compare-open        compare link under the other-crossings rows; slug,
+//                       source=crossing-neighbors
 //   compare-feedback    stated usefulness of a pair; answer=yes|no|still-deciding
 //   wait-forecast-view  next-hour call seen (>=50% on screen); slug, direction=rising|easing
 //   wait-forecast-expand "How accurate is this?" opened; slug, direction
+//   city-to-waits       city report reader opening a crossing; city, crossing
+//   camera-open         camera link opened; port, camera
+//   atlas-corridor      corridor chosen on the Atlas; corridor
+//   atlas-copy-link     Atlas corridor link copied; corridor
+//
+// Return visits (2026-11-30):
+//   my-crossing-save    a crossing saved; slug, rank=first|also ("first" is the
+//                       one home opens on), source=crossing|home
+//   my-crossing-open    one tap back to the saved crossing; slug,
+//                       source=tab|header|home (phone tab bar, desktop top bar,
+//                       the card at the top of home)
+//   install-prompt-view    "add to home screen" card shown; platform=ios|android|desktop
+//   install-prompt-accept  the browser's install dialog accepted; platform
+//   install-prompt-dismiss the card or the dialog dismissed; platform
+//   app-installed       the browser reported an install; platform. Chrome and
+//                       Edge only: Safari on iPhone has no install event. An
+//                       installed app opens at /?source=pwa (public/manifest.json)
 //
 // Distribution:
-//   embed-copy          distribution / backlink funnel
+//   embed-copy          distribution / backlink funnel; kind, slug, theme, lang,
+//                       size, source=crossing-modal|guide
 //   share-status        viral / WhatsApp distribution
 //   crossing-share      crossing-page distribution; method=native|copy|whatsapp
 //   compare-share       comparison-page distribution; method=copy|whatsapp
 //   blog-share          guide distribution; slug and method=copy|whatsapp
 //   blog-to-waits       guide reader opening current waits; crossing + placement=top for the in-guide links
+//   guide-open          guide link opened from a wait page; slug (the guide),
+//                       source=crossing-plan|home-plan
 //
 // Sponsors:
 //   sponsor-click       sponsor id, placement (crossing-<slug> | guide-<slug>), action=site|whatsapp
+//   sponsor-checkout    open listing spot tapped; slot, placement=city (none on the sales page)
 //
 // Clinic requests (Juárez medical guides, src/components/blog/ClinicRequest.jsx):
 //   clinic-request-start   first focus in the form; slug only

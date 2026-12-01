@@ -27,7 +27,8 @@ const COPY = {
     },
     weekdays: 'weekdays',
     weekends: 'weekends',
-    label: 'Estimate from the CBP reports BorderPulse has stored, not a promise. The live CBP report above comes first.',
+    chip: 'Estimate',
+    label: 'From the CBP reports Border Pulse has stored, not a promise. The CBP report above comes first.',
     how: 'How accurate is this?',
     gate: 'It only appears at crossings where that rate is 60% or higher, and only for the standard car lane.',
   },
@@ -46,7 +47,8 @@ const COPY = {
     },
     weekdays: 'días entre semana',
     weekends: 'fines de semana',
-    label: 'Estimación con los reportes de CBP que guarda BorderPulse, no una promesa. El reporte en vivo de CBP de arriba va primero.',
+    chip: 'Estimación',
+    label: 'Con los reportes de CBP que guarda Border Pulse, no es una promesa. El reporte de CBP de arriba va primero.',
     how: '¿Qué tan preciso es?',
     gate: 'Solo aparece en cruces donde ese porcentaje es de 60% o más, y solo para el carril de auto estándar.',
   },
@@ -104,26 +106,25 @@ export default function WaitForecast({ crossing, slug, language, lane, snapshotA
       data-testid="wait-forecast"
       data-direction={call.direction}
       aria-labelledby="wait-forecast-title"
-      className={`mt-3 rounded-lg border p-3 sm:p-4 ${tone}`}
+      className={`mt-3 rounded-xl border px-3 pb-1 pt-2.5 ${tone}`}
     >
-      <div className="flex items-start gap-2">
-        <Icon aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-slate-700 dark:text-slate-200" />
-        <div className="min-w-0">
-          <h2 id="wait-forecast-title" className="text-sm font-semibold text-slate-900 dark:text-slate-100">{c.title}</h2>
-          <p className="mt-1 text-sm font-medium text-slate-900 dark:text-slate-100">{c.lead}</p>
-          <p className="mt-1 text-sm leading-relaxed text-slate-800 dark:text-slate-200">
-            {c.basis(call.weekend ? t.weekends : t.weekdays, pct(call.agreement), call.cases)}
-          </p>
-          <p className="mt-2 text-xs text-slate-600 dark:text-slate-300">{t.label}</p>
-          <details
-            className="mt-1 text-xs text-slate-600 dark:text-slate-300"
-            onToggle={(e) => { if (e.currentTarget.open) track('wait-forecast-expand', { slug, direction: call.direction }); }}
-          >
-            <summary className="inline-flex min-h-11 cursor-pointer items-center underline">{t.how}</summary>
-            <p className="mt-1">{c.accuracy(pct(call.backtest.precision), call.backtest.calls)} {t.gate}</p>
-          </details>
-        </div>
+      <div className="flex items-start justify-between gap-2">
+        <h2 id="wait-forecast-title" className="flex min-w-0 items-center gap-1.5 text-sm font-bold text-slate-900 dark:text-slate-100">
+          <Icon aria-hidden="true" className="h-4 w-4 shrink-0" />
+          <span>{c.title}</span>
+        </h2>
+        <span className="shrink-0 rounded-full border border-slate-400 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-slate-700 dark:border-slate-500 dark:text-slate-200">{t.chip}</span>
       </div>
+      <p className="mt-1 text-sm text-slate-900 dark:text-slate-100">{c.lead}</p>
+      <p className="mt-0.5 text-xs text-slate-700 dark:text-slate-300">{t.label}</p>
+      <details
+        className="text-xs text-slate-700 dark:text-slate-300"
+        onToggle={(e) => { if (e.currentTarget.open) track('wait-forecast-expand', { slug, direction: call.direction }); }}
+      >
+        <summary className="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-2">{t.how}</summary>
+        <p className="leading-relaxed">{c.basis(call.weekend ? t.weekends : t.weekdays, pct(call.agreement), call.cases)}</p>
+        <p className="mb-2 mt-1 leading-relaxed">{c.accuracy(pct(call.backtest.precision), call.backtest.calls)} {t.gate}</p>
+      </details>
     </section>
   );
 }

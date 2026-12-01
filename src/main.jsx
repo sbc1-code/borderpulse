@@ -2,6 +2,8 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from '@/App.jsx';
 import '@/index.css';
+// Registers the install-prompt listener before the browser fires the event.
+import '@/lib/installPrompt';
 
 // Owner opt-out: open any page once with ?notrack to stop Umami counting this
 // browser (sets Umami's documented umami.disabled flag); ?track undoes it.

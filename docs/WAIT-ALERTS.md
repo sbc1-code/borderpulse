@@ -20,8 +20,10 @@ No form asks for an email address until email can actually be delivered
 
 - `src/lib/waitAlerts.js` holds the rules shared by the card, the function and
   the collector: what counts as a drop, lane names, message text in EN and ES.
-- The card (`src/components/dashboard/WaitAlert.jsx`) sits under the live answer
-  and the next-hour card on crossing pages. The open-tab watch lives in
+- The card (`src/components/dashboard/WaitAlert.jsx`) sits in `#wait-alerts` on
+  crossing pages: under the answer card and the action buttons, above the ad. It
+  is one line ("Watch this wait") until tapped, and stays open while an alert is
+  running, fired or half set up. The open-tab watch lives in
   `localStorage`, checks each 5-minute live refresh, fires once, and ends after
   12 hours.
 - The 15-minute collector (`fetch-cbp.yml`) runs `scripts/alert-events.mjs`

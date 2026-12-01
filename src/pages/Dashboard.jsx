@@ -1,27 +1,29 @@
 import React, { Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
-import { RefreshCw, BarChart3, Share2, Search, X, Star, MapPin } from 'lucide-react';
+import { RefreshCw, BarChart3, Share2, Search, X, MapPin, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import ExchangeRateWidget from '@/components/dashboard/ExchangeRateWidget';
-import BorderCrossingCard from '@/components/dashboard/BorderCrossingCard';
-import ShareModal from '@/components/dashboard/ShareModal';
+// The share dialog and the detailed list are their own chunks: neither is
+// needed to show the by-city list.
+const ShareModal = React.lazy(() => import('@/components/dashboard/ShareModal'));
+const DashboardListView = React.lazy(() => import('@/components/dashboard/DashboardListView'));
 const SavedCrossingsBar = React.lazy(() => import('@/components/dashboard/SavedCrossingsBar'));
 const CrossingMapExplorer = React.lazy(() => import('@/components/dashboard/CrossingMapExplorer'));
-const StatsOverview = React.lazy(() => import('@/components/dashboard/StatsOverview').catch(() => ({
-  default: ({ language }) => <p role="status" className="text-xs text-slate-600 dark:text-slate-300">{language === 'es' ? 'Resumen no disponible. Recarga la página para reintentar.' : 'Summary unavailable. Reload the page to retry.'}</p>
-})));
 const AnalyticsView = React.lazy(() => import('@/components/dashboard/AnalyticsView'));
 import AboutFooter from '@/components/dashboard/AboutFooter';
 import DashboardAd from '@/components/ads/DashboardAd';
+import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import InstallPrompt from '@/components/dashboard/InstallPrompt';
 import SkeletonCard from '@/components/dashboard/SkeletonCard';
 import StaleDataBanner from '@/components/dashboard/StaleDataBanner';
 import PopularCrossings from '@/components/dashboard/PopularCrossings';
-import DashboardSummaryDisclosure from '@/components/dashboard/DashboardSummaryDisclosure';
 import LaneSelector from '@/components/dashboard/LaneSelector';
-import LocalCrossingComparison from '@/components/dashboard/LocalCrossingComparison';
-import DashboardCameras from '@/components/dashboard/DashboardCameras';
+import CrossingDirectory from '@/components/dashboard/CrossingDirectory';
+import MyCrossingHero from '@/components/dashboard/MyCrossingHero';
+import { Link } from 'react-router-dom';
+import { FRESHNESS, freshnessOf, fetchLabel } from '@/lib/trustState';
+import { readSavedLane, syncMyCrossing, writeSavedLane } from '@/lib/myCrossing';
+import { reportCityForSlug } from '@/lib/cityReports';
 import { currentSearchParams } from '@/lib/queryState';
 import { canonicalPortNumber } from '@/lib/portIdentity';
 import { normalizeLane, laneLabel } from '@/lib/laneContext';
@@ -34,7 +36,7 @@ import { recordSnapshot } from '@/components/utils/waitTimeHistory';
 import { updatePageMeta } from '@/lib/seo';
 import { buildSlugMap } from '@/lib/slugs';
 import { track } from '@/lib/analytics';
-import { findNearestCrossing, nearestCrossings } from '@/lib/geo';
+import { findNearestCrossing } from '@/lib/geo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { SPANISH_HOME } from '@/lib/homeMeta';
 import { readFavorites, readStorage, writeStorage } from '@/lib/browserStorage';
@@ -47,22 +49,6 @@ const REGIONS = [
   { code: 'NM', label: { en: 'New Mexico', es: 'Nuevo México' } },
   { code: 'TX', label: { en: 'Texas', es: 'Texas' } },
 ];
-
-// Phones get the collapsed card list; the border spine is the orientation
-// layer there. Matches Tailwind's `sm` breakpoint.
-function useIsNarrow(breakpoint = 640) {
-  const [narrow, setNarrow] = useState(
-    () => (typeof window !== 'undefined' ? window.innerWidth < breakpoint : false)
-  );
-  useEffect(() => {
-    const mq = window.matchMedia(`(max-width: ${breakpoint - 1}px)`);
-    const onChange = (e) => setNarrow(e.matches);
-    setNarrow(mq.matches);
-    mq.addEventListener('change', onChange);
-    return () => mq.removeEventListener('change', onChange);
-  }, [breakpoint]);
-  return narrow;
-}
 
 const regionLabelFor = (code, lang) => {
   const r = REGIONS.find((x) => x.code === code);
@@ -92,7 +78,14 @@ export default function Dashboard() {
   const areaParam = searchParams.get('area');
   const regionParam = searchParams.get('region');
   const searchParam = searchParams.get('q') || '';
-  const presentation = searchParams.get('display') === 'list' ? 'list' : 'map';
+  // Three views of the same feed. No `display` is the default: every crossing
+  // by city. `display=map` is the border map and `display=list` the detailed
+  // cards. A link that selects a map point or the recorded history (older
+  // shared links have no `display`) still opens the map.
+  const displayParam = searchParams.get('display');
+  const presentation = displayParam === 'list' ? 'list'
+    : displayParam === 'map' || searchParams.has('port') || searchParams.has('mode') ? 'map'
+      : 'city';
   const selectedPort = canonicalPortNumber(searchParams.get('port'));
   const direction = 'northbound';
   // A bare home URL is the whole border. Explicit URL state, including Back,
@@ -112,9 +105,13 @@ export default function Dashboard() {
   const [showWithoutCurrentWaits, setShowWithoutCurrentWaits] = useState(true);
   const [view, setView] = useState('live');
   const [focusedPort, setFocusedPort] = useState(null);
-  const [showAllCards, setShowAllCards] = useState(false);
-  const [typicalByPort, setTypicalByPort] = useState(null);
+  // The map chunk is requested the first time the map view is opened.
+  const [mapUsed, setMapUsed] = useState(presentation === 'map');
+  useEffect(() => { if (presentation === 'map') setMapUsed(true); }, [presentation]);
   const [shareOpen, setShareOpen] = useState(false);
+  // The dialog chunk is requested the first time Share is pressed.
+  const [shareUsed, setShareUsed] = useState(false);
+  useEffect(() => { if (shareOpen) setShareUsed(true); }, [shareOpen]);
   const [showGeoPrompt, setShowGeoPrompt] = useState(false);
   const [geoLocating, setGeoLocating] = useState(false);
   const [favorites, setFavorites] = useState(readFavorites);
@@ -127,6 +124,12 @@ export default function Dashboard() {
     if (search) ensureCityTerms();
   }, [search, ensureCityTerms]);
 
+  // Map port_number → slug for /crossing/{slug} links and /data/aggregates/{slug}.json fetches.
+  const portToSlug = useMemo(() => {
+    if (!state.crossings.length) return {};
+    return buildSlugMap(state.crossings).portToSlug;
+  }, [state.crossings]);
+
   const handleToggleFavorite = useCallback((portNumber) => {
     const adding = !favorites.includes(portNumber);
     const next = adding ? [...favorites, portNumber] : favorites.filter(port => port !== portNumber);
@@ -137,27 +140,10 @@ export default function Dashboard() {
     setFavorites(next);
     setFavoriteError(false);
     track('favorite-toggle', { action: adding ? 'add' : 'remove' });
-  }, [favorites]);
+    if (adding) track('my-crossing-save', { slug: portToSlug[portNumber] || 'unknown', rank: next.length === 1 ? 'first' : 'also', source: 'home' });
+  }, [favorites, portToSlug]);
 
   const favoritesSet = useMemo(() => new Set(favorites), [favorites]);
-
-  // 30-day medians for the ghost "typical" tick. One 8.6 KB request for all
-  // ranked crossings, deliberately not 42 per-crossing aggregate fetches.
-  useEffect(() => {
-    let cancelled = false;
-    fetch('/data/rankings.json')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((doc) => {
-        if (cancelled || !doc?.crossings) return;
-        const byPort = {};
-        for (const c of doc.crossings) {
-          if (typeof c.overall_median === 'number') byPort[c.port_number] = c.overall_median;
-        }
-        setTypicalByPort(byPort);
-      })
-      .catch(() => {});
-    return () => { cancelled = true; };
-  }, []);
 
   const load = async () => {
     setState((s) => ({ ...s, isRefreshing: true }));
@@ -225,11 +211,19 @@ export default function Dashboard() {
         if (nearest && nearest.state) {
           writeStorage('borderPulse_defaultRegion', nearest.state);
           writeStorage('borderPulse_region', nearest.state);
+          // The local crossing area when there is one (San Diego-Tijuana, El
+          // Paso-Juárez...), otherwise the state.
+          const local = CORRIDORS.find((c) => c.ports.includes(String(nearest.port_number)));
           setSearchParams(() => {
             const next = currentSearchParams();
-            next.delete('area');
             next.delete('port');
-            next.set('region', nearest.state);
+            if (local) {
+              next.set('area', local.id);
+              next.delete('region');
+            } else {
+              next.delete('area');
+              next.set('region', nearest.state);
+            }
             return next;
           });
         }
@@ -299,6 +293,8 @@ export default function Dashboard() {
   const changeLane = (value) => {
     const next = currentSearchParams();
     next.set('lane', normalizeLane(value));
+    // Remembered for the My crossing card and shortcut; plain URLs stay standard.
+    writeSavedLane(normalizeLane(value));
     if (corridor) next.set('area', corridor);
     setSearchParams(next);
   };
@@ -326,16 +322,40 @@ export default function Dashboard() {
   };
   const changePresentation = (display) => {
     const next = currentSearchParams();
-    display === 'list' ? next.set('display', 'list') : next.delete('display');
-    if (display === 'list') { next.delete('mode'); next.delete('at'); }
+    if (display === 'list' || display === 'map') next.set('display', display);
+    else next.delete('display');
+    if (display !== 'map') { next.delete('mode'); next.delete('at'); next.delete('port'); }
     setSearchParams(next);
   };
+  // An older link that opened the map through `port` or `mode` alone keeps
+  // the map once that selection is cleared.
+  useEffect(() => {
+    if (presentation !== 'map' || displayParam === 'map') return;
+    const next = currentSearchParams();
+    next.set('display', 'map');
+    setSearchParams(next, { replace: true });
+  }, [presentation, displayParam, setSearchParams]);
 
-  // Map port_number → slug for /crossing/{slug} links and /data/aggregates/{slug}.json fetches.
-  const portToSlug = useMemo(() => {
-    if (!state.crossings.length) return {};
-    return buildSlugMap(state.crossings).portToSlug;
-  }, [state.crossings]);
+  // Keep the site shell's My crossing shortcut in step with the saved list.
+  useEffect(() => {
+    if (!state.crossings.length) return;
+    syncMyCrossing(favorites, state.crossings, portToSlug, (slug) => reportCityForSlug(slug)?.id || null);
+  }, [favorites, portToSlug, state.crossings]);
+
+  // Saved crossings that still exist in the feed, first one first.
+  const savedCrossings = useMemo(() => favorites
+    .map((port) => state.crossings.find((c) => c.port_number === port))
+    .filter((c) => c && portToSlug[c.port_number])
+    .map((c) => ({ crossing: c, slug: portToSlug[c.port_number] })),
+  [favorites, portToSlug, state.crossings]);
+  // The saved crossing opens in the lane last chosen, unless this URL names one.
+  const heroLane = searchParams.has('lane') ? lane : (readSavedLane() || lane);
+
+  // The header's search button lands here with #find.
+  useEffect(() => {
+    if (state.isLoading || location.hash !== '#find') return;
+    document.getElementById('crossing-search')?.focus();
+  }, [state.isLoading, location.hash, location.key]);
 
   // Filter by region + search; then sort heaviest first, keep null waits last.
   const filteredCrossings = useMemo(() => {
@@ -362,60 +382,6 @@ export default function Dashboard() {
     });
   }, [filteredCrossings, lane, favoritesSet]);
 
-  const reportingCrossings = useMemo(
-    () => sortedCrossings.filter((c) => availableLaneWait(c, lane) != null),
-    [sortedCrossings, lane],
-  );
-  const offlineCrossings = useMemo(
-    () => sortedCrossings.filter((c) => availableLaneWait(c, lane) == null),
-    [sortedCrossings, lane],
-  );
-  const visibleCrossings = showWithoutCurrentWaits ? sortedCrossings : reportingCrossings;
-
-  // On phones the full card list is ~18,000px of scroll AND one aggregate
-  // fetch per card (BorderCrossingCard fetches its own). The spine above is
-  // the orientation layer, so default to favorites + nearest + the heaviest
-  // few and let the user opt into the rest.
-  const isNarrow = useIsNarrow();
-  const nearestPorts = useMemo(() => {
-    if (!isNarrow) return [];
-    let coords = null;
-    try {
-      const raw = localStorage.getItem('borderPulse_geoCoords');
-      if (raw) coords = JSON.parse(raw);
-    } catch { /* ignore malformed */ }
-    if (!coords || typeof coords.lat !== 'number') return [];
-    const self = { port_number: '__me__', lat: coords.lat, lng: coords.lng };
-    return nearestCrossings(self, sortedCrossings, 3).map((n) => n.crossing.port_number);
-  }, [isNarrow, sortedCrossings]);
-
-  const cardCrossings = useMemo(() => {
-    if (!isNarrow || showAllCards) return visibleCrossings;
-    const keep = new Set(nearestPorts);
-    if (focusedPort) keep.add(focusedPort);
-    if (selectedPort) keep.add(selectedPort);
-    const picked = visibleCrossings.filter(
-      (c) => favoritesSet.has(c.port_number) || keep.has(c.port_number)
-    );
-    for (const c of visibleCrossings) {
-      if (picked.length >= 5) break;
-      if (!picked.includes(c)) picked.push(c);
-    }
-    return picked;
-  }, [isNarrow, showAllCards, visibleCrossings, favoritesSet, nearestPorts, focusedPort, selectedPort]);
-
-  const hiddenCardCount = visibleCrossings.length - cardCrossings.length;
-
-  // Tapping a tick pins that crossing's card and scrolls to it.
-  const handleTickSelect = useCallback((portNumber) => {
-    setFocusedPort(portNumber);
-    track('borderline-select', { port: portNumber });
-    requestAnimationFrame(() => {
-      const el = document.getElementById(`crossing-${portNumber}`);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  }, []);
-
   if (state.isLoading) {
     return (
       <div className="mx-auto w-full max-w-[1600px] overflow-x-hidden p-3 sm:p-4 lg:p-6 space-y-3">
@@ -432,59 +398,62 @@ export default function Dashboard() {
     );
   }
 
+  const freshness = freshnessOf(state.fetchedAt);
+  const es = language === 'es';
+  const sourceUrl = state.source?.url || 'https://bwt.cbp.gov/';
+  const hero = presentation === 'city' && !search && savedCrossings.length > 0 ? savedCrossings[0] : null;
+  const adSlot = <DashboardAd label={language === 'en' ? 'Advertisement' : 'Publicidad'} language={language} />;
+  const viewButtons = [
+    { id: 'city', en: 'By city', es: 'Por ciudad' },
+    { id: 'list', en: 'List', es: 'Lista' },
+    { id: 'map', en: 'Map', es: 'Mapa' },
+  ];
+
   return (
-    <div className={`${styles.dashboard} mx-auto w-full max-w-[1600px] p-3 sm:p-4 lg:p-6`}>
-      {/* Header */}
-      <header className={`${styles.header} mb-4 sm:mb-5`}>
-        <h1
-          className="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 dark:text-white"
-        >
+    <div className={`${styles.dashboard} mx-auto w-full ${presentation === 'city' ? 'max-w-[1100px]' : 'max-w-[1600px]'} px-3 pb-6 pt-3 sm:px-4 lg:px-6`}>
+      <header className="mb-3">
+        <h1 className="text-[22px] font-extrabold leading-7 tracking-tight text-slate-900 sm:text-3xl sm:leading-9 dark:text-white">
           {language === 'en' ? 'US–Mexico border wait times' : 'Tiempos de espera en la frontera México–EE. UU.'}
         </h1>
-        <p className="mt-0.5 text-sm text-slate-600 dark:text-slate-300">
-          {language === 'en'
-            ? 'Official CBP wait times to the U.S. · Historical patterns'
-            : 'Tiempos oficiales de CBP hacia EE.UU. · Patrones históricos'}
-        </p>
-
-        {/* Controls row — wraps cleanly on mobile */}
-        <div className={styles.headerActions}>
-          <div className={styles.freshness}>
-            <RefreshCw className="w-3 h-3" />
-            <span>
-              {language === 'en' ? 'Data fetched: ' : 'Datos consultados: '}
-              {state.fetchedAt
-                ? new Date(state.fetchedAt).toLocaleString(language === 'en' ? 'en-US' : 'es-MX', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })
-                : (language === 'en' ? 'unavailable' : 'no disponibles')}
+        <div className="mt-0.5 flex items-center justify-between gap-2">
+          <p className="min-w-0 text-[13px] leading-5 text-slate-600 dark:text-slate-300">
+            <span className={freshness.state === FRESHNESS.STALE ? 'font-medium text-amber-700 dark:text-amber-400' : undefined}>
+              {fetchLabel(freshness.state, freshness.age, language)}
             </span>
+            <span aria-hidden="true"> · </span>
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-2">
+              {es ? 'Fuente: CBP' : 'Source: CBP'}
+            </a>
+          </p>
+          <div className="flex shrink-0 items-center gap-1">
+            <Button
+              variant={view === 'analytics' ? 'default' : 'outline'}
+              size="sm"
+              onClick={() => setView((v) => (v === 'analytics' ? 'live' : 'analytics'))}
+              className="gap-1 min-h-11 min-w-11"
+              aria-label={view === 'analytics' ? (language === 'en' ? 'Reports' : 'Reportes') : (language === 'en' ? 'Analytics' : 'Análisis')}
+              aria-pressed={view === 'analytics'}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span className="text-xs hidden sm:inline">
+                {view === 'analytics'
+                  ? (language === 'en' ? 'Reports' : 'Reportes')
+                  : (language === 'en' ? 'Analytics' : 'Análisis')}
+              </span>
+            </Button>
+            <Button variant="outline" size="sm" onClick={() => setShareOpen(true)} className="gap-1 min-h-11 min-w-11" aria-label={language === 'en' ? 'Share' : 'Compartir'}>
+              <Share2 className="w-3.5 h-3.5" />
+              <span className="text-xs hidden sm:inline">
+                {language === 'en' ? 'Share' : 'Compartir'}
+              </span>
+            </Button>
+            <Button variant="outline" size="sm" onClick={load} disabled={state.isRefreshing} className="gap-1 min-h-11 min-w-11" aria-label={language === 'en' ? 'Refresh' : 'Actualizar'}>
+              <RefreshCw className={`w-3.5 h-3.5 ${state.isRefreshing ? 'animate-spin' : ''}`} />
+              <span className="text-xs hidden sm:inline">
+                {language === 'en' ? 'Refresh' : 'Actualizar'}
+              </span>
+            </Button>
           </div>
-          <Button
-            variant={view === 'analytics' ? 'default' : 'outline'}
-            size="sm"
-            onClick={() => setView((v) => (v === 'analytics' ? 'live' : 'analytics'))}
-            className="gap-1 min-h-11 min-w-11"
-            aria-label={view === 'analytics' ? (language === 'en' ? 'Reports' : 'Reportes') : (language === 'en' ? 'Analytics' : 'Análisis')}
-            aria-pressed={view === 'analytics'}
-          >
-            <BarChart3 className="w-3.5 h-3.5" />
-            <span className="text-xs hidden sm:inline">
-              {view === 'analytics'
-                ? (language === 'en' ? 'Reports' : 'Reportes')
-                : (language === 'en' ? 'Analytics' : 'Análisis')}
-            </span>
-          </Button>
-          <Button variant="outline" size="sm" onClick={() => setShareOpen(true)} className="gap-1 min-h-11 min-w-11" aria-label={language === 'en' ? 'Share' : 'Compartir'}>
-            <Share2 className="w-3.5 h-3.5" />
-            <span className="text-xs hidden sm:inline">
-              {language === 'en' ? 'Share' : 'Compartir'}
-            </span>
-          </Button>
-          <Button variant="outline" size="sm" onClick={load} disabled={state.isRefreshing} className="gap-1 min-h-11 min-w-11" aria-label={language === 'en' ? 'Refresh' : 'Actualizar'}>
-            <RefreshCw className={`w-3.5 h-3.5 ${state.isRefreshing ? 'animate-spin' : ''}`} />
-            <span className="text-xs hidden sm:inline">
-              {language === 'en' ? 'Refresh' : 'Actualizar'}
-            </span>
-          </Button>
         </div>
       </header>
 
@@ -515,7 +484,39 @@ export default function Dashboard() {
         </Suspense>
       ) : (
         <>
-          <div className={styles.filters}>
+          {/* Someone with a saved crossing gets their answer before anything else. */}
+          {hero && (
+            <div className="mb-4">
+              <MyCrossingHero
+                crossing={hero.crossing}
+                slug={hero.slug}
+                others={savedCrossings.slice(1)}
+                lane={heroLane}
+                language={language}
+                crossingBase={crossingBase}
+                snapshotAt={state.fetchedAt}
+                sourceUrl={sourceUrl}
+                onLaneChange={changeLane}
+                onToggleSaved={handleToggleFavorite}
+              />
+              <InstallPrompt language={language} />
+              {adSlot}
+            </div>
+          )}
+
+          <div className={presentation === 'city' ? 'mb-3' : styles.filters}>
+          {presentation === 'city' && (
+            <div className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3">
+              <h2 className="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                {es ? `Los ${state.crossings.length} cruces` : `All ${state.crossings.length} crossings`}
+              </h2>
+              {!hero && (
+                <p id="my-crossing" className="scroll-mt-20 text-xs text-slate-600 dark:text-slate-300">
+                  {es ? 'Toca la estrella para guardar tu cruce.' : 'Tap a star to save your crossing.'}
+                </p>
+              )}
+            </div>
+          )}
           {/* Geolocation prompt — first-visit only (#7). One-tap consent. */}
           {showGeoPrompt && presentation === 'list' && (
             <details className={styles.geoPrompt}>
@@ -562,6 +563,7 @@ export default function Dashboard() {
                 value={searchInput}
                 onFocus={ensureCityTerms}
                 onChange={(e) => { ensureCityTerms(); changeSearch(e.target.value); }}
+                id="crossing-search"
                 aria-label={language === 'en' ? 'Search crossings by name or city' : 'Buscar cruces por nombre o ciudad'}
                 className="w-full h-11 pl-9 pr-12 rounded-lg border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500/30"
               />
@@ -576,6 +578,19 @@ export default function Dashboard() {
               )}
             </div>
             <div className={styles.regions} role="group" aria-label={language === 'en' ? 'Filter by region' : 'Filtrar por región'} tabIndex={0}>
+              {presentation === 'city' && showGeoPrompt && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={acceptGeoPrompt}
+                  disabled={geoLocating}
+                  className="h-11 shrink-0 gap-1 px-3 text-xs"
+                  aria-pressed="false"
+                >
+                  <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
+                  {geoLocating ? (language === 'en' ? 'Locating…' : 'Ubicando…') : (language === 'en' ? 'Near me' : 'Cerca de mí')}
+                </Button>
+              )}
               {REGIONS.map((r) => (
                 <Button
                   key={r.code}
@@ -591,6 +606,30 @@ export default function Dashboard() {
             </div>
           </div>
 
+
+          {presentation === 'city' ? (
+            <details className="mt-1 text-sm">
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-[13px] text-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
+                <span>
+                  {es ? 'Mostrando: ' : 'Showing: '}
+                  <strong>{laneLabel(lane, language)}</strong>
+                  {' · '}
+                  {corridorFor(corridor)?.name || (region !== 'ALL' ? regionLabelFor(region, language) : (es ? 'toda la frontera' : 'the whole border'))}
+                </span>
+                <span className="ml-1 font-semibold text-emerald-800 underline underline-offset-2 dark:text-emerald-300">{es ? 'Cambiar' : 'Change'}</span>
+              </summary>
+              <div className={`${styles.areaRow} mb-2`}>
+                <div className={styles.area}>
+                  <label htmlFor="local-corridor" className="text-sm font-medium text-slate-700 dark:text-slate-300">{language === 'es' ? 'Tu zona de cruce' : 'Your crossing area'}</label>
+                  <select id="local-corridor" value={corridor} onChange={e => changeCorridor(e.target.value)} className="min-h-11 min-w-0 max-w-full flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                    <option value="">{language === 'es' ? 'Todos los cruces' : 'All crossings'}</option>
+                    {CORRIDORS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                </div>
+                <LaneSelector lane={lane} onChange={changeLane} language={language} />
+              </div>
+            </details>
+          ) : (
           <div className={styles.areaRow}>
           <div className={styles.area}>
             <label htmlFor="local-corridor" className="text-sm font-medium text-slate-700 dark:text-slate-300">{language === 'es' ? 'Tu zona de cruce' : 'Your crossing area'}</label>
@@ -601,15 +640,114 @@ export default function Dashboard() {
           </div>
           {(presentation === 'map' || !corridor) && <LaneSelector lane={lane} onChange={changeLane} language={language} />}
           </div>
-
+          )}
           </div>
-          {presentation === 'list' && <LocalCrossingComparison lane={lane} onLaneChange={changeLane} crossings={state.crossings} corridorId={corridor} portToSlug={portToSlug} fetchedAt={state.fetchedAt} language={language} />}
-          {presentation === 'list' && <div className="flex items-center justify-between gap-3 mb-3">
-            <div role="group" aria-label={language === 'es' ? 'Vista de cruces' : 'Crossing view'} className="flex gap-1">
-              <Button variant={presentation === 'map' ? 'default' : 'outline'} className="min-h-11" size="sm" aria-pressed={presentation === 'map'} onClick={() => changePresentation('map')}>{language === 'es' ? 'Mapa' : 'Map'}</Button>
-              <Button variant={presentation === 'list' ? 'default' : 'outline'} className="min-h-11" size="sm" aria-pressed={presentation === 'list'} onClick={() => changePresentation('list')}>{language === 'es' ? 'Lista' : 'List'}</Button>
-            </div>
-          </div>}
+
+          {presentation === 'city' && (
+            <>
+              {filteredCrossings.length === 0 ? (
+                <Card id="crossing-results" className="border-dashed">
+                  <CardContent className="p-8 text-center text-sm text-slate-500">
+                    {state.unavailable && state.crossings.length === 0
+                      ? (language === 'en'
+                        ? 'Reports could not load. No waits are shown.'
+                        : 'No cargaron los reportes. No se muestran esperas.')
+                      : search
+                        ? (language === 'en'
+                          ? `No crossings match "${search}". Try a different name or clear the search.`
+                          : `No hay cruces que coincidan con "${search}". Intenta otro nombre o limpia la búsqueda.`)
+                        : (language === 'en'
+                          ? 'No crossings in this region right now.'
+                          : 'No hay cruces en esta región ahora.')}
+                  </CardContent>
+                </Card>
+              ) : (
+                <CrossingDirectory
+                  crossings={filteredCrossings}
+                  portToSlug={portToSlug}
+                  lane={lane}
+                  language={language}
+                  crossingBase={crossingBase}
+                  favoritesSet={favoritesSet}
+                  onToggleSaved={handleToggleFavorite}
+                  afterFirstState={hero ? null : adSlot}
+                />
+              )}
+              <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+                <p className="text-xs leading-5 text-slate-600 dark:text-slate-300">
+                  {es
+                    ? `${laneLabel(lane, 'es')}, de oeste a este. Son esperas reportadas por CBP, no el tiempo total del viaje.`
+                    : `${laneLabel(lane, 'en')}, west to east. CBP-reported waits, not total trip time.`}
+                </p>
+                <div role="group" aria-label={es ? 'Vista de cruces' : 'Crossing view'} className="flex gap-1">
+                  {viewButtons.map((item) => (
+                    <Button key={item.id} variant={presentation === item.id ? 'default' : 'outline'} className="min-h-11" size="sm" aria-pressed={presentation === item.id} onClick={() => changePresentation(item.id)}>{es ? item.es : item.en}</Button>
+                  ))}
+                </div>
+              </div>
+
+              <section className="mb-4 mt-5" aria-labelledby="plan-your-crossing">
+                <h2 id="plan-your-crossing" className="mb-2 text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+                  {es ? 'Planea tu cruce' : 'Plan your crossing'}
+                </h2>
+                <div className="grid gap-x-6 rounded-2xl border border-slate-200 bg-white px-4 py-1 sm:grid-cols-2 dark:border-slate-700 dark:bg-slate-900">
+                  {[
+                    { to: '/best-time/', title: es ? 'Mejor hora para cruzar' : 'Best time to cross', sub: es ? 'Hora por hora, últimos 30 días' : 'Hour by hour, last 30 days' },
+                    { to: `/blog/${es ? 'viaje-medico-a-juarez-desde-el-paso' : 'medical-trip-to-juarez-from-el-paso'}/`, guide: true, title: es ? 'Dentista, farmacia o médico en Ciudad Juárez' : 'Dentist, pharmacy or doctor in Ciudad Juárez', sub: es ? 'Guía de cruce desde El Paso' : 'Crossing guide from El Paso' },
+                    { to: `/blog/${es ? 'viaje-medico-a-tijuana-desde-san-diego' : 'medical-trip-to-tijuana-from-san-diego'}/`, guide: true, title: es ? 'Dentista, farmacia o médico en Tijuana' : 'Dentist, pharmacy or doctor in Tijuana', sub: es ? 'Guía de cruce desde San Diego' : 'Crossing guide from San Diego' },
+                    { to: `/blog/${es ? 'traer-medicamentos-con-receta-de-mexico' : 'bringing-prescription-medication-back-from-mexico'}/`, guide: true, title: es ? 'Traer medicamentos de regreso' : 'Bringing medication back', sub: es ? 'Lo que permite CBP, con fuentes' : 'What CBP allows, with sources' },
+                    { to: '/blog/', title: es ? 'Todas las guías' : 'All guides', sub: es ? 'Paseos de un día, reglas y programas' : 'Day trips, rules and programs' },
+                    { to: es ? '/es/widget/' : '/widget/', title: es ? 'Widget gratis' : 'Free widget', sub: es ? 'Pon estas esperas en tu propio sitio' : 'Put these waits on your own site' },
+                  ].map((item) => (
+                    <Link
+                      key={item.to}
+                      to={item.to}
+                      onClick={item.guide ? () => track('guide-open', { slug: item.to.split('/')[2], source: 'home-plan' }) : undefined}
+                      className="flex min-h-14 items-center justify-between gap-3 border-b border-slate-100 py-2 last:border-b-0 dark:border-slate-800"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-[15px] font-semibold text-slate-900 dark:text-white">{item.title}</span>
+                        <span className="block text-xs text-slate-600 dark:text-slate-300">{item.sub}</span>
+                      </span>
+                      <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400" />
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            </>
+          )}
+
+          {/* The list and map placeholders are a screen tall, so the sections under them stay below
+              the fold until the view arrives instead of showing first and being pushed down (0.29 layout shift). */}
+          {presentation === 'list' && (
+            <Suspense fallback={<p role="status" className="min-h-screen py-8 text-sm text-slate-500">{language === 'es' ? 'Cargando lista…' : 'Loading list…'}</p>}>
+              <DashboardListView
+                state={state}
+                lane={lane}
+                language={language}
+                direction={direction}
+                corridor={corridor}
+                region={region}
+                search={search}
+                crossingBase={crossingBase}
+                portToSlug={portToSlug}
+                filteredCrossings={filteredCrossings}
+                sortedCrossings={sortedCrossings}
+                favoritesSet={favoritesSet}
+                onToggleFavorite={handleToggleFavorite}
+                onLaneChange={changeLane}
+                selectedPort={selectedPort}
+                viewButtons={viewButtons}
+                onPresentationChange={changePresentation}
+                regionLabel={corridorFor(corridor)?.name || regionLabelFor(region, language)}
+                regionName={region !== 'ALL' ? regionLabelFor(region, language) : ''}
+                showWithoutCurrentWaits={showWithoutCurrentWaits}
+                onShowWithoutCurrentWaits={setShowWithoutCurrentWaits}
+                focusedPort={focusedPort}
+                onFocusPort={setFocusedPort}
+              />
+            </Suspense>
+          )}
           {presentation === 'map' && favorites.length > 0 && (
             <Suspense fallback={null}>
               <SavedCrossingsBar
@@ -622,223 +760,19 @@ export default function Dashboard() {
               />
             </Suspense>
           )}
-          <div hidden={presentation !== 'map'}>
-            <Suspense fallback={<p role="status" className="py-8 text-sm text-slate-500">{language === 'es' ? 'Cargando mapa fronterizo…' : 'Loading border map…'}</p>}>
+          {/* The map is its own chunk: load it the first time it is asked for,
+              then keep it mounted so its selection survives a view change. */}
+          {mapUsed && <div hidden={presentation !== 'map'}>
+            <Suspense fallback={<p role="status" className="min-h-screen py-8 text-sm text-slate-500">{language === 'es' ? 'Cargando mapa fronterizo…' : 'Loading border map…'}</p>}>
               <CrossingMapExplorer crossings={sortedCrossings} allCount={state.crossings.length} language={language} lane={lane} fetchedAt={state.fetchedAt} success={state.success} fromFallback={state.fromFallback} unavailable={state.unavailable} selectedPort={selectedPort} onSelect={selectPort} onClose={closePort} onAll={showWholeBorder} onLaneChange={changeLane} portToSlug={portToSlug} crossingBase={crossingBase} favoritesSet={favoritesSet} onToggleFavorite={handleToggleFavorite} scopeKey={region === 'ALL' && !corridor && !search ? 'ALL' : `${region}|${corridor}|${search}`} active={presentation === 'map'} onDisplayChange={changePresentation} />
             </Suspense>
-          </div>
-          {presentation === 'list' && <>
-          <p className="mb-2 text-xs text-slate-600 dark:text-slate-300">{language === 'es' ? 'Últimos reportes por cruce' : 'Latest reports by crossing'}</p>
-          <div className={styles.extras}>
-          <DashboardCameras crossings={state.crossings} language={language} corridorId={corridor} />
-          <DashboardSummaryDisclosure
-            crossings={filteredCrossings}
-            lane={lane}
-            success={state.success}
-            fromFallback={state.fromFallback}
-            fetchedAt={state.fetchedAt}
-            direction={direction}
-            language={language}
-            regionLabel={corridorFor(corridor)?.name || regionLabelFor(region, language)}
-            favoritesSet={favoritesSet}
-            typicalByPort={typicalByPort}
-            focusedPort={focusedPort}
-            onSelect={handleTickSelect}
-          />
-          </div>
-
-          {/* Wait list (left) + sidebar (right): stats + USD/MXN + alert banner. */}
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-4 lg:gap-6 mb-6">
-            <div className="xl:col-span-9">
-              {sortedCrossings.length > 0 && (
-                <div className="flex items-center justify-between gap-3 mb-2">
-                  <p className="text-xs text-slate-600 dark:text-slate-300">
-                    {language === 'en'
-                      ? `Showing ${cardCrossings.length} of ${reportingCrossings.length + offlineCrossings.length}`
-                      : `Mostrando ${cardCrossings.length} de ${reportingCrossings.length + offlineCrossings.length}`}
-                    {region !== 'ALL' && ` · ${regionLabelFor(region, language)}`}
-                    {search && ` · "${search}"`}
-                  </p>
-                  {offlineCrossings.length > 0 && (
-                    <button
-                      aria-expanded={showWithoutCurrentWaits}
-                      aria-controls="crossing-results"
-                      onClick={() => setShowWithoutCurrentWaits((value) => !value)}
-                      className="self-start min-h-11 py-2 text-left text-xs text-slate-600 underline decoration-dotted hover:text-slate-900 dark:text-slate-300 dark:hover:text-white sm:self-auto sm:text-right"
-                    >
-                      {showWithoutCurrentWaits
-                        ? (language === 'en'
-                          ? `Hide ${offlineCrossings.length} without current waits`
-                          : `Ocultar ${offlineCrossings.length} sin tiempo actual`)
-                        : (language === 'en'
-                          ? `Show ${offlineCrossings.length} without current waits`
-                          : `Mostrar ${offlineCrossings.length} sin tiempo actual`)}
-                    </button>
-                  )}
-                </div>
-              )}
-              {visibleCrossings.length === 0 ? (
-                <Card id="crossing-results" className="border-dashed">
-                  <CardContent className="p-8 text-center text-sm text-slate-500">
-                    {state.unavailable && state.crossings.length === 0
-                      ? (language === 'en'
-                        ? 'Reports could not load. No waits are shown.'
-                        : 'No cargaron los reportes. No se muestran esperas.')
-                      : offlineCrossings.length > 0
-                      ? (language === 'en'
-                        ? 'Matching crossings have no current published wait times. Show them to open their reports.'
-                        : 'Los cruces encontrados no tienen tiempos actuales publicados. Muéstralos para abrir sus reportes.')
-                      : search
-                        ? (language === 'en'
-                          ? `No crossings match "${search}". Try a different name or clear the search.`
-                          : `No hay cruces que coincidan con "${search}". Intenta otro nombre o limpia la búsqueda.`)
-                        : (language === 'en'
-                          ? 'No crossings in this region right now.'
-                          : 'No hay cruces en esta región ahora.')}
-                  </CardContent>
-                </Card>
-              ) : (
-                <div id="crossing-results">
-                  {(() => {
-                    const favCrossings = cardCrossings.filter((c) => favoritesSet.has(c.port_number));
-                    const restCrossings = cardCrossings.filter((c) => !favoritesSet.has(c.port_number));
-                    // Insert the compact "Get Alerted" banner after the first batch of cards
-                    // so the first wait card is above the fold while the alert CTA still has prominence.
-                    const INTERSTITIAL_AFTER = 6;
-                    const restBeforeAlert = restCrossings.slice(0, INTERSTITIAL_AFTER);
-                    const restAfterAlert = restCrossings.slice(INTERSTITIAL_AFTER);
-                    return (
-                      <>
-                        {favCrossings.length > 0 && (
-                          <>
-                            <div className="flex items-center gap-2 mb-2 mt-1">
-                              <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                              <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
-                                {language === 'en' ? 'Favorites' : 'Favoritos'}
-                              </span>
-                              <div className="flex-1 h-px bg-slate-200" />
-                            </div>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3 sm:gap-4 mb-4">
-                              {favCrossings.map((crossing, idx) => (
-                                <div
-                                  key={crossing.id || crossing.port_number}
-                                  id={`crossing-${crossing.port_number}`}
-                                  className="scroll-mt-24"
-                                >
-                                  <BorderCrossingCard
-                                    crossing={crossing}
-                                    language={language}
-                                    index={idx}
-                                    selectedDirection={direction}
-                                    isFavorite={true}
-                                    onToggleFavorite={handleToggleFavorite}
-                                    slug={portToSlug[crossing.port_number] || crossing.slug}
-                                    crossingBase={crossingBase}
-                                    snapshotAt={state.fetchedAt}
-                                selectedLane={lane}
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          </>
-                        )}
-                        {favCrossings.length > 0 && restCrossings.length > 0 && (
-                          <div className="flex items-center gap-2 mb-2">
-                            <span className="text-xs font-medium text-slate-700 dark:text-slate-200">
-                              {language === 'en' ? 'All crossings' : 'Todos los cruces'}
-                            </span>
-                            <div className="flex-1 h-px bg-slate-200" />
-                          </div>
-                        )}
-                        <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3 sm:gap-4">
-                          {restBeforeAlert.map((crossing, idx) => (
-                            <div
-                              key={crossing.id || crossing.port_number}
-                              id={`crossing-${crossing.port_number}`}
-                              className="scroll-mt-24"
-                            >
-                              <BorderCrossingCard
-                                crossing={crossing}
-                                language={language}
-                                index={idx}
-                                selectedDirection={direction}
-                                isFavorite={false}
-                                onToggleFavorite={handleToggleFavorite}
-                                slug={portToSlug[crossing.port_number] || crossing.slug}
-                                crossingBase={crossingBase}
-                                snapshotAt={state.fetchedAt}
-                                selectedLane={lane}
-                              />
-                            </div>
-                          ))}
-                        </div>
-                        {restAfterAlert.length > 0 && (
-                          <>
-                            <div className="grid grid-cols-1 sm:grid-cols-2 2xl:grid-cols-3 gap-3 sm:gap-4">
-                              {restAfterAlert.map((crossing, idx) => (
-                                <div
-                                  key={crossing.id || crossing.port_number}
-                                  id={`crossing-${crossing.port_number}`}
-                                  className="scroll-mt-24"
-                                >
-                                  <BorderCrossingCard
-                                    crossing={crossing}
-                                    language={language}
-                                    index={idx + INTERSTITIAL_AFTER}
-                                    selectedDirection={direction}
-                                    isFavorite={false}
-                                    onToggleFavorite={handleToggleFavorite}
-                                    slug={portToSlug[crossing.port_number] || crossing.slug}
-                                    crossingBase={crossingBase}
-                                    snapshotAt={state.fetchedAt}
-                                selectedLane={lane}
-                                  />
-                                </div>
-                              ))}
-                            </div>
-                          </>
-                        )}
-                      </>
-                    );
-                  })()}
-                  {isNarrow && hiddenCardCount > 0 && (
-                    <button
-                      onClick={() => { setShowAllCards(true); track('show-all-crossings'); }}
-                      className="mt-3 w-full rounded-lg border border-slate-200 dark:border-gray-700 py-3 text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-gray-800"
-                    >
-                      {language === 'en'
-                        ? `Show all ${visibleCrossings.length} crossings`
-                        : `Ver los ${visibleCrossings.length} cruces`}
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-
-            {/* Sidebar: USD/MXN + stats. xl: shown to the right; mobile: stacked below. */}
-            <aside className="xl:col-span-3 space-y-3">
-              <ExchangeRateWidget exchangeRate={state.exchangeRate} language={language} theme="light" compact />
-              <p className="text-xs text-slate-600 dark:text-slate-300">{language === 'es' ? 'Resumen: ' : 'Summary: '}{laneLabel(lane, language)}</p>
-              <Suspense fallback={<p role="status" className="text-xs text-slate-600 dark:text-slate-300">{language === 'es' ? 'Cargando resumen…' : 'Loading summary…'}</p>}>
-              <StatsOverview
-                crossings={filteredCrossings}
-                lane={lane}
-                selectedDirection={direction}
-                language={language}
-                theme="light"
-                regionLabel={corridorFor(corridor)?.name || regionLabelFor(region, language)}
-                layout="sidebar"
-              />
-              </Suspense>
-            </aside>
-          </div>
-
-          </>}
-
+          </div>}
           <PopularCrossings lane={lane} crossings={state.crossings} language={language} crossingBase={crossingBase} />
 
-          <InstallPrompt language={language} />
-          <DashboardAd label={language === 'en' ? 'Advertisement' : 'Publicidad'} language={language} />
+          {!hero && <InstallPrompt language={language} ready={favorites.length > 0} />}
+          {presentation !== 'city' && adSlot}
+          {/* By-city view carries its ad after the answer; the second position is the end of the page. */}
+          {presentation === 'city' && <BottomAdSlot language={language} />}
 
           <AboutFooter
             language={language}
@@ -849,17 +783,21 @@ export default function Dashboard() {
         </>
       )}
 
-      <ShareModal
-        lane={lane}
-        open={shareOpen}
-        onOpenChange={setShareOpen}
-        crossings={sortedCrossings}
-        language={language}
-        direction={direction}
-        portToSlug={portToSlug}
-        corridorId={corridor}
-        fetchedAt={state.fetchedAt}
-      />
+      {shareUsed && (
+        <Suspense fallback={null}>
+          <ShareModal
+            lane={lane}
+            open={shareOpen}
+            onOpenChange={setShareOpen}
+            crossings={sortedCrossings}
+            language={language}
+            direction={direction}
+            portToSlug={portToSlug}
+            corridorId={corridor}
+            fetchedAt={state.fetchedAt}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }

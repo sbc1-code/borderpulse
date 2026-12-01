@@ -11,6 +11,7 @@ import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
 import { placesJsonLd } from '../src/lib/destinationGuides.js';
 import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
+import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { crossingSearchDescription, crossingSearchTitle } from '../src/lib/crossingSeo.js';
@@ -609,10 +610,10 @@ async function main() {
     const html = `<!doctype html><html lang="en"><head>
       <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="robots" content="noindex, follow" />
-      <meta http-equiv="refresh" content="0; url=/?area=san-diego-tijuana" />
+      <meta http-equiv="refresh" content="0; url=/?area=san-diego-tijuana&amp;display=map" />
       <link rel="canonical" href="${BASE}/" /><title>Redirecting | Border Pulse</title>
-      <script>const next=new URL('/',location.origin);next.search=location.search;next.searchParams.set('area','san-diego-tijuana');next.searchParams.delete('display');next.hash=location.hash;location.replace(next.pathname+next.search+next.hash);</script>
-      </head><body><p><a href="/?area=san-diego-tijuana">Open San Diego–Tijuana in the border map</a></p></body></html>`;
+      <script>const next=new URL('/',location.origin);next.search=location.search;next.searchParams.set('area','san-diego-tijuana');next.searchParams.set('display','map');next.hash=location.hash;location.replace(next.pathname+next.search+next.hash);</script>
+      </head><body><p><a href="/?area=san-diego-tijuana&amp;display=map">Open San Diego–Tijuana in the border map</a></p></body></html>`;
     const outDir = path.resolve(distDir, `.${CONSOLE_PATH}`);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -1182,6 +1183,10 @@ async function main() {
       laneFlipCount += 1;
     }
   }
+
+  // Last: every page above is on disk, so each can preload its route chunk.
+  const preloaded = addRoutePreloads(distDir);
+  console.log(`[prerender] added route chunk preloads to ${preloaded} pages`);
 
   console.log(
     `[prerender] wrote ${crossingCount} crossing pages + ${spanishCrossingCount} spanish crossing pages + ${blogPageCount} blog pages + ${aliasPageCount} alias pages + ${embedPageCount} embed pages + ${bestTimePageCount} best-time pages + ${comparePageCount} compare pages + ${walkOrDriveCount} walk-or-drive pages + ${laneFlipCount} lane-flip pages + crawlable nav on homepage`,

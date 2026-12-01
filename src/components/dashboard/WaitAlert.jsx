@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, BellOff } from 'lucide-react';
+import { Bell, BellOff, ChevronDown } from 'lucide-react';
 import {
   ALERT_THRESHOLDS, DEFAULT_THRESHOLD, SERVER_ALERTS_KEY, TAB_WATCH_HOURS, TAB_WATCH_KEY,
   alertLaneName, alertMessage, cleanServerAlerts, crossedBelow, isAlertLane, isValidEmail,
@@ -15,6 +15,7 @@ import { track } from '@/lib/analytics';
 const COPY = {
   en: {
     title: 'Watch this wait',
+    hint: 'Get a notice when it drops',
     lead: (lane) => `Get a notice when the CBP-reported wait for the ${lane} drops to:`,
     minutes: (n) => `${n} min`,
     tab: 'Notify me while this page is open',
@@ -38,6 +39,7 @@ const COPY = {
   },
   es: {
     title: 'Vigilar esta espera',
+    hint: 'Recibe un aviso cuando baje',
     lead: (lane) => `Recibe un aviso cuando la espera que reporta CBP en el ${lane} baje a:`,
     minutes: (n) => `${n} min`,
     tab: 'Avísame mientras esta página esté abierta',
@@ -113,6 +115,8 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
   const [message, setMessage] = useState(null);
   const [firedNotice, setFiredNotice] = useState(null);
   const [busy, setBusy] = useState(false);
+  // One line until asked for: the card sits between the answer and everything else on the page.
+  const [expanded, setExpanded] = useState(false);
   const honeypot = useRef(null);
 
   // Ask which delivery methods are on only once the visitor touches or tabs into the
@@ -168,6 +172,8 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
   const pushReady = config.push && typeof window !== 'undefined' && 'serviceWorker' in navigator && 'PushManager' in window;
 
   if (!activeLane || !port) return null;
+  // An alert that is running, fired or half set up is always shown.
+  const open = expanded || mine.length > 0 || mineServer.length > 0 || Boolean(firedNotice) || Boolean(message) || mode === 'email';
 
   const notePermission = async () => {
     if (typeof Notification === 'undefined') return 'unsupported';
@@ -244,11 +250,28 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
   };
 
   return (
-    <section data-testid="wait-alert" aria-labelledby="wait-alert-title" onPointerDown={engage} onFocusCapture={engage} className="mt-3 rounded-lg border border-slate-200 bg-white p-3 sm:p-4 dark:border-slate-700 dark:bg-slate-900">
-      <div className="flex items-start gap-2">
-        <Bell aria-hidden="true" className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+    <section data-testid="wait-alert" aria-labelledby="wait-alert-title" onPointerDown={engage} onFocusCapture={engage} className="rounded-2xl border border-slate-200 bg-white px-3 py-1.5 sm:px-4 dark:border-slate-700 dark:bg-slate-900">
+      <h2 className="m-0">
+        <button
+          type="button"
+          id="wait-alert-title"
+          aria-expanded={open}
+          aria-controls="wait-alert-body"
+          onClick={() => setExpanded((value) => !value)}
+          className="flex min-h-11 w-full items-center gap-2 text-left"
+        >
+          <Bell aria-hidden="true" className="h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
+          <span className="min-w-0 flex-1">
+            <span className="block text-sm font-semibold text-slate-900 dark:text-slate-100">{t.title}</span>
+            {!open && <span className="block text-xs font-normal text-slate-600 dark:text-slate-300">{t.hint}</span>}
+          </span>
+          <ChevronDown aria-hidden="true" className={`h-4 w-4 shrink-0 text-slate-500 transition-transform ${open ? 'rotate-180' : ''}`} />
+        </button>
+      </h2>
+      {open && (
+      <div id="wait-alert-body" className="flex items-start gap-2">
+        <span aria-hidden="true" className="w-4 shrink-0" />
         <div className="min-w-0 flex-1">
-          <h2 id="wait-alert-title" className="text-sm font-semibold text-slate-900 dark:text-slate-100">{t.title}</h2>
 
           {firedNotice && (
             <p role="alert" className="mt-2 rounded-md bg-emerald-50 p-2 text-sm font-medium text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100">
@@ -335,6 +358,7 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
           <a href={lang === 'es' ? '/privacidad#wait-alerts' : '/privacy#wait-alerts'} className="mt-2 inline-flex min-h-11 items-center text-xs text-slate-600 underline dark:text-slate-300">{t.privacy}</a>
         </div>
       </div>
+      )}
     </section>
   );
 }

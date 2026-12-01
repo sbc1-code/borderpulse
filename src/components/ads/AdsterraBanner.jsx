@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { observeAdSlot } from '@/lib/adSlotDiagnostics';
+import { networkAdsAllowed } from '@/lib/adRegion';
 
 /**
  * AdsterraBanner — lazy-injects the Adsterra Native Banner script.
@@ -9,7 +10,16 @@ import { observeAdSlot } from '@/lib/adSlotDiagnostics';
  * Renders a stable <div id={containerId}> into which Adsterra's runtime
  * writes the ad. If the script is blocked (ad-blocker, network), the ad
  * simply doesn't render — nothing else breaks.
+ *
+ * Space is reserved while the ad loads so the page below it does not jump:
+ * the unit is a 2x2 grid of tiles under a 680px viewport (about 430px tall)
+ * and one row above that (about 260px). The reservation is dropped if the
+ * script fails or leaves the container empty.
+ *
+ * The script is not requested at all in EU, EEA, UK and Swiss time zones
+ * (src/lib/adRegion.js): there is no consent banner for it there.
  */
+const EMPTY_AFTER_MS = 6000;
 // borderpulse.com Adsterra site 5724428, Native Banner placement 29055831.
 const DEFAULT_CONTAINER = 'container-180a8c300ca7dd92be799ce6c11cd06a';
 const DEFAULT_SCRIPT = 'https://pl29156330.profitableratecpmnetwork.com/180a8c300ca7dd92be799ce6c11cd06a/invoke.js';
@@ -24,9 +34,11 @@ export default function AdsterraBanner({
   const containerRef = useRef(null);
   const scriptRef = useRef(null);
   const diagnosticsRef = useRef(new Set());
+  const [allowed] = useState(() => networkAdsAllowed());
+  const [reserve, setReserve] = useState(true);
 
   useEffect(() => {
-    if (!hostRef.current) return;
+    if (!hostRef.current) return undefined;
     const shouldInject = !scriptRef.current;
     if (shouldInject) {
       const s = document.createElement('script');
@@ -36,14 +48,26 @@ export default function AdsterraBanner({
       scriptRef.current = s;
     }
     const cleanup = observeAdSlot(scriptRef.current, containerRef.current, diagnosticsRef.current);
+    const script = scriptRef.current;
+    const container = containerRef.current;
+    const release = () => setReserve(false);
+    const releaseIfEmpty = () => { if (!container?.firstElementChild) release(); };
+    script.addEventListener('error', release);
+    const timer = setTimeout(releaseIfEmpty, EMPTY_AFTER_MS);
     // Attach listeners first; effect replays reuse the script without another
     // ad request. A failed script remains visually silent and is not retried.
     if (shouldInject) hostRef.current.appendChild(scriptRef.current);
-    return cleanup;
-  }, [scriptSrc, containerId]);
+    return () => {
+      script.removeEventListener('error', release);
+      clearTimeout(timer);
+      cleanup();
+    };
+  }, [scriptSrc, containerId, allowed]);
+
+  if (!allowed) return null;
 
   return (
-    <div className="w-full flex flex-col items-center my-6">
+    <div className="w-full flex flex-col items-center my-6" data-ad-slot="network">
       <span className="text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">{label}</span>
       <p className="mb-2 text-center text-[11px] text-slate-500">
         {language === 'en' ? 'Ads help support BorderPulse. Served by Adsterra.' : 'Los anuncios ayudan a mantener BorderPulse. Publicados por Adsterra.'}{' '}
@@ -51,7 +75,7 @@ export default function AdsterraBanner({
           {language === 'en' ? 'Privacy details' : 'Detalles de privacidad'}
         </a>
       </p>
-      <div ref={hostRef} className="w-full flex justify-center">
+      <div ref={hostRef} className={`w-full flex justify-center ${reserve ? 'min-h-[430px] min-[680px]:min-h-[260px]' : ''}`}>
         <div ref={containerRef} id={containerId} />
       </div>
     </div>
