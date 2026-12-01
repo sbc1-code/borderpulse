@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · A Mexico-side guide needs official pages for its places, or it is not published
+
+Where no official Mexican tourism, municipal or federal page describes places in a border town (Los Algodones), the corridor gets a US-side guide only, and the crossing pages link that. A thin page made of advisory text and "not verified" lines does not help a reader and duplicates existing posts. Precautions in every Mexico guide separate the advisory's own country-wide rules (no travel between cities after dark, dispatched taxis or apps, not alone, not border-to-interior by road, comply at checkpoints) from Border Pulse's suggestions. Drive times may start a few blocks from the port when starting at the port itself makes the map route through Mexico; the guide names the starting point.
+
 ## 2026-11-30 · No Mexico-side guide in Level 4 states; the stricter advisory reading wins
 
 Tamaulipas is Level 4 ("Do not travel"), so the Rio Grande Valley gets a US-side guide only, with a section saying why; Reynosa and Nuevo Progreso get no destination guide. The Coahuila section reads "Reconsider travel" (Level 3 wording) while the page groups the state with Level 2; the Piedras Negras guide records level 3 and says so. Places outside the advisory's permitted areas for U.S. government employees (Magdalena de Kino in Sonora, Guerrero in Coahuila) may appear, clearly labeled as outside them, as Border Pulse's reading of the text. Corridors without a sponsor city (Eagle Pass, Hidalgo/Pharr) link their guides from crossing pages through `TRIP_GUIDE_CORRIDORS`, without creating city pages.

@@ -44,6 +44,11 @@ out. No prices, ratings or hours from third-party sites.
   with its date and linked, inside an `<OfficialSource>` block before the first
   `##` section. `scripts/test-destination-guides.mjs` fails the build otherwise.
 - Advise daytime travel and basic precautions. Never call a place safe.
+- Precautions: list the advisory's own country-wide rules first (as read, quoted
+  or closely paraphrased), then Border Pulse's suggestions under their own label.
+  Nothing goes under the advisory's name unless the advisory says it.
+- No official page describing places on the Mexican side means no Mexico-side
+  guide for that town (Los Algodones); link the US-side guide instead.
 - Re-read the advisory on every edit and at least monthly; update `updated`,
   `travelAdvisory.checked` and the quoted text together.
 
@@ -60,7 +65,8 @@ sponsor is attached in `src/lib/sponsors.js` (`sponsorForGuide`).
 4. Write EN, then ES (same facts, natural Spanish, not a word-for-word copy).
 5. Add the guide slugs to the city's `tripGuides` in `src/lib/sponsors.js` so
    the crossing and city pages link to it. Where the corridor has no sponsor
-   city (Eagle Pass, Hidalgo/Pharr), add it to `TRIP_GUIDE_CORRIDORS` instead,
+   city (Eagle Pass, Hidalgo/Pharr, Tecate, Calexico, San Luis, Brownsville),
+   add it to `TRIP_GUIDE_CORRIDORS` instead,
    with its port numbers; `tripGuideCityForPort` picks it up on the crossing
    pages. Set `tripGuides.mx.place` when the city name alone is ambiguous
    (Nogales, Sonora vs Nogales, Arizona).

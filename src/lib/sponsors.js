@@ -29,11 +29,20 @@ export const CITIES = [
     crossings: [['san-ysidro', 'San Ysidro'], ['otay-mesa', 'Otay Mesa']],
     // Blog slugs of the city's medical trip guide, linked from its crossing and city pages.
     medicalGuide: { en: 'medical-trip-to-tijuana-from-san-diego', es: 'viaje-medico-a-tijuana-desde-san-diego' },
+    tripGuides: {
+      us: { en: 'day-trips-from-san-diego', es: 'paseos-de-un-dia-desde-san-diego' },
+      mx: { en: 'day-trips-from-tijuana', es: 'paseos-de-un-dia-desde-tijuana' },
+    },
   },
   {
     id: 'algodones', name: 'Los Algodones', from: { en: 'Yuma', es: 'Yuma' },
     ports: ['250201'],
     crossings: [['andrade', 'Andrade']],
+    // US side only: no official Mexican tourism page describes places in Los
+    // Algodones, and the existing Algodones posts cover the town itself.
+    tripGuides: {
+      us: { en: 'day-trips-from-yuma', es: 'paseos-de-un-dia-desde-yuma' },
+    },
   },
   {
     id: 'nogales', name: 'Nogales', from: { en: 'Nogales, Arizona', es: 'Nogales, Arizona' },
@@ -63,6 +72,51 @@ export const CITIES = [
       us: { en: 'day-trips-from-the-rio-grande-valley', es: 'paseos-de-un-dia-desde-el-valle-del-rio-grande' },
     },
   },
+  {
+    // Brownsville's bridges share the Rio Grande Valley guide (Tamaulipas is Level 4).
+    id: 'brownsville', name: 'Matamoros', from: { en: 'the Rio Grande Valley', es: 'el Valle del Río Grande' },
+    ports: ['535501', '535502', '535503', '535504'],
+    tripGuides: {
+      us: { en: 'day-trips-from-the-rio-grande-valley', es: 'paseos-de-un-dia-desde-el-valle-del-rio-grande' },
+    },
+  },
+  {
+    // Tecate shares the San Diego and Tijuana guides; the Tijuana guide covers Tecate itself.
+    id: 'tecate', name: 'Tecate', from: { en: 'San Diego', es: 'San Diego' },
+    ports: ['250501'],
+    tripGuides: {
+      us: { en: 'day-trips-from-san-diego', es: 'paseos-de-un-dia-desde-san-diego' },
+      mx: {
+        en: 'day-trips-from-tijuana', es: 'paseos-de-un-dia-desde-tijuana',
+        place: { en: 'Tijuana', es: 'Tijuana' },
+      },
+    },
+  },
+  {
+    id: 'calexico', name: 'Mexicali', from: { en: 'Calexico', es: 'Calexico' },
+    ports: ['250301', '250302'],
+    tripGuides: {
+      us: { en: 'day-trips-from-calexico', es: 'paseos-de-un-dia-desde-calexico' },
+      mx: { en: 'day-trips-from-mexicali', es: 'paseos-de-un-dia-desde-mexicali' },
+    },
+  },
+  {
+    // San Luis, Arizona shares the Yuma guide with Andrade. US side only: see Los Algodones.
+    id: 'san-luis', name: 'San Luis Río Colorado', from: { en: 'Yuma', es: 'Yuma' },
+    ports: ['260801', '260802'],
+    tripGuides: {
+      us: { en: 'day-trips-from-yuma', es: 'paseos-de-un-dia-desde-yuma' },
+    },
+  },
+  {
+    // Santa Teresa and Tornillo share the El Paso guide. The Juárez guide is not
+    // linked here: the advisory limits each port's Mexican side differently.
+    id: 'el-paso-outer', name: 'Ciudad Juárez', from: { en: 'El Paso', es: 'El Paso' },
+    ports: ['240801', '240401'],
+    tripGuides: {
+      us: { en: 'day-trips-from-el-paso', es: 'paseos-de-un-dia-desde-el-paso' },
+    },
+  },
 ];
 
 // Corridors that have destination guides but no sponsor city page. Same shape
@@ -82,6 +136,51 @@ export const TRIP_GUIDE_CORRIDORS = [
     ports: ['230501', '230502', '230503'],
     tripGuides: {
       us: { en: 'day-trips-from-the-rio-grande-valley', es: 'paseos-de-un-dia-desde-el-valle-del-rio-grande' },
+    },
+  },
+  {
+    // Brownsville's bridges share the Rio Grande Valley guide (Tamaulipas is Level 4).
+    id: 'brownsville', name: 'Matamoros', from: { en: 'the Rio Grande Valley', es: 'el Valle del Río Grande' },
+    ports: ['535501', '535502', '535503', '535504'],
+    tripGuides: {
+      us: { en: 'day-trips-from-the-rio-grande-valley', es: 'paseos-de-un-dia-desde-el-valle-del-rio-grande' },
+    },
+  },
+  {
+    // Tecate shares the San Diego and Tijuana guides; the Tijuana guide covers Tecate itself.
+    id: 'tecate', name: 'Tecate', from: { en: 'San Diego', es: 'San Diego' },
+    ports: ['250501'],
+    tripGuides: {
+      us: { en: 'day-trips-from-san-diego', es: 'paseos-de-un-dia-desde-san-diego' },
+      mx: {
+        en: 'day-trips-from-tijuana', es: 'paseos-de-un-dia-desde-tijuana',
+        place: { en: 'Tijuana', es: 'Tijuana' },
+      },
+    },
+  },
+  {
+    id: 'calexico', name: 'Mexicali', from: { en: 'Calexico', es: 'Calexico' },
+    ports: ['250301', '250302'],
+    tripGuides: {
+      us: { en: 'day-trips-from-calexico', es: 'paseos-de-un-dia-desde-calexico' },
+      mx: { en: 'day-trips-from-mexicali', es: 'paseos-de-un-dia-desde-mexicali' },
+    },
+  },
+  {
+    // San Luis, Arizona shares the Yuma guide with Andrade. US side only: see Los Algodones.
+    id: 'san-luis', name: 'San Luis Río Colorado', from: { en: 'Yuma', es: 'Yuma' },
+    ports: ['260801', '260802'],
+    tripGuides: {
+      us: { en: 'day-trips-from-yuma', es: 'paseos-de-un-dia-desde-yuma' },
+    },
+  },
+  {
+    // Santa Teresa and Tornillo share the El Paso guide. The Juárez guide is not
+    // linked here: the advisory limits each port's Mexican side differently.
+    id: 'el-paso-outer', name: 'Ciudad Juárez', from: { en: 'El Paso', es: 'El Paso' },
+    ports: ['240801', '240401'],
+    tripGuides: {
+      us: { en: 'day-trips-from-el-paso', es: 'paseos-de-un-dia-desde-el-paso' },
     },
   },
 ];

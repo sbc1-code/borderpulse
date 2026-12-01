@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-01 - Destination guides for San Diego / Tijuana, Calexico / Mexicali and Yuma (EN/ES)
+
+- Ten new guides on the same template: `day-trips-from-san-diego` (Tijuana Estuary, Cabrillo, Old Town, Balboa Park, Mission San Diego, Mission Trails, Cuyamaca), `day-trips-from-tijuana` (CECUT, Rosarito, Valle de Guadalupe, Tecate), `day-trips-from-calexico` (Pioneers Museum, Imperial Sand Dunes, Sonny Bono NWR, Salvation Mountain, Salton Sea SRA, Anza-Borrego), `day-trips-from-mexicali` (historic center and La Chinesca, Museo Sol del Niño, Museo UABC) and `day-trips-from-yuma` (Territorial Prison, Colorado River SHP, East Wetlands, Mittry Lake, Imperial Sand Dunes, Imperial NWR), each with its Spanish pair.
+- Drive times measured on Google Maps on 2026-11-30 (evening, current traffic) from a point next to each port, named in each guide, without the crossing wait. Border Field / Friendship Park and Torrey Pines are listed as closed when checked; Kofa NWR measured over two hours and was cut.
+- Mexico guides open with the Baja California (Level 3) advisory read on travel.state.gov on 2026-11-30. The Mexicali guide covers only the part of the city the advisory allows (north of Blvd. Lázaro Cárdenas and Highway 92, west of Highway 1) and says how each stop was placed. Precautions now split the advisory's own country-wide rules from Border Pulse's suggestions.
+- No Mexico-side guide for Los Algodones: no official Mexican tourism page describes places there, and existing Algodones posts cover the town. The Yuma guide links from Andrade and both San Luis ports.
+- Linking: Tijuana and Los Algodones gain `tripGuides`; new guide-only corridors for Tecate, Calexico, San Luis, Santa Teresa / Tornillo (El Paso guide) and Brownsville (Rio Grande Valley guide). Tests updated.
+
 ## 2026-12-01 - Publish workflow uploads the prebuilt output as one archive
 
 - `vercel deploy --prebuilt` now runs with `--archive=tgz`, so the ~830 files in `.vercel/output` go up as one compressed archive instead of one request per file.
