@@ -9,6 +9,24 @@
 - Limits: push once per alert per 3 hours; email once per alert per day, 3 confirmations per address per day, 48-hour confirmation expiry, daily email cap (default 90) under the free tier.
 - Privacy page: new "Wait alerts" section (EN/ES). Umami events: `wait-alert-set`, `wait-alert-fired`, `wait-alert-stop`, plus server-side `wait-alert-confirmed` and `wait-alert-sent`.
 - New dependency: `@vercel/blob` 2.4.0, pinned (2.9.0 pulls a zod version with a high advisory).
+
+## 2026-12-01 - Terms, disclosures, accessibility and California privacy rights
+
+- New bilingual pages: Terms of use (`/terms/`, `/terminos/`), Ads, sponsors and AI disclosure (`/disclosures/`, `/avisos/`) and Accessibility (`/accessibility/`, `/accesibilidad/`). Text lives in `src/lib/legalPages.js` and is shared by the React page (`src/pages/Legal.jsx`), the prerender and the sitemap.
+- Privacy notice: new sections for services that handle data, California and other U.S. state rights, Do not sell or share, Europe and the UK, retention, children, requests (including ARCO in Mexico) and changes.
+- Do not sell or share: a switch on the privacy page (`borderPulse_adOptOut` in local storage) and a Global Privacy Control signal both keep the Adsterra and prepared Google ad scripts from loading on that browser. Sponsor cards still show.
+- Footer: a Legal row on every page in both languages (Privacy, Terms, Ads and AI disclosure, Accessibility, Do not sell or share). The menu adds Terms.
+- Guides: a line on how each guide was made, linking to the disclosure; the 14 dental, medical and pharmacy guides get a short "travel information, not medical advice" notice linking to the terms. Sponsor cards link to "How sponsorships work".
+- Prepared, not rendered: draft text for paid-plan refunds and cancellation and for wait-alert consent (`src/lib/preparedLegalText.js`). A test fails if anything imports it.
+- No titles or meta descriptions changed on existing pages. Not reviewed by a lawyer.
+
+## 2026-12-01 - Destination guide for Rio Grande City and Roma (EN/ES)
+
+- One shared US-side guide for both Starr County ports, `day-trips-from-rio-grande-city-and-roma` with its Spanish pair `paseos-de-un-dia-desde-rio-grande-city-y-roma`: Rio Grande City downtown and the Kelsey Bass Museum, the Lourdes grotto, Roma Historic District, Roma Bluffs World Birding Center, Falcon State Park, San Ygnacio, Bentsen-Rio Grande Valley State Park and the Museum of South Texas History.
+- Each place gives the drive from both bridges, measured on Google Maps on 2026-11-30 (evening, current traffic), without the crossing wait.
+- No Camargo or Miguel Alemán guide: Tamaulipas is Level 4, and the guide quotes the advisory and says why. Salineño, Fort Ringgold and the Roma Historical Museum were left out as stops because no official page posts visiting hours.
+- Linking: guide-only corridors for Rio Grande City (230701) and Roma (231001). Every passenger port now links a guide. Tests updated.
+
 ## 2026-12-01 - Answer-first redesign: shell, home, crossing page, My crossing
 
 Design approved by the owner on 2026-11-30 (brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`). Every URL is unchanged. Titles, h1 text, canonicals, hreflang and robots tags are identical to main on all 413 generated pages, before and after JavaScript runs; meta descriptions differ only where a 30-day figure moved between two builds. `scripts/test-frozen-search-snippets.mjs` pins the 15 bridge pages and the prescription guide until the Search Console read on 2026-12-28.

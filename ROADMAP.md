@@ -66,6 +66,10 @@ cross-border experience; it is a product hypothesis, not a claim of demand.
 - [x] Wait alerts (2026-12-01): open-tab watch live; push and email built and
   hidden until their settings exist. See `docs/WAIT-ALERTS.md`.
 - [ ] Switch on push alerts: private Blob store + VAPID/secret env (no spend).
+  Before either switch: add alert delivery (best effort, no guarantee) to the
+  terms, and Vercel Blob, Resend and the browser push services to the privacy
+  page's services and retention sections (`src/lib/legalPages.js`,
+  `src/lib/privacyParagraphs.js`, EN and ES).
 - [ ] Switch on email alerts: Resend account, DNS records, API key; then add
   bounce/complaint suppression before scaling.
 - [ ] Community crossing reports: implement only with a working delivery
@@ -403,7 +407,7 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - Shipped on branch: El Paso / Juárez pilot, both sides, EN/ES. Template in `docs/DESTINATION-GUIDES.md`.
 - Next cities, by crossing-page search impressions (Search Console, Nov 1-28, 2026): Nogales (Mariposa 4,406 + DeConcini 4,013), Rio Grande Valley (Progreso/Donna 4,034, Hidalgo 2,452), Eagle Pass (4,193 + 1,703), then Tijuana / San Diego. Destination keyword volume not yet measured.
 - Nogales, Rio Grande Valley and Eagle Pass / Piedras Negras drafted 2026-11-30 (stacked on the El Paso PR). Next: Tijuana / San Diego, then Del Rio / Acuña and Laredo.
-- San Diego / Tijuana, Calexico / Mexicali and Yuma shipped on branch 2026-12-01 (ranked by Search Console impressions and BTS 2025 crossings). Laredo (US only), Del Rio / Acuña and Lukeville / Sonoyta shipped on branch the same day. Douglas / Agua Prieta, Presidio (US only) and Columbus (US only) shipped on branch the same day. Every passenger port now links a guide except Rio Grande City and Roma (Starr County, across from Tamaulipas): the Rio Grande Valley guide's drive times start farther east, so they need their own measured US-side guide or a note.
+- San Diego / Tijuana, Calexico / Mexicali and Yuma shipped on branch 2026-12-01 (ranked by Search Console impressions and BTS 2025 crossings). Laredo (US only), Del Rio / Acuña and Lukeville / Sonoyta shipped on branch the same day. Douglas / Agua Prieta, Presidio (US only) and Columbus (US only) shipped on branch the same day. Rio Grande City and Roma (US only) share one guide, shipped on branch the same day, with drive times from both bridges. Every passenger port now links a guide.
 - Open: a monthly re-check of each Mexico guide's advisory date; measured search demand for destination terms.
 
 ## City wait reports (added 2026-11-30)
@@ -420,7 +424,7 @@ Brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`. Shippe
 - [x] Shell (phone tab bar, desktop top bar, footer with city reports), answer-first crossing page, by-city home, My crossing, install card, WhatsApp share with the numbers, older-report label, one status scale, per-page download budgets.
 - [ ] Read the result on 2026-12-29: 28 days of Umami (`my-crossing-save`, `my-crossing-open`, `install-prompt-*`, `app-installed`, `crossing-share`, `embed-copy`, `guide-open`, pageviews per visit) against the baseline in the project doc (3,360 visitors and 6,160 views in the 30 days to Nov 30), and the Search Console window for the 15 bridge pages and the prescription guide that closes 2026-12-28. Titles, descriptions and h1 on those pages stay frozen until then; `scripts/test-frozen-search-snippets.mjs` turns itself off after that date and should be deleted or re-pinned.
 - [ ] Second pass, own PR: city report as one table (lanes down, crossings across), guides index grouped by topic (it is one list of 102 posts, about 25,000 px on a phone), current waits for a medical guide's bridges at its top, and the Spanish leftovers the audit lists ("1 abiertas" on city reports, "esperas en vivo" in the Atlas description).
-- [ ] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.
+- [x] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.
 - [ ] Second ad position (end of the crossing page and of home) needs its own Adsterra placement in `src/lib/adSlots.js`, or the Google switch. Empty until then.
 - [ ] When AdSense is approved: `GOOGLE_ADS_ENABLED` covers home only by design (`googleAdsAllowed`, `scripts/check-google-ads.mjs`). Extending it to crossing pages is a deliberate change to that list and its check, not a flag flip.
 - [ ] Pedestrian Ready is shown on the answer card but cannot be chosen as the lane: `LOCAL_LANES` has four keys and every lane-aware link validates against it. Adding a fifth touches Best time, Compare, share text and the lane checks.
