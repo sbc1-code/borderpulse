@@ -16,6 +16,14 @@
 - No Mexico-side guide for Los Algodones: no official Mexican tourism page describes places there, and existing Algodones posts cover the town. The Yuma guide links from Andrade and both San Luis ports.
 - Linking: Tijuana and Los Algodones gain `tripGuides`; new guide-only corridors for Tecate, Calexico, San Luis, Santa Teresa / Tornillo (El Paso guide) and Brownsville (Rio Grande Valley guide). Tests updated.
 
+## 2026-12-01 - Production health check (nightly and after every publish)
+
+- New `.github/workflows/production-health.yml` runs `scripts/check-production-health.mjs` at 10:05 UTC, after each "Publish bundled data to Vercel" run on main, on demand, and on PRs that change it. It only reads; no new secrets or services.
+- Checks: the newest publish run ended in success, none is stuck past 40 minutes and one succeeded in the last 26 hours; live `/data/publication.json` is under 26 hours old and contains every app (non-data) commit merged to main more than 75 minutes ago; live waits under 30 minutes, the collector feed under 90 minutes and the bundled USD/MXN rate under 28 hours; eight EN/ES key pages (home, El Paso BOTA crossing, Juárez medical hub, El Paso day-trip guide) return 200 in headless Chrome and render a heading and real text, not the error screen.
+- Key pages load with every third-party request blocked, so the check never counts as an ad impression or analytics visit.
+- Alert: the run fails and one issue, "[ops] Production health check failing", is opened and assigned to the repo owner (GitHub emails them); later failures comment, the next pass closes it.
+- Why: on 2026-11-30 every publish from about 20:37Z to 00:24Z stalled at the Vercel upload and the site stayed on #219 for hours. The publish workflow's own failure issue (#227) existed, but nothing checked what borderpulse.com actually served.
+
 ## 2026-12-01 - Publish workflow uploads the prebuilt output as one archive
 
 - `vercel deploy --prebuilt` now runs with `--archive=tgz`, so the ~830 files in `.vercel/output` go up as one compressed archive instead of one request per file.
