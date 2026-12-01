@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · A gated next-hour direction call replaces the blanket no-forecast rule
+
+Crossing pages may show whether the standard car line is likely to get longer or may ease in the next hour. This reverses the no-forecast stance of 2026-10-27 for this one card only; historical lightest-hour lines everywhere else stay labeled "not a forecast". It is a direction, never minutes: on the archive, no minute estimate beat "the wait stays as reported". A crossing shows a direction only when its last 4 weeks of out-of-sample calls in that direction were right at least 60% of the time over 20+ calls; failing directions are never published. Shown only with a fresh snapshot (45 minutes or less) and the standard lane selected, directly under the live CBP answer, labeled as an estimate from stored reports and not a promise. Built in the data job from `data/archive/`, not per visitor. Method and numbers: docs/WAIT-FORECAST.md.
+
 ## 2026-12-01 · Clinic requests go by the visitor's own email app first
 
 The Juárez medical guides carry a request form after the guide's opening answer. Submitting opens the visitor's email app with a prefilled message to `hello@borderpulse.com` (`mailto:`), which exists and forwards to the owner's mail since 2026-11-30, so the "no fake contact paths" rule is met for this path. Mailto keeps the site free of any server that stores personal data and adds no service, key or cost. The trade-off is a drop between "email composed" and "email sent", which the `clinic-request-submit` event cannot see; real leads are what reaches the inbox. A form endpoint (a Vercel function with an email API, or a hosted form service) needs the owner's yes because it adds a service and holds personal data server-side; `buildRequestEmail()` already formats the payload it would post. Fields stay minimal (name, reply method, treatment type, rough timing, optional note), the form asks for consent to pass the request to a clinic, and analytics receive enum values only. Requests are passed on by hand, never automatically.
@@ -582,7 +586,8 @@ thresholds and fallback timestamps remain unchanged.
 A lowest median over the complete port-local weekday may identify a past hour.
 Keep that statistic and its existing sample/operating-hours filters, but label
 it historical, say that it may have passed, and offer current reports nearby.
-Do not imply a forecast or a best remaining departure time. All-week prerender
+Do not imply a forecast or a best remaining departure time (narrowed on
+2026-12-01: a gated next-hour direction card is allowed). All-week prerender
 aggregates keep their distinct scope; no browser-local weekday labels on the
 multi-port index. This copy/UX candidate awaits exact-head release approval.
 

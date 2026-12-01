@@ -1,0 +1,2383 @@
+{
+ "generated_at": "2026-12-01T01:55:33.530Z",
+ "source": "data/archive (standard passenger lane, as stored by the BorderPulse collector)",
+ "history_first": "2026-04-15T02:44:51.484Z",
+ "history_last": "2026-12-01T01:38:20.927Z",
+ "method": {
+  "horizon_minutes": 60,
+  "move_minutes": 5,
+  "min_agreement": 0.65,
+  "min_cell_cases": 8,
+  "wait_bands": [
+   10,
+   30,
+   60,
+   90
+  ],
+  "cell": "port-local weekday or weekend, port-local hour, band of the current standard wait",
+  "gate": {
+   "precision": 0.6,
+   "min_calls": 20
+  },
+  "backtest_window": {
+   "from": "2026-11-03T00:00:00.000Z",
+   "to": "2026-12-01T00:00:00.000Z",
+   "weeks": 4,
+   "note": "Each week is scored with cells built only from data before that week."
+  }
+ },
+ "crossings": {
+  "eagle-pass-bridge-ii": {
+   "port": "230302",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 76,
+     "right": 55,
+     "precision": 0.724,
+     "opposite_rate": 0.118,
+     "shown": true
+    },
+    "easing": {
+     "calls": 101,
+     "right": 45,
+     "precision": 0.446,
+     "opposite_rate": 0.208,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-14-1": [
+     "r",
+     0.88,
+     32
+    ],
+    "wd-13-1": [
+     "r",
+     0.75,
+     36
+    ],
+    "wd-5-0": [
+     "r",
+     0.83,
+     23
+    ],
+    "wd-6-1": [
+     "r",
+     0.74,
+     35
+    ],
+    "wd-15-0": [
+     "r",
+     0.75,
+     12
+    ],
+    "we-10-1": [
+     "r",
+     0.69,
+     13
+    ],
+    "wd-15-1": [
+     "r",
+     0.87,
+     15
+    ],
+    "wd-4-1": [
+     "r",
+     0.67,
+     42
+    ],
+    "we-22-2": [
+     "r",
+     0.67,
+     18
+    ],
+    "wd-4-0": [
+     "r",
+     0.73,
+     74
+    ],
+    "wd-6-0": [
+     "r",
+     0.91,
+     11
+    ],
+    "wd-4-3": [
+     "r",
+     0.82,
+     11
+    ],
+    "we-23-1": [
+     "r",
+     0.7,
+     10
+    ],
+    "we-7-0": [
+     "r",
+     0.91,
+     11
+    ],
+    "we-22-0": [
+     "r",
+     0.8,
+     15
+    ]
+   }
+  },
+  "laredo-bridge-ii": {
+   "port": "230402",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 87,
+     "right": 44,
+     "precision": 0.506,
+     "opposite_rate": 0,
+     "shown": false
+    },
+    "easing": {
+     "calls": 57,
+     "right": 45,
+     "precision": 0.789,
+     "opposite_rate": 0.018,
+     "shown": true
+    }
+   },
+   "cells": {
+    "wd-21-2": [
+     "e",
+     0.74,
+     65
+    ],
+    "we-23-3": [
+     "e",
+     0.71,
+     21
+    ],
+    "we-1-2": [
+     "e",
+     0.71,
+     21
+    ],
+    "we-2-2": [
+     "e",
+     0.79,
+     14
+    ],
+    "wd-21-1": [
+     "e",
+     0.67,
+     27
+    ],
+    "wd-23-1": [
+     "e",
+     1,
+     8
+    ],
+    "we-2-1": [
+     "e",
+     0.71,
+     17
+    ],
+    "wd-1-2": [
+     "e",
+     0.82,
+     11
+    ],
+    "wd-22-1": [
+     "e",
+     0.78,
+     23
+    ],
+    "wd-22-2": [
+     "e",
+     0.72,
+     32
+    ],
+    "we-21-2": [
+     "e",
+     0.71,
+     14
+    ]
+   }
+  },
+  "hidalgo-pharr-hidalgo": {
+   "port": "230501",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 51,
+     "right": 34,
+     "precision": 0.667,
+     "opposite_rate": 0,
+     "shown": true
+    },
+    "easing": {
+     "calls": 19,
+     "right": 4,
+     "precision": 0.211,
+     "opposite_rate": 0.526,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-6-1": [
+     "r",
+     0.83,
+     23
+    ],
+    "wd-5-1": [
+     "r",
+     0.69,
+     58
+    ],
+    "we-13-1": [
+     "r",
+     0.7,
+     10
+    ],
+    "we-5-1": [
+     "r",
+     0.67,
+     21
+    ],
+    "we-6-1": [
+     "r",
+     0.77,
+     31
+    ],
+    "we-12-1": [
+     "r",
+     0.69,
+     13
+    ],
+    "wd-4-0": [
+     "r",
+     0.76,
+     49
+    ],
+    "wd-5-0": [
+     "r",
+     0.69,
+     16
+    ],
+    "wd-16-0": [
+     "r",
+     1,
+     9
+    ],
+    "wd-23-0": [
+     "r",
+     0.7,
+     10
+    ]
+   }
+  },
+  "hidalgo-pharr-pharr": {
+   "port": "230502",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 73,
+     "right": 53,
+     "precision": 0.726,
+     "opposite_rate": 0.041,
+     "shown": true
+    },
+    "easing": {
+     "calls": 0,
+     "right": 0,
+     "precision": null,
+     "opposite_rate": null,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-6-1": [
+     "r",
+     0.76,
+     111
+    ],
+    "we-16-0": [
+     "r",
+     0.88,
+     8
+    ],
+    "we-16-1": [
+     "r",
+     0.67,
+     57
+    ],
+    "we-6-1": [
+     "r",
+     0.77,
+     30
+    ]
+   }
+  },
+  "hidalgo-pharr-anzalduas-international-bridge": {
+   "port": "230503",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 72,
+     "right": 54,
+     "precision": 0.75,
+     "opposite_rate": 0.069,
+     "shown": true
+    },
+    "easing": {
+     "calls": 16,
+     "right": 8,
+     "precision": 0.5,
+     "opposite_rate": 0.313,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-6-1": [
+     "r",
+     0.79,
+     114
+    ],
+    "we-8-1": [
+     "r",
+     0.75,
+     32
+    ],
+    "we-10-2": [
+     "r",
+     0.65,
+     43
+    ],
+    "we-13-2": [
+     "r",
+     0.75,
+     8
+    ],
+    "we-8-2": [
+     "r",
+     0.8,
+     25
+    ],
+    "we-9-1": [
+     "r",
+     0.71,
+     17
+    ],
+    "we-15-1": [
+     "r",
+     0.7,
+     10
+    ],
+    "we-17-1": [
+     "r",
+     0.78,
+     9
+    ]
+   }
+  },
+  "el-paso-bridge-of-the-americas-bota": {
+   "port": "240201",
+   "timezone": "America/Denver",
+   "backtest": {
+    "rising": {
+     "calls": 152,
+     "right": 97,
+     "precision": 0.638,
+     "opposite_rate": 0.086,
+     "shown": true
+    },
+    "easing": {
+     "calls": 96,
+     "right": 61,
+     "precision": 0.635,
+     "opposite_rate": 0.042,
+     "shown": true
+    }
+   },
+   "cells": {
+    "wd-4-0": [
+     "r",
+     0.81,
+     48
+    ],
+    "wd-12-3": [
+     "e",
+     0.72,
+     61
+    ],
+    "we-4-2": [
+     "e",
+     0.69,
+     13
+    ],
+    "wd-4-1": [
+     "r",
+     0.86,
+     71
+    ],
+    "we-8-1": [
+     "r",
+     1,
+     10
+    ],
+    "we-11-2": [
+     "r",
+     0.69,
+     35
+    ],
+    "wd-15-2": [
+     "r",
+     0.78,
+     58
+    ],
+    "we-22-2": [
+     "r",
+     0.83,
+     12
+    ],
+    "we-6-1": [
+     "r",
+     0.69,
+     36
+    ],
+    "wd-10-2": [
+     "e",
+     0.71,
+     24
+    ],
+    "wd-21-2": [
+     "e",
+     0.73,
+     45
+    ],
+    "we-23-3": [
+     "e",
+     0.75,
+     12
+    ],
+    "wd-6-2": [
+     "r",
+     0.66,
+     85
+    ],
+    "wd-22-3": [
+     "e",
+     0.66,
+     71
+    ],
+    "we-7-1": [
+     "r",
+     1,
+     21
+    ],
+    "wd-1-2": [
+     "e",
+     0.86,
+     14
+    ],
+    "wd-5-1": [
+     "r",
+     0.83,
+     24
+    ],
+    "wd-23-2": [
+     "e",
+     0.95,
+     20
+    ],
+    "wd-1-3": [
+     "e",
+     0.73,
+     15
+    ],
+    "wd-3-3": [
+     "e",
+     0.7,
+     10
+    ],
+    "wd-23-1": [
+     "e",
+     0.7,
+     20
+    ],
+    "we-19-4": [
+     "e",
+     0.89,
+     9
+    ],
+    "wd-9-1": [
+     "r",
+     0.82,
+     11
+    ]
+   }
+  },
+  "el-paso-paso-del-norte-pdn": {
+   "port": "240202",
+   "timezone": "America/Denver",
+   "backtest": {
+    "rising": {
+     "calls": 105,
+     "right": 75,
+     "precision": 0.714,
+     "opposite_rate": 0.067,
+     "shown": true
+    },
+    "easing": {
+     "calls": 24,
+     "right": 2,
+     "precision": 0.083,
+     "opposite_rate": 0.208,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-7-2": [
+     "r",
+     0.84,
+     61
+    ],
+    "wd-4-0": [
+     "r",
+     0.9,
+     82
+    ],
+    "we-11-2": [
+     "r",
+     0.65,
+     26
+    ],
+    "wd-10-1": [
+     "r",
+     0.83,
+     12
+    ],
+    "we-6-2": [
+     "r",
+     0.65,
+     26
+    ],
+    "we-13-2": [
+     "r",
+     0.92,
+     13
+    ],
+    "wd-4-1": [
+     "r",
+     0.93,
+     45
+    ],
+    "wd-5-0": [
+     "r",
+     1,
+     8
+    ],
+    "we-6-0": [
+     "r",
+     1,
+     11
+    ],
+    "wd-13-1": [
+     "r",
+     0.8,
+     15
+    ],
+    "wd-14-1": [
+     "r",
+     0.92,
+     12
+    ]
+   }
+  },
+  "marcelino-serna-tornillo": {
+   "port": "240401",
+   "timezone": "America/Denver",
+   "backtest": {
+    "rising": {
+     "calls": 12,
+     "right": 9,
+     "precision": 0.75,
+     "opposite_rate": 0.25,
+     "shown": false
+    },
+    "easing": {
+     "calls": 44,
+     "right": 28,
+     "precision": 0.636,
+     "opposite_rate": 0,
+     "shown": true
+    }
+   },
+   "cells": {
+    "wd-20-2": [
+     "e",
+     0.86,
+     35
+    ]
+   }
+  },
+  "andrade": {
+   "port": "250201",
+   "timezone": "America/Los_Angeles",
+   "backtest": {
+    "rising": {
+     "calls": 10,
+     "right": 5,
+     "precision": 0.5,
+     "opposite_rate": 0,
+     "shown": false
+    },
+    "easing": {
+     "calls": 61,
+     "right": 37,
+     "precision": 0.607,
+     "opposite_rate": 0.164,
+     "shown": true
+    }
+   },
+   "cells": {
+    "wd-14-4": [
+     "e",
+     0.67,
+     9
+    ],
+    "wd-8-2": [
+     "e",
+     0.67,
+     46
+    ],
+    "wd-20-2": [
+     "e",
+     0.68,
+     28
+    ],
+    "wd-20-3": [
+     "e",
+     0.8,
+     15
+    ]
+   }
+  },
+  "calexico-west": {
+   "port": "250302",
+   "timezone": "America/Los_Angeles",
+   "backtest": {
+    "rising": {
+     "calls": 79,
+     "right": 33,
+     "precision": 0.418,
+     "opposite_rate": 0.139,
+     "shown": false
+    },
+    "easing": {
+     "calls": 25,
+     "right": 15,
+     "precision": 0.6,
+     "opposite_rate": 0,
+     "shown": true
+    }
+   },
+   "cells": {
+    "we-1-2": [
+     "e",
+     0.78,
+     9
+    ],
+    "we-2-2": [
+     "e",
+     0.69,
+     13
+    ],
+    "we-3-2": [
+     "e",
+     0.8,
+     10
+    ],
+    "wd-23-2": [
+     "e",
+     0.88,
+     16
+    ],
+    "wd-0-4": [
+     "e",
+     0.68,
+     19
+    ],
+    "wd-1-4": [
+     "e",
+     0.68,
+     22
+    ],
+    "wd-23-3": [
+     "e",
+     0.85,
+     20
+    ],
+    "we-22-3": [
+     "e",
+     1,
+     8
+    ],
+    "wd-23-4": [
+     "e",
+     0.7,
+     10
+    ]
+   }
+  },
+  "san-ysidro": {
+   "port": "250401",
+   "timezone": "America/Los_Angeles",
+   "backtest": {
+    "rising": {
+     "calls": 109,
+     "right": 66,
+     "precision": 0.606,
+     "opposite_rate": 0,
+     "shown": true
+    },
+    "easing": {
+     "calls": 9,
+     "right": 0,
+     "precision": 0,
+     "opposite_rate": 0.556,
+     "shown": false
+    }
+   },
+   "cells": {
+    "we-3-1": [
+     "r",
+     0.76,
+     21
+    ],
+    "wd-12-3": [
+     "r",
+     0.74,
+     31
+    ],
+    "wd-15-2": [
+     "r",
+     0.91,
+     11
+    ],
+    "wd-4-2": [
+     "r",
+     0.73,
+     44
+    ],
+    "wd-3-2": [
+     "r",
+     0.74,
+     27
+    ],
+    "wd-5-2": [
+     "r",
+     0.77,
+     35
+    ],
+    "we-11-3": [
+     "r",
+     0.67,
+     21
+    ],
+    "we-12-3": [
+     "r",
+     0.82,
+     11
+    ],
+    "wd-4-1": [
+     "r",
+     0.69,
+     36
+    ]
+   }
+  },
+  "douglas-raul-hector-castro": {
+   "port": "260101",
+   "timezone": "America/Phoenix",
+   "backtest": {
+    "rising": {
+     "calls": 145,
+     "right": 82,
+     "precision": 0.566,
+     "opposite_rate": 0.2,
+     "shown": false
+    },
+    "easing": {
+     "calls": 82,
+     "right": 52,
+     "precision": 0.634,
+     "opposite_rate": 0.037,
+     "shown": true
+    }
+   },
+   "cells": {
+    "wd-15-4": [
+     "e",
+     0.68,
+     25
+    ],
+    "we-1-1": [
+     "e",
+     0.82,
+     11
+    ],
+    "wd-16-4": [
+     "e",
+     0.69,
+     16
+    ],
+    "wd-8-4": [
+     "e",
+     0.76,
+     17
+    ],
+    "wd-8-3": [
+     "e",
+     0.73,
+     48
+    ],
+    "we-21-2": [
+     "e",
+     0.71,
+     17
+    ],
+    "wd-21-2": [
+     "e",
+     0.68,
+     59
+    ],
+    "wd-22-2": [
+     "e",
+     0.67,
+     24
+    ],
+    "we-21-4": [
+     "e",
+     0.79,
+     14
+    ],
+    "we-23-2": [
+     "e",
+     0.75,
+     12
+    ],
+    "wd-19-4": [
+     "e",
+     0.75,
+     12
+    ],
+    "wd-0-1": [
+     "e",
+     1,
+     18
+    ]
+   }
+  },
+  "nogales-deconcini": {
+   "port": "260401",
+   "timezone": "America/Phoenix",
+   "backtest": {
+    "rising": {
+     "calls": 3,
+     "right": 0,
+     "precision": 0,
+     "opposite_rate": 0,
+     "shown": false
+    },
+    "easing": {
+     "calls": 35,
+     "right": 26,
+     "precision": 0.743,
+     "opposite_rate": 0.086,
+     "shown": true
+    }
+   },
+   "cells": {
+    "we-21-3": [
+     "e",
+     0.85,
+     13
+    ],
+    "wd-20-2": [
+     "e",
+     0.73,
+     41
+    ],
+    "wd-17-3": [
+     "e",
+     0.68,
+     25
+    ]
+   }
+  },
+  "nogales-mariposa": {
+   "port": "260402",
+   "timezone": "America/Phoenix",
+   "backtest": {
+    "rising": {
+     "calls": 178,
+     "right": 121,
+     "precision": 0.68,
+     "opposite_rate": 0.118,
+     "shown": true
+    },
+    "easing": {
+     "calls": 131,
+     "right": 81,
+     "precision": 0.618,
+     "opposite_rate": 0.16,
+     "shown": true
+    }
+   },
+   "cells": {
+    "wd-6-0": [
+     "r",
+     0.82,
+     130
+    ],
+    "we-6-0": [
+     "r",
+     0.83,
+     59
+    ],
+    "we-11-2": [
+     "r",
+     0.84,
+     19
+    ],
+    "wd-9-1": [
+     "r",
+     0.78,
+     36
+    ],
+    "we-8-1": [
+     "r",
+     0.9,
+     40
+    ],
+    "wd-16-4": [
+     "e",
+     0.71,
+     41
+    ],
+    "we-7-2": [
+     "r",
+     0.76,
+     29
+    ],
+    "we-10-2": [
+     "r",
+     0.68,
+     31
+    ],
+    "we-16-3": [
+     "r",
+     0.65,
+     23
+    ],
+    "we-9-1": [
+     "r",
+     0.82,
+     22
+    ],
+    "wd-20-1": [
+     "e",
+     0.86,
+     35
+    ],
+    "we-19-2": [
+     "e",
+     0.9,
+     31
+    ],
+    "wd-11-1": [
+     "r",
+     0.72,
+     25
+    ],
+    "wd-16-1": [
+     "e",
+     0.68,
+     38
+    ],
+    "wd-19-2": [
+     "e",
+     0.83,
+     65
+    ],
+    "we-12-1": [
+     "r",
+     0.78,
+     9
+    ],
+    "wd-12-0": [
+     "r",
+     0.69,
+     13
+    ],
+    "wd-20-2": [
+     "e",
+     0.81,
+     31
+    ],
+    "wd-8-0": [
+     "r",
+     0.74,
+     23
+    ],
+    "wd-19-1": [
+     "e",
+     0.73,
+     37
+    ],
+    "we-7-0": [
+     "r",
+     0.79,
+     24
+    ],
+    "we-8-0": [
+     "r",
+     1,
+     11
+    ],
+    "we-20-4": [
+     "e",
+     1,
+     12
+    ],
+    "wd-17-4": [
+     "e",
+     0.71,
+     17
+    ],
+    "we-17-3": [
+     "r",
+     0.71,
+     21
+    ],
+    "we-20-1": [
+     "r",
+     0.78,
+     9
+    ],
+    "we-14-0": [
+     "r",
+     0.88,
+     8
+    ],
+    "wd-18-3": [
+     "e",
+     0.82,
+     22
+    ]
+   }
+  },
+  "brownsville-b-and-m": {
+   "port": "535501",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 153,
+     "right": 98,
+     "precision": 0.641,
+     "opposite_rate": 0.111,
+     "shown": true
+    },
+    "easing": {
+     "calls": 165,
+     "right": 87,
+     "precision": 0.527,
+     "opposite_rate": 0.139,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-5-1": [
+     "r",
+     0.9,
+     42
+    ],
+    "we-3-1": [
+     "r",
+     0.78,
+     9
+    ],
+    "we-13-2": [
+     "r",
+     0.7,
+     30
+    ],
+    "we-8-1": [
+     "r",
+     0.76,
+     25
+    ],
+    "we-16-3": [
+     "r",
+     0.83,
+     24
+    ],
+    "we-10-1": [
+     "r",
+     0.79,
+     14
+    ],
+    "we-14-1": [
+     "r",
+     0.77,
+     13
+    ],
+    "we-16-1": [
+     "r",
+     0.7,
+     10
+    ],
+    "we-15-2": [
+     "r",
+     0.75,
+     16
+    ],
+    "we-7-1": [
+     "r",
+     0.67,
+     27
+    ],
+    "wd-3-0": [
+     "r",
+     0.82,
+     67
+    ],
+    "wd-4-0": [
+     "r",
+     0.72,
+     18
+    ],
+    "wd-4-1": [
+     "r",
+     0.78,
+     64
+    ],
+    "we-1-2": [
+     "r",
+     0.75,
+     16
+    ],
+    "we-5-0": [
+     "r",
+     0.65,
+     23
+    ],
+    "wd-6-1": [
+     "r",
+     0.71,
+     17
+    ],
+    "wd-19-0": [
+     "r",
+     0.67,
+     15
+    ],
+    "wd-8-0": [
+     "r",
+     0.88,
+     24
+    ]
+   }
+  },
+  "brownsville-veterans-international": {
+   "port": "535502",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 156,
+     "right": 115,
+     "precision": 0.737,
+     "opposite_rate": 0.09,
+     "shown": true
+    },
+    "easing": {
+     "calls": 184,
+     "right": 102,
+     "precision": 0.554,
+     "opposite_rate": 0.168,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-6-0": [
+     "r",
+     0.96,
+     80
+    ],
+    "we-13-2": [
+     "r",
+     0.79,
+     14
+    ],
+    "wd-12-2": [
+     "r",
+     0.71,
+     31
+    ],
+    "wd-6-1": [
+     "r",
+     0.84,
+     19
+    ],
+    "we-8-0": [
+     "r",
+     0.92,
+     12
+    ],
+    "we-11-2": [
+     "r",
+     0.7,
+     27
+    ],
+    "we-12-1": [
+     "r",
+     0.67,
+     9
+    ],
+    "we-9-2": [
+     "r",
+     0.78,
+     36
+    ],
+    "we-11-1": [
+     "r",
+     0.75,
+     12
+    ],
+    "wd-8-0": [
+     "r",
+     0.71,
+     17
+    ],
+    "we-7-0": [
+     "r",
+     0.68,
+     22
+    ],
+    "we-6-0": [
+     "r",
+     0.83,
+     41
+    ],
+    "wd-8-2": [
+     "r",
+     0.68,
+     41
+    ],
+    "wd-11-0": [
+     "r",
+     0.67,
+     15
+    ],
+    "wd-7-0": [
+     "r",
+     0.68,
+     19
+    ],
+    "wd-7-2": [
+     "r",
+     0.71,
+     97
+    ],
+    "wd-7-1": [
+     "r",
+     0.81,
+     21
+    ],
+    "wd-8-1": [
+     "r",
+     0.78,
+     9
+    ],
+    "we-19-2": [
+     "r",
+     0.79,
+     14
+    ]
+   }
+  },
+  "brownsville-los-indios": {
+   "port": "535503",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 32,
+     "right": 27,
+     "precision": 0.844,
+     "opposite_rate": 0,
+     "shown": true
+    },
+    "easing": {
+     "calls": 57,
+     "right": 27,
+     "precision": 0.474,
+     "opposite_rate": 0.105,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-6-0": [
+     "r",
+     0.91,
+     95
+    ],
+    "we-13-1": [
+     "r",
+     0.7,
+     20
+    ],
+    "we-14-1": [
+     "r",
+     0.74,
+     23
+    ],
+    "we-11-0": [
+     "r",
+     0.8,
+     10
+    ],
+    "we-19-2": [
+     "r",
+     0.75,
+     12
+    ]
+   }
+  },
+  "brownsville-gateway": {
+   "port": "535504",
+   "timezone": "America/Chicago",
+   "backtest": {
+    "rising": {
+     "calls": 208,
+     "right": 138,
+     "precision": 0.663,
+     "opposite_rate": 0.111,
+     "shown": true
+    },
+    "easing": {
+     "calls": 161,
+     "right": 82,
+     "precision": 0.509,
+     "opposite_rate": 0.199,
+     "shown": false
+    }
+   },
+   "cells": {
+    "wd-5-2": [
+     "r",
+     0.67,
+     81
+    ],
+    "wd-5-3": [
+     "r",
+     0.82,
+     38
+    ],
+    "we-14-1": [
+     "r",
+     0.69,
+     13
+    ],
+    "we-14-2": [
+     "r",
+     0.9,
+     20
+    ],
+    "wd-11-1": [
+     "r",
+     0.76,
+     34
+    ],
+    "wd-3-0": [
+     "r",
+     0.77,
+     71
+    ],
+    "wd-4-1": [
+     "r",
+     0.83,
+     71
+    ],
+    "wd-3-1": [
+     "r",
+     0.68,
+     53
+    ],
+    "wd-8-1": [
+     "r",
+     0.67,
+     12
+    ],
+    "wd-10-1": [
+     "r",
+     0.66,
+     38
+    ],
+    "wd-12-0": [
+     "r",
+     0.89,
+     9
+    ],
+    "wd-4-0": [
+     "r",
+     0.88,
+     24
+    ],
+    "wd-6-1": [
+     "r",
+     0.74,
+     19
+    ],
+    "we-8-0": [
+     "r",
+     0.67,
+     15
+    ],
+    "wd-9-0": [
+     "r",
+     0.67,
+     18
+    ],
+    "we-19-3": [
+     "r",
+     0.87,
+     15
+    ]
+   }
+  }
+ },
+ "report": [
+  {
+   "slug": "del-rio",
+   "port": "230201",
+   "name": "Del Rio",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2133,
+   "persistence_mae_minutes": 7.2,
+   "rising": {
+    "calls": 12,
+    "right": 2,
+    "precision": 0.167,
+    "opposite_rate": 0.083,
+    "shown": false
+   },
+   "easing": {
+    "calls": 26,
+    "right": 6,
+    "precision": 0.231,
+    "opposite_rate": 0.077,
+    "shown": false
+   }
+  },
+  {
+   "slug": "eagle-pass-bridge-i",
+   "port": "230301",
+   "name": "Eagle Pass - Bridge I",
+   "timezone": "America/Chicago",
+   "backtest_cases": 158,
+   "persistence_mae_minutes": 15.7,
+   "rising": {
+    "calls": 8,
+    "right": 5,
+    "precision": 0.625,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "eagle-pass-bridge-ii",
+   "port": "230302",
+   "name": "Eagle Pass - Bridge II",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2353,
+   "persistence_mae_minutes": 16.3,
+   "rising": {
+    "calls": 76,
+    "right": 55,
+    "precision": 0.724,
+    "opposite_rate": 0.118,
+    "shown": true
+   },
+   "easing": {
+    "calls": 101,
+    "right": 45,
+    "precision": 0.446,
+    "opposite_rate": 0.208,
+    "shown": false
+   }
+  },
+  {
+   "slug": "laredo-bridge-i",
+   "port": "230401",
+   "name": "Laredo - Bridge I",
+   "timezone": "America/Chicago",
+   "backtest_cases": 5,
+   "persistence_mae_minutes": 0,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "laredo-bridge-ii",
+   "port": "230402",
+   "name": "Laredo - Bridge II",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2322,
+   "persistence_mae_minutes": 7.1,
+   "rising": {
+    "calls": 87,
+    "right": 44,
+    "precision": 0.506,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 57,
+    "right": 45,
+    "precision": 0.789,
+    "opposite_rate": 0.018,
+    "shown": true
+   }
+  },
+  {
+   "slug": "laredo-colombia-solidarity",
+   "port": "230403",
+   "name": "Laredo - Colombia Solidarity",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1120,
+   "persistence_mae_minutes": 6.2,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 20,
+    "right": 9,
+    "precision": 0.45,
+    "opposite_rate": 0.1,
+    "shown": false
+   }
+  },
+  {
+   "slug": "laredo-world-trade-bridge",
+   "port": "230404",
+   "name": "Laredo - World Trade Bridge",
+   "timezone": "America/Chicago",
+   "backtest_cases": 0,
+   "persistence_mae_minutes": null,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "hidalgo-pharr-hidalgo",
+   "port": "230501",
+   "name": "Hidalgo/Pharr - Hidalgo",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2186,
+   "persistence_mae_minutes": 7,
+   "rising": {
+    "calls": 51,
+    "right": 34,
+    "precision": 0.667,
+    "opposite_rate": 0,
+    "shown": true
+   },
+   "easing": {
+    "calls": 19,
+    "right": 4,
+    "precision": 0.211,
+    "opposite_rate": 0.526,
+    "shown": false
+   }
+  },
+  {
+   "slug": "hidalgo-pharr-pharr",
+   "port": "230502",
+   "name": "Hidalgo/Pharr - Pharr",
+   "timezone": "America/Chicago",
+   "backtest_cases": 577,
+   "persistence_mae_minutes": 10.5,
+   "rising": {
+    "calls": 73,
+    "right": 53,
+    "precision": 0.726,
+    "opposite_rate": 0.041,
+    "shown": true
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "hidalgo-pharr-anzalduas-international-bridge",
+   "port": "230503",
+   "name": "Hidalgo/Pharr - Anzalduas International Bridge",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1630,
+   "persistence_mae_minutes": 9.2,
+   "rising": {
+    "calls": 72,
+    "right": 54,
+    "precision": 0.75,
+    "opposite_rate": 0.069,
+    "shown": true
+   },
+   "easing": {
+    "calls": 16,
+    "right": 8,
+    "precision": 0.5,
+    "opposite_rate": 0.313,
+    "shown": false
+   }
+  },
+  {
+   "slug": "rio-grande-city",
+   "port": "230701",
+   "name": "Rio Grande City",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1492,
+   "persistence_mae_minutes": 2.7,
+   "rising": {
+    "calls": 6,
+    "right": 2,
+    "precision": 0.333,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 24,
+    "right": 9,
+    "precision": 0.375,
+    "opposite_rate": 0.125,
+    "shown": false
+   }
+  },
+  {
+   "slug": "progreso-progreso-international-bridge",
+   "port": "230901",
+   "name": "Progreso - Progreso International Bridge",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2122,
+   "persistence_mae_minutes": 4.5,
+   "rising": {
+    "calls": 52,
+    "right": 26,
+    "precision": 0.5,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 9,
+    "right": 2,
+    "precision": 0.222,
+    "opposite_rate": 0.333,
+    "shown": false
+   }
+  },
+  {
+   "slug": "progreso-donna-international-bridge",
+   "port": "230902",
+   "name": "Progreso - Donna International Bridge",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1319,
+   "persistence_mae_minutes": 3.1,
+   "rising": {
+    "calls": 4,
+    "right": 3,
+    "precision": 0.75,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "roma",
+   "port": "231001",
+   "name": "Roma",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1896,
+   "persistence_mae_minutes": 1.5,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "ysleta",
+   "port": "240104",
+   "name": "Zaragoza · Ysleta",
+   "timezone": "America/Denver",
+   "backtest_cases": 0,
+   "persistence_mae_minutes": null,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "el-paso-bridge-of-the-americas-bota",
+   "port": "240201",
+   "name": "Puente Libre · Bridge of the Americas",
+   "timezone": "America/Denver",
+   "backtest_cases": 2071,
+   "persistence_mae_minutes": 7.8,
+   "rising": {
+    "calls": 152,
+    "right": 97,
+    "precision": 0.638,
+    "opposite_rate": 0.086,
+    "shown": true
+   },
+   "easing": {
+    "calls": 96,
+    "right": 61,
+    "precision": 0.635,
+    "opposite_rate": 0.042,
+    "shown": true
+   }
+  },
+  {
+   "slug": "el-paso-paso-del-norte-pdn",
+   "port": "240202",
+   "name": "Santa Fe · Paso del Norte",
+   "timezone": "America/Denver",
+   "backtest_cases": 2044,
+   "persistence_mae_minutes": 7.8,
+   "rising": {
+    "calls": 105,
+    "right": 75,
+    "precision": 0.714,
+    "opposite_rate": 0.067,
+    "shown": true
+   },
+   "easing": {
+    "calls": 24,
+    "right": 2,
+    "precision": 0.083,
+    "opposite_rate": 0.208,
+    "shown": false
+   }
+  },
+  {
+   "slug": "el-paso-stanton-dcl",
+   "port": "240204",
+   "name": "Lerdo · Stanton",
+   "timezone": "America/Denver",
+   "backtest_cases": 0,
+   "persistence_mae_minutes": null,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "el-paso-downtown",
+   "port": "240221",
+   "name": "El Paso",
+   "timezone": "America/Denver",
+   "backtest_cases": 0,
+   "persistence_mae_minutes": null,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "presidio-presidio-port-of-entry",
+   "port": "240301",
+   "name": "Presidio - PRESIDIO PORT OF ENTRY",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2294,
+   "persistence_mae_minutes": 6.7,
+   "rising": {
+    "calls": 42,
+    "right": 20,
+    "precision": 0.476,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 130,
+    "right": 72,
+    "precision": 0.554,
+    "opposite_rate": 0.154,
+    "shown": false
+   }
+  },
+  {
+   "slug": "marcelino-serna-tornillo",
+   "port": "240401",
+   "name": "Tornillo · Guadalupe",
+   "timezone": "America/Denver",
+   "backtest_cases": 1661,
+   "persistence_mae_minutes": 4.4,
+   "rising": {
+    "calls": 12,
+    "right": 9,
+    "precision": 0.75,
+    "opposite_rate": 0.25,
+    "shown": false
+   },
+   "easing": {
+    "calls": 44,
+    "right": 28,
+    "precision": 0.636,
+    "opposite_rate": 0,
+    "shown": true
+   }
+  },
+  {
+   "slug": "columbus",
+   "port": "240601",
+   "name": "Columbus",
+   "timezone": "America/Denver",
+   "backtest_cases": 2329,
+   "persistence_mae_minutes": 2.8,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 53,
+    "right": 29,
+    "precision": 0.547,
+    "opposite_rate": 0.019,
+    "shown": false
+   }
+  },
+  {
+   "slug": "santa-teresa-santa-teresa-port-of-entry",
+   "port": "240801",
+   "name": "Santa Teresa · San Jerónimo",
+   "timezone": "America/Denver",
+   "backtest_cases": 1518,
+   "persistence_mae_minutes": 5.4,
+   "rising": {
+    "calls": 49,
+    "right": 15,
+    "precision": 0.306,
+    "opposite_rate": 0.02,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "andrade",
+   "port": "250201",
+   "name": "Andrade",
+   "timezone": "America/Los_Angeles",
+   "backtest_cases": 1584,
+   "persistence_mae_minutes": 9.8,
+   "rising": {
+    "calls": 10,
+    "right": 5,
+    "precision": 0.5,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 61,
+    "right": 37,
+    "precision": 0.607,
+    "opposite_rate": 0.164,
+    "shown": true
+   }
+  },
+  {
+   "slug": "calexico-east",
+   "port": "250301",
+   "name": "Calexico - East",
+   "timezone": "America/Los_Angeles",
+   "backtest_cases": 1542,
+   "persistence_mae_minutes": 16.8,
+   "rising": {
+    "calls": 84,
+    "right": 40,
+    "precision": 0.476,
+    "opposite_rate": 0.131,
+    "shown": false
+   },
+   "easing": {
+    "calls": 58,
+    "right": 22,
+    "precision": 0.379,
+    "opposite_rate": 0.241,
+    "shown": false
+   }
+  },
+  {
+   "slug": "calexico-west",
+   "port": "250302",
+   "name": "Calexico - West",
+   "timezone": "America/Los_Angeles",
+   "backtest_cases": 2335,
+   "persistence_mae_minutes": 13,
+   "rising": {
+    "calls": 79,
+    "right": 33,
+    "precision": 0.418,
+    "opposite_rate": 0.139,
+    "shown": false
+   },
+   "easing": {
+    "calls": 25,
+    "right": 15,
+    "precision": 0.6,
+    "opposite_rate": 0,
+    "shown": true
+   }
+  },
+  {
+   "slug": "san-ysidro",
+   "port": "250401",
+   "name": "San Ysidro",
+   "timezone": "America/Los_Angeles",
+   "backtest_cases": 2220,
+   "persistence_mae_minutes": 9.8,
+   "rising": {
+    "calls": 109,
+    "right": 66,
+    "precision": 0.606,
+    "opposite_rate": 0,
+    "shown": true
+   },
+   "easing": {
+    "calls": 9,
+    "right": 0,
+    "precision": 0,
+    "opposite_rate": 0.556,
+    "shown": false
+   }
+  },
+  {
+   "slug": "tecate",
+   "port": "250501",
+   "name": "Tecate",
+   "timezone": "America/Los_Angeles",
+   "backtest_cases": 1640,
+   "persistence_mae_minutes": 9,
+   "rising": {
+    "calls": 4,
+    "right": 0,
+    "precision": 0,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 4,
+    "right": 1,
+    "precision": 0.25,
+    "opposite_rate": 0,
+    "shown": false
+   }
+  },
+  {
+   "slug": "otay-mesa",
+   "port": "250601",
+   "name": "Otay Mesa",
+   "timezone": "America/Los_Angeles",
+   "backtest_cases": 2320,
+   "persistence_mae_minutes": 10.6,
+   "rising": {
+    "calls": 127,
+    "right": 73,
+    "precision": 0.575,
+    "opposite_rate": 0.094,
+    "shown": false
+   },
+   "easing": {
+    "calls": 78,
+    "right": 43,
+    "precision": 0.551,
+    "opposite_rate": 0.192,
+    "shown": false
+   }
+  },
+  {
+   "slug": "douglas-raul-hector-castro",
+   "port": "260101",
+   "name": "Douglas (Raul Hector Castro)",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 2305,
+   "persistence_mae_minutes": 10,
+   "rising": {
+    "calls": 145,
+    "right": 82,
+    "precision": 0.566,
+    "opposite_rate": 0.2,
+    "shown": false
+   },
+   "easing": {
+    "calls": 82,
+    "right": 52,
+    "precision": 0.634,
+    "opposite_rate": 0.037,
+    "shown": true
+   }
+  },
+  {
+   "slug": "lukeville",
+   "port": "260201",
+   "name": "Lukeville",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 1388,
+   "persistence_mae_minutes": 0.7,
+   "rising": {
+    "calls": 16,
+    "right": 4,
+    "precision": 0.25,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 9,
+    "right": 0,
+    "precision": 0,
+    "opposite_rate": 0.333,
+    "shown": false
+   }
+  },
+  {
+   "slug": "naco",
+   "port": "260301",
+   "name": "Naco",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 1603,
+   "persistence_mae_minutes": 4.8,
+   "rising": {
+    "calls": 9,
+    "right": 4,
+    "precision": 0.444,
+    "opposite_rate": 0.333,
+    "shown": false
+   },
+   "easing": {
+    "calls": 101,
+    "right": 57,
+    "precision": 0.564,
+    "opposite_rate": 0.059,
+    "shown": false
+   }
+  },
+  {
+   "slug": "nogales-deconcini",
+   "port": "260401",
+   "name": "Nogales - Deconcini",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 2308,
+   "persistence_mae_minutes": 17.5,
+   "rising": {
+    "calls": 3,
+    "right": 0,
+    "precision": 0,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 35,
+    "right": 26,
+    "precision": 0.743,
+    "opposite_rate": 0.086,
+    "shown": true
+   }
+  },
+  {
+   "slug": "nogales-mariposa",
+   "port": "260402",
+   "name": "Nogales - Mariposa",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 1668,
+   "persistence_mae_minutes": 14.4,
+   "rising": {
+    "calls": 178,
+    "right": 121,
+    "precision": 0.68,
+    "opposite_rate": 0.118,
+    "shown": true
+   },
+   "easing": {
+    "calls": 131,
+    "right": 81,
+    "precision": 0.618,
+    "opposite_rate": 0.16,
+    "shown": true
+   }
+  },
+  {
+   "slug": "nogales-morley-gate",
+   "port": "260403",
+   "name": "Nogales - Morley Gate",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 0,
+   "persistence_mae_minutes": null,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "san-luis-san-luis-i",
+   "port": "260801",
+   "name": "San Luis - San Luis I",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 2228,
+   "persistence_mae_minutes": 10.6,
+   "rising": {
+    "calls": 14,
+    "right": 9,
+    "precision": 0.643,
+    "opposite_rate": 0,
+    "shown": false
+   },
+   "easing": {
+    "calls": 18,
+    "right": 7,
+    "precision": 0.389,
+    "opposite_rate": 0.222,
+    "shown": false
+   }
+  },
+  {
+   "slug": "san-luis-san-luis-ii",
+   "port": "260802",
+   "name": "San Luis - San Luis II",
+   "timezone": "America/Phoenix",
+   "backtest_cases": 0,
+   "persistence_mae_minutes": null,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  },
+  {
+   "slug": "brownsville-b-and-m",
+   "port": "535501",
+   "name": "Brownsville - B&M",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2025,
+   "persistence_mae_minutes": 15.7,
+   "rising": {
+    "calls": 153,
+    "right": 98,
+    "precision": 0.641,
+    "opposite_rate": 0.111,
+    "shown": true
+   },
+   "easing": {
+    "calls": 165,
+    "right": 87,
+    "precision": 0.527,
+    "opposite_rate": 0.139,
+    "shown": false
+   }
+  },
+  {
+   "slug": "brownsville-veterans-international",
+   "port": "535502",
+   "name": "Brownsville - Veterans International",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1635,
+   "persistence_mae_minutes": 18.2,
+   "rising": {
+    "calls": 156,
+    "right": 115,
+    "precision": 0.737,
+    "opposite_rate": 0.09,
+    "shown": true
+   },
+   "easing": {
+    "calls": 184,
+    "right": 102,
+    "precision": 0.554,
+    "opposite_rate": 0.168,
+    "shown": false
+   }
+  },
+  {
+   "slug": "brownsville-los-indios",
+   "port": "535503",
+   "name": "Brownsville - Los Indios",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1474,
+   "persistence_mae_minutes": 10.8,
+   "rising": {
+    "calls": 32,
+    "right": 27,
+    "precision": 0.844,
+    "opposite_rate": 0,
+    "shown": true
+   },
+   "easing": {
+    "calls": 57,
+    "right": 27,
+    "precision": 0.474,
+    "opposite_rate": 0.105,
+    "shown": false
+   }
+  },
+  {
+   "slug": "brownsville-gateway",
+   "port": "535504",
+   "name": "Brownsville - Gateway",
+   "timezone": "America/Chicago",
+   "backtest_cases": 2200,
+   "persistence_mae_minutes": 16.1,
+   "rising": {
+    "calls": 208,
+    "right": 138,
+    "precision": 0.663,
+    "opposite_rate": 0.111,
+    "shown": true
+   },
+   "easing": {
+    "calls": 161,
+    "right": 82,
+    "precision": 0.509,
+    "opposite_rate": 0.199,
+    "shown": false
+   }
+  },
+  {
+   "slug": "fort-hancock",
+   "port": "l24501",
+   "name": "Fort Hancock",
+   "timezone": "America/Chicago",
+   "backtest_cases": 1245,
+   "persistence_mae_minutes": 0.8,
+   "rising": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   },
+   "easing": {
+    "calls": 0,
+    "right": 0,
+    "precision": null,
+    "opposite_rate": null,
+    "shown": false
+   }
+  }
+ ]
+}

@@ -30,6 +30,9 @@ cross-border experience; it is a product hypothesis, not a claim of demand.
 - [~] Clarify full-day historical lowest-hour summaries versus remaining-today
   advice; expose current reports beside the result. Review candidate only, with
   no change to recommendation algorithms or a new forecasting feature.
+- [~] Next-hour direction forecast on crossing pages, gated per crossing by a
+  4-week out-of-sample backtest (docs/WAIT-FORECAST.md). Review candidate; merge
+  publishes. Measure with wait-forecast-view/expand and the weekly gate scores.
 
 - [x] Publish the pair-comparison retrieval guard and Vite 6.4.4 patch (PR #136).
   Production commit `f55167b6`, Actions run `39561576557`, manifest and served
