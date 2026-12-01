@@ -74,4 +74,8 @@ test('crossing pages find guides for sponsor cities and guide-only corridors', (
   assert.equal(tripGuideCityForPort('230404'), null);
   assert.equal(tripGuideCityForPort('230201').tripGuides.mx.en, 'day-trips-from-ciudad-acuna');
   assert.equal(tripGuideCityForPort('260201').tripGuides.mx.en, 'day-trips-from-sonoyta');
+  assert.equal(tripGuideCityForPort('260101').tripGuides.mx.en, 'day-trips-from-agua-prieta');
+  assert.equal(tripGuideCityForPort('260301').tripGuides.mx, undefined);
+  assert.equal(tripGuideCityForPort('240301').tripGuides.us.en, 'day-trips-from-presidio');
+  assert.equal(tripGuideCityForPort('240601').tripGuides.us.en, 'day-trips-from-columbus-new-mexico');
 });

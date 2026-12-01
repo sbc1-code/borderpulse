@@ -2,7 +2,7 @@
 
 ## 2026-12-01 · A Mexico-side guide needs official pages for its places, or it is not published
 
-Where no official Mexican tourism, municipal or federal page describes places in a border town (Los Algodones), the corridor gets a US-side guide only, and the crossing pages link that. A thin page made of advisory text and "not verified" lines does not help a reader and duplicates existing posts. Precautions in every Mexico guide separate the advisory's own country-wide rules (no travel between cities after dark, dispatched taxis or apps, not alone, not border-to-interior by road, comply at checkpoints) from Border Pulse's suggestions. Drive times may start a few blocks from the port when starting at the port itself makes the map route through Mexico; the guide names the starting point.
+Where no official Mexican tourism, municipal or federal page describes places in a border town (Los Algodones; later Ojinaga and Puerto Palomas, whose US-side guides say why), the corridor gets a US-side guide only, and the crossing pages link that. A thin page made of advisory text and "not verified" lines does not help a reader and duplicates existing posts. Precautions in every Mexico guide separate the advisory's own country-wide rules (no travel between cities after dark, dispatched taxis or apps, not alone, not border-to-interior by road, comply at checkpoints) from Border Pulse's suggestions. Drive times may start a few blocks from the port when starting at the port itself makes the map route through Mexico; the guide names the starting point.
 
 ## 2026-11-30 · No Mexico-side guide in Level 4 states; the stricter advisory reading wins
 
