@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · A section link holds its section until the page settles
+
+Routes load on demand, so a `#section` link cannot jump once and be done: the section appears late and content above it can still arrive. `ScrollToTop` re-places the section on each page change for up to 8 seconds, stops after 0.9 seconds of stillness, and stops at once on the reader's first input so it never fights a scroll. `#find` on home is excluded because that page moves focus to the search field itself.
+
 ## 2026-12-01 · Open judgment calls go to the visitor first; ads are the stated exception
 
 Owner's standing rule, given 2026-12-01: when a choice is open, pick what is best for the person using the page and for the interface, and do not stop to ask. Ads are the exception: they stay where the brief put them (value first, one right after the answer) and have to earn that space. First use: the wait-alerts card is one line until tapped. Open, it stood about 370 px tall on a 390 px phone and pushed the ad from about 820 px to about 1,190; collapsed, the ad sits at about 890. It opens by itself while a watch is running, has fired or is half set up.
