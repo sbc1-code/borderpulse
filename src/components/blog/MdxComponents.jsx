@@ -5,6 +5,7 @@ import CrossingRankings from './CrossingRankings';
 import InArticleAd from './InArticleAd';
 import CrossingWaitLinks from './CrossingWaitLinks';
 import FeaturedSponsor from './FeaturedSponsor';
+import ClinicRequest from './ClinicRequest';
 
 function CrossingLink({ slug, children }) {
   return (
@@ -22,6 +23,7 @@ export const mdxComponents = {
   InArticleAd,
   CrossingWaitLinks,
   FeaturedSponsor,
+  ClinicRequest,
   a: (props) => {
     const isExternal = /^https?:\/\//.test(props.href || '');
     if (isExternal) {

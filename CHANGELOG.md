@@ -32,6 +32,17 @@
 - Analytics: `wait-forecast-view`, `wait-forecast-expand`. Tests: `scripts/test-wait-forecast.mjs` (in `test:trust`). `npm run forecast:validate` repeats the gate check.
 - Reverses the 2026-10-27 no-forecast stance for this card only. See DECISIONS.md and docs/WAIT-FORECAST.md.
 
+## 2026-12-01 - Clinic request form on the Juárez medical guides (EN/ES)
+
+- New `<ClinicRequest topic="dental|medical|pharmacy" />` MDX component (`src/components/blog/ClinicRequest.jsx`), placed once in the six Juárez medical guides: after the sponsor card in the medical hub and dentist guides, after "Before you buy" in the pharmacy guides. Never above the opening answer; no change to ad slots.
+- Fields: name, reply by email or WhatsApp (number with country code), treatment type (six options), rough timing (four options), optional note capped at 500 characters with a "no diagnoses or records" hint, and a required consent checkbox to pass the request to a Juárez clinic.
+- Submitting opens the visitor's email app with a prefilled, one-field-per-line message to `hello@borderpulse.com` (`mailto:`). Nothing is sent until they press Send. A "copy the request" fallback covers devices without an email app. No new service, key or cost; no server stores the request.
+- Spam guard without a third-party CAPTCHA: a hidden honeypot field and a 3-second minimum from first focus to a complete submit. Missing fields are always shown first.
+- Umami events: `clinic-request-start` (slug), `clinic-request-submit` (slug, treatment, timing, reply, method=mailto) and `clinic-request-copy` (slug). Enum values only, never a name, number or note.
+- Privacy page (React and prerendered, EN/ES) gains a "Clinic requests" section describing what the form collects and where it goes.
+- Pure logic in `src/lib/clinicRequest.js`; tests in `scripts/test-clinic-request.mjs` (validation, spam, email format, placement in the six guides), run with `npm run test:mdx`.
+- The self-closing tag sits on its own line, so the prerendered article snapshot (and the PR #229 chunk-load fallback) drops it and stays text only.
+
 ## 2026-12-01 - Production health check (nightly and after every publish)
 
 - New `.github/workflows/production-health.yml` runs `scripts/check-production-health.mjs` at 10:05 UTC, after each "Publish bundled data to Vercel" run on main, on demand, and on PRs that change it. It only reads; no new secrets or services.
