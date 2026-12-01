@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-01 - Destination guide for Rio Grande City and Roma (EN/ES)
+
+- One shared US-side guide for both Starr County ports, `day-trips-from-rio-grande-city-and-roma` with its Spanish pair `paseos-de-un-dia-desde-rio-grande-city-y-roma`: Rio Grande City downtown and the Kelsey Bass Museum, the Lourdes grotto, Roma Historic District, Roma Bluffs World Birding Center, Falcon State Park, San Ygnacio, Bentsen-Rio Grande Valley State Park and the Museum of South Texas History.
+- Each place gives the drive from both bridges, measured on Google Maps on 2026-11-30 (evening, current traffic), without the crossing wait.
+- No Camargo or Miguel Alemán guide: Tamaulipas is Level 4, and the guide quotes the advisory and says why. Salineño, Fort Ringgold and the Roma Historical Museum were left out as stops because no official page posts visiting hours.
+- Linking: guide-only corridors for Rio Grande City (230701) and Roma (231001). Every passenger port now links a guide. Tests updated.
+
 ## 2026-12-01 - Destination guides for Douglas / Agua Prieta, Presidio and Columbus (EN/ES)
 
 - Eight new guides: `day-trips-from-douglas` (San Bernardino NWR, Bisbee Mining & Historical Museum, Queen Mine, Coronado, Tombstone Courthouse, Chiricahua, Kartchner Caverns), `day-trips-from-agua-prieta` (Plaza Azueta, the 1918 customs house), `day-trips-from-presidio` (Fort Leaton, Big Bend Ranch at Barton Warnock and Sauceda, Chinati, Fort Davis, Davis Mountains, McDonald Observatory) and `day-trips-from-columbus-new-mexico` (Pancho Villa State Park, the depot museum, Deming Luna Mimbres Museum, Rockhound, City of Rocks, Farm & Ranch Heritage Museum), each with its Spanish pair.

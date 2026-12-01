@@ -193,6 +193,21 @@ export const TRIP_GUIDE_CORRIDORS = [
       us: { en: 'day-trips-from-columbus-new-mexico', es: 'paseos-de-un-dia-desde-columbus-nuevo-mexico' },
     },
   },
+  {
+    // Rio Grande City and Roma share one Starr County guide. US side only: Tamaulipas is Level 4.
+    id: 'rio-grande-city', name: 'Camargo', from: { en: 'Rio Grande City and Roma', es: 'Rio Grande City y Roma' },
+    ports: ['230701'],
+    tripGuides: {
+      us: { en: 'day-trips-from-rio-grande-city-and-roma', es: 'paseos-de-un-dia-desde-rio-grande-city-y-roma' },
+    },
+  },
+  {
+    id: 'roma', name: 'Ciudad Miguel Alemán', from: { en: 'Rio Grande City and Roma', es: 'Rio Grande City y Roma' },
+    ports: ['231001'],
+    tripGuides: {
+      us: { en: 'day-trips-from-rio-grande-city-and-roma', es: 'paseos-de-un-dia-desde-rio-grande-city-y-roma' },
+    },
+  },
 ];
 
 export const CATEGORIES = [
