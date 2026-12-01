@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-01 - A GitHub API error no longer turns a passing run red
+
+### Fixed
+- The health check after the section-links publish passed its site check and still ended red: the step that looks up the open alert issue got a 502 from GitHub's issues API. The site was fine. Every step that files or closes an alert issue (health check, publish, collector, anomaly scan, news, daily blog: 8 steps in 6 workflows) now retries GitHub API errors three times, and the ones that run on a passing job can no longer fail it. A run's result is now the result of its real work.
+- `scripts/test-production-health.mjs` fails if an issue step is added without both.
+
 ## 2026-12-01 - Section links land on their section
 
 ### Fixed

@@ -30,3 +30,25 @@ test('publish judgment: success passes, failure and stuck runs fail, cancelled i
   assert.match(judgePublishRuns([run(null, 50, 'in_progress'), run('success', 600)], now)[0], /in_progress/);
   assert.match(judgePublishRuns([run('success', 27 * 60)], now)[0], /Last successful publish/);
 });
+
+// A GitHub API error while filing or closing an alert issue is not a site
+// problem. On 2026-12-01 a 502 from the issues API turned a passing health
+// check red. Every issue step retries, and one that runs on a passing job
+// cannot fail it.
+test('issue bookkeeping retries and cannot turn a passing run red', async () => {
+  const fs = await import('node:fs');
+  const dir = new URL('../.github/workflows/', import.meta.url);
+  let seen = 0;
+  for (const file of fs.readdirSync(dir).filter(name => name.endsWith('.yml'))) {
+    const text = fs.readFileSync(new URL(file, dir), 'utf8');
+    const steps = text.split(/\n(?= {6}- )/).filter(step => /uses: actions\/github-script@/.test(step));
+    for (const step of steps) {
+      seen += 1;
+      const name = (step.match(/- name: (.+)/) || [])[1] || file;
+      assert.match(step, /\n\s+with:\n\s+retries: 3\n/, `${file} "${name}" retries GitHub API errors`);
+      const onlyOnFailure = /\n\s+if: failure\(\)\n/.test(step);
+      if (!onlyOnFailure) assert.match(step, /\n\s+continue-on-error: true\n/, `${file} "${name}" cannot fail a passing run`);
+    }
+  }
+  assert.ok(seen >= 8, `expected the issue steps to be found, saw ${seen}`);
+});

@@ -16,6 +16,8 @@ run-name: Health check - ${{ github.event_name }}
 # issue titled "[ops] Production health check failing" is opened and assigned
 # to the repository owner, so GitHub emails them. Later failures add a comment;
 # the first passing run comments "Recovered" and closes it.
+# The run's color is the site check alone: the issue step retries GitHub API
+# errors and, if it still cannot reach the API, warns without failing the run.
 
 on:
   schedule:
@@ -60,10 +62,13 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/check-production-health.mjs
+      # Issue bookkeeping only. A GitHub API error here must not turn a good run red.
       - name: Open, update or close the alert issue
+        continue-on-error: true
         if: always() && github.event_name != 'pull_request'
         uses: actions/github-script@v9
         with:
+          retries: 3
           script: |
             const fs = require('fs');
             const title = '[ops] Production health check failing';
