@@ -78,4 +78,7 @@ test('crossing pages find guides for sponsor cities and guide-only corridors', (
   assert.equal(tripGuideCityForPort('260301').tripGuides.mx, undefined);
   assert.equal(tripGuideCityForPort('240301').tripGuides.us.en, 'day-trips-from-presidio');
   assert.equal(tripGuideCityForPort('240601').tripGuides.us.en, 'day-trips-from-columbus-new-mexico');
+  assert.equal(tripGuideCityForPort('230701').tripGuides.us.en, 'day-trips-from-rio-grande-city-and-roma');
+  assert.equal(tripGuideCityForPort('231001').tripGuides.us.es, 'paseos-de-un-dia-desde-rio-grande-city-y-roma');
+  assert.equal(tripGuideCityForPort('231001').tripGuides.mx, undefined);
 });

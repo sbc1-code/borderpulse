@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-01 - Destination guide for Rio Grande City and Roma (EN/ES)
+
+- One shared US-side guide for both Starr County ports, `day-trips-from-rio-grande-city-and-roma` with its Spanish pair `paseos-de-un-dia-desde-rio-grande-city-y-roma`: Rio Grande City downtown and the Kelsey Bass Museum, the Lourdes grotto, Roma Historic District, Roma Bluffs World Birding Center, Falcon State Park, San Ygnacio, Bentsen-Rio Grande Valley State Park and the Museum of South Texas History.
+- Each place gives the drive from both bridges, measured on Google Maps on 2026-11-30 (evening, current traffic), without the crossing wait.
+- No Camargo or Miguel Alemán guide: Tamaulipas is Level 4, and the guide quotes the advisory and says why. Salineño, Fort Ringgold and the Roma Historical Museum were left out as stops because no official page posts visiting hours.
+- Linking: guide-only corridors for Rio Grande City (230701) and Roma (231001). Every passenger port now links a guide. Tests updated.
 ## 2026-12-01 - Answer-first redesign: shell, home, crossing page, My crossing
 
 Design approved by the owner on 2026-11-30 (brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`). Every URL is unchanged. Titles, h1 text, canonicals, hreflang and robots tags are identical to main on all 413 generated pages, before and after JavaScript runs; meta descriptions differ only where a 30-day figure moved between two builds. `scripts/test-frozen-search-snippets.mjs` pins the 15 bridge pages and the prescription guide until the Search Console read on 2026-12-28.
