@@ -49,6 +49,7 @@ jobs:
         if: failure()
         uses: actions/github-script@v9
         with:
+          retries: 3
           script: |
             const label = 'ci-failure';
             const flow = 'fetch-cbp';
@@ -79,10 +80,13 @@ jobs:
               labels: ['ops', label, flow],
             });
 
+      # Issue bookkeeping only. A GitHub API error here must not turn a good run red.
       - name: Close recovered failure issue
+        continue-on-error: true
         if: success()
         uses: actions/github-script@v9
         with:
+          retries: 3
           script: |
             const label = 'ci-failure';
             const flow = 'fetch-cbp';

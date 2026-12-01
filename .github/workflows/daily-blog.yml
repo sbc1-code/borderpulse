@@ -77,12 +77,15 @@ jobs:
             echo 'Selection/skip reason is in the dry-run log. A source commit is not proof of public deployment.'
             echo 'The existing Vercel publication run owns release/deployment evidence.'
           } >> "$GITHUB_STEP_SUMMARY"
+      # Issue bookkeeping only. A GitHub API error here must not turn a good run red.
       - name: Report failure or recovery
+        continue-on-error: true
         if: always() && steps.clock.outputs.run == 'true'
         uses: actions/github-script@v9
         env:
           JOB_STATUS: ${{ job.status }}
         with:
+          retries: 3
           script: |
             const title = '[ops] Daily blog pilot held';
             const { data } = await github.rest.issues.listForRepo({owner: context.repo.owner, repo: context.repo.repo,

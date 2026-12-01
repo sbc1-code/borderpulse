@@ -99,12 +99,15 @@ jobs:
           name: vercel-publication-${{ github.run_id }}
           path: public/data/publication.json
           retention-days: 14
+      # Issue bookkeeping only. A GitHub API error here must not turn a good run red.
       - name: Report failure or recovery
+        continue-on-error: true
         if: always()
         uses: actions/github-script@v9
         env:
           JOB_STATUS: ${{ job.status }}
         with:
+          retries: 3
           script: |
             const title = '[ops] Vercel daily publication failing';
             const {data: issues} = await github.rest.issues.listForRepo({

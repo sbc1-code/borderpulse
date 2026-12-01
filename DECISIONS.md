@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · An alert has to mean the site needs attention
+
+Owner's rule, given 2026-12-01: no false alarms and no noise. A red run or an `[ops]` issue is only for a problem with the site, its data or a publish. Bookkeeping around the alert (finding, opening, commenting on or closing the issue) retries and never decides a run's result. Before adding a check, ask what its failure would tell the owner to do; if the answer is nothing, it is a log line, not an alert.
+
 ## 2026-12-01 · A section link holds its section until the page settles
 
 Routes load on demand, so a `#section` link cannot jump once and be done: the section appears late and content above it can still arrive. `ScrollToTop` re-places the section on each page change for up to 8 seconds, stops after 0.9 seconds of stillness, and stops at once on the reader's first input so it never fights a scroll. `#find` on home is excluded because that page moves focus to the search field itself.
