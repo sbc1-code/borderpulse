@@ -390,7 +390,7 @@ Layout reads `borderPulse_theme` from localStorage and does `document.documentEl
 - **No backend.** Everything is static JSON + GitHub Pages. No database, no auth, no server cron — CI cron only.
 - **No personal-brand framing.** Site reads as a project, not a person.
 - **No forward-looking privacy promises** ("we don't / never / ever").
-- **No fake contact paths** — don't add `hello@borderpulse.com` until that inbox exists.
+- **No fake contact paths** — `hello@borderpulse.com` exists since 2026-11-30; other contact paths need real infra first.
 - **Embeds are `noindex`** to avoid SEO competition with canonical detail pages.
 - **No new third-party scripts** (analytics, email, etc.) without asking.
 - **Bilingual EN/ES is hand-rolled** — no i18n library. Pattern: `const strings = { en: {...}, es: {...} }; strings[language].key`.

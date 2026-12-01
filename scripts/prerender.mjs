@@ -969,12 +969,13 @@ async function main() {
         <h1 class="text-2xl font-bold">${es ? 'Privacidad y datos' : 'Privacy and data'}</h1>
         ${section('cameras', es ? 'Cámaras públicas' : 'Public cameras', [notice.cameras], [{ href: 'https://policies.google.com/privacy', label: es ? 'Aviso de privacidad de Google' : 'Google Privacy Policy' }])}
         ${section('public-site', es ? 'El sitio público' : 'The public site', [notice.publicSite, notice.analytics])}
+        ${section('clinic-requests', es ? 'Solicitudes a clínicas' : 'Clinic requests', [notice.clinicRequests])}
         ${section('advertising', es ? 'Publicidad' : 'Advertising', [notice.adsterra, notice.adsterraData, notice.adsterraChoices], [
           { href: 'https://adsterra.com/privacy-policy-managed/', label: es ? 'Aviso de privacidad de Adsterra' : 'Adsterra Privacy Policy' },
           { href: 'https://adsterra.com/cookies/', label: es ? 'Política de cookies de Adsterra' : 'Adsterra Cookies Policy' },
         ])}
         ${section('google-advertising', google.title, google.paragraphs, google.links)}
-        <p>${es ? 'Actualizado: 17 de octubre de 2026.' : 'Updated: October 17, 2026.'}</p>
+        <p>${es ? 'Actualizado: 1 de diciembre de 2026.' : 'Updated: December 1, 2026.'}</p>
       </main>`;
       const html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);

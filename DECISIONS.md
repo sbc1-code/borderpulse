@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-01 · Clinic requests go by the visitor's own email app first
+
+The Juárez medical guides carry a request form after the guide's opening answer. Submitting opens the visitor's email app with a prefilled message to `hello@borderpulse.com` (`mailto:`), which exists and forwards to the owner's mail since 2026-11-30, so the "no fake contact paths" rule is met for this path. Mailto keeps the site free of any server that stores personal data and adds no service, key or cost. The trade-off is a drop between "email composed" and "email sent", which the `clinic-request-submit` event cannot see; real leads are what reaches the inbox. A form endpoint (a Vercel function with an email API, or a hosted form service) needs the owner's yes because it adds a service and holds personal data server-side; `buildRequestEmail()` already formats the payload it would post. Fields stay minimal (name, reply method, treatment type, rough timing, optional note), the form asks for consent to pass the request to a clinic, and analytics receive enum values only. Requests are passed on by hand, never automatically.
+
 ## 2026-11-30 · No Mexico-side guide in Level 4 states; the stricter advisory reading wins
 
 Tamaulipas is Level 4 ("Do not travel"), so the Rio Grande Valley gets a US-side guide only, with a section saying why; Reynosa and Nuevo Progreso get no destination guide. The Coahuila section reads "Reconsider travel" (Level 3 wording) while the page groups the state with Level 2; the Piedras Negras guide records level 3 and says so. Places outside the advisory's permitted areas for U.S. government employees (Magdalena de Kino in Sonora, Guerrero in Coahuila) may appear, clearly labeled as outside them, as Border Pulse's reading of the text. Corridors without a sponsor city (Eagle Pass, Hidalgo/Pharr) link their guides from crossing pages through `TRIP_GUIDE_CORRIDORS`, without creating city pages.

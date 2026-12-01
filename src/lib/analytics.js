@@ -32,6 +32,14 @@
 // Sponsors:
 //   sponsor-click       sponsor id, placement (crossing-<slug> | guide-<slug>), action=site|whatsapp
 //
+// Clinic requests (Juárez medical guides, src/components/blog/ClinicRequest.jsx):
+//   clinic-request-start   first focus in the form; slug only
+//   clinic-request-submit  valid form opened the email app; slug, treatment,
+//                          timing, reply=email|whatsapp, method=mailto. Counts
+//                          emails composed, not sent: leads are what reaches
+//                          hello@borderpulse.com
+//   clinic-request-copy    "copy the request" fallback used; slug only
+//
 // Diagnostics (not audited ad-network statistics):
 //   ad-slot-diagnostic  slot=dashboard-native; state=script-ready|script-error|
 //                       container-populated|slot-visible. At most once per
