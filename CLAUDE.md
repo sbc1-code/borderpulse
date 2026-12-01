@@ -41,7 +41,8 @@ If the user just says **"what's new"** or **"catch me up"** or
   uploads prebuilt output daily at 08:17 UTC and on application changes;
   data-only commits do not deploy to Vercel. Current waits use its cached CBP
   endpoint. Two scheduled production observations and first-week cost review
-  remain pending; no separate monitoring automation was created.
+  remain pending. `production-health.yml` checks the live site nightly and
+  after each publish, and opens an `[ops]` issue on failure.
   **GitHub Pages is manual recovery only.**
   `.github/workflows/deploy.yml` remains the sole Pages deployer
   (`concurrency: pages`), with `workflow_dispatch` only. Its existing site
