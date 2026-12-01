@@ -1433,3 +1433,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-01T09:08:18.598Z,230501,230501,commercial_fast,N/A,,,,12/1/2026 03:05:55,Open
 2026-12-01T09:08:18.598Z,240301,240301,passenger_standard,no delay,0,1,At 3:00 am CST,12/1/2026 03:05:56,Open
 2026-12-01T09:08:18.598Z,240301,240301,pedestrian_standard,no delay,0,1,At 3:00 am CST,12/1/2026 03:05:56,Open
+2026-12-01T09:23:17.083Z,535501,535501,passenger_standard,delay,10,1,At 3:00 am CST,12/1/2026 03:15:56,Open
+2026-12-01T09:23:17.083Z,240201,240201,passenger_standard,no delay,4,1,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,240201,240201,passenger_ready,no delay,2,2,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,535504,535504,passenger_standard,delay,15,1,At 3:00 am CST,12/1/2026 03:15:56,Open
+2026-12-01T09:23:17.083Z,535504,535504,pedestrian_standard,no delay,0,1,At 3:00 am CST,12/1/2026 03:15:56,Open
+2026-12-01T09:23:17.083Z,240202,240202,passenger_standard,no delay,3,1,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,240202,240202,passenger_ready,no delay,1,1,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,240202,240202,passenger_sentri,no delay,0,1,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,240202,240202,pedestrian_standard,Lanes Closed,,,,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,260401,260401,passenger_standard,no delay,0,2,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,260401,260401,pedestrian_standard,no delay,0,1,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,230901,230901,passenger_standard,no delay,5,1,At 3:00 am CST,12/1/2026 03:15:56,Open
+2026-12-01T09:23:17.083Z,260801,260801,passenger_standard,delay,15,3,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,260801,260801,passenger_sentri,no delay,5,1,At 2:00 am MST,12/1/2026 02:15:56,Open
+2026-12-01T09:23:17.083Z,260801,260801,pedestrian_standard,no delay,5,3,At 2:00 am MST,12/1/2026 02:15:56,Open
