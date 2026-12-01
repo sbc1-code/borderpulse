@@ -2,11 +2,30 @@ import React from 'react';
 import { AlertTriangle, RefreshCw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { isChunkLoadError } from '@/lib/lazyWithRetry';
+
+// Blog pages ship an offscreen copy of the article (see scripts/prerender.mjs).
+// When the page's script chunk cannot load, show that copy instead of an error
+// screen, so readers and search renderers still get the article.
+function revealPrerenderedArticle() {
+  if (typeof document === 'undefined') return null;
+  const article = document.querySelector('article[data-prerender="blog-post"]');
+  if (!article) return null;
+  article.removeAttribute('aria-hidden');
+  article.removeAttribute('inert');
+  article.setAttribute('style', 'max-width:760px;margin:0 auto;padding:16px 24px');
+  return article.lang === 'es' ? 'es' : 'en';
+}
+
+const PARTIAL_COPY = {
+  en: "Part of this page didn't load. Reload to see the full page.",
+  es: 'Parte de esta página no cargó. Recarga para ver la página completa.',
+};
 
 export default class ErrorBoundary extends React.Component {
   constructor(props) {
     super(props);
-    this.state = { hasError: false, error: null };
+    this.state = { hasError: false, error: null, fallbackLang: null };
   }
 
   static getDerivedStateFromError(error) {
@@ -15,6 +34,10 @@ export default class ErrorBoundary extends React.Component {
 
   componentDidCatch(error, errorInfo) {
     console.error('[ErrorBoundary]', error, errorInfo);
+    if (isChunkLoadError(error)) {
+      const fallbackLang = revealPrerenderedArticle();
+      if (fallbackLang) this.setState({ fallbackLang });
+    }
   }
 
   handleRetry = () => {
@@ -22,6 +45,17 @@ export default class ErrorBoundary extends React.Component {
   };
 
   render() {
+    if (this.state.hasError && this.state.fallbackLang) {
+      // Inline layout so this fallback adds no new CSS to the entry stylesheet.
+      return (
+        <p role="status" className="text-sm text-slate-500 dark:text-slate-400" style={{ maxWidth: 760, margin: '0 auto', padding: '16px 24px 0' }}>
+          {PARTIAL_COPY[this.state.fallbackLang]}{' '}
+          <a href={window.location.href} className="underline">
+            {this.state.fallbackLang === 'es' ? 'Recargar' : 'Reload'}
+          </a>
+        </p>
+      );
+    }
     if (this.state.hasError) {
       return (
         <div className="flex items-center justify-center min-h-[60vh] p-4">
