@@ -4,6 +4,7 @@
 
 - `react-router` and `react-router-dom` 7.18.4 to 7.18.7, lockfile only: 7.18.7 is inside the `^7.18.4` range `package.json` already declares. `set-cookie-parser` 2.7.2 to 2.7.3 comes with it.
 - Why: on 2026-12-01 `npm audit` began reporting two high advisories against React Router 7.0.0 to 7.18.4 (GHSA-2rq8-3rm6-2w8f, denial of service during SSR document rendering; GHSA-qhgm-jj2j-75wj, prototype pollution in the vendored turbo-stream deserializer). `npm run test:audit` fails on any new high advisory, and both the PR check and the publish workflow run `npm test`, so no build could publish until the patch was in.
+- Entry budget 62.7 to 62.9 KB gzip in `scripts/check-bundle-size.mjs`: the patch release adds 0.17 KB of router code to the entry chunk (62.60 to 62.77). No app code changed.
 - Reachability in this app was not assessed (the site is a client-rendered app with no server rendering): the fix is a patch release in range, so it is taken as is. `npm audit` now reports 0 vulnerabilities.
 
 ## 2026-12-01 - Destination guides for Douglas / Agua Prieta, Presidio and Columbus (EN/ES)

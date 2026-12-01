@@ -23,7 +23,9 @@ const BUDGETS = [
   // 62.25 -> 62.7 (2026-11-30): chunk-load fallback (retry a failed route import, then show
   // the prerendered article instead of the error screen), +0.45 KB. It must live in the
   // entry because it runs exactly when the other chunks fail to load.
-  { label: 'entry js', pattern: /^index-.*\.js$/, maxGzipKb: 62.7 },
+  // 62.7 -> 62.9 (2026-12-01): React Router 7.18.4 -> 7.18.7, a security patch release
+  // (two high advisories), adds 0.17 KB to the router code in the entry. No app code changed.
+  { label: 'entry js', pattern: /^index-.*\.js$/, maxGzipKb: 62.9 },
   { label: 'css', pattern: /^index-.*\.css$/, maxGzipKb: 20 },
 ];
 
