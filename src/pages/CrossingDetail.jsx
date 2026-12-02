@@ -609,6 +609,14 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             </div>
           )}
 
+          {/* Live cameras come right after the one commercial spot, ahead of the
+              other crossings and the charts: before the 2026-12-01 redesign they sat
+              just under the answer, and the owner wants them kept in view
+              wherever a crossing has them. Empty (no cameras), the element takes no space. */}
+          <div id="cameras" className="order-5 scroll-mt-20 empty:hidden">
+            <CrossingCameras key={canonicalSlug} crossing={crossing} language={language} />
+          </div>
+
           {aggregate && aggregate.by_hour && aggregate.by_hour.length > 0 && (
             <section id="trends" className="order-6 scroll-mt-20">
               <div className="flex flex-wrap items-baseline justify-between gap-x-3">
@@ -762,10 +770,6 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
               </div>
             </section>
           )}
-
-          <div id="cameras" className="order-7 scroll-mt-20 empty:hidden">
-            <CrossingCameras key={canonicalSlug} crossing={crossing} language={language} />
-          </div>
 
           <div className="order-8 empty:hidden">
             <HistoricalPattern feed={anomalies} slug={canonicalSlug} crossing={crossing} language={language} />

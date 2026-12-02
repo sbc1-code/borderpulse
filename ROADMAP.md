@@ -325,8 +325,8 @@ Snapshot of features live on borderpulse.com today.
   on request (2026-12-01 redesign)
 - `/crossing/:slug` — Answer card first (wait for the chosen lane, usual-day
   comparison, CBP report clock, every lane as a row), then actions, one ad or
-  sponsor card, other crossings in the city, usual-day chart, cameras,
-  30-day pattern, lane reports, planning links, FAQ, widget
+  sponsor card, cameras where the crossing has them, other crossings in the
+  city, usual-day chart, 30-day pattern, lane reports, planning links, FAQ, widget
 - `/best-time` — Hub table sorted by lightest-hour median across all 44
   crossings
 - `/best-time/:slug` — Per-crossing landing page targeting "best time

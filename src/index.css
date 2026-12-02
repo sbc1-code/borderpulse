@@ -5,6 +5,17 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* A sponsor's own typeface, used only inside that sponsor's card (src/lib/sponsors.js
+   `brand.font`). Self-hosted under public/sponsors/ with its license; the browser
+   fetches it only when a card that uses it renders. Outfit: SIL OFL 1.1. */
+@font-face {
+  font-family: 'Outfit';
+  src: url('/sponsors/constandse-dental/outfit-800.woff2') format('woff2');
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
 /* Tailwind reads class names from every file under src/, imported or not.
    These shadcn/ui components sit in the repo but nothing imports them, so
    their classes were shipped in the stylesheet for no one. Take a name off

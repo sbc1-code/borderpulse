@@ -7,6 +7,7 @@ import { track } from '@/lib/analytics';
 // action) so each sponsor gets a monthly count. No free text is sent.
 export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
   if (!sponsor) return null;
+  if (sponsor.brand) return <BrandedSponsoredCard sponsor={sponsor} placement={placement} language={language} />;
   const es = language === 'es';
   const lang = es ? 'es' : 'en';
   const log = action => track('sponsor-click', { sponsor: sponsor.id, placement, action });
@@ -78,6 +79,116 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
           </Link>
           {' · '}
           <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline hover:text-slate-900 dark:hover:text-white">
+            {es ? 'Cómo funcionan los patrocinios' : 'How sponsorships work'}
+          </Link>
+        </p>
+      </div>
+    </aside>
+  );
+}
+
+// The same placement in the sponsor's own look (`brand` in src/lib/sponsors.js):
+// its colors, typeface, photo and pill buttons, so it stands apart from Border
+// Pulse's own cards. The label, links, tracking and disclosure stay identical.
+function BrandedSponsoredCard({ sponsor, placement, language }) {
+  const es = language === 'es';
+  const lang = es ? 'es' : 'en';
+  const b = sponsor.brand;
+  const log = action => track('sponsor-click', { sponsor: sponsor.id, placement, action });
+  const city = cityById(sponsor.city)?.name || sponsor.city;
+  const category = categoryById(sponsor.category)?.[lang] || '';
+  const services = sponsor.services?.[lang] || [];
+  const offer = offerFor(sponsor);
+  const wa = whatsappUrl(sponsor, language);
+  const display = b.font ? { fontFamily: `'${b.font}', ui-sans-serif, system-ui, sans-serif`, fontWeight: 800 } : undefined;
+  // Light: the clinic's white page with black ink. Dark: inverted, as a black card.
+  const vars = {
+    '--sp-ink': b.ink, '--sp-paper': b.paper, '--sp-accent': b.accent, '--sp-muted': b.muted || b.ink,
+  };
+  return (
+    <aside
+      style={vars}
+      className="not-prose my-6 overflow-hidden rounded-[24px] border-2 border-[var(--sp-ink)] bg-[var(--sp-paper)] text-[var(--sp-ink)] shadow-md dark:border-[var(--sp-accent)] dark:bg-[var(--sp-ink)] dark:text-[var(--sp-paper)]"
+      aria-label={es ? 'Anuncio patrocinado' : 'Sponsored listing'}
+      data-sponsor={sponsor.id}
+      data-sponsor-brand=""
+    >
+      <p className="bg-[var(--sp-accent)] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-black sm:px-5">
+        {es ? 'Patrocinado' : 'Sponsored'} · {category}
+      </p>
+      <div className="p-4 sm:p-5">
+        <div className="flex items-center gap-3">
+          {b.photo && (
+            <img
+              src={b.photo}
+              alt={b.photoAlt?.[lang] || sponsor.name}
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+              className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-[var(--sp-accent)]"
+            />
+          )}
+          <div className="min-w-0">
+            <p className="text-[22px] leading-none tracking-[-0.02em]" style={display}>{sponsor.name}</p>
+            <p className="mt-1.5 flex items-center gap-1 text-sm text-[var(--sp-muted)] dark:text-slate-300">
+              <MapPin aria-hidden="true" className="h-3.5 w-3.5" />{city}
+            </p>
+          </div>
+        </div>
+
+        {b.headline?.[lang] && (
+          <p className="mt-4 text-[26px] leading-[1.02] tracking-[-0.03em]" style={display}>{b.headline[lang]}</p>
+        )}
+
+        {services.length > 0 && (
+          <div className="mt-3">
+            <p className="text-xs text-[var(--sp-muted)] dark:text-slate-300">{es ? 'Servicios que anuncia el negocio:' : 'Services the business lists:'}</p>
+            <ul className="mt-1.5 flex flex-wrap gap-1.5">
+              {services.map(s => (
+                <li key={s} className="rounded-full border border-[var(--sp-ink)] px-2.5 py-1 text-xs font-medium dark:border-[var(--sp-paper)]">{s}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {offer && (
+          <p className="mt-3 rounded-lg bg-[var(--sp-accent)] px-3 py-2 text-sm font-medium text-black">{offer[lang]}</p>
+        )}
+
+        <div className="mt-4 flex flex-wrap gap-2">
+          {wa && (
+            <a
+              href={wa}
+              target="_blank"
+              rel="sponsored noopener"
+              onClick={() => log('whatsapp')}
+              aria-label={`WhatsApp: ${sponsor.name}`}
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-[var(--sp-ink)] bg-[var(--sp-ink)] px-5 py-2 text-sm font-semibold text-[var(--sp-paper)] hover:opacity-90 dark:border-[var(--sp-paper)] dark:bg-[var(--sp-paper)] dark:text-[var(--sp-ink)]"
+            >
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />{es ? 'Escribir por WhatsApp' : 'Message on WhatsApp'}
+            </a>
+          )}
+          <a
+            href={sponsorUrl(sponsor, placement)}
+            target="_blank"
+            rel="sponsored noopener"
+            onClick={() => log('site')}
+            aria-label={`${es ? 'Ver sitio' : 'Visit site'}: ${sponsor.name}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-[var(--sp-ink)] bg-[var(--sp-paper)] px-4 py-2 text-sm font-semibold text-[var(--sp-ink)] hover:opacity-90 dark:border-[var(--sp-paper)] dark:bg-transparent dark:text-[var(--sp-paper)]"
+          >
+            {es ? 'Ver sitio' : 'Visit site'}<ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+          </a>
+        </div>
+
+        <p className="mt-3 text-xs text-[var(--sp-muted)] dark:text-slate-300">
+          {es ? 'Espacio patrocinado. Border Pulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. Border Pulse has not evaluated this business’s care.'}
+          {' '}
+          <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">
+            {es ? 'Anuncia tu negocio' : 'Feature your business'}
+          </Link>
+          {' · '}
+          <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline">
             {es ? 'Cómo funcionan los patrocinios' : 'How sponsorships work'}
           </Link>
         </p>

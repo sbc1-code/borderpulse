@@ -277,6 +277,20 @@ export const SPONSORS = [
       until: '2026-11-30',
     },
     url: 'https://constandse-dental.vercel.app/',
+    // The card takes the clinic's own look (its site: black and white, tan accent,
+    // Outfit 800, pill buttons) so it reads as the clinic's, not Border Pulse's.
+    // Photo cropped from the clinic's own site; font self-hosted with its license.
+    brand: {
+      font: 'Outfit',
+      ink: '#000000',
+      paper: '#ffffff',
+      accent: '#c9ae84',
+      muted: '#2b2b2b',
+      photo: '/sponsors/constandse-dental/dr-constandse.webp',
+      photoAlt: { en: 'Dr. Juan Constandse', es: 'Dr. Juan Constandse' },
+      // The clinic's own headline, shown as the clinic's words.
+      headline: { en: 'Implants, veneers and oral rehabilitation.', es: 'Implantes, carillas y rehabilitación oral.' },
+    },
     whatsapp: '19153007751',
     // Prefilled so the business sees where the patient came from.
     whatsappText: {
