@@ -1879,3 +1879,20 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-02T14:07:51.381Z,250501,250501,pedestrian_ready,N/A,,,,12/2/2026 06:03:36,Open
 2026-12-02T14:07:51.381Z,250501,250501,commercial_standard,Lanes Closed,,,,12/2/2026 06:03:36,Open
 2026-12-02T14:07:51.381Z,250501,250501,commercial_fast,N/A,,,,12/2/2026 06:03:36,Open
+2026-12-02T14:22:58.468Z,240202,240202,passenger_standard,delay,45,1,At 7:00 am MST,12/2/2026 07:13:36,Open
+2026-12-02T14:22:58.468Z,240202,240202,passenger_ready,delay,35,2,At 7:00 am MST,12/2/2026 07:13:36,Open
+2026-12-02T14:22:58.468Z,240202,240202,passenger_sentri,delay,10,2,At 7:00 am MST,12/2/2026 07:13:36,Open
+2026-12-02T14:22:58.468Z,240202,240202,pedestrian_standard,delay,20,12,At 7:00 am MST,12/2/2026 07:13:36,Open
+2026-12-02T14:22:58.468Z,240204,240204,passenger_sentri,no delay,5,3,At 7:00 am MST,12/2/2026 07:13:36,Open
+2026-12-02T14:22:58.468Z,260201,260201,passenger_standard,no delay,0,1,At 7:00 am MST,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,260201,260201,passenger_ready,Lanes Closed,,,,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,260201,260201,passenger_sentri,N/A,,,,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,260201,260201,pedestrian_standard,N/A,,,,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,260201,260201,pedestrian_ready,N/A,,,,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,260201,260201,commercial_standard,Lanes Closed,,,,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,260201,260201,commercial_fast,N/A,,,,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,240801,240801,passenger_standard,delay,50,1,At 7:00 am MST,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,240801,240801,passenger_ready,delay,45,2,At 7:00 am MST,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,240801,240801,pedestrian_standard,no delay,5,1,At 7:00 am MST,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,240801,240801,commercial_standard,delay,40,1,At 7:00 am MST,12/2/2026 07:13:37,Open
+2026-12-02T14:22:58.468Z,240801,240801,commercial_fast,delay,35,1,At 7:00 am MST,12/2/2026 07:13:37,Open
