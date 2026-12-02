@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-02 · A one-time Claude API build, as an owner-approved exception to "no LLM API spend"
+
+Owner, 2026-12-02, on using his remaining Claude API credits: "This or something like it but noting it will only run intil dec 10th so more of a one time mega build with it." The 2026-10-29 rule (no LLM runtime credential or API spend) stays the default; this is one manual job that refuses to call the API after 2026-12-10 and needs the owner's own `ANTHROPIC_API_KEY` secret. It writes data articles, not keyword variants: each topic is a crossing area with real 30-day CBP history and no best-time article yet, and the 2026-08-06 rule against mass programmatic pages still holds. Trust comes from the method, not the model: figures come only from a published fact sheet and a script rejects anything else, closed hours are excluded, the AI byline and disclosure follow the 2026-10-29 rule, and everything lands as a PR for the owner. See `docs/MEGA-BUILD.md`.
+
 ## 2026-12-02 · Cameras sit right after the commercial spot; a paying sponsor can bring its own look
 
 Owner, 2026-12-02: cameras "where available they should stay", and Dr. Constandse's card "should be distinctive to his branding to stand out clearly". Cameras are part of the answer for the crossings that have them, so they come before the other crossings and the charts. They stay after the one commercial spot so the ad rule (answer first, then one ad) holds. A sponsor's look is data (`brand` in `src/lib/sponsors.js`: colors, a self-hosted font, a photo and a headline from the sponsor's own site), never code per sponsor, and it never changes the label, the disclosure or what is tracked.

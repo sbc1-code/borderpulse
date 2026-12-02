@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-02 - One-time Claude API job for bilingual best-time articles
+
+### Added
+- `.github/workflows/mega-build.yml`, a manual-only job (no schedule) that writes EN/ES "best time to cross" data articles for 12 crossing areas with the Claude API, then builds and tests the site and opens a PR. Dry run by default; a hard USD cap; no API calls after 2026-12-10. Uses the `ANTHROPIC_API_KEY` repository secret.
+- `scripts/mega-build.mjs`, `scripts/lib/mega-build.mjs`, `scripts/mega-build/manifest.json` and `scripts/lib/prompts/mega-build.md`: fact sheets from the CBP aggregates (operating hours and the 5-sample floor respected), a checker that rejects any figure not in the sheet, off-list links, markup, dashes and "safe"/"seguro", and fixed notice, charts, sources, AI disclosure and advisory.
+- New blog source `mega-build`. `build-blog-index` validates every such post against its published fact sheet in `public/data/mega-build/`.
+- `scripts/test-mega-build.mjs` (in `npm run test:mdx`). `docs/MEGA-BUILD.md` explains the job and how to run it.
+
 ## 2026-12-02 - Live cameras back in view; Dr. Constandse's card in his own branding (EN/ES)
 
 ### Fixed

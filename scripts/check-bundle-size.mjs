@@ -34,8 +34,11 @@ const ROUTE_BUDGETS = [
   // the answer, so it ships with the page: loading it late would push the ad down as it arrived.
   { label: 'crossing page', route: 'CrossingDetail', maxGzipKb: 139 },
   { label: 'city report', route: 'CityGuide', maxGzipKb: 107 },
-  { label: 'guide', route: 'BlogPost', maxGzipKb: 120 },
-  { label: 'guide index', route: 'Blog', maxGzipKb: 111 },
+  // 120 -> 125 and 111 -> 116 (2026-12-02): every published guide adds its index entry (title,
+  // description, tags) to the shared blog index, about 0.15 KB each. The one-time mega build adds
+  // 24 guides, measured at +3.3 KB on both pages (120.3 to 123.5, 110.7 to 114.0).
+  { label: 'guide', route: 'BlogPost', maxGzipKb: 125 },
+  { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
   { label: 'best time', route: 'BestTime', maxGzipKb: 107 },
 ];
 // Each guide's text is its own chunk on top of the guide page. A guide that

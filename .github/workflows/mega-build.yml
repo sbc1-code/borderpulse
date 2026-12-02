@@ -1,0 +1,97 @@
+name: Mega build (one-time Claude API pages)
+
+# Manual only. Writes data articles with the Claude API, checks every figure
+# against a published fact sheet, builds and tests the site, then opens a PR.
+# Nothing goes live until the PR is merged. See docs/MEGA-BUILD.md.
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run: plan the pages and cost, call nothing'
+        type: boolean
+        default: true
+      model:
+        description: 'Model'
+        type: choice
+        options:
+          - claude-opus-5-5
+          - claude-sonnet-5-5
+        default: claude-opus-5-5
+      max_usd:
+        description: 'Hard spending cap for this run, in USD'
+        type: string
+        default: '10'
+      max_pages:
+        description: 'Most pages to write (each topic is an EN and ES pair)'
+        type: string
+        default: '24'
+      only:
+        description: 'Optional: comma list of topic keys from scripts/mega-build/manifest.json'
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: repository-writer
+  cancel-in-progress: false
+
+jobs:
+  build-pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Write pages
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MEGA_DRY_RUN: ${{ inputs.dry_run }}
+          MEGA_MODEL: ${{ inputs.model }}
+          MEGA_MAX_USD: ${{ inputs.max_usd }}
+          MEGA_MAX_PAGES: ${{ inputs.max_pages }}
+          MEGA_ONLY: ${{ inputs.only }}
+          MEGA_RESULT_FILE: ${{ runner.temp }}/mega-result.json
+        run: node scripts/mega-build.mjs
+
+      - name: Build and test the site with the new pages
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if [ -z "$(git status --porcelain -- src/content/blog public/data/mega-build)" ]; then
+            echo "No new pages were written."; exit 0
+          fi
+          npm run build
+          npm test
+
+      - name: Open a pull request
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain -- src/content/blog public/data/mega-build)" ]; then
+            echo "Nothing to propose."; exit 0
+          fi
+          BRANCH="mega-build/run-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          # Only the new articles and their fact sheets; build output stays out.
+          git add src/content/blog public/data/mega-build
+          git commit -m "content: Claude API data articles (mega build run ${{ github.run_id }})"
+          git push --set-upstream origin "$BRANCH"
+          SUMMARY=$(node -e 'const r=require(process.argv[1]);console.log(`Model ${r.model}. Spent about $${r.spentUsd} of a $${r.maxUsd} cap.\n\nPages:\n${r.written.map(w=>`- ${w.slugs.map(s=>`/blog/${s}/`).join(" and ")}`).join("\n")}${r.failed.length?`\n\nNot written (failed checks): ${r.failed.map(f=>f.key).join(", ")}`:""}`)' "$RUNNER_TEMP/mega-result.json")
+          gh pr create \
+            --base main \
+            --head "$BRANCH" \
+            --title "Mega build: Claude API data articles (run ${{ github.run_id }})" \
+            --body "$(printf '%s\n\n%s\n\n%s' "$SUMMARY" "Every figure in these pages was checked by script against the fact sheet in public/data/mega-build/. The site was built and tested in this run. Merging publishes them." "Checks on PRs opened by this job may not start on their own; the build and tests above already ran.")"
