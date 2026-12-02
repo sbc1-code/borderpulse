@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-02 - Guide: every live border camera in one place (EN/ES)
+
+### Added
+- `/blog/live-border-crossing-cameras/` and `/blog/camaras-en-vivo-garitas-y-puentes/`: one guide listing the 13 crossings with a public camera (five El Paso-Juárez bridges, Eagle Pass Bridge II, San Ysidro, Otay Mesa, both Nogales garitas, Laredo Bridge I and II, Pharr), who runs each feed, what it shows, and a link to each crossing page where the camera sits next to CBP's reported wait. Camera searches had no page of their own: in Search Console for Nov 1-28, "nogales border crossing camera live today" had 480 impressions, "eagle pass bridge cameras" 361 and "international bridge 2 eagle pass live cam" 112, all landing on crossing pages. Camera list and owners come from `src/lib/cameras.js`; hours from CBP. One in-article ad after the list, none above it. No crossing page, title or camera source changed.
+
 ## 2026-12-02 - One-time Claude API job for bilingual best-time articles
 
 ### Added
