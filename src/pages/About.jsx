@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Database, Lock, RefreshCw, BookOpen, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { ABOUT_META } from '@/lib/homeMeta';
+import { ABOUT_META } from '@/lib/pageMeta';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 
 function StatCard({ value, label, sub }) {

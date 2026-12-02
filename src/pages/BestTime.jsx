@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { bestTimeIndexMeta } from '@/lib/homeMeta';
+import { bestTimeIndexMeta } from '@/lib/pageMeta';
 import { nearestCrossings } from '@/lib/geo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { nowInPortTz } from '@/components/utils/crossingMeta';

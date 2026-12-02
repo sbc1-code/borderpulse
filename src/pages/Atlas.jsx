@@ -26,7 +26,7 @@ import { reportTimeLabel } from '@/lib/trustState';
 import { readFavorites, readStorage, writeStorage } from '@/lib/browserStorage';
 import { cityForPort } from '@/lib/sponsors';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { ATLAS_META } from '@/lib/homeMeta';
+import { ATLAS_META } from '@/lib/pageMeta';
 import { track } from '@/lib/analytics';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';

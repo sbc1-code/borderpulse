@@ -100,8 +100,8 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
 
   const twins = (en, es) => ({ en, es, 'x-default': en });
   const representatives = [
-    { route: '/', title: 'Border Pulse |', hreflangs: twins('/', '/es/') },
-    { route: '/es/', title: 'Border Pulse |', lang: 'es', hreflangs: twins('/', '/es/') },
+    { route: '/', title: 'US-Mexico Border Wait Times by Crossing |', hreflangs: twins('/', '/es/') },
+    { route: '/es/', title: 'Garitas y puentes: tiempos de espera hoy |', lang: 'es', hreflangs: twins('/', '/es/') },
     { route: '/methodology/', title: 'Methodology |', types: ['BreadcrumbList'], hreflangs: twins('/methodology/', '/metodologia/') },
     { route: '/metodologia/', title: 'Metodología |', lang: 'es', types: ['BreadcrumbList'], hreflangs: twins('/methodology/', '/metodologia/') },
     { route: '/privacy/', title: 'Privacy and advertising |', hreflangs: twins('/privacy/', '/privacidad/') },
