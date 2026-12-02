@@ -1787,3 +1787,20 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-02T13:38:15.254Z,260301,260301,commercial_standard,Lanes Closed,,,,12/2/2026 05:33:34,Closed
 2026-12-02T13:38:15.254Z,260301,260301,commercial_fast,N/A,,,,12/2/2026 05:33:34,Closed
 2026-12-02T13:38:15.254Z,260402,260402,passenger_standard,no delay,0,5,At 6:00 am MST,12/2/2026 06:33:34,Open
+2026-12-02T13:52:50.220Z,250601,250601,commercial_standard,delay,30,6,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,250601,250601,commercial_fast,delay,20,4,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,260801,260801,passenger_standard,delay,30,6,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,260801,260801,passenger_sentri,no delay,5,3,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,260801,260801,pedestrian_standard,delay,15,4,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,250401,250401,passenger_standard,delay,15,8,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,250401,250401,passenger_ready,delay,10,17,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,250401,250401,passenger_sentri,no delay,5,5,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,250401,250401,pedestrian_standard,no delay,5,21,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,250401,250401,pedestrian_ready,no delay,1,1,At 6:00 am PST,12/2/2026 05:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,passenger_standard,delay,45,1,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,passenger_ready,delay,40,2,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,passenger_sentri,N/A,,,,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,pedestrian_standard,no delay,5,1,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,pedestrian_ready,N/A,,,,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,commercial_standard,delay,40,1,At 6:00 am MST,12/2/2026 06:43:35,Open
+2026-12-02T13:52:50.220Z,240801,240801,commercial_fast,delay,35,1,At 6:00 am MST,12/2/2026 06:43:35,Open
