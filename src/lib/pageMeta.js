@@ -17,12 +17,12 @@ export function bestTimeIndexMeta(language = 'en', crossingCount = 0) {
   if (language === 'es') {
     return {
       title: 'Mejor hora para cruzar la frontera | Border Pulse',
-      description: `Hora histórica más ligera por día${crossingCount ? ` en ${crossingCount} cruces` : ''}, con 30 días de datos CBP de auto estándar. Es un patrón, no un pronóstico.`,
+      description: `Hora histórica más ligera por día${crossingCount ? ` en ${crossingCount} cruces` : ''}, con 30 días de datos CBP de auto estándar. No es un pronóstico.`,
     };
   }
   return {
     title: 'Best Time to Cross the US-Mexico Border | Border Pulse',
-    description: `Historical lightest hour by weekday${crossingCount ? ` for ${crossingCount} crossings` : ''}, from the last 30 days of CBP standard-lane data. A pattern, not a forecast.`,
+    description: `Historical lightest hour by weekday${crossingCount ? ` for ${crossingCount} crossings` : ''}, from the last 30 days of CBP standard-lane data. Not a forecast.`,
   };
 }
 
