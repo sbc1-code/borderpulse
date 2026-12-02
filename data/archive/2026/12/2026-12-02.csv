@@ -1315,3 +1315,11 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-02T07:38:10.708Z,231001,231001,pedestrian_ready,N/A,,,,12/2/2026 01:38:06,Open
 2026-12-02T07:38:10.708Z,231001,231001,commercial_standard,Lanes Closed,,,,12/2/2026 01:38:06,Open
 2026-12-02T07:38:10.708Z,231001,231001,commercial_fast,N/A,,,,12/2/2026 01:38:06,Open
+2026-12-02T07:53:03.544Z,240201,240201,passenger_standard,no delay,2,1,At 1:00 am MST,12/2/2026 00:48:06,Open
+2026-12-02T07:53:03.544Z,240201,240201,passenger_ready,no delay,2,2,At 1:00 am MST,12/2/2026 00:48:06,Open
+2026-12-02T07:53:03.544Z,240201,240201,pedestrian_standard,no delay,0,1,At 1:00 am MST,12/2/2026 00:48:06,Open
+2026-12-02T07:53:03.544Z,250401,250401,passenger_standard,no delay,5,1,At 11:00 pm PST,12/1/2026 23:48:06,Open
+2026-12-02T07:53:03.544Z,250401,250401,passenger_ready,no delay,5,10,At 11:00 pm PST,12/1/2026 23:48:06,Open
+2026-12-02T07:53:03.544Z,250401,250401,passenger_sentri,no delay,5,3,At 11:00 pm PST,12/1/2026 23:48:06,Open
+2026-12-02T07:53:03.544Z,250401,250401,pedestrian_standard,no delay,5,14,At 11:00 pm PST,12/1/2026 23:48:06,Open
+2026-12-02T07:53:03.544Z,250401,250401,pedestrian_ready,no delay,1,1,At 11:00 pm PST,12/1/2026 23:48:06,Open
