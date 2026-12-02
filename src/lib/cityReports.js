@@ -1,3 +1,4 @@
+import { fitDescription, fitTitle } from './searchSnippet.js';
 import { CITIES } from './sponsors.js';
 import { availableLaneWait } from './crossingAvailability.js';
 import { buildSlugMap } from './slugs.js';
@@ -88,8 +89,8 @@ function joinLabels(labels, lang) {
   return `${labels.slice(0, -1).join(', ')}${and}${labels[labels.length - 1]}`;
 }
 
-// First candidate that fits a search result title; the last one always stands.
-const fit = candidates => `${candidates.find(c => c.length <= 58) || candidates[candidates.length - 1]} | Border Pulse`;
+// Titles and descriptions are fitted to what a search result shows whole
+// (src/lib/searchSnippet.js): the brand suffix goes first, the meaning last.
 
 // Titles follow how people ask: "garitas tijuana hoy", "puentes juárez hoy",
 // "tijuana border wait times today". No date in the title: the dated line on
@@ -105,15 +106,23 @@ export function cityReportMeta(city, lang = 'en') {
     const waits = single(city) ? 'tiempo de espera' : 'tiempos de espera';
     return {
       h1: `${term} de ${city.name} hoy: ${waits}`,
-      title: fit([`${term} de ${city.name} hoy: ${waits} por carril`, `${term} de ${city.name} hoy: ${waits}`]),
-      desc: `Espera reportada por CBP para entrar a EE. UU. desde ${city.name}: ${where}. Autos, Ready Lane, SENTRI y peatones, con la hora de cada reporte.`,
+      title: fitTitle([`${term} de ${city.name} hoy: ${waits} por carril`, `${term} de ${city.name} hoy: ${waits}`, `${term} de ${city.name} hoy`]),
+      desc: fitDescription([
+        `Espera reportada por CBP para entrar a EE. UU. desde ${city.name}: ${where}. Autos, Ready Lane, SENTRI y peatones, con la hora de cada reporte.`,
+        `Espera reportada por CBP para entrar a EE. UU. desde ${city.name}: ${where}. Autos, Ready Lane, SENTRI y a pie, por carril.`,
+        `Espera de CBP para entrar a EE. UU. desde ${city.name}, ${labels.length === 1 ? '1 cruce' : `${labels.length} ${city.term}`}: autos, Ready Lane, SENTRI y a pie, por carril.`,
+      ]),
       intro: `Lo que CBP reporta para entrar a Estados Unidos desde ${city.name}, por carril. Revisa la hora de cada reporte antes de salir.`,
     };
   }
   return {
     h1: `${city.name} border wait times today`,
-    title: fit([`${city.name} border wait times today: ${labels.join(', ')}`, `${city.name} border wait times today, by lane`]),
-    desc: `CBP-reported waits to enter the U.S. from ${city.name}: ${where}. Cars, Ready Lane, SENTRI and pedestrians, each with its report time.`,
+    title: fitTitle([`${city.name} border wait times today: ${labels.join(', ')}`, `${city.name} border wait times today, by lane`, `${city.name} border wait times today`]),
+    desc: fitDescription([
+      `CBP-reported waits to enter the U.S. from ${city.name}: ${where}. Cars, Ready Lane, SENTRI and pedestrians, each with its report time.`,
+      `CBP-reported waits to enter the U.S. from ${city.name}: ${where}. Cars, Ready Lane, SENTRI and on foot, by lane.`,
+      `CBP-reported waits to enter the U.S. from ${city.name}, ${labels.length === 1 ? '1 crossing' : `${labels.length} crossings`}: cars, Ready Lane, SENTRI and on foot, by lane.`,
+    ]),
     intro: `What CBP reports for entering the U.S. from ${city.name}, by lane. Check each report time before you leave.`,
   };
 }

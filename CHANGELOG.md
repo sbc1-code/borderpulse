@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-02 - Shorter search titles and descriptions; site links point crossing searches to crossing pages (EN/ES)
+
+### Changed
+- 19 pages had titles over 60 characters and 13 had descriptions over 160 (OpenSEO site audit, 2026-12-02): `/`, `/es/`, `/about/`, `/best-time/`, `/es/widget/`, `/terminos/`, and the `/city/` and `/ciudad/` reports. All now fit. The atlas and lane flip pages were shortened in the same pass. Built from new helpers in `src/lib/searchSnippet.js`: a title keeps " | Border Pulse" when it fits and drops it when it doesn't, so the meaning comes first.
+- The homepage title now reads "US-Mexico Border Wait Times by Crossing" instead of starting with the brand, and its description says the waits are by crossing and lane.
+- The site-wide crawlable crossing links now use each crossing's search heading ("San Ysidro border wait times", "Tiempos de espera en ..."), so links across 388 pages tell search engines which page answers a crossing search. The 15 crossings in the Search Console measurement window keep their old link text until it closes (2026-12-28), then switch on their own.
+- No layout, ad, camera or sponsor change. Crossing, cruce and blog titles are untouched while the measurement window is open.
+
+### Added
+- `scripts/test-search-snippets.mjs` (in `npm run test:metadata`): every page these templates build stays within 60/160.
+
 ## 2026-12-02 - One-time Claude API job for bilingual best-time articles
 
 ### Added

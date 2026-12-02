@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Database, Lock, RefreshCw, BookOpen, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
+import { ABOUT_META } from '@/lib/homeMeta';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 
 function StatCard({ value, label, sub }) {
@@ -29,12 +30,7 @@ export default function About() {
   }, []);
 
   useEffect(() => {
-    const title = language === 'en'
-      ? 'About Border Pulse | The U.S.-Mexico border wait time tracker'
-      : 'Acerca de Border Pulse | Rastreador de tiempos de espera en la frontera EE.UU.-México';
-    const description = language === 'en'
-      ? 'Border Pulse is an independent, bilingual project that presents available northbound U.S.-Mexico crossing reports from official CBP data, with a 30-day rolling history.'
-      : 'Border Pulse es un proyecto independiente y bilingüe que presenta los reportes disponibles de cruces hacia EE.UU. con datos oficiales de CBP, con un historial rotativo de 30 días.';
+    const { title, description } = ABOUT_META[language === 'en' ? 'en' : 'es'];
     updatePageMeta({
       title,
       description,

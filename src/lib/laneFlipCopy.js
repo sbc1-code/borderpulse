@@ -1,6 +1,7 @@
 // Bilingual copy for Lane Flip Watch. Wording stays descriptive: reported
 // waits, CBP clocks, and no promise that a lane will stay faster.
 
+import { fitDescription, fitTitle } from './searchSnippet.js';
 import { FAST_LANE_PAIRS } from './laneFlips.js';
 
 const LABELS = {
@@ -35,25 +36,37 @@ export function formatHour(hour, language = 'en') {
 export function indexTitle(language = 'en') {
   return language === 'es'
     ? 'Ready y SENTRI frente al carril general | Border Pulse'
-    : 'Lane Flip Watch: when Ready or SENTRI is reported slower | Border Pulse';
+    : fitTitle(['Lane Flip Watch: when Ready or SENTRI is reported slower', 'Lane Flip Watch: when Ready or SENTRI is slower']);
 }
 
 export function indexDescription(language = 'en') {
   return language === 'es'
-    ? 'Compara las esperas reportadas del carril general, Ready Lane, SENTRI y peatonal. Mira cuándo el carril rápido aparece más lento y cuántas veces pasó en el archivo conservado.'
-    : 'Compare reported general, Ready Lane, SENTRI and pedestrian waits. See when a faster lane is reported slower, and how often that happened in the retained archive.';
+    ? 'Compara las esperas reportadas del general, Ready Lane, SENTRI y a pie, y cuántas veces el carril rápido se reportó más lento en el archivo conservado.'
+    : 'Compare reported general, Ready Lane, SENTRI and pedestrian waits, and how often a faster lane was reported slower in the retained archive.';
 }
+
+// CBP names like "Hidalgo/Pharr - Anzalduas International Bridge" are long;
+// the part after the dash still names the crossing on its own.
+const shortName = (name) => String(name).split(' - ').pop();
 
 export function detailTitle(name, language = 'en') {
   return language === 'es'
-    ? `Ready y SENTRI frente al carril general en ${name} | Border Pulse`
-    : `Lane Flip Watch at ${name} | Border Pulse`;
+    ? fitTitle([`Ready y SENTRI frente al general en ${name}`, `Ready y SENTRI en ${name}`, `Ready y SENTRI en ${shortName(name)}`])
+    : fitTitle([`Lane Flip Watch at ${name}`, `Lane Flip Watch at ${shortName(name)}`]);
 }
 
 export function detailDescription(name, language = 'en') {
   return language === 'es'
-    ? `Esperas reportadas del general, Ready Lane y SENTRI en ${name}, lado a lado, y cuántas veces el carril rápido se reportó más lento en el archivo conservado. Revisa CBP antes de salir.`
-    : `Reported general, Ready Lane and SENTRI waits at ${name}, side by side, plus how often the faster lane was reported slower in the retained archive. Check CBP before leaving.`;
+    ? fitDescription([
+      `Esperas reportadas del general, Ready Lane y SENTRI en ${name}, y cuántas veces el carril rápido se reportó más lento en el archivo conservado.`,
+      `General, Ready Lane y SENTRI en ${name}, y cuántas veces el carril rápido se reportó más lento en el archivo.`,
+      `General, Ready Lane y SENTRI en ${shortName(name)}, y cuántas veces el carril rápido se reportó más lento en el archivo.`,
+    ])
+    : fitDescription([
+      `Reported general, Ready Lane and SENTRI waits at ${name}, side by side, and how often the faster lane was reported slower in the retained archive.`,
+      `Reported general, Ready Lane and SENTRI waits at ${name}, and how often the faster lane was reported slower in the archive.`,
+      `Reported general, Ready Lane and SENTRI waits at ${shortName(name)}, and how often the faster lane was reported slower in the archive.`,
+    ]);
 }
 
 export function checkNote(language = 'en') {

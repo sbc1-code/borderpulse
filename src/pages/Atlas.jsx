@@ -26,6 +26,7 @@ import { reportTimeLabel } from '@/lib/trustState';
 import { readFavorites, readStorage, writeStorage } from '@/lib/browserStorage';
 import { cityForPort } from '@/lib/sponsors';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
+import { ATLAS_META } from '@/lib/homeMeta';
 import { track } from '@/lib/analytics';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -40,9 +41,8 @@ const MX_VIEW = { lon: -105.0, lat: 30.0 };
 
 const COPY = {
   en: {
-    pageTitle: 'Crossing Atlas: US-Mexico & US-Canada Border Globe | Border Pulse',
-    pageDesc:
-      'Interactive two-country Crossing Atlas: live CBP US-Mexico wait times across 42 ports plus the Canada-US BC/Washington pilot.',
+    pageTitle: ATLAS_META.en.title,
+    pageDesc: ATLAS_META.en.description,
     h1: 'Crossing Atlas',
     subtitle: 'Explore US–Mexico live waits across 42 ports and the Washington–BC Canada pilot on one interactive globe.',
     allCrossings: 'All crossings',
@@ -93,9 +93,8 @@ const COPY = {
     mxMarker: 'US – Mexico',
   },
   es: {
-    pageTitle: 'Atlas de cruces: globo fronterizo EE.UU.-México y Canadá | Border Pulse',
-    pageDesc:
-      'Atlas interactivo de cruces en Norteamérica: esperas en vivo de CBP EE.UU.-México en 42 garitas y el piloto Canadá-EE.UU.',
+    pageTitle: ATLAS_META.es.title,
+    pageDesc: ATLAS_META.es.description,
     h1: 'Atlas de cruces',
     subtitle: 'Explora las esperas en vivo entre EE.UU. y México (42 garitas) y el piloto Canadá–EE.UU. en un solo globo interactivo.',
     allCrossings: 'Todos los cruces',

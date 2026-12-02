@@ -186,6 +186,11 @@ adjacent job, not a paid-stack build.
 
 Ranked roughly by leverage. Pick what fits the available time.
 
+### Search snippet follow-ups (added 2026-12-02)
+- Shorten the best-time (42), compare (15) and walk-or-drive (26) detail titles with `fitTitle`; most run 61-100 characters.
+- After the measurement window closes on 2026-12-28: read the 15 frozen pages in Search Console, then apply the same limits to the crossing, cruce and blog templates.
+- Recheck "san ysidro" (pos 34) and "border wait times" (pos 22) about 4 weeks after the snippet PR merges, to see whether crossing pages took those searches from the homepage.
+
 ### Active execution queue — 2026-08-06 audit
 
 The GitHub roadmap issue is [#56](https://github.com/sbc1-code/borderpulse/issues/56).

@@ -8,7 +8,7 @@
     "test": "npm run test:share && npm run test:embed && npm run test:editorial && npm run test:daily-blog && npm run test:ads && npm run test:writer && npm run test:refresh && npm run test:publish && npm run test:hours && npm run test:trust && npm run test:alerts && npm run test:mdx && npm run test:css-parser && npm run test:metadata && npm run test:audit && npm run test:bundle && npm run test:routes",
     "test:share": "node --test scripts/test-crossing-share.mjs scripts/test-share-links.mjs",
     "test:embed": "node --test scripts/test-embed-widget.mjs",
-    "test:metadata": "node --test scripts/test-faq-scope.mjs scripts/test-hreflang.mjs scripts/test-crossing-snapshot.mjs scripts/test-city-reports.mjs scripts/test-frozen-search-snippets.mjs scripts/test-legal-pages.mjs",
+    "test:metadata": "node --test scripts/test-search-snippets.mjs scripts/test-faq-scope.mjs scripts/test-hreflang.mjs scripts/test-crossing-snapshot.mjs scripts/test-city-reports.mjs scripts/test-frozen-search-snippets.mjs scripts/test-legal-pages.mjs",
     "test:ads": "node --test scripts/test-ad-slot-diagnostics.mjs && node scripts/check-google-ads.mjs",
     "test:publish": "node --test scripts/test-production-health.mjs scripts/test-publish-data.mjs scripts/test-public-crossings.mjs scripts/test-cbp-duplicate-rows.mjs scripts/test-wait-archive.mjs",
     "publish:validate": "node scripts/validate-publish-data.mjs",
