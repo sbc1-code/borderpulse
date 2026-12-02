@@ -67,7 +67,8 @@ If the user just says **"what's new"** or **"catch me up"** or
   page (DECISIONS.md 2026-12-01).
 - **Public JSON feeds** at `/data/crossings.json`, `/data/aggregates/{slug}.json`,
   `/data/timelines/...`, `/data/blog/...`, `/data/stats.json`.
-- **Vercel production adds one cached official-CBP function.** No auth, database,
+- **Vercel production adds one cached official-CBP function**, plus
+  `api/share.js` for shared-wait links and their preview images (no storage). No auth, database,
   SMS or email. Anything that
   needs persistence lives in browser localStorage. Anything that needs
   cron lives in GitHub Actions.

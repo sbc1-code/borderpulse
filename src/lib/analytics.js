@@ -50,7 +50,14 @@
 //   embed-copy          distribution / backlink funnel; kind, slug, theme, lang,
 //                       size, source=crossing-modal|guide
 //   share-status        viral / WhatsApp distribution
-//   crossing-share      crossing-page distribution; method=native|copy|whatsapp
+//   crossing-share      crossing-page distribution; method=native|copy|whatsapp|facebook.
+//                       Each channel shares its own /s/<slug>/<v>?src= link
+//                       (src/lib/shareLink.js, api/share.js): link previews show
+//                       the current wait, and visits land with utm_source=<channel>,
+//                       utm_medium=share, utm_campaign=crossing-wait
+//   share-arrival       a visit from one of those links; source=whatsapp|facebook|
+//                       native|copy|alert|link, slug when it lands on a crossing
+//   alert-share         WhatsApp share of a wait that just dropped; slug, lane
 //   compare-share       comparison-page distribution; method=copy|whatsapp
 //   blog-share          guide distribution; slug and method=copy|whatsapp
 //   blog-to-waits       guide reader opening current waits; crossing + placement=top for the in-guide links

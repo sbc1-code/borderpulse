@@ -291,6 +291,10 @@ Work top to bottom; restore product trust before expanding the URL inventory.
 - [x] **WhatsApp-formatted share card with best time included** —
       shipped 2026-05-09. ShareModal lazy-fetches aggregates and
       inlines "(best 7a)" per crossing. NB only.
+- [x] **Live-wait share links with WhatsApp/Facebook previews** —
+      2026-12-02. `/s/<slug>/<v>` shows the CBP-reported wait in the
+      link preview and lands people on the crossing page with UTM tags.
+      Next: tag the home ShareModal and city reports the same way.
 - [ ] **Migrate CBP fetch off GH Actions cron** — only if cadence
       reliability becomes a competitive issue. Options: Cloudflare
       Workers cron, external cron service. Today the cost (worse UX,

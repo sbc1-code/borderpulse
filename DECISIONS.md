@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-02 · Shared links go through /s/ so the preview shows the current wait
+
+Crossing pages are static HTML rebuilt once a day, so their own preview image cannot carry a live number, and WhatsApp and Facebook cache previews per URL. Shares therefore point at `/s/<slug>/<15-minute bucket>`: link-preview bots (matched by user agent) get a small noindex page with the current wait in its title and image, and everyone else, search crawlers included, gets a 302 to the canonical crossing page with UTM tags. `og:url` is the share link itself, because Facebook re-reads the `og:url` page and the canonical page only has the daily card. A misidentified person on the preview page is sent on by script. The image renderer reuses the build's resvg rather than adding `@vercel/og`; any render or data failure redirects to the static card so a preview is never blank.
+
 ## 2026-12-01 · An alert has to mean the site needs attention
 
 Owner's rule, given 2026-12-01: no false alarms and no noise. A red run or an `[ops]` issue is only for a problem with the site, its data or a publish. Bookkeeping around the alert (finding, opening, commenting on or closing the issue) retries and never decides a run's result. Before adding a check, ask what its failure would tell the owner to do; if the answer is nothing, it is a log line, not an alert.

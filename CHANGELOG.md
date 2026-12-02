@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-02 - Shared waits show the wait in WhatsApp and Facebook (EN/ES)
+
+### Added
+- Every share from a crossing page (WhatsApp, the phone's share sheet, Copy link, and a new Facebook link) now sends a `/s/<slug>/<v>` link. When WhatsApp, Facebook, iMessage, Telegram and other link previewers fetch it, they get a preview whose title and 1200x630 image carry the CBP-reported wait for the lane being viewed, the other lanes and CBP's report time, in the page's language. People who tap it are redirected straight to the crossing page.
+- `api/share.js` serves the redirect, the preview page and the image. The image is drawn with the existing `@resvg/resvg-js` (moved from devDependencies to dependencies, no new package) and a Latin subset of Inter (OFL, `api/_share/`). It reads the site's own CDN-cached CBP endpoint, then the bundled snapshot; with neither, the image falls back to the crossing's static card from the daily build. `<v>` is a 15-minute bucket, so a link shared later gets a fresh preview instead of WhatsApp's cached one. Images are CDN-cached 15 minutes per URL. People's redirects fetch no data.
+- Visits from shared links land with `utm_source=<channel>&utm_medium=share&utm_campaign=crossing-wait`, so Umami's UTM report shows them by channel. New Umami events: `share-arrival` (source, slug) and `alert-share`; `crossing-share` gains `method=facebook`.
+- When a "Watch this wait" alert fires, its notice has a "Tell people on WhatsApp" link with the drop and a share link.
+- `scripts/test-share-links.mjs` (in `npm run test:share`) covers links, bot detection, the redirect, the preview page, the PNG, both fallbacks and the routing.
+
 ## 2026-12-01 - A GitHub API error no longer turns a passing run red
 
 ### Fixed

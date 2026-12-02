@@ -1,8 +1,9 @@
 import React, { useState, useLayoutEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Copy, MessageCircle, Share2 } from 'lucide-react';
+import { ArrowRight, Copy, Facebook, MessageCircle, Share2 } from 'lucide-react';
 import { DEFAULT_LANE, laneLabel, withLane } from '@/lib/laneContext';
 import { track } from '@/lib/analytics';
+import { facebookHref, shareLink, whatsappHref } from '@/lib/shareLink';
 
 // Shared look for the action row, so the page's own tiles match.
 const TILE_BASE = 'flex h-14 min-w-0 flex-1 flex-col items-center justify-center gap-0.5 rounded-xl border px-1 text-center text-xs font-semibold leading-tight focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600';
@@ -33,7 +34,9 @@ const getClipboardWriteText = () => {
 };
 
 // The row of actions under the live answer: WhatsApp first, then the phone's
-// own share sheet, with copy as the fallback. `summary` is the message with
+// own share sheet, with Facebook and copy as text actions. Each channel gets
+// its own /s/ link (src/lib/shareLink.js), whose preview shows the current
+// wait and whose visits arrive tagged with the channel in Umami. `summary` is the message with
 // the wait in it (src/lib/shareText.js); without one the plain invitation is
 // sent, so a lane with no report never shares a number.
 // `leading`, `trailing` and `secondary` let the page put its own controls
@@ -46,6 +49,7 @@ export default function CrossingShare({
   const [status, setStatus] = useState('');
   const base = crossingBase === '/cruce' ? '/cruce' : '/crossing';
   const url = `https://borderpulse.com${withLane(`${base}/${slug}/`, lane)}`;
+  const linkFor = (channel) => shareLink({ slug, lane, language: base === '/cruce' ? 'es' : language, channel });
   const text = summary || (es
     ? `Consulta los tiempos de espera y horarios de ${name} (${laneLabel(lane, language)}) en BorderPulse.`
     : `Check ${name} (${laneLabel(lane, language)}) wait times and crossing hours on BorderPulse.`);
@@ -88,7 +92,7 @@ export default function CrossingShare({
     if (!activeToken) return;
     pendingRef.current = true;
     try {
-      await performCopy(activeToken, url, es, slug);
+      await performCopy(activeToken, linkFor('copy'), es, slug);
     } finally {
       if (contextTokenRef.current === activeToken) {
         pendingRef.current = false;
@@ -105,23 +109,23 @@ export default function CrossingShare({
     try {
       const shareFn = getShareApi();
       if (!shareFn) {
-        await performCopy(activeToken, url, es, slug);
+        await performCopy(activeToken, linkFor('copy'), es, slug);
         return;
       }
       try {
-        await shareFn({ title: `${name} | BorderPulse`, text, url });
+        await shareFn({ title: `${name} | BorderPulse`, text, url: linkFor('native') });
         if (contextTokenRef.current !== activeToken) return;
         setStatus('');
         track('crossing-share', { slug, method: 'native' });
       } catch (error) {
         if (contextTokenRef.current !== activeToken) return;
         if (error?.name !== 'AbortError') {
-          await performCopy(activeToken, url, es, slug);
+          await performCopy(activeToken, linkFor('copy'), es, slug);
         }
       }
     } catch {
       if (contextTokenRef.current === activeToken) {
-        await performCopy(activeToken, url, es, slug);
+        await performCopy(activeToken, linkFor('copy'), es, slug);
       }
     } finally {
       if (contextTokenRef.current === activeToken) {
@@ -135,7 +139,7 @@ export default function CrossingShare({
       <div className="flex gap-2">
         {leading}
         <a
-          href={`https://wa.me/?text=${encodeURIComponent(`${text}\n${url}`)}`}
+          href={whatsappHref(text, linkFor('whatsapp'))}
           target="_blank"
           rel="noopener noreferrer"
           onClick={() => track('crossing-share', { slug, method: 'whatsapp' })}
@@ -152,6 +156,15 @@ export default function CrossingShare({
         <button type="button" onClick={copy} className={ACTION_TEXT}>
           <Copy aria-hidden="true" className="h-4 w-4" />{es ? 'Copiar enlace' : 'Copy link'}
         </button>
+        <a
+          href={facebookHref(linkFor('facebook'))}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track('crossing-share', { slug, method: 'facebook' })}
+          className={ACTION_TEXT}
+        >
+          <Facebook aria-hidden="true" className="h-4 w-4" />Facebook
+        </a>
         {secondary}
       </div>
       <p role="status" className="text-xs text-slate-600 empty:hidden dark:text-slate-300">{status}</p>
