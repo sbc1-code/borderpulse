@@ -39,6 +39,10 @@ async function main() {
     const { validateEditorialPosts } = await import('./lib/editorial-bundle.mjs');
     validateEditorialPosts(root);
   }
+  if (files.some(file => matter(fs.readFileSync(path.join(blogDir, file), 'utf8')).data.source === 'mega-build')) {
+    const { validateMegaBuildPosts } = await import('./lib/mega-build.mjs');
+    validateMegaBuildPosts(root);
+  }
   const errors = [];
 
   for (const file of files) {
@@ -67,9 +71,10 @@ async function main() {
     }
     seenSlugs.add(fm.slug);
     if (fm.draft) continue;
-    // Legacy AI drafts require human editing. The authorized pilot has already
-    // passed its stricter receipt, grammar and bilingual validation above.
-    if (fm.pillar === 'data-analysis' && fm.source && fm.source !== 'human' && !fm.humanEdited && !['daily-pilot', 'ai-editorial'].includes(fm.source)) {
+    // Legacy AI drafts require human editing. The authorized pilot and the
+    // one-time mega build have already passed their stricter receipt and
+    // fact-sheet validation above.
+    if (fm.pillar === 'data-analysis' && fm.source && fm.source !== 'human' && !fm.humanEdited && !['daily-pilot', 'ai-editorial', 'mega-build'].includes(fm.source)) {
       errors.push(`[${file}] pillar "data-analysis" with source "${fm.source}" requires humanEdited: true before publish.`);
       continue;
     }

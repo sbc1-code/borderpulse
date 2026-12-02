@@ -29,7 +29,7 @@ export const travelAdvisorySchema = z.object({
   url: z.string().url().refine((u) => new URL(u).hostname === 'travel.state.gov', 'must be a travel.state.gov page'),
 });
 
-export const SOURCES = ['human', 'auto-a', 'auto-b', 'curated', 'daily-pilot', 'ai-editorial'];
+export const SOURCES = ['human', 'auto-a', 'auto-b', 'curated', 'daily-pilot', 'ai-editorial', 'mega-build'];
 
 export const frontmatterSchema = z.object({
   title: z.string().min(1).max(80),
