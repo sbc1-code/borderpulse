@@ -4,6 +4,7 @@ import App from '@/App.jsx';
 import '@/index.css';
 // Registers the install-prompt listener before the browser fires the event.
 import '@/lib/installPrompt';
+import { trackShareArrival } from '@/lib/shareArrival';
 
 // Owner opt-out: open any page once with ?notrack to stop Umami counting this
 // browser (sets Umami's documented umami.disabled flag); ?track undoes it.
@@ -17,6 +18,9 @@ try {
 }
 
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+// A visit from a shared wait link: one event once Umami has loaded.
+trackShareArrival();
 
 // Register service worker in production for offline access and faster repeat loads
 if ('serviceWorker' in navigator && window.location.hostname !== 'localhost') {

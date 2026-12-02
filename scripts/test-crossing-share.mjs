@@ -6,6 +6,12 @@ import os from 'node:os';
 import esbuild from 'esbuild';
 import React, { act } from 'react';
 
+// Share links carry a 15-minute bucket; pin the clock so expected links are fixed.
+const FIXED_NOW = Date.UTC(2026, 11, 2, 1, 30);
+Date.now = () => FIXED_NOW;
+const BUCKET = Math.floor(FIXED_NOW / (15 * 60 * 1000)).toString(36);
+const sl = (src, lane = null, es = false) => `https://borderpulse.com/s/san-ysidro/${BUCKET}?${[lane && `lane=${lane}`, es && 'lang=es', `src=${src}`].filter(Boolean).join('&')}`;
+
 // Setup DOM shim for React 18 component testing in Node
 class EventTargetShim {
   constructor() { this._listeners = {}; }
@@ -227,9 +233,11 @@ function getButtons(container) {
 
 function getLinks(container) {
   const links = findElements(container, (node) => node.tagName === 'A');
+  const byHref = (re) => links.find((l) => re.test(String(l.props?.href || '')))?.props;
   return {
-    whatsappLink: links[0]?.props,
-    bestTimeLink: links[1]?.props
+    whatsappLink: byHref(/^https:\/\/wa\.me\//),
+    facebookLink: byHref(/facebook\.com\/sharer/),
+    bestTimeLink: byHref(/^\/best-time\//)
   };
 }
 
@@ -287,10 +295,10 @@ test('EN/ES rendering, WhatsApp payload, and best-time link formatting across al
   const root = createRoot(container);
 
   const testCases = [
-    { lane: 'passenger_standard', expectedBestTime: '/best-time/san-ysidro/', expectedUrl: 'https://borderpulse.com/crossing/san-ysidro/', labelEn: 'Standard passenger', labelEs: 'Auto estándar' },
-    { lane: 'passenger_ready', expectedBestTime: '/best-time/san-ysidro/?lane=passenger_ready', expectedUrl: 'https://borderpulse.com/crossing/san-ysidro/?lane=passenger_ready', labelEn: 'Ready Lane', labelEs: 'Ready Lane' },
-    { lane: 'passenger_sentri', expectedBestTime: '/best-time/san-ysidro/?lane=passenger_sentri', expectedUrl: 'https://borderpulse.com/crossing/san-ysidro/?lane=passenger_sentri', labelEn: 'SENTRI', labelEs: 'SENTRI' },
-    { lane: 'pedestrian_standard', expectedBestTime: '/best-time/san-ysidro/?lane=pedestrian_standard', expectedUrl: 'https://borderpulse.com/crossing/san-ysidro/?lane=pedestrian_standard', labelEn: 'Pedestrian', labelEs: 'Peatones' },
+    { lane: 'passenger_standard', expectedBestTime: '/best-time/san-ysidro/', labelEn: 'Standard passenger', labelEs: 'Auto estándar' },
+    { lane: 'passenger_ready', expectedBestTime: '/best-time/san-ysidro/?lane=passenger_ready', labelEn: 'Ready Lane', labelEs: 'Ready Lane' },
+    { lane: 'passenger_sentri', expectedBestTime: '/best-time/san-ysidro/?lane=passenger_sentri', labelEn: 'SENTRI', labelEs: 'SENTRI' },
+    { lane: 'pedestrian_standard', expectedBestTime: '/best-time/san-ysidro/?lane=pedestrian_standard', labelEn: 'Pedestrian', labelEs: 'Peatones' },
   ];
 
   for (const tc of testCases) {
@@ -307,7 +315,7 @@ test('EN/ES rendering, WhatsApp payload, and best-time link formatting across al
     assert.equal(linksEn.bestTimeLink.href, tc.expectedBestTime, 'best-time link keeps the selected lane');
     assert.equal(
       linksEn.whatsappLink.href,
-      'https://wa.me/?text=' + encodeURIComponent(`Check San Ysidro (${tc.labelEn}) wait times and crossing hours on BorderPulse.\n${tc.expectedUrl}`)
+      'https://wa.me/?text=' + encodeURIComponent(`Check San Ysidro (${tc.labelEn}) wait times and crossing hours on BorderPulse.\n${sl('whatsapp', tc.lane === 'passenger_standard' ? null : tc.lane)}`)
     );
 
     // ES
@@ -323,7 +331,7 @@ test('EN/ES rendering, WhatsApp payload, and best-time link formatting across al
     assert.equal(linksEs.bestTimeLink.href, tc.expectedBestTime, 'best-time link keeps the selected lane');
     assert.equal(
       linksEs.whatsappLink.href,
-      'https://wa.me/?text=' + encodeURIComponent(`Consulta los tiempos de espera y horarios de San Ysidro (${tc.labelEs}) en BorderPulse.\n${tc.expectedUrl}`)
+      'https://wa.me/?text=' + encodeURIComponent(`Consulta los tiempos de espera y horarios de San Ysidro (${tc.labelEs}) en BorderPulse.\n${sl('whatsapp', tc.lane === 'passenger_standard' ? null : tc.lane, true)}`)
     );
   }
 
@@ -354,7 +362,7 @@ test('React StrictMode mount/cleanup/replay behavior allows current actions', { 
     await copyBtn.onClick();
   });
 
-  assert.deepEqual(copied, ['https://borderpulse.com/crossing/san-ysidro/']);
+  assert.deepEqual(copied, [sl('copy')]);
   assert.equal(getStatusText(container), 'Link copied.');
   assert.deepEqual(analyticsEvents, [{ event: 'crossing-share', data: { slug: 'san-ysidro', method: 'copy' } }]);
 
@@ -383,7 +391,7 @@ test('Copy link success sets feedback and emits crossing-share event', { timeout
     await copyBtn.onClick();
   });
 
-  assert.deepEqual(copied, ['https://borderpulse.com/crossing/san-ysidro/']);
+  assert.deepEqual(copied, [sl('copy')]);
   assert.equal(getStatusText(container), 'Link copied.');
   assert.deepEqual(analyticsEvents, [{ event: 'crossing-share', data: { slug: 'san-ysidro', method: 'copy' } }]);
 
@@ -415,7 +423,7 @@ test('Native share success clears status and emits crossing-share native event',
   assert.deepEqual(shared, [{
     title: 'San Ysidro | BorderPulse',
     text: 'Check San Ysidro (Standard passenger) wait times and crossing hours on BorderPulse.',
-    url: 'https://borderpulse.com/crossing/san-ysidro/'
+    url: sl('native')
   }]);
   assert.equal(getStatusText(container), '');
   assert.deepEqual(analyticsEvents, [{ event: 'crossing-share', data: { slug: 'san-ysidro', method: 'native' } }]);
@@ -499,7 +507,7 @@ test('Exhaustive missing, non-function, and throwing getter/method API failures 
     await shareBtn2.onClick();
   });
 
-  assert.deepEqual(copied, ['https://borderpulse.com/crossing/san-ysidro/']);
+  assert.deepEqual(copied, [sl('copy')]);
   assert.equal(getStatusText(container2), 'Link copied.', 'Non-function share with working clipboard falls back to copy success');
   assert.deepEqual(analyticsEvents, [{ event: 'crossing-share', data: { slug: 'san-ysidro', method: 'copy' } }]);
 
@@ -567,7 +575,7 @@ test('Current native non-Abort error falls back to copy on current context', { t
     await shareBtn.onClick();
   });
 
-  assert.deepEqual(copied, ['https://borderpulse.com/crossing/san-ysidro/']);
+  assert.deepEqual(copied, [sl('copy')]);
   assert.equal(getStatusText(container), 'Link copied.');
   assert.deepEqual(analyticsEvents, [{ event: 'crossing-share', data: { slug: 'san-ysidro', method: 'copy' } }]);
 
@@ -935,7 +943,7 @@ test('Pending rapid clicks are guarded synchronously and retries work after comp
   act(() => { root.unmount(); });
 });
 
-test('crossingBase="/cruce" shares Spanish /cruce/:slug/ URLs across Copy, WhatsApp, and Native share', { timeout: 5000 }, async () => {
+test('crossingBase="/cruce" shares Spanish /s/ links across Copy, WhatsApp, Facebook, and Native share', { timeout: 5000 }, async () => {
   const copied = [];
   const shared = [];
   setupMocks({
@@ -954,18 +962,21 @@ test('crossingBase="/cruce" shares Spanish /cruce/:slug/ URLs across Copy, Whats
     );
   });
 
-  const expectedUrl = 'https://borderpulse.com/cruce/san-ysidro/?lane=passenger_sentri';
   const links = getLinks(container);
   assert.equal(
     links.whatsappLink.href,
-    'https://wa.me/?text=' + encodeURIComponent(`Consulta los tiempos de espera y horarios de San Ysidro (SENTRI) en BorderPulse.\n${expectedUrl}`)
+    'https://wa.me/?text=' + encodeURIComponent(`Consulta los tiempos de espera y horarios de San Ysidro (SENTRI) en BorderPulse.\n${sl('whatsapp', 'passenger_sentri', true)}`)
+  );
+  assert.equal(
+    links.facebookLink.href,
+    'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(sl('facebook', 'passenger_sentri', true))
   );
 
   const { copyBtn, shareBtn } = getButtons(container);
   await act(async () => {
     await copyBtn.onClick();
   });
-  assert.deepEqual(copied, [expectedUrl]);
+  assert.deepEqual(copied, [sl('copy', 'passenger_sentri', true)]);
   assert.equal(getStatusText(container), 'Enlace copiado.');
 
   await act(async () => {
@@ -974,7 +985,7 @@ test('crossingBase="/cruce" shares Spanish /cruce/:slug/ URLs across Copy, Whats
   assert.deepEqual(shared, [{
     title: 'San Ysidro | BorderPulse',
     text: 'Consulta los tiempos de espera y horarios de San Ysidro (SENTRI) en BorderPulse.',
-    url: expectedUrl
+    url: sl('native', 'passenger_sentri', true)
   }]);
 
   act(() => { root.unmount(); });

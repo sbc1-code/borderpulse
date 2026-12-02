@@ -3,7 +3,14 @@
   "framework": "vite",
   "buildCommand": "VITE_PUBLIC_CBP_API=true npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/share.js": { "includeFiles": "api/_share/*.otf" }
+  },
   "rewrites": [
+    { "source": "/s/:slug/:v/card.png", "destination": "/api/share?slug=:slug&v=:v&card=1" },
+    { "source": "/s/:slug/:v", "destination": "/api/share?slug=:slug&v=:v" },
+    { "source": "/s/:slug/:v/", "destination": "/api/share?slug=:slug&v=:v" },
+    { "source": "/s/:slug", "destination": "/api/share?slug=:slug" },
     { "source": "/snapshot", "destination": "/api/public/snapshot" },
     { "source": "/snapshot/", "destination": "/api/public/snapshot" },
     { "source": "/snapshot/es", "destination": "/api/public/snapshot?lang=es" },

@@ -6,6 +6,7 @@ import {
   laneWaitMinutes, parseServerAlerts, parseTabWatches,
 } from '@/lib/waitAlerts';
 import { track } from '@/lib/analytics';
+import { shareLink, whatsappHref } from '@/lib/shareLink';
 
 // "Tell me when the line drops": a wait alert for the lane being viewed.
 // Works with no account: the page checks each live refresh while it is open
@@ -146,7 +147,7 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
       if (minutes == null) { next.push(w); continue; }
       if (crossedBelow(w.last, minutes, w.threshold)) {
         const msg = alertMessage({ name: displayName, lane: w.lane, threshold: w.threshold, minutes, lang });
-        setFiredNotice(msg);
+        setFiredNotice({ ...msg, lane: w.lane, minutes });
         showBrowserNotice(msg.title, msg.body, window.location.pathname + window.location.search);
         if (!document.hasFocus()) document.title = `(!) ${document.title.replace(/^\(!\) /, '')}`;
         track('wait-alert-fired', { slug, lane: w.lane, threshold: w.threshold, method: 'tab' });
@@ -275,7 +276,22 @@ export default function WaitAlert({ crossing, slug, language, lane, displayName 
 
           {firedNotice && (
             <p role="alert" className="mt-2 rounded-md bg-emerald-50 p-2 text-sm font-medium text-emerald-900 dark:bg-emerald-950/40 dark:text-emerald-100">
-              {firedNotice.title}. {firedNotice.body}
+              {firedNotice.title}. {firedNotice.body}{' '}
+              {/* The moment a line drops is the moment worth passing on. */}
+              <a
+                href={whatsappHref(
+                  lang === 'es'
+                    ? `${displayName} bajó a ${firedNotice.minutes} min (${alertLaneName(firedNotice.lane, lang)}).`
+                    : `${displayName} dropped to ${firedNotice.minutes} min (${alertLaneName(firedNotice.lane, lang)}).`,
+                  shareLink({ slug, lane: firedNotice.lane, language: lang, channel: 'alert' }),
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => track('alert-share', { slug, lane: firedNotice.lane })}
+                className="underline underline-offset-4"
+              >
+                {lang === 'es' ? 'Avisar por WhatsApp' : 'Tell people on WhatsApp'}
+              </a>
             </p>
           )}
 

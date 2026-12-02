@@ -63,9 +63,10 @@ export async function checkLaneContext(browser, baseUrl, viewport = { width: 390
       await page.reload(); await waitForPrimary('SENTRI', '30');
       await page.getByRole('button', { name: language === 'es' ? 'Copiar enlace' : 'Copy link', exact: true }).click();
       const copied = await page.evaluate(() => window.copied);
-      assert.equal(copied, 'https://borderpulse.com/crossing/san-ysidro/?lane=passenger_sentri');
+      // Shared links go through /s/ (api/share.js), which keeps the lane and tags the channel.
+      assert.match(copied, /^https:\/\/borderpulse\.com\/s\/san-ysidro\/[0-9a-z]+\?lane=passenger_sentri(&lang=es)?&src=copy$/);
       const whatsapp = await page.getByRole('link', { name: 'WhatsApp', exact: true }).getAttribute('href');
-      assert.ok(decodeURIComponent(whatsapp).includes(copied));
+      assert.ok(decodeURIComponent(whatsapp).includes(copied.replace('src=copy', 'src=whatsapp')));
       await pickLane('passenger_ready');
       // A lane tap changes the URL, and the router commits that in a transition: wait for the pressed state.
       await page.locator('[data-lane-option="passenger_ready"][aria-pressed="true"]').waitFor();
