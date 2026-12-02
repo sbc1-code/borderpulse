@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-02 · Cameras sit right after the commercial spot; a paying sponsor can bring its own look
+
+Owner, 2026-12-02: cameras "where available they should stay", and Dr. Constandse's card "should be distinctive to his branding to stand out clearly". Cameras are part of the answer for the crossings that have them, so they come before the other crossings and the charts. They stay after the one commercial spot so the ad rule (answer first, then one ad) holds. A sponsor's look is data (`brand` in `src/lib/sponsors.js`: colors, a self-hosted font, a photo and a headline from the sponsor's own site), never code per sponsor, and it never changes the label, the disclosure or what is tracked.
+
 ## 2026-12-02 · Shared links go through /s/ so the preview shows the current wait
 
 Crossing pages are static HTML rebuilt once a day, so their own preview image cannot carry a live number, and WhatsApp and Facebook cache previews per URL. Shares therefore point at `/s/<slug>/<15-minute bucket>`: link-preview bots (matched by user agent) get a small noindex page with the current wait in its title and image, and everyone else, search crawlers included, gets a 302 to the canonical crossing page with UTM tags. `og:url` is the share link itself, because Facebook re-reads the `og:url` page and the canonical page only has the daily card. A misidentified person on the preview page is sent on by script. The image renderer reuses the build's resvg rather than adding `@vercel/og`; any render or data failure redirects to the static card so a preview is never blank.

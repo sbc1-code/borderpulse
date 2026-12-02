@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-02 - Live cameras back in view; Dr. Constandse's card in his own branding (EN/ES)
+
+### Fixed
+- Live cameras were still on every crossing that has them, but the 2026-12-01 redesign moved them below the ad, the other crossings and the usual-day chart, and the new home view had no way to reach them. On a crossing page the cameras now come right after the one commercial spot, ahead of the other crossings and the charts. On the home list, a crossing with a camera has a camera button that opens its page at `#cameras` (Umami: `crossing-open` with `source=<source>-cameras`). No camera source was added or changed.
+
+### Changed
+- A sponsor with a `brand` entry in `src/lib/sponsors.js` gets its card in its own look. Dr. Juan Constandse's card now uses his site's black, white and tan, his typeface (Outfit, self-hosted under `public/sponsors/constandse-dental/` with its OFL license, loaded only when his card renders), his photo from his own site, his headline, and pill buttons like his site's. The "Sponsored" / "Patrocinado" label, the links, the click tracking and the disclosure are unchanged, and the ad rule is unchanged: one commercial spot after the answer and one at the bottom, a sponsor replaces the network ad, never both.
+
 ## 2026-12-02 - Shared waits show the wait in WhatsApp and Facebook (EN/ES)
 
 ### Added

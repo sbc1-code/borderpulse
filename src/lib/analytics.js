@@ -16,7 +16,9 @@
 //   crossing-open       the conversion; slug, source=directory|saved|card|popular|
 //                       neighbors|atlas ("directory" is the by-city home list,
 //                       "saved" the also-saved rows under My crossing,
-//                       "neighbors" the other-crossings rows on a crossing page)
+//                       "neighbors" the other-crossings rows on a crossing page;
+//                       "<source>-cameras" is a row's camera icon, which opens the
+//                       crossing at #cameras)
 //   best-time-open      historical-planning intent vs live-wait intent; slug,
 //                       source=answer-card|crossing-share|card
 //   borderline-select   whether the border visualization is actually used

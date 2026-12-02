@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronRight, Star } from 'lucide-react';
+import { Camera, ChevronRight, Star } from 'lucide-react';
 import { withLane } from '@/lib/laneContext';
 import { availableLaneWait } from '@/lib/crossingAvailability';
 import { reportAge } from '@/lib/reportAge';
@@ -8,6 +8,7 @@ import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
 import { missingWaitReason } from '@/lib/laneState';
 import { getPortTimezone } from '@/components/utils/crossingMeta';
 import { track } from '@/lib/analytics';
+import { cameraSourceFor } from '@/lib/cameras';
 
 const shortClock = (updateTime) => String(updateTime || '').replace(/^\s*at\s+/i, '').trim();
 
@@ -62,6 +63,19 @@ export default function CrossingRow({
           <ChevronRight aria-hidden="true" className="h-4 w-4 text-slate-400" />
         </span>
       </Link>
+      {/* Crossings with public cameras keep a one-tap way to them, as the cards
+          before the 2026-12-01 redesign did ("View cameras"). */}
+      {cameraSourceFor(crossing.port_number) && (
+        <Link
+          to={withLane(`${crossingBase}/${slug}/#cameras`, lane)}
+          onClick={() => track('crossing-open', { slug, source: `${source}-cameras`, direction: 'northbound' })}
+          aria-label={es ? `Ver cámaras: ${name}` : `View cameras: ${name}`}
+          title={es ? 'Ver cámaras' : 'View cameras'}
+          className="-mr-2 flex w-11 shrink-0 items-center justify-center rounded-md text-emerald-700 hover:text-emerald-900 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-emerald-600 dark:text-emerald-400 dark:hover:text-emerald-200"
+        >
+          <Camera aria-hidden="true" className="h-5 w-5" />
+        </Link>
+      )}
     </li>
   );
 }
