@@ -410,6 +410,7 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - [x] Stage two-country Crossing Atlas pilot in `drafts/atlas-pilot/` with BorderPulse visual design tokens, mobile glance strip, bounded rollover logic, and replay tests (2026-11-25).
 - [ ] **Manual GCP Console setup (Sebastian):** Configure billing budget alerts ($5/$8/$9.50/$10), strict per-API daily/minute request quotas capping monthly Google Maps Platform spend at <= $10/mo, and HTTP-referrer + API-restricted keys.
 - [x] **Crossing Atlas production integration:** Native accessible `/atlas/` and `/es/atlas/` React routes live in main navigation (`src/pages/Atlas.jsx`) combining live US–Mexico CBP lane waits, saved favorites sync, city directory links, two-direction Canada–US pilot, and opt-in `$10/mo`-capped Google Maps support with zero-cost globe fallback (shipped 2026-11-25).
+- [ ] **Own #1 on Laredo bridge cameras (branch 2026-12-03):** city stills on the four Laredo pages, search names for 16 more bridges. Measure 28 days after merge against the Dec 3 baseline in the PR.
 - [ ] **Content & SEO growth:** Continue upgrading high-impression bilingual guides with search-intent titles and `<CrossingWaitLinks />`, plus corridor/city guides targeting medical and commuter traffic.
 - [ ] **Monetization progression (Adsterra -> AdSense):** Keep Adsterra + direct sponsors active (1 commercial spot per page), track Search Console CTR and Umami slot visibility, and transition high-intent guides to Google AdSense once traffic and policy readiness justify higher-RPM placements.
 

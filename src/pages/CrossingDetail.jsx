@@ -6,9 +6,10 @@ import AnswerCard from '@/components/crossing/AnswerCard';
 import LaneRow from '@/components/dashboard/LaneRow';
 import CrossingShare, { ACTION_TILE, ACTION_TILE_PRIMARY, ACTION_TEXT } from '@/components/dashboard/CrossingShare';
 const CrossingPhotoCard = React.lazy(() => import('@/components/dashboard/CrossingPhotoCard'));
+// Cameras load on demand, only for crossings that have them (crossing page JS budget).
+const CrossingCameras = React.lazy(() => import('@/components/dashboard/CrossingCameras'));
 // The embed dialog brings the dialog library with it; load it on first use.
 const EmbedSnippetModal = React.lazy(() => import('@/components/dashboard/EmbedSnippetModal'));
-import CrossingCameras from '@/components/dashboard/CrossingCameras';
 import { cameraSourceFor } from '@/lib/cameras';
 import { crossingDisplayName } from '@/lib/crossingNames';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '@/lib/crossingSeo';
@@ -614,7 +615,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
               just under the answer, and the owner wants them kept in view
               wherever a crossing has them. Empty (no cameras), the element takes no space. */}
           <div id="cameras" className="order-5 scroll-mt-20 empty:hidden">
-            <CrossingCameras key={canonicalSlug} crossing={crossing} language={language} />
+            {cameraSourceFor(crossing.port_number) && <Suspense fallback={null}><CrossingCameras key={canonicalSlug} crossing={crossing} language={language} /></Suspense>}
           </div>
 
           {aggregate && aggregate.by_hour && aggregate.by_hour.length > 0 && (

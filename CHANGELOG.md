@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-03 - Laredo bridge pages show the city's bridge cameras; 16 more bridges get the names people search (EN/ES)
+
+### Added
+- The four Laredo bridge pages (Bridge 1, Bridge 2, Colombia Solidarity, World Trade) now show the City of Laredo's two still images for that bridge, into the U.S. and toward Mexico, right where the other camera pages show cameras: after the one commercial spot. Before, the pages had only a link out to the city. Each load adds a cache buster; a Refresh button reloads both; a failed image says so instead of showing a broken box. The prerendered page carries the same images with alt text, so crawlers and image search see them.
+- Search Console, last 28 days to Dec 3: queries about Laredo bridge cameras brought 2,082 impressions and 4 clicks to the Laredo pages at positions 8 to 13. The city site and Fila de Puentes, which shows these stills, hold the top spots.
+
+### Changed
+- Titles, descriptions and headings for 16 bridges use the names searchers type instead of the CBP fallback ("Laredo - Bridge I", "Calexico - East", "Hidalgo/Pharr - Pharr"): the four Laredo bridges, San Luis II, Calexico East, Ysleta-Zaragoza, Santa Fe (Paso del Norte), Stanton (Lerdo), Pharr-Reynosa, Del Rio, Naco, Douglas, Rio Grande City, Roma and Columbus, each with its Mexican twin city. Spanish titles are now Spanish (they read "Calexico - East" before). None of the 15 pages frozen until Dec 28 changes; their snippet test still passes.
+- The camera block on crossing pages now loads on demand, and only for crossings that have cameras, to keep the crossing page inside its JavaScript budget.
+
 ## 2026-12-02 - Shorter search titles and descriptions; site links point crossing searches to crossing pages (EN/ES)
 
 ### Changed
