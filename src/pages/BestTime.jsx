@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
+import { bestTimeIndexMeta } from '@/lib/pageMeta';
 import { nearestCrossings } from '@/lib/geo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { nowInPortTz } from '@/components/utils/crossingMeta';
@@ -113,13 +114,7 @@ export function BestTimeIndex() {
   }, [crossings, portToSlug]);
 
   useEffect(() => {
-    const title = language === 'en'
-      ? 'Best time to cross: historical patterns by crossing | Border Pulse'
-      : 'Mejor hora para cruzar: patrones históricos por cruce | Border Pulse';
-    const crossingCount = crossings.length;
-    const description = language === 'en'
-      ? `Historical lightest hour for each crossing’s local weekday, based on the last 30 days of standard-passenger CBP data. Not a forecast.${crossingCount ? ` ${crossingCount} crossings, hour by hour.` : ''}`
-      : `Hora histórica más ligera para el día local de cada cruce, según 30 días de datos CBP de auto estándar. No es un pronóstico.${crossingCount ? ` ${crossingCount} cruces, hora por hora.` : ''}`;
+    const { title, description } = bestTimeIndexMeta(language === 'en' ? 'en' : 'es', crossings.length);
     updatePageMeta({
       title,
       description,

@@ -38,7 +38,7 @@ import { buildSlugMap } from '@/lib/slugs';
 import { track } from '@/lib/analytics';
 import { findNearestCrossing } from '@/lib/geo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
-import { SPANISH_HOME } from '@/lib/homeMeta';
+import { ENGLISH_HOME, SPANISH_HOME } from '@/lib/homeMeta';
 import { readFavorites, readStorage, writeStorage } from '@/lib/browserStorage';
 import styles from './Dashboard.module.css';
 
@@ -242,12 +242,12 @@ export default function Dashboard() {
 
   useEffect(() => {
     const title = language === 'en'
-      ? 'Border Pulse | Reported US-Mexico Border Wait Times'
+      ? ENGLISH_HOME.title
       : SPANISH_HOME.title;
     const description = spanishHome
       ? SPANISH_HOME.description
       : language === 'en'
-        ? 'Reported northbound waits at US-Mexico border crossings. Official CBP data, refreshed regularly via a scheduled job. Bilingual EN/ES.'
+        ? ENGLISH_HOME.description
         : 'Tiempos de espera en cruces fronterizos EE.UU.-México. Datos oficiales de CBP, actualizados con regularidad mediante un job programado. Bilingüe EN/ES.';
     const canonical = spanishHome ? 'https://borderpulse.com/es/' : 'https://borderpulse.com/';
     updatePageMeta({

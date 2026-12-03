@@ -14,7 +14,8 @@ import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-s
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
-import { crossingSearchDescription, crossingSearchTitle } from '../src/lib/crossingSeo.js';
+import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
+import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { googlePrivacyNotice } from '../src/lib/googlePrivacyNotice.js';
 import { privacyParagraphs, privacyRightsSections } from '../src/lib/privacyParagraphs.js';
@@ -418,14 +419,33 @@ function renderRedirectPage(targetUrl) {
 `;
 }
 
+// Ports whose search snippets are held for a Search Console read (see
+// scripts/test-frozen-search-snippets.mjs). Their link text stays as it was
+// until that window closes, so the read measures only the title change.
+function measuredPorts() {
+  try {
+    const fixture = JSON.parse(fs.readFileSync(path.resolve(root, 'scripts/fixtures/frozen-search-snippets.json'), 'utf8'));
+    if (Date.now() > Date.parse(`${fixture.frozen_until}T00:00:00Z`) + 36 * 60 * 60 * 1000) return new Set();
+    return new Set(fixture.bridges.map((b) => String(b.input.port_number)));
+  } catch {
+    return new Set();
+  }
+}
+
+// Link text names the crossing the way its page heading does, so the links
+// pointing at a crossing page carry the words people search for it.
 function injectCrawlableLinks(html, crossings, portToSlug, posts) {
+  const held = measuredPorts();
   const crossingLinks = crossings
     .flatMap((c) => {
       const slug = portToSlug[c.port_number];
       if (!slug) return [];
+      const keep = held.has(String(c.port_number));
+      const en = keep ? `${c.name} wait times` : crossingSearchHeading(c, 'en');
+      const es = keep ? `Tiempos de espera en ${c.name}` : crossingSearchHeading(c, 'es');
       return [
-        `    <li><a href="/crossing/${slug}/">${esc(c.name)} wait times</a></li>`,
-        `    <li><a href="/cruce/${slug}/">Tiempos de espera en ${esc(c.name)}</a></li>`,
+        `    <li><a href="/crossing/${slug}/">${esc(en)}</a></li>`,
+        `    <li><a href="/cruce/${slug}/">${esc(es)}</a></li>`,
       ];
     })
     .join('\n');
@@ -839,8 +859,8 @@ async function main() {
     const atlasPages = [
       [['atlas'], {
         lang: 'en',
-        title: 'Crossing Atlas: US-Mexico & US-Canada Border Globe | Border Pulse',
-        desc: 'Interactive two-country Crossing Atlas: live CBP US-Mexico wait times across 42 ports plus the Canada-US BC/Washington pilot.',
+        title: ATLAS_META.en.title,
+        desc: ATLAS_META.en.description,
         canonical: enCanonical,
         ogImage: `${BASE}/og/atlas.png`,
         jsonLd: [{
@@ -855,8 +875,8 @@ async function main() {
       }, `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>Crossing Atlas</h1><p>Explore US-Mexico live waits across 42 ports and the Washington-BC Canada pilot.</p><p><a href="/">All crossings</a> · <a href="/city/tijuana/">City directories</a></p></main>`],
       [['es', 'atlas'], {
         lang: 'es',
-        title: 'Atlas de cruces: globo fronterizo EE.UU.-México y Canadá | Border Pulse',
-        desc: 'Atlas interactivo de cruces en Norteamérica: esperas en vivo de CBP EE.UU.-México en 42 garitas y el piloto Canadá-EE.UU.',
+        title: ATLAS_META.es.title,
+        desc: ATLAS_META.es.description,
         canonical: esCanonical,
         ogImage: `${BASE}/og/es-atlas.png`,
         jsonLd: [{
@@ -922,8 +942,8 @@ async function main() {
   // /about — trust signal page with methodology + public stats + privacy
   {
     const aboutHead = {
-      title: 'About Border Pulse | The U.S.-Mexico border wait time tracker',
-      desc: 'Border Pulse is an independent, bilingual project that presents available northbound U.S.-Mexico crossing reports from official CBP data, refreshed regularly, with a 30-day rolling history.',
+      title: ABOUT_META.en.title,
+      desc: ABOUT_META.en.description,
       canonical: `${BASE}/about/`,
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [],
@@ -1051,9 +1071,10 @@ async function main() {
         };
       }),
     };
+    const bestTimeIndex = bestTimeIndexMeta('en', crossings.length);
     const indexHead = {
-      title: 'Best time to cross: historical patterns by crossing | Border Pulse',
-      desc: `Historical lightest hour for each crossing’s local weekday, based on the last 30 days of standard-passenger CBP data. Not a forecast. ${crossings.length} crossings, hour by hour.`,
+      title: bestTimeIndex.title,
+      desc: bestTimeIndex.description,
       canonical,
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [breadcrumb, itemList],

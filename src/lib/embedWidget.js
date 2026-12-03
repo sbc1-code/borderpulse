@@ -17,8 +17,8 @@ export const WIDGET_META = {
     h1: 'Free border wait time widget',
   },
   es: {
-    title: 'Widget gratis de tiempos de espera en la frontera para tu sitio | Border Pulse',
-    desc: 'Agrega los tiempos de espera oficiales de CBP a tu sitio. Copia y pega un cruce o una ciudad fronteriza, en español o inglés. Gratis, sin anuncios y sin registro.',
+    title: 'Widget gratis de tiempos de espera | Border Pulse',
+    desc: 'Agrega los tiempos de espera oficiales de CBP a tu sitio. Copia y pega un cruce o una ciudad, en español o inglés. Gratis, sin anuncios y sin registro.',
     h1: 'Widget gratis de tiempos de espera',
   },
 };

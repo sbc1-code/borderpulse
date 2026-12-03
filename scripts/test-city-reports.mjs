@@ -42,12 +42,12 @@ test('titles use the local word and carry no date', () => {
   assert.equal(cityReportMeta(reportCityById('tijuana'), 'es').h1, 'Garitas de Tijuana hoy: tiempos de espera');
   assert.equal(cityReportMeta(reportCityById('juarez'), 'es').h1, 'Puentes de Ciudad Juárez hoy: tiempos de espera');
   assert.equal(cityReportMeta(reportCityById('algodones'), 'es').h1, 'Garita de Los Algodones hoy: tiempo de espera');
-  assert.equal(cityReportMeta(reportCityById('tijuana'), 'en').title, 'Tijuana border wait times today: San Ysidro, Otay Mesa | Border Pulse');
+  assert.equal(cityReportMeta(reportCityById('tijuana'), 'en').title, 'Tijuana border wait times today: San Ysidro, Otay Mesa');
   for (const city of REPORT_CITIES) for (const lang of ['en', 'es']) {
     const { title, desc } = cityReportMeta(city, lang);
     assert.doesNotMatch(title, /\d{4}/);
-    assert.ok(title.length <= 75, `${title} (${title.length})`);
-    assert.ok(desc.length <= 200, `${desc} (${desc.length})`);
+    assert.ok(title.length <= 60, `${title} (${title.length})`);
+    assert.ok(desc.length <= 160, `${desc} (${desc.length})`);
   }
 });
 

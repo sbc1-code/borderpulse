@@ -116,7 +116,7 @@ const terms = {
   },
   es: {
     title: 'Términos de uso | Border Pulse',
-    description: 'Los términos para usar Border Pulse: la línea viene de los reportes de CBP tal como llegan, los pronósticos son estimaciones y las guías son información, no asesoría.',
+    description: 'Términos de Border Pulse: la línea viene de los reportes de CBP tal como llegan, los pronósticos son estimaciones y las guías son información, no asesoría.',
     h1: 'Términos de uso',
     intro: 'Estos términos aplican cuando usas borderpulse.com, sus widgets y sus archivos de datos públicos. Al usar el sitio los aceptas. Si no estás de acuerdo, por favor no uses el sitio.',
     sections: [
