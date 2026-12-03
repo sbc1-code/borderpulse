@@ -27,7 +27,7 @@
  "empty_days": [],
  "totals": {
   "days": 230,
-  "snapshots": 8798,
+  "snapshots": 8799,
   "rows": 357936,
   "bytes": 38171435
  },
@@ -1866,11 +1866,11 @@
   },
   "2026-12-03": {
    "file": "data/archive/2026/12/2026-12-03.csv",
-   "snapshots": 11,
+   "snapshots": 12,
    "rows": 560,
    "bytes": 57218,
    "first": "2026-12-03T00:08:32.804Z",
-   "last": "2026-12-03T02:38:17.995Z"
+   "last": "2026-12-03T02:53:07.880Z"
   }
  }
 }
