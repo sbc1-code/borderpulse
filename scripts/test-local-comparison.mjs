@@ -91,7 +91,7 @@ test('expanded camera sources preserve geography, type and official provenance',
   }
   assert.equal(camerasFor('230302').length, 4);
   assert.ok(camerasFor('230302').every(view => new URL(view.embedUrl).hostname === 'g1.ipcamlive.com'));
-  for (const port of ['260401', '260402', '230401', '230402', '230502']) {
+  for (const port of ['260401', '260402', '230502']) {
     const view = camerasFor(port)[0];
     assert.equal(view.kind, 'external');
     assert.equal(view.embedUrl, undefined);

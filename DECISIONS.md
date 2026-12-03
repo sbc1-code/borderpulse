@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-03 · Laredo stills load on the page; search names grow beyond the frozen 15
+
+Owner, 2026-12-03: "Owning #1 spots". Laredo camera searches outnumber Laredo wait searches about ten to one on our pages, so the bridge pages show the City of Laredo's published stills directly instead of a link out. The city's own page says third parties link to these image files directly. Only the city's files are used, with attribution and a link to its page; no proxy, no copies. New search names apply only to bridges outside the Dec 1 to 28 measurement set.
+
 ## 2026-12-02 · A one-time Claude API build, as an owner-approved exception to "no LLM API spend"
 
 Owner, 2026-12-02, on using his remaining Claude API credits: "This or something like it but noting it will only run intil dec 10th so more of a one time mega build with it." The 2026-10-29 rule (no LLM runtime credential or API spend) stays the default; this is one manual job that refuses to call the API after 2026-12-10 and needs the owner's own `ANTHROPIC_API_KEY` secret. It writes data articles, not keyword variants: each topic is a crossing area with real 30-day CBP history and no best-time article yet, and the 2026-08-06 rule against mass programmatic pages still holds. Trust comes from the method, not the model: figures come only from a published fact sheet and a script rejects anything else, closed hours are excluded, the AI byline and disclosure follow the 2026-10-29 rule, and everything lands as a PR for the owner. See `docs/MEGA-BUILD.md`.

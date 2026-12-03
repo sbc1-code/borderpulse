@@ -35,7 +35,7 @@ test('closure overrides retained numbers; missing reports are not zero', () => {
 });
 test('single-crossing snapshot has local name and an official camera path', () => {
   const html = snapshotHtml([crossing], slugs, stamp, true);
-  assert.match(html, /Santa Fe · Paso del Norte border wait times/);
+  assert.match(html, /Santa Fe Bridge \(Paso del Norte\) El Paso wait times/);
   assert.match(html, /puentesfronterizos.gob.mx\/camaras-en-vivo.php/);
   assert.doesNotMatch(html, /Choose a crossing area/);
 });
