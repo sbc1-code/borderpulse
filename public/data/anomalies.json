@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-02T07:42:22.330Z",
-  "snapshot_at": "2026-12-02T07:38:10.708Z",
+  "generated_at": "2026-12-03T10:00:05.695Z",
+  "snapshot_at": "2026-12-03T09:53:21.765Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -89,6 +89,23 @@
     },
     {
       "type": "sunday_spike",
+      "port_slug": "otay-mesa",
+      "port_name": "Otay Mesa",
+      "state": "CA",
+      "severity": 1.4714285714285715,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 173 min around 8 PM — ~247% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 173 min cerca de las 8 PM — ~247% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 173,
+        "overall_median": 70,
+        "samples": 16,
+        "ratio": 2.4714285714285715
+      }
+    },
+    {
+      "type": "sunday_spike",
       "port_slug": "hidalgo-pharr-pharr",
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
@@ -102,23 +119,6 @@
         "overall_median": 25,
         "samples": 18,
         "ratio": 2.4
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "otay-mesa",
-      "port_name": "Otay Mesa",
-      "state": "CA",
-      "severity": 1.3066666666666666,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 173 min around 8 PM — ~231% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 173 min cerca de las 8 PM — ~231% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 173,
-        "overall_median": 75,
-        "samples": 16,
-        "ratio": 2.3066666666666666
       }
     },
     {
@@ -144,33 +144,16 @@
       "port_name": "Nogales - Deconcini",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Nogales - Deconcini's lightest Wednesday hour so far is 1 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Nogales - Deconcini es 1 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Nogales - Deconcini's lightest Thursday hour so far is 1 AM (median 0 min) — ~100% below the 30-day baseline of 43 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Nogales - Deconcini es 1 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 43 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
+        "day_of_week": 4,
+        "day_label": "Thu",
         "best_hour": 1,
         "best_median": 0,
-        "overall_median": 40,
-        "samples": 15
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "nogales-deconcini",
-      "port_name": "Nogales - Deconcini",
-      "state": "AZ",
-      "severity": 1,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 80 min around 8 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 80 min cerca de las 8 PM — ~200% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 80,
-        "overall_median": 40,
-        "samples": 18,
-        "ratio": 2
+        "overall_median": 43,
+        "samples": 19
       }
     },
     {
@@ -179,16 +162,16 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Wednesday hour so far is 4 AM (median 0 min) — ~100% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Nogales - Mariposa es 4 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 45 min.",
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Thursday hour so far is 3 AM (median 0 min) — ~100% below the 30-day baseline of 45 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Nogales - Mariposa es 3 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 45 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 4,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 3,
         "best_median": 0,
         "overall_median": 45,
-        "samples": 12
+        "samples": 6
       }
     },
     {
@@ -197,16 +180,34 @@
       "port_name": "Laredo - Colombia Solidarity",
       "state": "TX",
       "severity": 1,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Laredo - Colombia Solidarity's lightest Wednesday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 5 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Laredo - Colombia Solidarity es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 5 min.",
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Laredo - Colombia Solidarity's lightest Thursday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 5 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Laredo - Colombia Solidarity es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 5 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
+        "day_of_week": 4,
+        "day_label": "Thu",
         "best_hour": 0,
         "best_median": 0,
         "overall_median": 5,
-        "samples": 15
+        "samples": 12
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "brownsville-gateway",
+      "port_name": "Brownsville - Gateway",
+      "state": "TX",
+      "severity": 1,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Brownsville - Gateway's lightest Thursday hour so far is 11 PM (median 0 min) — ~100% below the 30-day baseline of 45 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Brownsville - Gateway es 11 PM (mediana 0 min) — ~100% debajo de la base de 30 días de 45 min.",
+      "evidence": {
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 23,
+        "best_median": 0,
+        "overall_median": 45,
+        "samples": 16
       }
     },
     {
@@ -215,70 +216,16 @@
       "port_name": "El Paso - Paso Del Norte (PDN)",
       "state": "TX",
       "severity": 0.9833333333333333,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Wednesday hour so far is 1 AM (median 1 min) — ~98% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en El Paso - Paso Del Norte (PDN) es 1 AM (mediana 1 min) — ~98% debajo de la base de 30 días de 60 min.",
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Thursday hour so far is 12 AM (median 1 min) — ~98% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Paso Del Norte (PDN) es 12 AM (mediana 1 min) — ~98% debajo de la base de 30 días de 60 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 1,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 0,
         "best_median": 1,
         "overall_median": 60,
-        "samples": 22
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "calexico-east",
-      "port_name": "Calexico - East",
-      "state": "CA",
-      "severity": 0.9166666666666666,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Calexico - East's lightest Tuesday hour so far is 10 PM (median 5 min) — ~92% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del martes en Calexico - East es 10 PM (mediana 5 min) — ~92% debajo de la base de 30 días de 60 min.",
-      "evidence": {
-        "day_of_week": 2,
-        "day_label": "Tue",
-        "best_hour": 22,
-        "best_median": 5,
-        "overall_median": 60,
-        "samples": 10
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "el-paso-bridge-of-the-americas-bota",
-      "port_name": "El Paso - Bridge of the Americas (BOTA)",
-      "state": "TX",
-      "severity": 0.9166666666666666,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now El Paso - Bridge of the Americas (BOTA)'s lightest Wednesday hour so far is 2 AM (median 5 min) — ~92% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en El Paso - Bridge of the Americas (BOTA) es 2 AM (mediana 5 min) — ~92% debajo de la base de 30 días de 60 min.",
-      "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 2,
-        "best_median": 5,
-        "overall_median": 60,
-        "samples": 14
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "eagle-pass-bridge-i",
-      "port_name": "Eagle Pass - Bridge I",
-      "state": "TX",
-      "severity": 0.9166666666666666,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Eagle Pass - Bridge I's lightest Wednesday hour so far is 10 AM (median 5 min) — ~92% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Eagle Pass - Bridge I es 10 AM (mediana 5 min) — ~92% debajo de la base de 30 días de 60 min.",
-      "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 10,
-        "best_median": 5,
-        "overall_median": 60,
-        "samples": 13
+        "samples": 17
       }
     },
     {
@@ -286,15 +233,15 @@
       "port_slug": "hidalgo-pharr-hidalgo",
       "port_name": "Hidalgo/Pharr - Hidalgo",
       "state": "TX",
-      "severity": 0.9111111111111111,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Hidalgo/Pharr - Hidalgo's lightest Wednesday hour so far is 2 AM (median 4 min) — ~91% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Hidalgo/Pharr - Hidalgo es 2 AM (mediana 4 min) — ~91% debajo de la base de 30 días de 45 min.",
+      "severity": 0.9555555555555556,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Hidalgo/Pharr - Hidalgo's lightest Thursday hour so far is 3 AM (median 2 min) — ~96% below the 30-day baseline of 45 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Hidalgo/Pharr - Hidalgo es 3 AM (mediana 2 min) — ~96% debajo de la base de 30 días de 45 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 2,
-        "best_median": 4,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 3,
+        "best_median": 2,
         "overall_median": 45,
         "samples": 8
       }
@@ -304,17 +251,17 @@
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
-      "severity": 0.8666666666666667,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Otay Mesa's lightest Tuesday hour so far is 2 AM (median 10 min) — ~87% below the 30-day baseline of 75 min.",
-      "summary_es": "Ahora mismo la hora más ligera del martes en Otay Mesa es 2 AM (mediana 10 min) — ~87% debajo de la base de 30 días de 75 min.",
+      "severity": 0.9285714285714286,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Otay Mesa's lightest Thursday hour so far is 1 AM (median 5 min) — ~93% below the 30-day baseline of 70 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Otay Mesa es 1 AM (mediana 5 min) — ~93% debajo de la base de 30 días de 70 min.",
       "evidence": {
-        "day_of_week": 2,
-        "day_label": "Tue",
-        "best_hour": 2,
-        "best_median": 10,
-        "overall_median": 75,
-        "samples": 17
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 1,
+        "best_median": 5,
+        "overall_median": 70,
+        "samples": 14
       }
     },
     {
@@ -322,35 +269,52 @@
       "port_slug": "calexico-west",
       "port_name": "Calexico - West",
       "state": "CA",
-      "severity": 0.8333333333333334,
-      "detected_at": "2026-12-01T09:51:34.288Z",
-      "summary_en": "Right now Calexico - West's lightest Tuesday hour so far is 12 AM (median 10 min) — ~83% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del martes en Calexico - West es 12 AM (mediana 10 min) — ~83% debajo de la base de 30 días de 60 min.",
+      "severity": 0.9166666666666666,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Calexico - West's lightest Thursday hour so far is 2 AM (median 5 min) — ~92% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Calexico - West es 2 AM (mediana 5 min) — ~92% debajo de la base de 30 días de 60 min.",
       "evidence": {
-        "day_of_week": 2,
-        "day_label": "Tue",
-        "best_hour": 0,
-        "best_median": 10,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 2,
+        "best_median": 5,
         "overall_median": 60,
-        "samples": 11
+        "samples": 18
       }
     },
     {
       "type": "lowest_today",
-      "port_slug": "brownsville-gateway",
-      "port_name": "Brownsville - Gateway",
+      "port_slug": "el-paso-bridge-of-the-americas-bota",
+      "port_name": "El Paso - Bridge of the Americas (BOTA)",
       "state": "TX",
-      "severity": 0.8222222222222222,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Brownsville - Gateway's lightest Wednesday hour so far is 2 AM (median 8 min) — ~82% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Brownsville - Gateway es 2 AM (mediana 8 min) — ~82% debajo de la base de 30 días de 45 min.",
+      "severity": 0.9,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now El Paso - Bridge of the Americas (BOTA)'s lightest Thursday hour so far is 12 AM (median 6 min) — ~90% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Bridge of the Americas (BOTA) es 12 AM (mediana 6 min) — ~90% debajo de la base de 30 días de 60 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 2,
-        "best_median": 8,
-        "overall_median": 45,
-        "samples": 16
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 0,
+        "best_median": 6,
+        "overall_median": 60,
+        "samples": 12
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "nogales-deconcini",
+      "port_name": "Nogales - Deconcini",
+      "state": "AZ",
+      "severity": 0.8604651162790697,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 80 min around 8 PM — ~186% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 80 min cerca de las 8 PM — ~186% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 80,
+        "overall_median": 43,
+        "samples": 18,
+        "ratio": 1.8604651162790697
       }
     },
     {
@@ -358,17 +322,17 @@
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
-      "severity": 0.8125,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now San Ysidro's lightest Tuesday hour so far is 2 AM (median 15 min) — ~81% below the 30-day baseline of 80 min.",
-      "summary_es": "Ahora mismo la hora más ligera del martes en San Ysidro es 2 AM (mediana 15 min) — ~81% debajo de la base de 30 días de 80 min.",
+      "severity": 0.775,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now San Ysidro's lightest Thursday hour so far is 1 AM (median 18 min) — ~78% below the 30-day baseline of 80 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en San Ysidro es 1 AM (mediana 18 min) — ~78% debajo de la base de 30 días de 80 min.",
       "evidence": {
-        "day_of_week": 2,
-        "day_label": "Tue",
-        "best_hour": 2,
-        "best_median": 15,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 1,
+        "best_median": 18,
         "overall_median": 80,
-        "samples": 17
+        "samples": 16
       }
     },
     {
@@ -377,16 +341,16 @@
       "port_name": "Tecate",
       "state": "CA",
       "severity": 0.6666666666666667,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Right now Tecate's lightest Tuesday hour so far is 12 AM (median 20 min) — ~67% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del martes en Tecate es 12 AM (mediana 20 min) — ~67% debajo de la base de 30 días de 60 min.",
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Tecate's lightest Thursday hour so far is 7 PM (median 20 min) — ~67% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Tecate es 7 PM (mediana 20 min) — ~67% debajo de la base de 30 días de 60 min.",
       "evidence": {
-        "day_of_week": 2,
-        "day_label": "Tue",
-        "best_hour": 0,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 19,
         "best_median": 20,
         "overall_median": 60,
-        "samples": 21
+        "samples": 17
       }
     },
     {
@@ -421,6 +385,42 @@
         "overall_median": 45,
         "samples": 16,
         "ratio": 1.6666666666666667
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "calexico-east",
+      "port_name": "Calexico - East",
+      "state": "CA",
+      "severity": 0.6166666666666667,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Calexico - East's lightest Thursday hour so far is 8 AM (median 23 min) — ~62% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Calexico - East es 8 AM (mediana 23 min) — ~62% debajo de la base de 30 días de 60 min.",
+      "evidence": {
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 8,
+        "best_median": 23,
+        "overall_median": 60,
+        "samples": 16
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "eagle-pass-bridge-i",
+      "port_name": "Eagle Pass - Bridge I",
+      "state": "TX",
+      "severity": 0.5,
+      "detected_at": "2026-12-03T10:00:05.695Z",
+      "summary_en": "Right now Eagle Pass - Bridge I's lightest Thursday hour so far is 5 AM (median 30 min) — ~50% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Eagle Pass - Bridge I es 5 AM (mediana 30 min) — ~50% debajo de la base de 30 días de 60 min.",
+      "evidence": {
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 5,
+        "best_median": 30,
+        "overall_median": 60,
+        "samples": 6
       }
     }
   ],
