@@ -32,6 +32,10 @@ export default function AdsterraBanner({
   scriptSrc = DEFAULT_SCRIPT,
   label = 'Advertisement',
   language = 'en',
+  // An Adsterra "Banner" placement (fixed size, served in an iframe) instead of
+  // the Native Banner: pass its key, width and height. Adsterra allows one
+  // Native Banner per website, so a second position on a page needs this.
+  banner = null,
 }) {
   const hostRef = useRef(null);
   const containerRef = useRef(null);
@@ -43,6 +47,17 @@ export default function AdsterraBanner({
   useEffect(() => {
     if (!hostRef.current) return undefined;
     const shouldInject = !scriptRef.current;
+    if (shouldInject && banner) {
+      // Adsterra's banner script reads the global atOptions when it runs and
+      // writes its iframe next to itself, so both go inside the container.
+      window.atOptions = {
+        key: banner.key,
+        format: 'iframe',
+        height: banner.height,
+        width: banner.width,
+        params: {},
+      };
+    }
     if (shouldInject) {
       const s = document.createElement('script');
       s.async = true;
@@ -59,13 +74,13 @@ export default function AdsterraBanner({
     const timer = setTimeout(releaseIfEmpty, EMPTY_AFTER_MS);
     // Attach listeners first; effect replays reuse the script without another
     // ad request. A failed script remains visually silent and is not retried.
-    if (shouldInject) hostRef.current.appendChild(scriptRef.current);
+    if (shouldInject) (banner ? containerRef.current : hostRef.current).appendChild(scriptRef.current);
     return () => {
       script.removeEventListener('error', release);
       clearTimeout(timer);
       cleanup();
     };
-  }, [scriptSrc, containerId, allowed]);
+  }, [scriptSrc, containerId, allowed, banner]);
 
   if (!allowed) return null;
 
@@ -78,8 +93,12 @@ export default function AdsterraBanner({
           {language === 'en' ? 'Privacy details' : 'Detalles de privacidad'}
         </a>
       </p>
-      <div ref={hostRef} className={`w-full flex justify-center ${reserve ? 'min-h-[430px] min-[680px]:min-h-[260px]' : ''}`}>
-        <div ref={containerRef} id={containerId} />
+      <div
+        ref={hostRef}
+        className={`w-full flex justify-center ${reserve && !banner ? 'min-h-[430px] min-[680px]:min-h-[260px]' : ''}`}
+        style={reserve && banner ? { minHeight: banner.height } : undefined}
+      >
+        <div ref={containerRef} id={containerId} style={banner ? { width: banner.width, maxWidth: '100%' } : undefined} />
       </div>
     </div>
   );

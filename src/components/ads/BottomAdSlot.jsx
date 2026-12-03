@@ -13,6 +13,7 @@ export default function BottomAdSlot({ language = 'en', sponsored = false }) {
     <AdsterraBanner
       containerId={BOTTOM_AD.containerId}
       scriptSrc={BOTTOM_AD.scriptSrc}
+      banner={BOTTOM_AD.banner || null}
       label={language === 'es' ? 'Publicidad' : 'Advertisement'}
       language={language}
     />
