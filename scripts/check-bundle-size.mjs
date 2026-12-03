@@ -29,7 +29,10 @@ const ASSETS = path.join(DIST, 'assets');
 // day; the run prints the current figure for every line.
 const ROUTE_BUDGETS = [
   { label: 'shell (every page)', route: null, maxGzipKb: 84 },
-  { label: 'home', route: 'Dashboard', maxGzipKb: 124 },
+  // 124 -> 125 (2026-12-03): the home camera picker now carries the four Laredo bridges' still
+  // views (cameras.js), and loading the camera block on demand on crossing pages split it into
+  // its own chunk: 123.8 to 124.0. The same change took the crossing page from 139.6 to 136.8.
+  { label: 'home', route: 'Dashboard', maxGzipKb: 125 },
   // 134 -> 139 (2026-12-01): the wait-alert card adds 5.1 KB (129.5 to 134.6). It sits right under
   // the answer, so it ships with the page: loading it late would push the ad down as it arrived.
   { label: 'crossing page', route: 'CrossingDetail', maxGzipKb: 139 },
