@@ -5,6 +5,14 @@
 ### Changed
 - Both SENTRI renewal guides open with quick answers checked today on CBP's SENTRI apply-and-renew page and the TTP FAQ: the $120 fee for five years, the free rule for minors whose parent or guardian is enrolled, the one-year renewal window, continued benefits while a renewal sent before expiration is pending, typical processing times, and the mobile app. Titles and descriptions now lead with those answers. The guides no longer say they avoid quoting a fee; they give CBP's figure and tell readers to go by the total in their account.
 - Search Console, last 28 days to Dec 3: "sentri renewal" brought 450 impressions at position 6.9 with one click; the Spanish renewal searches add about 200 more. Google's top results and AI answer lead with cost and timing, which the guide left out.
+## 2026-12-03 - San Luis II links the city's live border cameras; camera guides list 16 crossings (EN/ES)
+
+### Added
+- San Luis II now points to the City of San Luis, AZ "Border Wait Cameras" page (four live views) from its camera block, like Nogales and Pharr. The city limits its embeds to its own site, so it is a link with attribution, not an embed. San Luis I stays as it is until its title freeze ends on Dec 28, because a camera source changes the title.
+- Search Console, last 28 days to Dec 3: Spanish and English searches for the San Luis cameras ("bwc san luis", "bwc san luis az", "fila san luis az") brought about 470 impressions to San Luis II at position ~9 with no clicks. The city page holds #1.
+
+### Changed
+- Both camera guides (EN/ES) now count 16 crossings, add a Laredo section for the four bridges' images now on our pages, and add San Luis II to the city-site section. Both show an updated date of Dec 3.
 
 ## 2026-12-03 - Laredo bridge pages show the city's bridge cameras; 16 more bridges get the names people search (EN/ES)
 

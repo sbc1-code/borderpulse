@@ -31,6 +31,10 @@ const SOURCE_BY_PORT = {
   '260402': external('Gobierno Municipal de Nogales', NOGALES_SOURCE),
   ...Object.fromEntries(Object.keys(LAREDO_STILLS).map(port => [port, LAREDO])),
   '230502': external('City of Pharr', 'https://bridge.pharr-tx.gov/'),
+  // City of San Luis, AZ "Border Wait Cameras" page (four live views, embeds limited to
+  // the city's site, so a link). San Luis I (260801) gets it after its title freeze ends
+  // on 2026-12-28, because a camera source changes the title.
+  '260802': external('City of San Luis', 'https://sanluisaz.gov/community/residents/border_wait_cameras'),
 };
 const CALTRANS_VIEWS = {
   '250401': [['c214', 'I-5 · Via de San Ysidro (U.S. road)', 'I-5 · Via de San Ysidro (lado EE. UU.)', 'c214sb5viadesanysidro']],
