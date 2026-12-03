@@ -186,6 +186,8 @@ adjacent job, not a paid-stack build.
 
 Ranked roughly by leverage. Pick what fits the available time.
 
+- [ ] **Read the live-cameras guide in Search Console** (shipped 2026-12-02, daily build). Compare camera-query impressions and clicks for Dec 3-30 against Nov 1-28 (Nogales, Eagle Pass and Bridge 2 camera queries: 953 impressions). The Eagle Pass camera page also links International Bridge I cameras and Piedras Negras traffic cameras; neither is verified or in `src/lib/cameras.js` yet.
+
 ### Search snippet follow-ups (added 2026-12-02)
 - Shorten the best-time (42), compare (15) and walk-or-drive (26) detail titles with `fitTitle`; most run 61-100 characters.
 - After the measurement window closes on 2026-12-28: read the 15 frozen pages in Search Console, then apply the same limits to the crossing, cruce and blog templates.
