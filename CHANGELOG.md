@@ -8,6 +8,7 @@
 
 ### Changed
 - Titles, descriptions and headings for 16 bridges use the names searchers type instead of the CBP fallback ("Laredo - Bridge I", "Calexico - East", "Hidalgo/Pharr - Pharr"): the four Laredo bridges, San Luis II, Calexico East, Ysleta-Zaragoza, Santa Fe (Paso del Norte), Stanton (Lerdo), Pharr-Reynosa, Del Rio, Naco, Douglas, Rio Grande City, Roma and Columbus, each with its Mexican twin city. Spanish titles are now Spanish (they read "Calexico - East" before). None of the 15 pages frozen until Dec 28 changes; their snippet test still passes.
+- The camera block on crossing pages now loads on demand, and only for crossings that have cameras, to keep the crossing page inside its JavaScript budget.
 
 ## 2026-12-02 - Shorter search titles and descriptions; site links point crossing searches to crossing pages (EN/ES)
 
