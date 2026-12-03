@@ -2460,3 +2460,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-03T19:23:29.256Z,250501,250501,passenger_standard,delay,60,2,At 11:00 am PST,12/3/2026 11:21:33,Open
 2026-12-03T19:23:29.256Z,250501,250501,pedestrian_standard,delay,10,3,At 11:00 am PST,12/3/2026 11:21:33,Open
 2026-12-03T19:23:29.256Z,250501,250501,commercial_standard,delay,15,2,At 11:00 am PST,12/3/2026 11:21:33,Open
+2026-12-03T19:37:55.153Z,250301,250301,passenger_standard,delay,120,1,At Noon PST,12/3/2026 11:36:34,Open
+2026-12-03T19:37:55.153Z,250301,250301,passenger_ready,delay,120,1,At Noon PST,12/3/2026 11:36:34,Open
+2026-12-03T19:37:55.153Z,250301,250301,passenger_sentri,delay,30,4,At Noon PST,12/3/2026 11:36:34,Open
+2026-12-03T19:37:55.153Z,250301,250301,pedestrian_standard,no delay,5,3,At Noon PST,12/3/2026 11:36:34,Open
+2026-12-03T19:37:55.153Z,250301,250301,commercial_standard,delay,10,2,At Noon PST,12/3/2026 11:36:34,Open
+2026-12-03T19:37:55.153Z,250301,250301,commercial_fast,no delay,5,1,At Noon PST,12/3/2026 11:36:34,Open
+2026-12-03T19:37:55.153Z,260201,260201,passenger_standard,no delay,5,1,At 1:00 pm MST,12/3/2026 12:36:34,Open
+2026-12-03T19:37:55.153Z,260201,260201,commercial_standard,no delay,0,1,At 1:00 pm MST,12/3/2026 12:36:34,Open
+2026-12-03T19:37:55.153Z,230701,230701,passenger_standard,no delay,5,2,At 2:00 pm CST,12/3/2026 13:36:35,Open
+2026-12-03T19:37:55.153Z,230701,230701,commercial_standard,no delay,0,1,At 2:00 pm CST,12/3/2026 13:36:35,Open
+2026-12-03T19:37:55.153Z,250401,250401,passenger_standard,delay,70,6,At 11:00 am PST,12/3/2026 11:36:35,Open
+2026-12-03T19:37:55.153Z,250401,250401,passenger_ready,delay,60,8,At 11:00 am PST,12/3/2026 11:36:35,Open
+2026-12-03T19:37:55.153Z,250401,250401,passenger_sentri,delay,15,12,At 11:00 am PST,12/3/2026 11:36:35,Open
+2026-12-03T19:37:55.153Z,250401,250401,pedestrian_standard,delay,40,20,At 11:00 am PST,12/3/2026 11:36:35,Open
+2026-12-03T19:37:55.153Z,250401,250401,pedestrian_ready,no delay,5,1,At 11:00 am PST,12/3/2026 11:36:35,Open
