@@ -36,7 +36,9 @@ const ROUTE_BUDGETS = [
   // 134 -> 139 (2026-12-01): the wait-alert card adds 5.1 KB (129.5 to 134.6). It sits right under
   // the answer, so it ships with the page: loading it late would push the ad down as it arrived.
   { label: 'crossing page', route: 'CrossingDetail', maxGzipKb: 139 },
-  { label: 'city report', route: 'CityGuide', maxGzipKb: 107 },
+  // 107 -> 108 (2026-12-04): Spanish pages show CBP's report clock in Spanish (cbpClock.js) in
+  // every crossing row, so it ships with the page: 106.9 to 107.1.
+  { label: 'city report', route: 'CityGuide', maxGzipKb: 108 },
   // 120 -> 125 and 111 -> 116 (2026-12-02): every published guide adds its index entry (title,
   // description, tags) to the shared blog index, about 0.15 KB each. The one-time mega build adds
   // 24 guides, measured at +3.3 KB on both pages (120.3 to 123.5, 110.7 to 114.0).

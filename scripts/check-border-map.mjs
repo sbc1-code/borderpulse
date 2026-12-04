@@ -146,7 +146,7 @@ export async function checkBorderMap(browser, baseUrl, viewport) {
       await openResult();
       await expectWait('80');
       assert.match(await page.getByTestId('location-evidence').innerText(), /GSA.*\(CA0335\)/);
-      assert.match(await page.getByTestId('cbp-report-time').innerText(), /11:11 am PST/, 'original report clock retained');
+      assert.match(await page.getByTestId('cbp-report-time').innerText(), /11:11 (am|a\. m\.) PST/, 'original report clock retained');
       assert.equal(new URL(page.url()).searchParams.get('port'), '250401');
       await lane().selectOption('passenger_ready');
       await expectWait('0');

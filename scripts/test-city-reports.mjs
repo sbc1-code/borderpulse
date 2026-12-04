@@ -129,7 +129,7 @@ test('published snapshot carries the same rows, labeled as a snapshot', () => {
   assert.match(html, /<h1>Garitas de Tijuana hoy: tiempos de espera<\/h1>/);
   assert.match(html, /Instantánea publicada/);
   assert.match(html, /href="\/cruce\/san-ysidro\/"/);
-  assert.match(html, /130 min/); assert.match(html, /At 11:00 am PST/);
+  assert.match(html, /130 min/); assert.match(html, /11:00 a\. m\. PST/); assert.doesNotMatch(html, /At 11:00 am PST/);
   assert.match(html, /datetime="2026-11-30T19:38:15.505Z"/);
   assert.match(html, /href="\/ciudad\/mexicali\/"/);
   const none = cityReportHtml(reportCityById('tijuana'), [], null, 'en');
