@@ -611,10 +611,11 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           </div>
 
           {/* One commercial spot after the answer: the network ad sits here,
-              a sponsor card takes its place in the side column instead. */}
+              a sponsor card takes its place in the side column instead, and
+              the network ad then moves to the end of the page (BottomAdSlot). */}
           {!sponsor && (
             <div className="order-4">
-              <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={language} />
+              <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={language} slot="crossing-native" />
             </div>
           )}
 
@@ -896,7 +897,8 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             </footer>
           </section>
 
-          {/* Second ad position, at the very end. Empty until src/lib/adSlots.js names a placement. */}
+          {/* Second ad position, at the very end. With a sponsor it carries the
+              network ad; without one it is empty until src/lib/adSlots.js names a placement. */}
           <div className="order-14 empty:hidden">
             <BottomAdSlot language={language} sponsored={Boolean(sponsor)} />
           </div>
