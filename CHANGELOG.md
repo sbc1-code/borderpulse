@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
+
+### Changed
+- Both SENTRI renewal guides open with quick answers checked today on CBP's SENTRI apply-and-renew page and the TTP FAQ: the $120 fee for five years, the free rule for minors whose parent or guardian is enrolled (with the parent's or guardian's TTP application ID or membership number on the child's application, per CBP's SENTRI FAQ), the one-year renewal window, continued benefits while a renewal sent before expiration is pending, the usual two-week vetting, and the mobile app. No manual-review timeline is quoted, since TTP's figure covers all programs, not SENTRI renewals. Titles and descriptions now lead with those answers. The guides no longer say they avoid quoting a fee; they give CBP's figure and tell readers to go by the total in their account.
+- Search Console, last 28 days to Dec 3: "sentri renewal" brought 450 impressions at position 6.9 with one click; the Spanish renewal searches add about 200 more. Google's top results and AI answer lead with cost and timing, which the guide left out.
+
 ## 2026-12-03 - San Luis southbound line guide: "fila para salir a México" (EN/ES)
 
 ### Added
