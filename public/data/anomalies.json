@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-04T16:44:05.783Z",
-  "snapshot_at": "2026-12-04T16:38:09.439Z",
+  "generated_at": "2026-12-04T23:42:04.650Z",
+  "snapshot_at": "2026-12-04T23:38:28.024Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -72,23 +72,6 @@
     },
     {
       "type": "sunday_spike",
-      "port_slug": "otay-mesa",
-      "port_name": "Otay Mesa",
-      "state": "CA",
-      "severity": 1.6615384615384614,
-      "detected_at": "2026-12-04T16:44:05.783Z",
-      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 173 min around 8 PM — ~266% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 173 min cerca de las 8 PM — ~266% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 173,
-        "overall_median": 65,
-        "samples": 16,
-        "ratio": 2.6615384615384614
-      }
-    },
-    {
-      "type": "sunday_spike",
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
@@ -102,6 +85,23 @@
         "overall_median": 80,
         "samples": 16,
         "ratio": 2.475
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "otay-mesa",
+      "port_name": "Otay Mesa",
+      "state": "CA",
+      "severity": 1.4714285714285715,
+      "detected_at": "2026-12-04T23:42:04.650Z",
+      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 173 min around 8 PM — ~247% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 173 min cerca de las 8 PM — ~247% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 173,
+        "overall_median": 70,
+        "samples": 16,
+        "ratio": 2.4714285714285715
       }
     },
     {
@@ -161,15 +161,15 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-04T07:06:55.914Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Friday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del viernes en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 45 min.",
+      "detected_at": "2026-12-04T23:42:04.650Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Friday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
+      "summary_es": "Ahora mismo la hora más ligera del viernes en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
       "evidence": {
         "day_of_week": 5,
         "day_label": "Fri",
         "best_hour": 0,
         "best_median": 0,
-        "overall_median": 45,
+        "overall_median": 40,
         "samples": 16
       }
     },
@@ -232,16 +232,16 @@
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
-      "severity": 0.9230769230769231,
-      "detected_at": "2026-12-04T16:44:05.783Z",
-      "summary_en": "Right now Otay Mesa's lightest Friday hour so far is 12 AM (median 5 min) — ~92% below the 30-day baseline of 65 min.",
-      "summary_es": "Ahora mismo la hora más ligera del viernes en Otay Mesa es 12 AM (mediana 5 min) — ~92% debajo de la base de 30 días de 65 min.",
+      "severity": 0.9285714285714286,
+      "detected_at": "2026-12-04T23:42:04.650Z",
+      "summary_en": "Right now Otay Mesa's lightest Friday hour so far is 12 AM (median 5 min) — ~93% below the 30-day baseline of 70 min.",
+      "summary_es": "Ahora mismo la hora más ligera del viernes en Otay Mesa es 12 AM (mediana 5 min) — ~93% debajo de la base de 30 días de 70 min.",
       "evidence": {
         "day_of_week": 5,
         "day_label": "Fri",
         "best_hour": 0,
         "best_median": 5,
-        "overall_median": 65,
+        "overall_median": 70,
         "samples": 8
       }
     },
@@ -318,6 +318,23 @@
       }
     },
     {
+      "type": "sunday_spike",
+      "port_slug": "nogales-mariposa",
+      "port_name": "Nogales - Mariposa",
+      "state": "AZ",
+      "severity": 0.875,
+      "detected_at": "2026-12-04T23:42:04.650Z",
+      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 75 min around 4 PM — ~188% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 75 min cerca de las 4 PM — ~188% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 16,
+        "peak_median": 75,
+        "overall_median": 40,
+        "samples": 17,
+        "ratio": 1.875
+      }
+    },
+    {
       "type": "lowest_today",
       "port_slug": "tecate",
       "port_name": "Tecate",
@@ -351,23 +368,6 @@
         "best_median": 10,
         "overall_median": 60,
         "samples": 8
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "nogales-mariposa",
-      "port_name": "Nogales - Mariposa",
-      "state": "AZ",
-      "severity": 0.6666666666666667,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 75 min around 4 PM — ~167% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 75 min cerca de las 4 PM — ~167% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 16,
-        "peak_median": 75,
-        "overall_median": 45,
-        "samples": 17,
-        "ratio": 1.6666666666666667
       }
     },
     {
