@@ -10,6 +10,7 @@ import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
 import { placesJsonLd } from '../src/lib/destinationGuides.js';
+import { blogFaqJsonLd } from '../src/lib/blogFaq.js';
 import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
@@ -223,6 +224,9 @@ function renderBlogPostHead(post, author, allPosts) {
 
   const places = placesJsonLd(post, canonical);
   if (places) jsonLd.push(places);
+
+  const faq = blogFaqJsonLd(post, canonical);
+  if (faq) jsonLd.push(faq);
 
   return {
     lang: post.lang === 'es' ? 'es' : 'en',
