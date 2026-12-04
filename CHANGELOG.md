@@ -11,6 +11,11 @@
 - A contact line under the lead and a Questions section with hello@borderpulse.com, so a business can ask before paying. Taps are tracked as `sponsor-contact` (method=email|media-kit).
 - One-page media kit at /media-kit/ and /kit-de-medios/: audience figures, where the card shows (each sponsor city and its crossings), price, categories, an example card, what a listing includes, the rules and how to buy. Static HTML built by prerender, no app script, noindex, prints to one letter sheet. Figures and offer come from `src/lib/audience.js`, the same file the advertise page reads, and `scripts/test-media-kit.mjs` checks they match.
 
+## 2026-12-04 - Fort Hancock page uses the bridge's full name (EN/ES)
+
+### Changed
+- The Fort Hancock crossing page title, heading and description now say "Fort Hancock-El Porvenir Bridge" in English and "el puente Fort Hancock-El Porvenir" in Spanish, instead of "Fort Hancock". Search Console, last 28 days to Dec 2: 215 impressions at position 7.0 and no clicks, with searches like "puente internacional fort hancock" and "fort hancock port of entry". The page is not one of the 15 held until Dec 28.
+
 ## 2026-12-04 - Spanish pages show the CBP report clock in Spanish (ES)
 
 ### Changed
@@ -33,6 +38,11 @@
 ### Added
 - IndexNow: each production publish tells Bing, Yandex, Naver, Seznam and Yep which pages changed, so they recrawl in minutes instead of days. The daily publish names every page in the sitemap, since crossing, city and ranking pages change with the data. A code push names only blog posts dated or updated in the last two days. Google does not use IndexNow and keeps reading the sitemap.
 - The key file is served at the site root, as IndexNow requires. A refused or failed ping is logged and never fails the publication.
+
+## 2026-12-03 - Guide: US-Mexico border crossing hours, by port (EN/ES)
+
+### Added
+- `/blog/us-mexico-border-crossing-hours/` and `/blog/horario-de-garitas-y-puentes/`: one guide with CBP's posted hours for all 39 crossings that take cars or walkers into the US (20 open 24 hours, 19 that close at night), grouped by state and time zone, west to east, with CBP's lane notes (Ready Lane, pedestrian and cargo hours) and short answers to the hours questions people search. Hours searches had no page of their own: in Search Console for Nov 4 to Dec 1, queries with "hours" had 1,350 impressions and 10 clicks (CTR 0.7%, position 9.1) and queries with "horario" 407 impressions and 2 clicks (CTR 0.5%), all landing on crossing pages; the site average is 1.5%. Top ones: "lukeville border hours" 173, "anzalduas international bridge hours" 141, "donna international bridge hours" 116, "santa teresa port of entry hours" 98, "puente los indios horario" 69. Hours and notices from CBP's Border Wait Times feed, read December 3, 2026. One in-article ad after the lists, none above them. No crossing page, title or data source changed.
 
 ## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
 
