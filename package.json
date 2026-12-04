@@ -12,7 +12,7 @@
     "test:ads": "node --test scripts/test-ad-slot-diagnostics.mjs && node scripts/check-google-ads.mjs",
     "test:publish": "node --test scripts/test-indexnow.mjs scripts/test-production-health.mjs scripts/test-publish-data.mjs scripts/test-public-crossings.mjs scripts/test-cbp-duplicate-rows.mjs scripts/test-wait-archive.mjs",
     "publish:validate": "node scripts/validate-publish-data.mjs",
-    "test:hours": "node --test scripts/test-operating-hours.mjs",
+    "test:hours": "node --test scripts/test-operating-hours.mjs scripts/test-posted-hours.mjs",
     "audit:recommendations": "node scripts/audit-recommendations.mjs",
     "test:routes": "node scripts/smoke-routes.mjs",
     "prebuild": "node scripts/build-aggregates.mjs && node scripts/build-rankings.mjs && node scripts/build-wait-forecast.mjs && node scripts/build-blog-index.mjs && node scripts/build-sitemap.mjs && node scripts/build-og-cards.mjs && node scripts/build-rss.mjs && node scripts/build-stats.mjs",

@@ -5,6 +5,8 @@ import { cameraSourceFor, camerasFor } from '../../src/lib/cameras.js';
 import { crossingSearchHeading, crossingSearchName } from '../../src/lib/crossingSeo.js';
 import { buildSlugMap } from '../../src/lib/slugs.js';
 import { cbpClock } from '../../src/lib/cbpClock.js';
+import { postedHoursText, snapshotStamp } from '../../src/lib/postedHours.js';
+import { getPortTimezone } from '../../src/components/utils/crossingMeta.js';
 
 const BASE = 'https://borderpulse.com';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -92,6 +94,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
   const framed = Boolean(options.framed);
   const t = COPY[lang];
   const heading = single ? crossingSearchHeading(crossings[0], lang) : t.heading;
+  const stamp = snapshotStamp(fetchedAt, lang, single && crossings[0] ? getPortTimezone(crossings[0]) : undefined);
   const areas = single ? '' : `<nav aria-label="${esc(t.choose)}"><p>${esc(t.compare)}</p>${CORRIDORS.map(c => `<span style="display:inline-block;padding:12px;margin:4px;border:1px solid #cbd5e1;border-radius:8px">${link(t.areaHref(c.id), esc(c.name), framed)}</span>`).join(' ')}</nav>`;
   const rows = crossings.map(c => {
     const slug = portToSlug[c.port_number];
@@ -101,7 +104,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     const value = closed ? t.closed : wait == null ? t.missing : `${wait} min`;
     const name = esc(crossingDisplayName(c));
     const nameCell = slug ? link(`/${lang === 'es' ? 'cruce' : 'crossing'}/${slug}/`, name, framed) : name;
-    return `<tr><th scope="row" style="text-align:left;padding:12px">${nameCell}</th><td style="padding:12px">${esc(value)}</td><td style="padding:12px">${esc(cbpClock(lane?.update_time, lang) || t.reportUnavailable)}</td><td style="padding:12px">${esc(c.hours || t.hoursUnavailable)}</td></tr>`;
+    return `<tr><th scope="row" style="text-align:left;padding:12px">${nameCell}</th><td style="padding:12px">${esc(value)}</td><td style="padding:12px">${esc(cbpClock(lane?.update_time, lang) || t.reportUnavailable)}</td><td style="padding:12px">${esc(postedHoursText(c.hours, lang) || t.hoursUnavailable)}</td></tr>`;
   }).join('');
   const cameraSource = single && cameraSourceFor(crossings[0]?.port_number);
   const cameraLink = cameraSource
@@ -110,9 +113,9 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     ? `<section><h2>${esc(t.stills(cameraSource.owner))}</h2>${camerasFor(crossings[0].port_number).map(cam => `<figure style="display:inline-block;margin:0 12px 12px 0;max-width:480px"><img src="${esc(cam.imageUrl)}" alt="${esc(`${crossingSearchName(crossings[0], lang)}: ${lang === 'es' ? cam.es : cam.en}`)}" width="480" height="270" loading="lazy" style="width:100%;height:auto"><figcaption>${esc(lang === 'es' ? cam.es : cam.en)}</figcaption></figure>`).join('')}</section>` : '';
   return `<main data-prerender="crossing-snapshot" lang="${lang}" style="max-width:1100px;margin:0 auto;padding:24px;color:#0f172a;background:#fff;font-family:system-ui,sans-serif">
     <h1>${esc(heading)}</h1>
-    <p>${esc(single ? t.singleIntro(crossingSearchName(crossings[0], lang), crossings[0]?.hours) : t.intro)}</p>
+    <p>${esc(single ? t.singleIntro(crossingSearchName(crossings[0], lang), postedHoursText(crossings[0]?.hours, lang)) : t.intro)}</p>
     <p>${esc(t.language)} ${link(t.languageHref, esc(t.languageLink), framed)}</p>
-    <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)} ${link('https://bwt.cbp.gov/', esc(t.source), framed, true)} ${esc(t.beforeLeaving)}</p>
+    <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(stamp || fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)} ${link('https://bwt.cbp.gov/', esc(t.source), framed, true)} ${esc(t.beforeLeaving)}</p>
     ${areas}
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption)}</caption><thead><tr><th scope="col">${esc(t.crossing)}</th><th scope="col">${esc(t.wait)}</th><th scope="col">${esc(t.clock)}</th><th scope="col">${esc(t.hours)}</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${stills}
