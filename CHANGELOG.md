@@ -11,6 +11,17 @@
 ### Changed
 - Both SENTRI renewal guides open with quick answers checked today on CBP's SENTRI apply-and-renew page and the TTP FAQ: the $120 fee for five years, the free rule for minors whose parent or guardian is enrolled (with the parent's or guardian's TTP application ID or membership number on the child's application, per CBP's SENTRI FAQ), the one-year renewal window, continued benefits while a renewal sent before expiration is pending, the usual two-week vetting, and the mobile app. No manual-review timeline is quoted, since TTP's figure covers all programs, not SENTRI renewals. Titles and descriptions now lead with those answers. The guides no longer say they avoid quoting a fee; they give CBP's figure and tell readers to go by the total in their account.
 - Search Console, last 28 days to Dec 3: "sentri renewal" brought 450 impressions at position 6.9 with one click; the Spanish renewal searches add about 200 more. Google's top results and AI answer lead with cost and timing, which the guide left out.
+
+## 2026-12-03 - San Luis southbound line guide: "fila para salir a México" (EN/ES)
+
+### Added
+- New guide in Spanish and English for the line leaving San Luis, Arizona for Mexico: `/blog/fila-para-salir-a-mexico-san-luis-arizona/` and `/blog/southbound-line-san-luis-arizona-to-mexico/`. It says up front that no official source posts southbound minutes, links the City of San Luis Main Street cameras, gives CBP's last U-turn before Mexico (Urtuzuastegui and Main Street) and the drop-off rule, the port construction through spring 2029, and links back to San Luis I and II for the northbound wait. It opens with the State Department advisory for Sonora (Level 3, checked Dec 3).
+- Search Console, last 28 days to Dec 1: "fila para salir san luis az", "fila para salir a mexico", "fila san luis az" and close variants brought about 780 impressions to the San Luis I and II pages at positions 9 to 10 with no clicks. Those pages answer the northbound wait, not the line to leave.
+
+### Changed
+- San Luis I and San Luis II link the guide in "Plan around the wait". Only the page body changes; San Luis I's title, description and heading stay frozen until Dec 28.
+- Both camera guides (EN/ES) point southbound readers at San Luis to the new guide.
+
 ## 2026-12-03 - San Luis II links the city's live border cameras; camera guides list 16 crossings (EN/ES)
 
 ### Added
