@@ -29,6 +29,33 @@ export const travelAdvisorySchema = z.object({
   url: z.string().url().refine((u) => new URL(u).hostname === 'travel.state.gov', 'must be a travel.state.gov page'),
 });
 
+// Optional FAQ for FAQPage structured data. Each answer must also appear word
+// for word in the post's visible text (checked by build-blog-index).
+export const faqItemSchema = z.object({
+  q: z.string().min(1).max(200),
+  a: z.string().min(1).max(600),
+});
+
+// Visible text of an MDX body for the match: no bold or italic markers, no
+// link targets, one space between words.
+export function visibleText(body) {
+  return String(body || '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*|__/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalize(s) {
+  return String(s || '').replace(/\s+/g, ' ').trim();
+}
+
+// Questions whose answer is missing from the visible body.
+export function faqAnswersMissing(faq, body) {
+  const text = visibleText(body);
+  return (faq || []).filter((f) => !text.includes(normalize(f.a))).map((f) => f.q);
+}
+
 export const SOURCES = ['human', 'auto-a', 'auto-b', 'curated', 'daily-pilot', 'ai-editorial', 'mega-build'];
 
 export const frontmatterSchema = z.object({
@@ -48,6 +75,7 @@ export const frontmatterSchema = z.object({
   officialSources: z.array(officialSourceSchema).optional().default([]),
   places: z.array(placeSchema).max(12).optional(),
   travelAdvisory: travelAdvisorySchema.optional(),
+  faq: z.array(faqItemSchema).min(1).max(12).optional(),
   draft: z.boolean().optional().default(false),
   source: z.enum(SOURCES).optional().default('human'),
   editorialReceipt: z.string().regex(/^[a-z0-9-]+\.json$/).optional(),
