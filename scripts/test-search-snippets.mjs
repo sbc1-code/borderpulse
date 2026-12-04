@@ -74,3 +74,11 @@ test('legal pages fit', () => {
     for (const lang of ['en', 'es']) fits(`${key} ${lang}`, { title: page[lang].title, desc: page[lang].description });
   }
 });
+
+test('Fort Hancock uses the bridge name searchers use (2026-12-04)', async () => {
+  const { crossingSearchTitle, crossingSearchHeading } = await import('../src/lib/crossingSeo.js');
+  const fortHancock = { port_number: 'l24501', name: 'Fort Hancock', port_name: 'Fort Hancock', crossing_name: 'Fort Hancock' };
+  assert.equal(crossingSearchTitle(fortHancock, 'en'), 'Fort Hancock-El Porvenir Bridge wait times today | Border Pulse');
+  assert.equal(crossingSearchTitle(fortHancock, 'es'), 'Tiempos de espera en el puente Fort Hancock-El Porvenir hoy | Border Pulse');
+  assert.equal(crossingSearchHeading(fortHancock, 'es'), 'Tiempos de espera en el puente Fort Hancock-El Porvenir');
+});
