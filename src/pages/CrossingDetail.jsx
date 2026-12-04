@@ -140,6 +140,14 @@ const RX_GUIDE = {
   es: 'traer-medicamentos-con-receta-de-mexico',
 };
 
+// CBP posts northbound waits only. Searchers at San Luis ask for the line to
+// leave for Mexico ("fila para salir a México"), so both San Luis pages point
+// to the southbound guide.
+const SOUTHBOUND_GUIDE = {
+  '260801': { en: 'southbound-line-san-luis-arizona-to-mexico', es: 'fila-para-salir-a-mexico-san-luis-arizona' },
+  '260802': { en: 'southbound-line-san-luis-arizona-to-mexico', es: 'fila-para-salir-a-mexico-san-luis-arizona' },
+};
+
 // CBP writes "At 5:00 pm PST". In a tight row the "At" is noise.
 const shortClock = (updateTime) => String(updateTime || '').replace(/^\s*at\s+/i, '').trim();
 
@@ -963,6 +971,14 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
                   onClick={guideClick(sponsorCity.medicalGuide[es ? 'es' : 'en'], 'crossing-plan')}
                   title={es ? `Dentista, farmacia o médico en ${sponsorCity.name}` : `Dentist, pharmacy or doctor in ${sponsorCity.name}`}
                   sub={es ? 'Guía de cruce' : 'Crossing guide'}
+                />
+              )}
+              {SOUTHBOUND_GUIDE[String(port)] && (
+                <PlanLink
+                  to={`/blog/${SOUTHBOUND_GUIDE[String(port)][es ? 'es' : 'en']}/`}
+                  onClick={guideClick(SOUTHBOUND_GUIDE[String(port)][es ? 'es' : 'en'], 'crossing-plan')}
+                  title={es ? 'Fila para salir a México' : 'Southbound line into Mexico'}
+                  sub={es ? 'Cámaras de la ciudad y la última vuelta' : "The city's cameras and the last U-turn"}
                 />
               )}
               <PlanLink

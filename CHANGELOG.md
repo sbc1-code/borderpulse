@@ -10,12 +10,30 @@
 ### Added
 - City pages (EN/ES) open the report with one line naming the crossing with the shortest reported standard car wait, shown only while the data is fresh and when one crossing is lowest. The prerendered page says it as a snapshot ("In this snapshot ... was").
 - Each crossing on a city page with live or linked cameras gets a "See cameras" link to that crossing's camera block.
+- City pages now ask a 16-port list whether a crossing has cameras, and the report cities and hour helpers moved to `src/lib/reportCities.js`, so the home and crossing pages no longer load the city report's Spanish names and titles. Release check bundles: home 124.1 to 122.3 KB gzip, crossing page 137.0 to 135.1, city report 106.0 to 106.9 (budget 107).
+
+## 2026-12-04 - Bing and other IndexNow search engines hear about changed pages on each production publish
+
+### Added
+- IndexNow: each production publish tells Bing, Yandex, Naver, Seznam and Yep which pages changed, so they recrawl in minutes instead of days. The daily publish names every page in the sitemap, since crossing, city and ranking pages change with the data. A code push names only blog posts dated or updated in the last two days. Google does not use IndexNow and keeps reading the sitemap.
+- The key file is served at the site root, as IndexNow requires. A refused or failed ping is logged and never fails the publication.
 
 ## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
 
 ### Changed
 - Both SENTRI renewal guides open with quick answers checked today on CBP's SENTRI apply-and-renew page and the TTP FAQ: the $120 fee for five years, the free rule for minors whose parent or guardian is enrolled (with the parent's or guardian's TTP application ID or membership number on the child's application, per CBP's SENTRI FAQ), the one-year renewal window, continued benefits while a renewal sent before expiration is pending, the usual two-week vetting, and the mobile app. No manual-review timeline is quoted, since TTP's figure covers all programs, not SENTRI renewals. Titles and descriptions now lead with those answers. The guides no longer say they avoid quoting a fee; they give CBP's figure and tell readers to go by the total in their account.
 - Search Console, last 28 days to Dec 3: "sentri renewal" brought 450 impressions at position 6.9 with one click; the Spanish renewal searches add about 200 more. Google's top results and AI answer lead with cost and timing, which the guide left out.
+
+## 2026-12-03 - San Luis southbound line guide: "fila para salir a México" (EN/ES)
+
+### Added
+- New guide in Spanish and English for the line leaving San Luis, Arizona for Mexico: `/blog/fila-para-salir-a-mexico-san-luis-arizona/` and `/blog/southbound-line-san-luis-arizona-to-mexico/`. It says up front that no official source posts southbound minutes, links the City of San Luis Main Street cameras, gives CBP's last U-turn before Mexico (Urtuzuastegui and Main Street) and the drop-off rule, the port construction through spring 2029, and links back to San Luis I and II for the northbound wait. It opens with the State Department advisory for Sonora (Level 3, checked Dec 3).
+- Search Console, last 28 days to Dec 1: "fila para salir san luis az", "fila para salir a mexico", "fila san luis az" and close variants brought about 780 impressions to the San Luis I and II pages at positions 9 to 10 with no clicks. Those pages answer the northbound wait, not the line to leave.
+
+### Changed
+- San Luis I and San Luis II link the guide in "Plan around the wait". Only the page body changes; San Luis I's title, description and heading stay frozen until Dec 28.
+- Both camera guides (EN/ES) point southbound readers at San Luis to the new guide.
+
 ## 2026-12-03 - San Luis II links the city's live border cameras; camera guides list 16 crossings (EN/ES)
 
 ### Added
