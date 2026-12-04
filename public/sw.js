@@ -119,7 +119,11 @@ function cacheFirst(request) {
   });
 }
 
-// Navigation handler: try network, fall back to cached /index.html for SPA routing
+// Navigation handler: try network, fall back to cached /index.html for SPA routing.
+// The cached /index.html carries the headers that stop other sites from framing a
+// page (vercel.json). A widget under /embed/ is made to be framed and the live
+// site sends it without them, so the fallback drops them there too. Otherwise a
+// widget on another site would be refused whenever the network fails.
 function navigationHandler(request) {
   return fetch(request)
     .then((response) => {
@@ -127,7 +131,28 @@ function navigationHandler(request) {
       caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
       return response;
     })
-    .catch(() => caches.match('/index.html'));
+    .catch(() => caches.match('/index.html').then((shell) => (
+      shell && new URL(request.url).pathname.startsWith('/embed/') ? framable(shell) : shell
+    )));
+}
+
+// A copy of a response without X-Frame-Options and without the frame-ancestors
+// part of its Content-Security-Policy. Every other header and directive is kept.
+function framable(response) {
+  const headers = new Headers(response.headers);
+  headers.delete('X-Frame-Options');
+  // Two policy headers reach here joined by a comma; directives are split by ";".
+  const policies = (headers.get('Content-Security-Policy') || '')
+    .split(',')
+    .map((policy) => policy
+      .split(';')
+      .map((directive) => directive.trim())
+      .filter((directive) => directive && !/^frame-ancestors(\s|$)/i.test(directive))
+      .join('; '))
+    .filter(Boolean);
+  if (policies.length) headers.set('Content-Security-Policy', policies.join(', '));
+  else headers.delete('Content-Security-Policy');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
 }
 
 // Check if a path looks like a static asset
