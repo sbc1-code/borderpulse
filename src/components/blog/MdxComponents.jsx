@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLang } from '@/lib/LangContext';
 import OfficialSource from './OfficialSource';
 import BestTimeChart from './BestTimeChart';
 import CrossingRankings from './CrossingRankings';
@@ -7,9 +8,11 @@ import CrossingWaitLinks from './CrossingWaitLinks';
 import FeaturedSponsor from './FeaturedSponsor';
 import ClinicRequest from './ClinicRequest';
 
+// Spanish posts link the Spanish crossing page, like CrossingWaitLinks.
 function CrossingLink({ slug, children }) {
+  const lang = useLang();
   return (
-    <Link to={`/crossing/${slug}/`} className="text-emerald-700 dark:text-emerald-400 underline">
+    <Link to={`/${lang === 'es' ? 'cruce' : 'crossing'}/${slug}/`} className="text-emerald-700 dark:text-emerald-400 underline">
       {children}
     </Link>
   );

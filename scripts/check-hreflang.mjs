@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { buildSlugMap } from '../src/lib/slugs.js';
+import { buildSlugMap, SLUG_ALIASES } from '../src/lib/slugs.js';
 import { REPORT_CITIES } from '../src/lib/cityReports.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -87,7 +87,19 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     }
   };
   inspect(dist);
-  console.log(`[hreflang] PASS: ${count} generated pages; exact route alternates, canonicals and reciprocal targets`);
+  // Old crossing slugs redirect in both languages. /cruce/el-paso-ysleta/
+  // was linked from Spanish guides and returned a 404.
+  for (const [alias, port] of Object.entries(SLUG_ALIASES)) {
+    const slug = portToSlug[port];
+    if (!slug || slug === alias) continue;
+    for (const base of ['crossing', 'cruce']) {
+      const file = path.join(dist, base, alias, 'index.html');
+      assert.ok(fs.existsSync(file), `/${base}/${alias}/ must redirect, not 404`);
+      const canonical = links(fs.readFileSync(file, 'utf8')).filter((a) => a.rel === 'canonical').map((a) => a.href);
+      assert.deepEqual(canonical, [`${origin}/${base}/${slug}/`], `/${base}/${alias}/ redirects to its own language`);
+    }
+  }
+  console.log(`[hreflang] PASS: ${count} generated pages; exact route alternates, canonicals and reciprocal targets; crossing and cruce aliases redirect`);
 }
 
 export async function checkHreflangNavigation(page, baseUrl) {

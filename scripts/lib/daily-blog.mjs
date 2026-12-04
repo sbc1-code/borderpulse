@@ -168,7 +168,7 @@ El filtro de publicación exige un cambio de al menos 15 minutos y 25%, separaci
 
 ## Cómo usar este informe
 
-El cambio sirve como contexto para planear, pero no permite garantizar una hora de llegada, un tiempo total de viaje ni el resultado de una inspección. [Consulta el reporte actual de CBP en BorderPulse](https://borderpulse.com/crossing/${meta.slug}/) y confirma su fecha antes de salir. Este informe no establece requisitos de entrada, salud o inmigración.
+El cambio sirve como contexto para planear, pero no permite garantizar una hora de llegada, un tiempo total de viaje ni el resultado de una inspección. [Consulta el reporte actual de CBP en BorderPulse](https://borderpulse.com/cruce/${meta.slug}/) y confirma su fecha antes de salir. Este informe no establece requisitos de entrada, salud o inmigración.
 
 ## Fuentes y fechas
 

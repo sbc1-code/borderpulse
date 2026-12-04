@@ -672,8 +672,11 @@ async function main() {
     const canonicalSlug = portToSlug[portNumber];
     if (!canonicalSlug || canonicalSlug === alias) continue;
     const crossing = crossings.find((c) => c.port_number === portNumber);
+    // /cruce/ gets the same aliases as /crossing/. Spanish guides linked
+    // /cruce/el-paso-ysleta/, which was a hard 404.
     const aliasRoutes = [
       ['crossing', `${BASE}/crossing/${canonicalSlug}/`],
+      ['cruce', `${BASE}/cruce/${canonicalSlug}/`],
       ['best-time', `${BASE}/best-time/${canonicalSlug}/`],
     ];
     if (hasPedestrianLane(crossing)) {

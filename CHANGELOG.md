@@ -1,5 +1,18 @@
 # CHANGELOG
 
+## 2026-12-04 - Spanish crossing pages: Spanish guides link /cruce/, old slugs redirect on /cruce/, twin links in the page body
+
+### Fixed
+- Search Console, Nov 6 to Dec 3: only 11 `/cruce/` pages had impressions, while Spanish queries landed on English crossing pages (for example "puente los indios" on `/crossing/brownsville-los-indios/`, 141 impressions at 9.5, with no impressions on `/cruce/brownsville-los-indios/`). The `/cruce/` pages only went live on Nov 25. Their head was already right (`lang="es"`, self canonical, reciprocal en/es/x-default alternates, Spanish snapshot body, indexable, in the sitemap with alternates), but almost nothing in Spanish pointed at them.
+- 17 Spanish guides had 52 links to English `/crossing/` pages. They now link `/cruce/`. The busiest and fastest ranking table and the `CrossingLink` component also follow the post's language now, so the Spanish ranking guide links 42 `/cruce/` pages instead of 42 `/crossing/` pages. The daily data report's Spanish template links `/cruce/` too.
+- `/cruce/el-paso-ysleta/` returned a 404. Seven Spanish guides linked it (the canonical page is `/cruce/ysleta/`). Every old crossing slug that redirects under `/crossing/` now also redirects under `/cruce/` to the Spanish page, and guide links (EN and ES) use the canonical slug instead of a redirect.
+- The prerendered body of a Spanish crossing page said there is a Spanish home page but linked the English home. Each crossing page now links its twin in the other language, and a Spanish crossing page also links `/es/`. This gives every `/cruce/` page a plain link from the English page Google already ranks for these Spanish searches.
+- No title, meta description or heading changed (frozen until Dec 28). No ad slot changed.
+
+### Tests
+- `scripts/test-hreflang.mjs`: Spanish guides may not link `/crossing/`, every crossing link and wait-link item in a guide must use a canonical slug, the blog components pick the route by language, and crossing snapshots link their twin (Spanish ones also `/es/`, not `/`).
+- `scripts/check-hreflang.mjs` (route smoke after build): every slug alias has a redirect under both `/crossing/` and `/cruce/`, each pointing at its own language.
+
 ## 2026-12-04 - llms.txt for AI answer engines
 
 ### Added
