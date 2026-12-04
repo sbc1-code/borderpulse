@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-04 - Crossing pages: posted hours in Spanish and a readable snapshot time (EN/ES)
+
+### Changed
+- Spanish crossing pages showed CBP's posted hours in English ("24 hrs/day") in three places: the intro line, the hours column and the hours FAQ answer. They now say them in Spanish ("24 horas al día", "6 a. m. a 10 p. m.", "6 a. m. a medianoche"). The times stay exactly as CBP posts them; any hours text that is not one of these plain forms stays as sent. English pages keep CBP's wording.
+- The prerendered snapshot time on crossing pages and the home snapshot showed a raw timestamp ("2026-12-04T21:38:46.838Z") in both languages. It now reads as a date and time with its zone: "viernes, 4 de diciembre de 2026, 2:38 p.m. MST" and "Friday, December 4, 2026 at 2:38 PM MST", in the crossing's own time zone (Pacific for the multi-crossing home snapshot). The machine-readable value stays in the time tag's datetime attribute.
+
 ## 2026-12-04 - Guide to the line into Mexico at every crossing (EN/ES)
 
 ### Added

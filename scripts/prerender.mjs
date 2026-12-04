@@ -17,6 +17,7 @@ import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
+import { postedHoursText } from '../src/lib/postedHours.js';
 import { googlePrivacyNotice } from '../src/lib/googlePrivacyNotice.js';
 import { privacyParagraphs, privacyRightsSections } from '../src/lib/privacyParagraphs.js';
 import { LEGAL_ROUTES, legalPage } from '../src/lib/legalPages.js';
@@ -35,7 +36,7 @@ function esc(s) {
 
 function faqItems(crossing, aggregate, lang = 'en') {
   const name = crossing.name;
-  const hours = crossing.hours || (lang === 'es' ? 'consulta el horario oficial de CBP' : 'check official CBP hours');
+  const hours = postedHoursText(crossing.hours, lang) || (lang === 'es' ? 'consulta el horario oficial de CBP' : 'check official CBP hours');
   const items = lang === 'es' ? [
     {
       q: `¿Cuáles son los tiempos de espera actuales en ${name}?`,
