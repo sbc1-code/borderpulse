@@ -1,5 +1,23 @@
 # CHANGELOG
 
+## 2026-12-04 - Browser security headers: pages refuse outside framing, widgets stay embeddable
+
+### Security
+- Every response now carries `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin` and a `Permissions-Policy` that turns off camera, microphone, screen capture, payment requests and USB, serial, HID, Bluetooth and MIDI access for the page and everything it loads, the ad script included. Location stays on for "Near me". Before this the site sent HSTS and nothing else.
+- Pages can only be framed by borderpulse.com (`frame-ancestors 'self'` plus `X-Frame-Options: SAMEORIGIN`). Widget pages under `/embed/` carry neither header, so the free widget keeps working on other sites.
+- A fuller Content-Security-Policy for scripts, connections and frames is sent in report-only mode. It blocks nothing; browsers log what it would have blocked. There is no reporting endpoint, so it adds no function calls.
+
+### Changed
+- Offline, a widget embedded on another site still falls back to the cached home shell. That shell is now saved with the framing headers, so the service worker drops those two from the fallback for `/embed/` paths, the same paths the live site sends without them. The offline fallback for every other page is unchanged.
+- `SECURITY.md` matches the site as it runs today: Vercel hosting and functions, the current third parties, no newsletter, and the project contact address in place of a personal one. The GitHub advisory line is gone because private vulnerability reporting is off on the repo, so that path did not exist.
+
+### Added
+- `scripts/test-security-headers.mjs`, part of `npm test`: fails if a widget path gains a framing header, if any other page loses one, if two rules set the same header, if `vercel.json` ends up with a repeated top-level key after a merge, or if the offline fallback for a widget keeps a framing header.
+
+### Notes
+- Checked in a browser against the live site served through a local proxy that adds these headers: both widget types rendered inside a page on another origin; the home page and a crossing page were refused there; the widget guide's own preview loaded; the home, crossing and widget guide pages rendered with no policy errors; the permissions policy parsed as written; a script tag for a host outside the report-only policy was logged in the console as a report-only violation, with no reporting endpoint needed.
+- Not checked: the ad and analytics scripts, which the local test browser did not load, and the offline fallback in a real browser (the test browser would not register the service worker, so it is covered by the test above). None of the enforced headers restricts scripts.
+
 ## 2026-12-04 - Spanish city pages use local crossing names, link cameras and lead with the shortest wait (EN/ES)
 
 ### Changed

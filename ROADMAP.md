@@ -193,6 +193,13 @@ Ranked roughly by leverage. Pick what fits the available time.
 - After the measurement window closes on 2026-12-28: read the 15 frozen pages in Search Console, then apply the same limits to the crossing, cruce and blog templates.
 - Recheck "san ysidro" (pos 34) and "border wait times" (pos 22) about 4 weeks after the snippet PR merges, to see whether crossing pages took those searches from the homepage.
 
+### Security follow-ups (added 2026-12-04)
+- Read the report-only policy on the live site with an ad showing (browser console, the lines that say the policy is report-only) and list the hosts the ad script pulls in.
+- Decide on the ad frame. Both ad modes in `AdsterraBanner` add Adsterra's script to the page itself; the fixed-size Banner placement only has that script write an iframe afterwards. So neither makes an enforced script policy possible. That needs a frame the site builds, with the ad script running inside it under `sandbox`.
+- If the second ad position in `src/lib/adSlots.js` is switched on, add its script host to the report-only `script-src` in `vercel.json`.
+- Before enforcing `script-src`: the two inline redirect stubs written by `scripts/prerender.mjs` need a hash or a file of their own.
+- Turn on GitHub private vulnerability reporting (repo Settings, Security), then add the advisory link back to `SECURITY.md`.
+
 ### Active execution queue — 2026-08-06 audit
 
 The GitHub roadmap issue is [#56](https://github.com/sbc1-code/borderpulse/issues/56).
