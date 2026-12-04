@@ -88,7 +88,7 @@
 // Diagnostics (not audited ad-network statistics):
 //   ad-slot-diagnostic  slot=dashboard-native|crossing-native|crossing-bottom|
 //                       guide-native|city-native|page-native|bottom-banner
-//                       (src/lib/adSlotDiagnostics.js AD_SLOTS);
+//                       (fixed list in scripts/test-ad-slot-diagnostics.mjs);
 //                       state=script-ready|script-error|
 //                       container-populated|slot-visible. At most once per
 //                       state per mounted slot, including effect replays.
