@@ -8,6 +8,15 @@
 - `scripts/test-llms-txt.mjs` (in `test:metadata`) checks the H1, the summary line, the dated build line, that both files ship in `dist`, that every link is a page in the sitemap, and that there are no em dashes.
 - robots.txt points to `/llms.txt` in a comment. No page title, description or heading changed.
 
+## 2026-12-04 - Medication guide: quick answers by drug (EN/ES)
+
+### Changed
+- The prescription medication guides (EN/ES) now open, right after the TL;DR, with quick answers by medication: tramadol, testosterone, Farmapram (a Mexican brand of alprazolam), Xanax, Z-Pak (azithromycin), Viagra (sildenafil), antibiotics in general, how much in total, and on a cruise. Each line gives the answer first: controlled drugs share the 50-dosage-unit combined cap for U.S. residents under 21 CFR 1301.26 (original container, declared), and drugs that are not controlled follow FDA's 90-day rule of thumb. The cruise line rests on DEA's 2004 rule, which covers residents returning "at any location and by any means". Sources checked December 4, 2026: 21 CFR 1301.26 and its 2004 Federal Register rule, DEA's controlled substances list (November 2026), FDA's personal importation and traveling-with-medication pages, and the Vademecum Mexico and Drugs.com drug databases. Titles, descriptions, slugs and headings stay frozen until Dec 28; the ad positions are unchanged.
+- Search Console, Nov 26 to Dec 2: the English guide ranks 3 to 5 for these exact questions ("can you bring back testosterone from mexico" 36 impressions at 3.7, "can you bring tramadol back from mexico" 21 at 4.7, "can you bring farmapram back from mexico" 12 at 4.6) with no clicks on them, and weekly clicks fell from 38 to 23.
+
+### Added
+- Blog posts can carry an optional `faq` list of `{q, a}` in frontmatter. The prerendered page emits it as FAQPage structured data, and the blog index build fails if an answer does not appear word for word in the post's visible text. Both medication guides use it for the nine questions above.
+
 ## 2026-12-04 - Crossing pages: posted hours in Spanish and a readable snapshot time (EN/ES)
 
 ### Changed
