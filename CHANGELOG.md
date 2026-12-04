@@ -23,6 +23,11 @@
 - IndexNow: each production publish tells Bing, Yandex, Naver, Seznam and Yep which pages changed, so they recrawl in minutes instead of days. The daily publish names every page in the sitemap, since crossing, city and ranking pages change with the data. A code push names only blog posts dated or updated in the last two days. Google does not use IndexNow and keeps reading the sitemap.
 - The key file is served at the site root, as IndexNow requires. A refused or failed ping is logged and never fails the publication.
 
+## 2026-12-03 - Guide: US-Mexico border crossing hours, by port (EN/ES)
+
+### Added
+- `/blog/us-mexico-border-crossing-hours/` and `/blog/horario-de-garitas-y-puentes/`: one guide with CBP's posted hours for all 39 crossings that take cars or walkers into the US (20 open 24 hours, 19 that close at night), grouped by state and time zone, west to east, with CBP's lane notes (Ready Lane, pedestrian and cargo hours) and short answers to the hours questions people search. Hours searches had no page of their own: in Search Console for Nov 4 to Dec 1, queries with "hours" had 1,350 impressions and 10 clicks (CTR 0.7%, position 9.1) and queries with "horario" 407 impressions and 2 clicks (CTR 0.5%), all landing on crossing pages; the site average is 1.5%. Top ones: "lukeville border hours" 173, "anzalduas international bridge hours" 141, "donna international bridge hours" 116, "santa teresa port of entry hours" 98, "puente los indios horario" 69. Hours and notices from CBP's Border Wait Times feed, read December 3, 2026. One in-article ad after the lists, none above them. No crossing page, title or data source changed.
+
 ## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
 
 ### Changed
