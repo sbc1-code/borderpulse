@@ -1,5 +1,5 @@
 import {
-  cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportDateLabel, weekdayPlural, REPORT_CITIES,
+  cityBestHours, cityReportMeta, cityReportRows, shortestStandard, shortestSummary, formatHourLabel, reportDateLabel, weekdayPlural, REPORT_CITIES,
 } from '../../src/lib/cityReports.js';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -11,7 +11,7 @@ const COPY = {
     caption: name => `Reported waits to enter the U.S. from ${name}, by lane`,
     crossing: 'Crossing', lane: 'Lane', wait: 'Reported wait', open: 'Lanes open', clock: 'CBP report clock',
     closed: 'CBP reports it closed in this snapshot', missing: 'No wait reported by CBP in this snapshot',
-    unavailable: 'unavailable', minutes: 'min',
+    unavailable: 'unavailable', minutes: 'min', cameras: name => `See ${name} cameras`,
     consider: 'These are CBP reports, not our own measurement. Consider your lane, extra driving and destination: these numbers do not compare total trip time.',
     method: 'Data methodology', methodHref: '/methodology/',
     other: 'Other border cities', base: 'crossing', city: 'city',
@@ -25,7 +25,7 @@ const COPY = {
     caption: name => `Espera reportada para entrar a Estados Unidos desde ${name}, por carril`,
     crossing: 'Cruce', lane: 'Carril', wait: 'Espera reportada', open: 'Líneas abiertas', clock: 'Reloj del reporte de CBP',
     closed: 'CBP lo reporta cerrado en esta instantánea', missing: 'Sin espera reportada por CBP en esta instantánea',
-    unavailable: 'no disponible', minutes: 'min',
+    unavailable: 'no disponible', minutes: 'min', cameras: name => `Ver cámaras de ${name}`,
     consider: 'Son reportes de CBP, no una medición propia. Considera tu carril, el manejo extra y tu destino: estas cifras no comparan el tiempo total del viaje.',
     method: 'Metodología de los datos', methodHref: '/metodologia/',
     other: 'Otras ciudades fronterizas', base: 'cruce', city: 'ciudad',
@@ -42,10 +42,11 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
   const l = lang === 'es' ? 'es' : 'en';
   const t = COPY[l];
   const meta = cityReportMeta(city, l);
-  const rows = cityReportRows(city, crossings);
+  const rows = cityReportRows(city, crossings, l);
   const cell = 'padding:10px;text-align:left;border-top:1px solid #e2e8f0';
   const body = rows.map(row => {
-    const name = `<a href="/${t.base}/${esc(row.slug)}/">${esc(row.label)}</a>`;
+    const cams = row.cameras ? `<br><a href="/${t.base}/${esc(row.slug)}/#cameras" style="font-weight:normal">${esc(t.cameras(row.label))}</a>` : '';
+    const name = `<a href="/${t.base}/${esc(row.slug)}/">${esc(row.label)}</a>${cams}`;
     if (row.closed || row.lanes.length === 0) {
       return `<tr><th scope="row" style="${cell}">${name}</th><td colspan="4" style="${cell}">${esc(row.closed ? t.closed : t.missing)}</td></tr>`;
     }
@@ -53,7 +54,9 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
   }).join('');
   const dated = reportDateLabel(fetchedAt, city, l);
   const reportDate = Number.isFinite(Date.parse(fetchedAt)) ? new Date(fetchedAt) : new Date();
-  const best = cityBestHours(city, crossings, aggregatesBySlug, reportDate);
+  const best = cityBestHours(city, crossings, aggregatesBySlug, reportDate, l);
+  const shortest = shortestStandard(rows);
+  const summary = shortest ? shortestSummary(rows, shortest, l, { past: true }) : null;
   const bestRows = best.rows.map(row => `<tr><th scope="row" style="${cell}"><a href="/best-time/${esc(row.slug)}/">${esc(row.label)}</a></th>${row.hour == null
     ? `<td colspan="2" style="${cell}">${esc(t.bestNone)}</td>`
     : `<td style="${cell}">${esc(formatHourLabel(row.hour, l))}</td><td style="${cell}">${row.median} ${t.minutes}</td>`}</tr>`).join('');
@@ -66,6 +69,7 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
     <h1>${esc(meta.h1)}</h1>
     <p>${esc(meta.intro)}</p>
     <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(dated || fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)}</p>
+    ${summary ? `<p><strong>${esc(summary)}</strong></p>` : ''}
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption(city.name))}</caption><thead><tr><th scope="col" style="${cell}">${esc(t.crossing)}</th><th scope="col" style="${cell}">${esc(t.lane)}</th><th scope="col" style="${cell}">${esc(t.wait)}</th><th scope="col" style="${cell}">${esc(t.open)}</th><th scope="col" style="${cell}">${esc(t.clock)}</th></tr></thead><tbody>${body}</tbody></table></div>
     <p>${esc(t.consider)} <a href="${t.methodHref}">${esc(t.method)}</a></p>
     ${bestTable}

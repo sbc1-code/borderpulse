@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-04 - Spanish city pages use local crossing names, link cameras and lead with the shortest wait (EN/ES)
+
+### Changed
+- Spanish city pages now name crossings the way people on the Mexican side do, with the U.S. name beside it: Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta), Lerdo (Stanton), Mexicali Centro and Nuevo Mexicali, Puente Nuevo, Puente Viejo and Los Tomates in Matamoros, Puente 1, Puente 2 and Colombia in Nuevo Laredo, and others. Names were checked against N+, Posta, El Imparcial and the Fideicomiso de Puentes Fronterizos de Chihuahua. English pages keep their names.
+- Spanish city titles lead with the search people type and the local names, for example "Reporte de puentes Juárez hoy: Santa Fe, Libre y Zaragoza" and "Reporte de garitas Tijuana hoy: San Ysidro y Otay". Headings stay as they were. Descriptions list the local names when they fit.
+- Search Console, last 28 days to Dec 3: "reporte de puentes" brought 194 impressions at position 3.6, Spanish searches about 3,660 impressions, while the Spanish Juárez city page got 6. The rival pages that rank use the local names.
+
+### Added
+- City pages (EN/ES) open the report with one line naming the crossing with the shortest reported standard car wait, shown only while the data is fresh and when one crossing is lowest. The prerendered page says it as a snapshot ("In this snapshot ... was").
+- Each crossing on a city page with live or linked cameras gets a "See cameras" link to that crossing's camera block.
+
 ## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
 
 ### Changed

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {
   REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportCityById, reportCityForSlug,
-  reportDateLabel, shortestStandard, weekdayPlural,
+  reportDateLabel, shortestStandard, shortestSummary, weekdayPlural, crossingName,
 } from '../src/lib/cityReports.js';
 import { CITIES } from '../src/lib/sponsors.js';
 import { buildSlugMap } from '../src/lib/slugs.js';
@@ -49,6 +49,43 @@ test('titles use the local word and carry no date', () => {
     assert.ok(title.length <= 60, `${title} (${title.length})`);
     assert.ok(desc.length <= 160, `${desc} (${desc.length})`);
   }
+});
+
+test('Spanish pages use local crossing names in rows and titles', () => {
+  const juarez = reportCityById('juarez');
+  assert.equal(cityReportMeta(juarez, 'es').title, 'Reporte de puentes Juárez hoy: Santa Fe, Libre y Zaragoza');
+  assert.equal(cityReportMeta(reportCityById('tijuana'), 'es').title, 'Reporte de garitas Tijuana hoy: San Ysidro y Otay');
+  assert.match(cityReportMeta(juarez, 'es').desc, /Santa Fe, Libre, Zaragoza y Lerdo/);
+  assert.equal(crossingName('el-paso-bridge-of-the-americas-bota', 'Bridge of the Americas (BOTA)', 'es'), 'Puente Libre (Córdova de las Américas)');
+  assert.equal(crossingName('el-paso-bridge-of-the-americas-bota', 'Bridge of the Americas (BOTA)', 'en'), 'Bridge of the Americas (BOTA)');
+  assert.equal(crossingName('san-ysidro', 'San Ysidro', 'es'), 'San Ysidro');
+  const es = cityReportRows(reportCityById('tijuana'), tijuana(), 'es');
+  assert.deepEqual(es.map(r => r.label), ['San Ysidro', 'Otay Mesa']);
+  const en = cityReportRows(juarez, [], 'en');
+  assert.equal(en[0].label, 'Paso del Norte (PDN)');
+  assert.equal(cityReportRows(juarez, [], 'es')[0].label, 'Santa Fe (Paso del Norte)');
+  assert.equal(cityBestHours(juarez, [], {}, new Date('2026-11-30T19:38:15.505Z'), 'es').rows[1].label, 'Puente Libre (Córdova de las Américas)');
+});
+
+test('rows link to cameras only where a crossing has them', () => {
+  const rows = cityReportRows(reportCityById('tijuana'), tijuana());
+  assert.equal(rows[0].cameras, true);
+  const andrade = cityReportRows(reportCityById('algodones'), [crossing('250201', 'Andrade', { passenger_standard: lane(10) })]);
+  assert.equal(andrade[0].cameras, false);
+  assert.equal(cityReportRows(reportCityById('tijuana'), [])[0].cameras, false);
+  const html = cityReportHtml(reportCityById('tijuana'), tijuana(), '2026-11-30T19:38:15.505Z', 'es');
+  assert.match(html, /href="\/cruce\/san-ysidro\/#cameras"[^>]*>Ver cámaras de San Ysidro</);
+});
+
+test('summary line names the single shortest standard wait', () => {
+  const rows = cityReportRows(reportCityById('tijuana'), tijuana(), 'es');
+  assert.equal(shortestSummary(rows, 'otay-mesa', 'es'), 'Menor espera reportada ahora en autos, fila normal: Otay Mesa, 90 min.');
+  assert.equal(shortestSummary(rows, 'otay-mesa', 'en', { past: true }), 'In this snapshot, the shortest reported standard car wait was Otay Mesa: 90 min.');
+  assert.equal(shortestSummary(rows, 'nowhere', 'es'), null);
+  const html = cityReportHtml(reportCityById('tijuana'), tijuana(), '2026-11-30T19:38:15.505Z', 'es');
+  assert.match(html, /En esta instantánea, la menor espera reportada en autos, fila normal, fue Otay Mesa: 90 min\./);
+  const tie = tijuana(); tie[1].lanes.passenger_standard = lane(130, 6);
+  assert.doesNotMatch(cityReportHtml(reportCityById('tijuana'), tie, '2026-11-30T19:38:15.505Z', 'es'), /menor espera reportada en autos/);
 });
 
 test('rows show only reported, open lanes and never fill a gap', () => {

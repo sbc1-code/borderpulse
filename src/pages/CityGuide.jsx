@@ -11,7 +11,7 @@ import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
   REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportCityById, reportDateLabel,
-  shortestStandard, weekdayPlural,
+  shortestStandard, shortestSummary, weekdayPlural,
 } from '@/lib/cityReports';
 
 // One page per border city. The answer comes first: what CBP reports right now
@@ -74,13 +74,14 @@ export default function CityGuide({ lang = 'en' }) {
   if (!city) return <Navigate to="/" replace />;
 
   const meta = cityReportMeta(city, l);
-  const rows = cityReportRows(city, feed.crossings);
+  const rows = cityReportRows(city, feed.crossings, l);
   const { state, age } = freshnessOf(feed.fetchedAt, now);
   const stale = state === FRESHNESS.STALE || state === FRESHNESS.UNKNOWN;
   const shortest = stale ? null : shortestStandard(rows);
   const dated = reportDateLabel(feed.fetchedAt, city, l);
   const base = es ? 'cruce' : 'crossing';
-  const best = cityBestHours(city, feed.crossings, aggregates, new Date(now));
+  const best = cityBestHours(city, feed.crossings, aggregates, new Date(now), l);
+  const summary = shortest ? shortestSummary(rows, shortest, l) : null;
   const hasBest = best.rows.some(row => row.hour != null);
 
   const section = 'rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5';
@@ -131,6 +132,9 @@ export default function CityGuide({ lang = 'en' }) {
           {/* Nothing below the heading is drawn until the feed has answered: cards that grow from
               one line to a full report pushed the page down while it was being read (0.18 layout shift). */}
           {!feed.loading && (<>
+          {summary && (
+            <p className="mt-2 text-sm font-medium text-slate-900 dark:text-white" data-testid="city-report-summary">{summary}</p>
+          )}
           <ul className="mt-3 grid gap-3 sm:grid-cols-2">
             {rows.map(row => (
               <li key={row.slug} className={`rounded-lg border border-slate-200 bg-white p-3 dark:border-gray-700 dark:bg-gray-900 ${stale ? 'opacity-70' : ''}`}>
@@ -145,6 +149,15 @@ export default function CityGuide({ lang = 'en' }) {
                   <p className="mb-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                     {es ? 'Menor espera reportada en autos, fila normal' : 'Shortest reported standard car wait'}
                   </p>
+                )}
+                {row.cameras && (
+                  <Link
+                    to={`/${base}/${row.slug}/#cameras`}
+                    onClick={() => track('city-to-cameras', { city: city.id, crossing: row.slug })}
+                    className="mb-1 inline-flex min-h-11 items-center text-xs font-medium text-emerald-700 underline dark:text-emerald-400"
+                  >
+                    {es ? `Ver cámaras de ${row.label}` : `See ${row.label} cameras`}
+                  </Link>
                 )}
                 {row.closed ? (
                   <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'CBP lo reporta cerrado en esta consulta.' : 'CBP reports it closed in this snapshot.'}</p>
