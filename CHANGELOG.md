@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-04 - llms.txt for AI answer engines
+
+### Added
+- `/llms.txt` and `/llms-full.txt` (llmstxt.org format) tell AI answer engines such as Google AI Overviews, ChatGPT, Perplexity and Claude what the site is and which page answers what. They say where the waits come from (CBP's public Border Wait Times feed), that the headline number is CBP's reported standard passenger lane delay northbound, how fresh it is (the live endpoint is cached about 5 minutes and open pages ask again every 5 minutes; the collector saves a snapshot every 15 minutes; prerendered HTML is from the last build), that history is a 30-day median and not a forecast, and how to cite a page. Then they list the home pages, methodology, the 11 city reports (EN/ES), every crossing page by state (EN/ES), the tool pages and the guides with their Spanish twins. The full file adds each crossing's CBP port, posted hours, best-time and walk-or-drive pages, the comparison pages, day trips and dated road notices.
+- `scripts/build-llms.mjs` writes both files at the end of prebuild from the CBP snapshot, the report cities and the blog index, so they never go stale. The files are build output and are not committed. A failure is logged and does not block the data build.
+- `scripts/test-llms-txt.mjs` (in `test:metadata`) checks the H1, the summary line, the dated build line, that both files ship in `dist`, that every link is a page in the sitemap, and that there are no em dashes.
+- robots.txt points to `/llms.txt` in a comment. No page title, description or heading changed.
+
 ## 2026-12-04 - Medication guide: quick answers by drug (EN/ES)
 
 ### Changed
