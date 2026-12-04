@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-04 - Bing and other IndexNow search engines hear about changed pages on each production publish
+
+### Added
+- IndexNow: each production publish tells Bing, Yandex, Naver, Seznam and Yep which pages changed, so they recrawl in minutes instead of days. The daily publish names every page in the sitemap, since crossing, city and ranking pages change with the data. A code push names only blog posts dated or updated in the last two days. Google does not use IndexNow and keeps reading the sitemap.
+- The key file is served at the site root, as IndexNow requires. A refused or failed ping is logged and never fails the publication.
+
 ## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
 
 ### Changed
