@@ -27,6 +27,8 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     ['/privacy/', pair('/privacy/', '/privacidad/')],
     ['/privacidad/', pair('/privacy/', '/privacidad/')],
     ['/terms/', pair('/terms/', '/terminos/')],
+    ['/media-kit/', pair('/media-kit/', '/kit-de-medios/')],
+    ['/kit-de-medios/', pair('/media-kit/', '/kit-de-medios/')],
     ['/terminos/', pair('/terms/', '/terminos/')],
     ['/disclosures/', pair('/disclosures/', '/avisos/')],
     ['/avisos/', pair('/disclosures/', '/avisos/')],

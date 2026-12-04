@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-04 · Sponsor figures live in one dated file; the media kit is a static page
+
+Owner, 2026-12-04: Border Pulse should be "presentable to clients" this weekend. A buyer decides on numbers, so the advertise page and the media kit show only figures copied from Search Console and Umami, each with its date range, site-wide and labeled as such; city figures are given on request, not estimated. Both read `src/lib/audience.js`, so they cannot disagree, and a refresh changes every number and date in one commit. The media kit is static HTML from prerender rather than an app route: it has to open fast from a link in an email or WhatsApp, print to one sheet, and add nothing to any route's bundle. It is noindex because its figures date; the advertise page is the one meant for search.
+
 ## 2026-12-03 · Laredo stills load on the page; search names grow beyond the frozen 15
 
 Owner, 2026-12-03: "Owning #1 spots". Laredo camera searches outnumber Laredo wait searches about ten to one on our pages, so the bridge pages show the City of Laredo's published stills directly instead of a link out. The city's own page says third parties link to these image files directly. Only the city's files are used, with attribution and a link to its page; no proxy, no copies. New search names apply only to bridges outside the Dec 1 to 28 measurement set.

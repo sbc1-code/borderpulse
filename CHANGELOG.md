@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-04 - The advertise page shows current audience figures, a contact email and a one-page media kit (EN/ES)
+
+### Changed
+- The advertise page (/feature-your-business/, /anunciate/) replaces its one dated line (51.1K impressions through Nov 10) with a "Who sees it" block: 3,740 visitors and 6,760 page views in 30 days (Umami, to Dec 4), 114K Google search impressions in 28 days and 92% of search clicks from phones (Search Console, Nov 5 to Dec 2), and visitors by country (81% United States, 11% Mexico). The block names its sources and dates and says the totals are site-wide.
+- The page and the disclosures page (/disclosures/#sponsored, /avisos/#sponsored) no longer say a sponsor replaces the ad or that a page never shows both: since #257 a sponsored page can carry one network ad further down. The rule now reads: nothing paid above the wait times, at most one network ad besides the card. Legal pages dated Dec 4.
+- "What you get" also names the city page, the exclusivity per category, and how cancelling works (from the terms). The rules add that sponsors never change wait times or the order of crossings, with a link to the disclosures.
+
+### Added
+- A contact line under the lead and a Questions section with hello@borderpulse.com, so a business can ask before paying. Taps are tracked as `sponsor-contact` (method=email|media-kit).
+- One-page media kit at /media-kit/ and /kit-de-medios/: audience figures, where the card shows (each sponsor city and its crossings), price, categories, an example card, what a listing includes, the rules and how to buy. Static HTML built by prerender, no app script, noindex, prints to one letter sheet. Figures and offer come from `src/lib/audience.js`, the same file the advertise page reads, and `scripts/test-media-kit.mjs` checks they match.
+
 ## 2026-12-04 - Spanish pages show the CBP report clock in Spanish (ES)
 
 ### Changed

@@ -10,8 +10,8 @@
 export const LEGAL_CONTACT = 'hello@borderpulse.com';
 
 export const LEGAL_UPDATED = {
-  en: 'Updated: December 1, 2026.',
-  es: 'Actualizado: 1 de diciembre de 2026.',
+  en: 'Updated: December 4, 2026.',
+  es: 'Actualizado: 4 de diciembre de 2026.',
 };
 
 const terms = {
@@ -234,7 +234,7 @@ const disclosures = {
         id: 'sponsored',
         heading: 'Sponsored listings',
         paragraphs: [
-          'Local businesses can pay for a labeled card on their city’s pages. Every card says Sponsored, its links are marked as sponsored, and a page does not show a sponsor and a network ad together.',
+          'Local businesses can pay for a labeled card on their city’s pages. Every card says Sponsored and its links are marked as sponsored. Nothing paid sits above the wait times or a guide’s answer, and a page with a card carries at most one network ad besides it.',
           'A card shows facts the business gives: its name, city, the services it lists and its links. Border Pulse does not rate, rank, recommend or vet sponsors, and has not evaluated their care or service.',
         ],
       },
@@ -289,7 +289,7 @@ const disclosures = {
         id: 'sponsored',
         heading: 'Anuncios patrocinados',
         paragraphs: [
-          'Los negocios locales pueden pagar por una tarjeta etiquetada en las páginas de su ciudad. Cada tarjeta dice Patrocinado, sus enlaces están marcados como patrocinados y una página no muestra un patrocinador y un anuncio de red al mismo tiempo.',
+          'Los negocios locales pueden pagar por una tarjeta etiquetada en las páginas de su ciudad. Cada tarjeta dice Patrocinado y sus enlaces están marcados como patrocinados. Nada pagado va arriba de los tiempos de espera ni de la respuesta de una guía, y una página con tarjeta lleva como máximo un anuncio de red además de ella.',
           'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. Border Pulse no califica, ordena, recomienda ni verifica a los patrocinadores, y no ha evaluado su atención ni su servicio.',
         ],
       },
