@@ -4,7 +4,7 @@ import { availableLaneWait } from './crossingAvailability.js';
 import { buildSlugMap } from './slugs.js';
 import { pickLightestHour } from './recommendations.js';
 import { nowInTz } from '../components/utils/crossingMeta.js';
-import { cameraSourceFor } from './cameras.js';
+import { hasCameras } from './cameraPorts.js';
 
 // One live wait report per border city: every crossing into the U.S. from that
 // city, by lane, from the same CBP feed as the crossing pages. The five sponsor
@@ -195,7 +195,7 @@ export function cityReportRows(city, crossings = [], lang = 'en') {
       const raw = crossing.lanes[lane.key];
       return [{ key: lane.key, en: lane.en, es: lane.es, wait, lanesOpen: raw.lanes_open ?? null, updateTime: raw.update_time || null }];
     });
-    const cameras = Boolean(crossing && cameraSourceFor(crossing.port_number));
+    const cameras = Boolean(crossing && hasCameras(crossing.port_number));
     return { slug, label, found: Boolean(crossing), closed, hours: crossing?.hours || null, cameras, lanes };
   });
 }

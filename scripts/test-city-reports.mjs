@@ -8,6 +8,8 @@ import {
 import { CITIES } from '../src/lib/sponsors.js';
 import { buildSlugMap } from '../src/lib/slugs.js';
 import { cityReportHtml } from './lib/city-report-html.mjs';
+import { cameraSourceFor } from '../src/lib/cameras.js';
+import { hasCameras } from '../src/lib/cameraPorts.js';
 
 const lane = (delay, open = 2, status = 'delay') => ({ status, delay_minutes: delay, lanes_open: open, update_time: 'At 11:00 am PST' });
 const crossing = (port, name, lanes, extra = {}) => ({ port_number: port, name, port_status: 'Open', hours: '24 hrs/day', lanes, ...extra });
@@ -168,4 +170,11 @@ test('published snapshot labels the best hour historical, never a forecast', () 
   assert.match(en, /it is not a forecast/);
   const none = cityReportHtml(reportCityById('tijuana'), tijuana(), MONDAY.toISOString(), 'en');
   assert.doesNotMatch(none, /Lightest hour/);
+});
+
+test('the city page camera list matches cameras.js for every published crossing', () => {
+  const doc = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
+  const ports = (doc.crossings || doc).map(c => String(c.port_number));
+  assert.ok(ports.length > 30);
+  for (const port of ports) assert.equal(hasCameras(port), Boolean(cameraSourceFor(port)), port);
 });
