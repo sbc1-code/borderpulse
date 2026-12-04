@@ -4,6 +4,7 @@ import { CORRIDORS } from '../../src/lib/corridors.js';
 import { cameraSourceFor, camerasFor } from '../../src/lib/cameras.js';
 import { crossingSearchHeading, crossingSearchName } from '../../src/lib/crossingSeo.js';
 import { buildSlugMap } from '../../src/lib/slugs.js';
+import { cbpClock } from '../../src/lib/cbpClock.js';
 
 const BASE = 'https://borderpulse.com';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -100,7 +101,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     const value = closed ? t.closed : wait == null ? t.missing : `${wait} min`;
     const name = esc(crossingDisplayName(c));
     const nameCell = slug ? link(`/${lang === 'es' ? 'cruce' : 'crossing'}/${slug}/`, name, framed) : name;
-    return `<tr><th scope="row" style="text-align:left;padding:12px">${nameCell}</th><td style="padding:12px">${esc(value)}</td><td style="padding:12px">${esc(lane?.update_time || t.reportUnavailable)}</td><td style="padding:12px">${esc(c.hours || t.hoursUnavailable)}</td></tr>`;
+    return `<tr><th scope="row" style="text-align:left;padding:12px">${nameCell}</th><td style="padding:12px">${esc(value)}</td><td style="padding:12px">${esc(cbpClock(lane?.update_time, lang) || t.reportUnavailable)}</td><td style="padding:12px">${esc(c.hours || t.hoursUnavailable)}</td></tr>`;
   }).join('');
   const cameraSource = single && cameraSourceFor(crossings[0]?.port_number);
   const cameraLink = cameraSource

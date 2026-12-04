@@ -30,7 +30,13 @@ test('the second ad position stays empty until a placement is named on purpose',
   const { BOTTOM_AD } = await import('../src/lib/adSlots.js');
   assert.equal(BOTTOM_AD, null, 'turning on a second ad is an owner decision: update this test in the same commit');
   const slot = fs.readFileSync(new URL('../src/components/ads/BottomAdSlot.jsx', import.meta.url), 'utf8');
-  assert.match(slot, /if \(!BOTTOM_AD \|\| sponsored\) return null;/, 'no request without a placement, and never beside a sponsor');
+  // Owner decision pending in PR 257: a sponsored page carries its one network
+  // ad (the Native Banner) here at the end instead of after the answer, so a
+  // page still has at most two commercial spots and the sponsor keeps spot one.
+  assert.match(slot, /if \(sponsored\) return <AdsterraBanner [^>]*slot=\{slot\}/, 'a sponsored page carries its one network ad at the end');
+  assert.match(slot, /if \(!BOTTOM_AD\) return null;/, 'no second request on an unsponsored page until a placement is named');
+  const detail = fs.readFileSync(new URL('../src/pages/CrossingDetail.jsx', import.meta.url), 'utf8');
+  assert.match(detail, /\{!sponsor && \([\s\S]{0,120}<AdsterraBanner[^>]*slot="crossing-native"/, 'never a network ad beside the sponsor in the first spot');
 });
 
 test('the share message carries the viewed lane, the other lanes and CBP\'s clock', () => {

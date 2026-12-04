@@ -5,6 +5,11 @@
 ### Changed
 - The Fort Hancock crossing page title, heading and description now say "Fort Hancock-El Porvenir Bridge" in English and "el puente Fort Hancock-El Porvenir" in Spanish, instead of "Fort Hancock". Search Console, last 28 days to Dec 2: 215 impressions at position 7.0 and no clicks, with searches like "puente internacional fort hancock" and "fort hancock port of entry". The page is not one of the 15 held until Dec 28.
 
+## 2026-12-04 - Spanish pages show the CBP report clock in Spanish (ES)
+
+### Changed
+- Spanish pages showed CBP's report clock in English ("At 5:00 pm PST") beside Spanish text. They now show the same clock in Spanish words ("5:00 p. m. PST"): city report tables (prerendered and interactive), crossing snapshots, crossing answer cards, lane rows and the crossing list. The hour, minutes and time zone stay exactly as CBP sent them; any clock text that is not a plain English clock, including CBP's own Spanish locale, stays as sent. English pages are unchanged.
+
 ## 2026-12-04 - Spanish city pages use local crossing names, link cameras and lead with the shortest wait (EN/ES)
 
 ### Changed

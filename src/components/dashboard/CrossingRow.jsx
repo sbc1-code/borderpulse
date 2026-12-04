@@ -8,9 +8,10 @@ import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
 import { missingWaitReason } from '@/lib/laneState';
 import { getPortTimezone } from '@/components/utils/crossingMeta';
 import { track } from '@/lib/analytics';
+import { cbpClock } from '@/lib/cbpClock';
 import { cameraSourceFor } from '@/lib/cameras';
 
-const shortClock = (updateTime) => String(updateTime || '').replace(/^\s*at\s+/i, '').trim();
+const shortClock = (updateTime, language) => String(cbpClock(updateTime || '', language)).replace(/^\s*at\s+/i, '').trim();
 
 // One crossing on one line: save it, read its wait, open it. The wait is for
 // the lane being viewed and carries CBP's own report clock; a report whose
@@ -24,7 +25,7 @@ export default function CrossingRow({
   const report = crossing.lanes?.[lane];
   const older = wait != null && Boolean(reportAge(report?.update_time, getPortTimezone(crossing))?.older);
   const status = WAIT_STATUS[waitStatusKey(wait, { older })];
-  const clock = shortClock(report?.update_time);
+  const clock = shortClock(report?.update_time, language);
   const detail = wait == null
     ? missingWaitReason(crossing, lane, language)
     : older
