@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { sponsorFor, sponsorUrl, whatsappUrl } from '../src/lib/sponsors.js';
+import { MEDIA_KIT_PATHS, SPONSOR_EMAIL } from '../src/lib/audience.js';
 
 async function captureClicks(page) {
   await page.evaluate(() => {
@@ -36,6 +37,16 @@ export async function checkSponsorExample(page, baseUrl) {
     assert.ok(slot);
     await checkout.click();
     assert.deepEqual(await page.evaluate(() => window.sponsorEvents), [{ event: 'sponsor-checkout', data: { slot } }]);
+
+    // The sales page links its email and the static media kit, which sits outside
+    // the sitemap, so the route smoke test does not reach it: assert it here.
+    assert.ok(await page.locator(`#root a[href="mailto:${SPONSOR_EMAIL}"]`).count() >= 1);
+    assert.equal(await page.locator(`#root a[href="${MEDIA_KIT_PATHS[lang]}"]`).count(), 1);
+    const kit = await page.request.get(new URL(MEDIA_KIT_PATHS[lang], baseUrl).href);
+    assert.equal(kit.status(), 200);
+    const kitHtml = await kit.text();
+    assert.ok(kitHtml.includes(`<html lang="${lang}">`), `${MEDIA_KIT_PATHS[lang]}: language`);
+    assert.ok(kitHtml.includes(`mailto:${SPONSOR_EMAIL}`), `${MEDIA_KIT_PATHS[lang]}: contact`);
 
     await page.goto(new URL(cityPath, baseUrl).href);
     const card = page.locator(`#root [data-sponsor="${sponsor.id}"]`);

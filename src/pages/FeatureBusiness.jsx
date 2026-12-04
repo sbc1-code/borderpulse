@@ -1,9 +1,10 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, Check } from 'lucide-react';
+import { ArrowLeft, Check, FileText, Mail } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
 import { CITIES, CATEGORIES, checkoutFor, LISTING_PRICE_USD, slotTaken } from '@/lib/sponsors';
+import { AUDIENCE, MEDIA_KIT_PATHS, OFFER, SPONSOR_EMAIL } from '@/lib/audience';
 
 const COPY = {
   en: {
@@ -11,17 +12,12 @@ const COPY = {
     desc: 'A labeled spot on Border Pulse crossing pages for one business per category in each border city. $99 a month.',
     back: 'All crossings',
     h1: 'Put your business in front of people crossing the border',
-    lead: 'Border Pulse shows official CBP wait times for the U.S.-Mexico border in English and Spanish. People check it right before they cross. A featured listing puts your business on your city’s crossing pages, below the wait times.',
-    proof: '51.1K Google search impressions in 28 days (Search Console, through Nov 10, 2026).',
+    lead: 'Border Pulse shows official CBP wait times for the U.S.-Mexico border in English and Spanish. People check it right before they cross. A sponsored listing puts your business on your city’s crossing pages, right where people read the wait times.',
+    ask: 'Questions before you buy? Email',
+    kit: 'One-page media kit',
     getTitle: 'What you get',
-    get: [
-      'A labeled card on your city’s crossing pages, below the wait times. It replaces the ad there.',
-      'Buttons to your WhatsApp and your website. WhatsApp opens with a message saying the customer found you on Border Pulse.',
-      'One business per category per city. When a city has several sponsors, they take turns on its crossing pages by day.',
-      'A monthly count of clicks on your card, and visits tagged from Border Pulse.',
-    ],
     price: `$${LISTING_PRICE_USD} a month`,
-    priceNote: 'Billed monthly through Stripe.',
+    priceNote: 'Billed monthly through Stripe. Cancel any time.',
     pickTitle: 'Pick your city and category',
     available: 'Available',
     taken: 'Taken',
@@ -30,36 +26,30 @@ const COPY = {
       'Pick an open spot and pay through Stripe. You enter your business name, website or Instagram, and WhatsApp.',
       'We review the listing. If it is not approved, the payment is refunded.',
       'We email you before it goes live.',
+      'To cancel, email us. Your card stays up through the month you paid for.',
     ],
     rulesTitle: 'The rules',
-    rules: [
-      'Every listing is labeled Sponsored.',
-      'A sponsor never sits above the wait times, and a page never shows a sponsor and an ad together.',
-      'Your card shows facts you give us: name, city, the services you list, links. Border Pulse does not rate or recommend businesses.',
-    ],
+    rulesMore: 'How sponsorships work',
     exampleTitle: 'Example sponsored listing',
     exampleLabel: 'Sponsored · Your category',
     exampleName: 'Your business name',
     exampleCity: 'Your city',
     exampleActions: ['Message on WhatsApp', 'Visit site'],
     exampleNote: 'Contact buttons are inactive in this example.',
+    questionsTitle: 'Questions',
+    questions: 'Want your city’s numbers, or a spot for a city or category that is not listed? Email',
   },
   es: {
     title: 'Anuncia tu negocio | Border Pulse',
     desc: 'Un espacio patrocinado en las páginas de cruces de Border Pulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
     back: 'Todos los cruces',
     h1: 'Pon tu negocio frente a quienes cruzan la frontera',
-    lead: 'Border Pulse muestra los tiempos de espera oficiales de CBP en la frontera entre EE. UU. y México, en inglés y español. La gente lo revisa justo antes de cruzar. Un anuncio destacado pone tu negocio en las páginas de los cruces de tu ciudad, debajo de los tiempos de espera.',
-    proof: '51.1 mil impresiones en búsquedas de Google en 28 días (Search Console, hasta el 10 de nov. de 2026).',
+    lead: 'Border Pulse muestra los tiempos de espera oficiales de CBP en la frontera entre EE. UU. y México, en inglés y español. La gente lo revisa justo antes de cruzar. Un anuncio patrocinado pone tu negocio en las páginas de los cruces de tu ciudad, justo donde la gente lee los tiempos de espera.',
+    ask: '¿Dudas antes de comprar? Escribe a',
+    kit: 'Kit de medios de una página',
     getTitle: 'Qué incluye',
-    get: [
-      'Una tarjeta marcada como patrocinada en las páginas de los cruces de tu ciudad, debajo de los tiempos de espera. Reemplaza el anuncio de esa página.',
-      'Botones a tu WhatsApp y a tu sitio. WhatsApp se abre con un mensaje que dice que el cliente te encontró en Border Pulse.',
-      'Un negocio por categoría en cada ciudad. Si una ciudad tiene varios patrocinadores, se turnan por día en sus páginas de cruces.',
-      'Un conteo mensual de clics en tu tarjeta y de visitas que llegan desde Border Pulse.',
-    ],
     price: `$${LISTING_PRICE_USD} dólares al mes`,
-    priceNote: 'Cobro mensual con Stripe.',
+    priceNote: 'Cobro mensual con Stripe. Cancela cuando quieras.',
     pickTitle: 'Elige tu ciudad y categoría',
     available: 'Disponible',
     taken: 'Ocupado',
@@ -68,19 +58,18 @@ const COPY = {
       'Elige un espacio libre y paga con Stripe. Ahí escribes el nombre de tu negocio, tu sitio o Instagram y tu WhatsApp.',
       'Revisamos el anuncio. Si no se aprueba, se reembolsa el pago.',
       'Te escribimos por correo antes de publicarlo.',
+      'Para cancelar, escríbenos. Tu tarjeta sigue publicada hasta el fin del mes que pagaste.',
     ],
     rulesTitle: 'Las reglas',
-    rules: [
-      'Todo anuncio dice Patrocinado.',
-      'Un patrocinador nunca va arriba de los tiempos de espera, y una página nunca muestra un patrocinador y un anuncio al mismo tiempo.',
-      'Tu tarjeta muestra los datos que nos das: nombre, ciudad, los servicios que anuncias y tus enlaces. Border Pulse no califica ni recomienda negocios.',
-    ],
+    rulesMore: 'Cómo funcionan los patrocinios',
     exampleTitle: 'Ejemplo de anuncio patrocinado',
     exampleLabel: 'Patrocinado · Tu categoría',
     exampleName: 'Nombre de tu negocio',
     exampleCity: 'Tu ciudad',
     exampleActions: ['Escribir por WhatsApp', 'Ver sitio'],
     exampleNote: 'Los botones de contacto están desactivados en este ejemplo.',
+    questionsTitle: 'Preguntas',
+    questions: '¿Quieres las cifras de tu ciudad, o un espacio para una ciudad o categoría que no aparece? Escribe a',
   },
 };
 
@@ -93,6 +82,10 @@ function checkoutHref(slot) {
 export default function FeatureBusiness({ lang = 'en' }) {
   const es = lang === 'es';
   const t = COPY[es ? 'es' : 'en'];
+  const a = AUDIENCE[es ? 'es' : 'en'];
+  const o = OFFER[es ? 'es' : 'en'];
+  const kitPath = MEDIA_KIT_PATHS[es ? 'es' : 'en'];
+  const mailto = `mailto:${SPONSOR_EMAIL}`;
 
   useEffect(() => {
     const canonical = `https://borderpulse.com/${es ? 'anunciate' : 'feature-your-business'}/`;
@@ -113,17 +106,40 @@ export default function FeatureBusiness({ lang = 'en' }) {
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">{t.h1}</h1>
         <p className="mt-3 text-base leading-6 text-slate-700 dark:text-slate-300">{t.lead}</p>
-        <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{t.proof}</p>
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          <p className="text-slate-700 dark:text-slate-300">
+            {t.ask}{' '}
+            <a href={mailto} onClick={() => track('sponsor-contact', { method: 'email', source: 'advertise' })} className="font-medium text-emerald-800 underline dark:text-emerald-300">{SPONSOR_EMAIL}</a>
+          </p>
+          {/* A plain link: the media kit is a static page, outside the app's routes. */}
+          <a href={kitPath} onClick={() => track('sponsor-contact', { method: 'media-kit', source: 'advertise' })} className="inline-flex min-h-11 items-center gap-1.5 font-medium text-emerald-800 underline dark:text-emerald-300">
+            <FileText aria-hidden="true" className="h-4 w-4" />{t.kit}
+          </a>
+        </div>
       </header>
 
       <div className="space-y-4">
+        <section className={section} aria-labelledby="audience">
+          <h2 id="audience" className="font-semibold text-slate-900 dark:text-white">{a.title}</h2>
+          <dl className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {a.stats.map(stat => (
+              <div key={stat.label} className="flex flex-col rounded-lg bg-slate-50 p-3 dark:bg-gray-800/60">
+                <dt className="text-xs leading-5 text-slate-600 dark:text-slate-400">{stat.label}</dt>
+                <dd className="order-first text-2xl font-bold tabular-nums text-slate-950 dark:text-white">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">{a.split}</p>
+          <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">{a.note}</p>
+        </section>
+
         <section className={section}>
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="font-semibold text-slate-900 dark:text-white">{t.getTitle}</h2>
             <p className="text-lg font-bold text-slate-950 dark:text-white">{t.price}</p>
           </div>
           <ul className="mt-3 space-y-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
-            {t.get.map(item => (
+            {o.get.map(item => (
               <li key={item} className="flex gap-2"><Check aria-hidden="true" className="mt-1 h-4 w-4 shrink-0 text-emerald-700" />{item}</li>
             ))}
           </ul>
@@ -178,8 +194,11 @@ export default function FeatureBusiness({ lang = 'en' }) {
         <section className={section}>
           <h2 className="font-semibold text-slate-900 dark:text-white">{t.rulesTitle}</h2>
           <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-6 text-slate-700 dark:text-slate-300">
-            {t.rules.map(r => <li key={r}>{r}</li>)}
+            {o.rules.map(r => <li key={r}>{r}</li>)}
           </ul>
+          <p className="mt-3 text-sm">
+            <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="font-medium text-emerald-800 underline dark:text-emerald-300">{t.rulesMore}</Link>
+          </p>
         </section>
 
         <section aria-labelledby="example">
@@ -195,6 +214,16 @@ export default function FeatureBusiness({ lang = 'en' }) {
             </div>
             <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">{t.exampleNote}</p>
           </div>
+        </section>
+
+        <section className={section} aria-labelledby="questions">
+          <h2 id="questions" className="font-semibold text-slate-900 dark:text-white">{t.questionsTitle}</h2>
+          <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-300">
+            {t.questions}{' '}
+            <a href={mailto} onClick={() => track('sponsor-contact', { method: 'email', source: 'advertise' })} className="inline-flex items-center gap-1 font-medium text-emerald-800 underline dark:text-emerald-300">
+              <Mail aria-hidden="true" className="h-3.5 w-3.5" />{SPONSOR_EMAIL}
+            </a>
+          </p>
         </section>
       </div>
     </div>
