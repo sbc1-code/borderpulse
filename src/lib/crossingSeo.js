@@ -47,6 +47,9 @@ const SEARCH_NAMES = {
   '230701': { en: 'Rio Grande City Bridge (Camargo)', es: 'el puente Camargo-Rio Grande City' },
   '231001': { en: 'Roma International Bridge (Miguel Alemán)', es: 'el puente Miguel Alemán-Roma' },
   '240601': { en: 'Columbus, NM (Palomas)', es: 'Palomas (Columbus, NM)' },
+  // Added 2026-12-04 from Search Console: 215 impressions at position 7 and no
+  // clicks; searchers use "puente fort hancock" and the bridge's full name.
+  'l24501': { en: 'Fort Hancock-El Porvenir Bridge', es: 'el puente Fort Hancock-El Porvenir' },
 };
 export function crossingSearchName(crossing, language = 'en') {
   const entry = SEARCH_NAMES[String(crossing?.port_number)];

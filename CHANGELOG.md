@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-04 - Fort Hancock page uses the bridge's full name (EN/ES)
+
+### Changed
+- The Fort Hancock crossing page title, heading and description now say "Fort Hancock-El Porvenir Bridge" in English and "el puente Fort Hancock-El Porvenir" in Spanish, instead of "Fort Hancock". Search Console, last 28 days to Dec 2: 215 impressions at position 7.0 and no clicks, with searches like "puente internacional fort hancock" and "fort hancock port of entry". The page is not one of the 15 held until Dec 28.
+
 ## 2026-12-04 - Spanish city pages use local crossing names, link cameras and lead with the shortest wait (EN/ES)
 
 ### Changed
