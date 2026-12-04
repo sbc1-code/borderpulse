@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-04 - Crossing and city pages carry CBP minutes at most about 15 minutes old in their HTML (EN/ES)
+
+### Changed
+- On Vercel, `/crossing/:slug/`, `/cruce/:slug/`, `/city/:id/` and `/ciudad/:id/` now go through `api/live-page.js`. It serves the prerendered page with only the `<main data-prerender>` report block rebuilt from the cached CBP feed, using the same generators as the prerender. Search engines and readers without JavaScript see minutes from the last few minutes instead of the last deploy.
+- The head (title, description, canonical, hreflang, JSON-LD) and the h1 are copied byte for byte from the prerendered page. If the rebuilt h1 would differ, or CBP is down, slow or malformed, or a crossing is missing from the feed, the prerendered page is served unchanged.
+- The CDN reuses each response for 5 minutes and may serve it 10 more while it refreshes, so the function runs about 12 times an hour per page and region, not once per visitor. A fallback page is reused for 1 minute. A warm instance reads CBP at most once a minute for all pages.
+- The Vercel build command moves those prerendered pages to `/_live/` (`scripts/stage-live-pages.mjs`) because a static file would otherwise win over the rewrite. `/_live/` pages carry `X-Robots-Tag: noindex`. The publish workflow puts them back in `dist/` before the release checks. GitHub Pages and local builds are unchanged.
+- Response header `X-BP-Live` says whether a page is `live` or why it was served as prerendered.
+
 ## 2026-12-04 - Spanish city pages use local crossing names, link cameras and lead with the shortest wait (EN/ES)
 
 ### Changed

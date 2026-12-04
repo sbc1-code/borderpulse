@@ -17,6 +17,12 @@ try {
   // Storage blocked: nothing to do.
 }
 
+// A crossing or city page served from its staged copy (/_live/crossing/x/,
+// api/live-page.js's last fallback) shows its public address, so the router
+// opens the right page and shared links stay canonical.
+const live = window.location.pathname.match(/^\/_live(\/(?:crossing|cruce|city|ciudad)\/.*)$/);
+if (live) window.history.replaceState(window.history.state, '', live[1] + window.location.search + window.location.hash);
+
 ReactDOM.createRoot(document.getElementById('root')).render(<App />);
 
 // A visit from a shared wait link: one event once Umami has loaded.

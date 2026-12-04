@@ -70,6 +70,18 @@ jobs:
           else
             vercel build --token="$VERCEL_TOKEN"
           fi
+      # The Vercel build command moved the crossing and city pages to dist/_live/
+      # so their public paths reach api/live-page.js. .vercel/output already holds
+      # that layout; put dist/ back so the release checks find the public paths.
+      - name: Restore prerendered pages for the release checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/stage-live-pages.mjs --restore
+          # The upload must still carry the staged layout.
+          test -s .vercel/output/static/_live/crossing/san-ysidro/index.html
+          test -s .vercel/output/static/_live/city/tijuana/index.html
+          test ! -e .vercel/output/static/crossing/san-ysidro/index.html
       - name: Run release checks against the built artifact
         run: npm test
       - name: Recheck data freshness before uploading
