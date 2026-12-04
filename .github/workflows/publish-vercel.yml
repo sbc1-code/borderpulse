@@ -93,6 +93,17 @@ jobs:
             cat public/data/publication.json
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+      # Bing, Yandex and other IndexNow engines recrawl what we name. The daily
+      # run names every page (the data pages change daily); a code push names
+      # only blog posts dated in the last two days. Never fails the run.
+      - name: Tell IndexNow search engines what changed
+        if: env.PUBLISH_TARGET == 'production'
+        continue-on-error: true
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          if [ "$EVENT_NAME" = push ]; then node scripts/indexnow.mjs --mode posts; else node scripts/indexnow.mjs --mode all; fi
       - name: Retain publication evidence
         uses: actions/upload-artifact@v7
         with:

@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { afterEach, test } from 'node:test';
 import { observeAdSlot } from '../src/lib/adSlotDiagnostics.js';
 
@@ -208,4 +211,47 @@ test('a genuinely new slot has a fresh bound; no persistent session or visitor s
 
 test('missing DOM refs are harmless', () => {
   assert.doesNotThrow(() => observeAdSlot(null, null, new Set())());
+});
+
+const AD_SLOTS = [
+  'dashboard-native', // home and city directory (the original name, kept for continuity)
+  'crossing-native', // crossing page, after the answer
+  'crossing-bottom', // crossing page, end of page
+  'guide-native', // guide, in the article or at its end
+  'city-native', // city guide
+  'page-native', // the one spot on best time, compare, atlas and the like
+  'bottom-banner', // the 300x250 end-of-page banner, once it has a placement
+];
+
+test('the slot name is reported as given, and an unnamed slot reports as the home slot', () => {
+  for (const [given, expected] of [...AD_SLOTS.map((s) => [s, s]), [undefined, 'dashboard-native']]) {
+    const f = fixture();
+    observeAdSlot(f.script, f.container, f.seen, given);
+    f.script.dispatchEvent(new Event('load'));
+    assert.deepEqual(f.events, [{ event: 'ad-slot-diagnostic', data: { slot: expected, state: 'script-ready' } }]);
+  }
+});
+
+test('every caller passes a literal slot name from the fixed list, never a path or data', () => {
+  const files = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(full);
+      else if (/\.(jsx?|mjs)$/.test(entry.name)) files.push(full);
+    }
+  };
+  walk(fileURLToPath(new URL('../src', import.meta.url)));
+  let literals = 0;
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const m of text.matchAll(/(?<![-\w])slot(?:=|\s*=\s*)(\{[^}]*\}|"[^"]*"|'[^']*')/g)) {
+      const value = m[1];
+      if (value === '{slot}') continue; // passing its own (literal-defaulted) prop through
+      assert.match(value, /^["'][^"']*["']$/, `${path.basename(file)}: slot must be a literal, got ${value}`);
+      assert.ok(AD_SLOTS.includes(value.slice(1, -1)), `${path.basename(file)}: unknown slot ${value}`);
+      literals += 1;
+    }
+  }
+  assert.ok(literals >= 8, `expected the known callers, found ${literals}`);
 });

@@ -6,7 +6,11 @@ import { track } from './analytics.js';
  * `seen` belongs to the mounted slot so effect replays cannot repeat events.
  * No retries, polling, storage, ad requests, or provider/visitor IDs.
  */
-export function observeAdSlot(script, container, seen) {
+// `slot` is a fixed placement name so fill can be read per page type in Umami,
+// which cannot split an event by path. Callers pass only literal names from the
+// list in scripts/test-ad-slot-diagnostics.mjs, which checks every caller; no
+// runtime list ships, to keep the city page inside its JavaScript budget.
+export function observeAdSlot(script, container, seen, slot = 'dashboard-native') {
   if (!script || !container) return () => {};
   const doc = container.ownerDocument;
   const view = doc.defaultView;
@@ -19,7 +23,7 @@ export function observeAdSlot(script, container, seen) {
     if (!active || seen.has(state)) return;
     seen.add(state);
     // Fixed enums only. Missing/blocked Umami is deliberately not retried.
-    track('ad-slot-diagnostic', { slot: 'dashboard-native', state });
+    track('ad-slot-diagnostic', { slot, state });
   };
   const onLoad = () => emit('script-ready');
   const onError = () => emit('script-error');

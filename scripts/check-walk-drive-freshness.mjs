@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { cbpClock } from '../src/lib/cbpClock.js';
 
 // Reuse the smoke context's external-request blocker; no CBP/ad traffic.
 export async function checkWalkDriveFreshness(context, baseUrl) {
@@ -38,7 +39,8 @@ export async function checkWalkDriveFreshness(context, baseUrl) {
       await page.goto(new URL('/walk-or-drive/andrade/', baseUrl).href);
       await page.getByText(lang === 'en' ? 'Recommended' : 'Recomendado', { exact: true }).waitFor();
       let content = await page.locator('#root').innerText();
-      for (const text of ['0 min', 'At Midnight PDT', 'At 1:00 am PST', 'At 11:00 pm MST',
+      // Spanish pages show CBP's clock in Spanish words (12:00 a. m. PDT).
+      for (const text of ['0 min', ...['At Midnight PDT', 'At 1:00 am PST', 'At 11:00 pm MST'].map(t => cbpClock(t, lang)),
         lang === 'en' ? 'CBP report time unavailable' : 'Hora del reporte CBP no disponible']) assert.ok(content.includes(text), text);
       assert.ok(!/Right now|Ahora mismo|Live decision|Decisión en vivo/.test(content));
       // No new feed is required to expire advice while the page remains open.

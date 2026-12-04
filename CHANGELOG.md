@@ -1,9 +1,67 @@
 # CHANGELOG
 
+## 2026-12-04 - Spanish pages show the CBP report clock in Spanish (ES)
+
+### Changed
+- Spanish pages showed CBP's report clock in English ("At 5:00 pm PST") beside Spanish text. They now show the same clock in Spanish words ("5:00 p. m. PST"): city report tables (prerendered and interactive), crossing snapshots, crossing answer cards, lane rows and the crossing list. The hour, minutes and time zone stay exactly as CBP sent them; any clock text that is not a plain English clock, including CBP's own Spanish locale, stays as sent. English pages are unchanged.
+
+## 2026-12-04 - Spanish city pages use local crossing names, link cameras and lead with the shortest wait (EN/ES)
+
+### Changed
+- Spanish city pages now name crossings the way people on the Mexican side do, with the U.S. name beside it: Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta), Lerdo (Stanton), Mexicali Centro and Nuevo Mexicali, Puente Nuevo, Puente Viejo and Los Tomates in Matamoros, Puente 1, Puente 2 and Colombia in Nuevo Laredo, and others. Names were checked against N+, Posta, El Imparcial and the Fideicomiso de Puentes Fronterizos de Chihuahua. English pages keep their names.
+- Spanish city titles lead with the search people type and the local names, for example "Reporte de puentes Juárez hoy: Santa Fe, Libre y Zaragoza" and "Reporte de garitas Tijuana hoy: San Ysidro y Otay". Headings stay as they were. Descriptions list the local names when they fit.
+- Search Console, last 28 days to Dec 3: "reporte de puentes" brought 194 impressions at position 3.6, Spanish searches about 3,660 impressions, while the Spanish Juárez city page got 6. The rival pages that rank use the local names.
+
+### Added
+- City pages (EN/ES) open the report with one line naming the crossing with the shortest reported standard car wait, shown only while the data is fresh and when one crossing is lowest. The prerendered page says it as a snapshot ("In this snapshot ... was").
+- Each crossing on a city page with live or linked cameras gets a "See cameras" link to that crossing's camera block.
+- City pages now ask a 16-port list whether a crossing has cameras, and the report cities and hour helpers moved to `src/lib/reportCities.js`, so the home and crossing pages no longer load the city report's Spanish names and titles. Release check bundles: home 124.1 to 122.3 KB gzip, crossing page 137.0 to 135.1, city report 106.0 to 106.9 (budget 107).
+
+## 2026-12-04 - Bing and other IndexNow search engines hear about changed pages on each production publish
+
+### Added
+- IndexNow: each production publish tells Bing, Yandex, Naver, Seznam and Yep which pages changed, so they recrawl in minutes instead of days. The daily publish names every page in the sitemap, since crossing, city and ranking pages change with the data. A code push names only blog posts dated or updated in the last two days. Google does not use IndexNow and keeps reading the sitemap.
+- The key file is served at the site root, as IndexNow requires. A refused or failed ping is logged and never fails the publication.
+
 ## 2026-12-03 - Guide: US-Mexico border crossing hours, by port (EN/ES)
 
 ### Added
 - `/blog/us-mexico-border-crossing-hours/` and `/blog/horario-de-garitas-y-puentes/`: one guide with CBP's posted hours for all 39 crossings that take cars or walkers into the US (20 open 24 hours, 19 that close at night), grouped by state and time zone, west to east, with CBP's lane notes (Ready Lane, pedestrian and cargo hours) and short answers to the hours questions people search. Hours searches had no page of their own: in Search Console for Nov 4 to Dec 1, queries with "hours" had 1,350 impressions and 10 clicks (CTR 0.7%, position 9.1) and queries with "horario" 407 impressions and 2 clicks (CTR 0.5%), all landing on crossing pages; the site average is 1.5%. Top ones: "lukeville border hours" 173, "anzalduas international bridge hours" 141, "donna international bridge hours" 116, "santa teresa port of entry hours" 98, "puente los indios horario" 69. Hours and notices from CBP's Border Wait Times feed, read December 3, 2026. One in-article ad after the lists, none above them. No crossing page, title or data source changed.
+
+## 2026-12-03 - SENTRI renewal guide answers cost, timing and pending status up front (EN/ES)
+
+### Changed
+- Both SENTRI renewal guides open with quick answers checked today on CBP's SENTRI apply-and-renew page and the TTP FAQ: the $120 fee for five years, the free rule for minors whose parent or guardian is enrolled (with the parent's or guardian's TTP application ID or membership number on the child's application, per CBP's SENTRI FAQ), the one-year renewal window, continued benefits while a renewal sent before expiration is pending, the usual two-week vetting, and the mobile app. No manual-review timeline is quoted, since TTP's figure covers all programs, not SENTRI renewals. Titles and descriptions now lead with those answers. The guides no longer say they avoid quoting a fee; they give CBP's figure and tell readers to go by the total in their account.
+- Search Console, last 28 days to Dec 3: "sentri renewal" brought 450 impressions at position 6.9 with one click; the Spanish renewal searches add about 200 more. Google's top results and AI answer lead with cost and timing, which the guide left out.
+
+## 2026-12-03 - San Luis southbound line guide: "fila para salir a México" (EN/ES)
+
+### Added
+- New guide in Spanish and English for the line leaving San Luis, Arizona for Mexico: `/blog/fila-para-salir-a-mexico-san-luis-arizona/` and `/blog/southbound-line-san-luis-arizona-to-mexico/`. It says up front that no official source posts southbound minutes, links the City of San Luis Main Street cameras, gives CBP's last U-turn before Mexico (Urtuzuastegui and Main Street) and the drop-off rule, the port construction through spring 2029, and links back to San Luis I and II for the northbound wait. It opens with the State Department advisory for Sonora (Level 3, checked Dec 3).
+- Search Console, last 28 days to Dec 1: "fila para salir san luis az", "fila para salir a mexico", "fila san luis az" and close variants brought about 780 impressions to the San Luis I and II pages at positions 9 to 10 with no clicks. Those pages answer the northbound wait, not the line to leave.
+
+### Changed
+- San Luis I and San Luis II link the guide in "Plan around the wait". Only the page body changes; San Luis I's title, description and heading stay frozen until Dec 28.
+- Both camera guides (EN/ES) point southbound readers at San Luis to the new guide.
+
+## 2026-12-03 - San Luis II links the city's live border cameras; camera guides list 16 crossings (EN/ES)
+
+### Added
+- San Luis II now points to the City of San Luis, AZ "Border Wait Cameras" page (four live views) from its camera block, like Nogales and Pharr. The city limits its embeds to its own site, so it is a link with attribution, not an embed. San Luis I stays as it is until its title freeze ends on Dec 28, because a camera source changes the title.
+- Search Console, last 28 days to Dec 3: Spanish and English searches for the San Luis cameras ("bwc san luis", "bwc san luis az", "fila san luis az") brought about 470 impressions to San Luis II at position ~9 with no clicks. The city page holds #1.
+
+### Changed
+- Both camera guides (EN/ES) now count 16 crossings, add a Laredo section for the four bridges' images now on our pages, and add San Luis II to the city-site section. Both show an updated date of Dec 3.
+
+## 2026-12-03 - Laredo bridge pages show the city's bridge cameras; 16 more bridges get the names people search (EN/ES)
+
+### Added
+- The four Laredo bridge pages (Bridge 1, Bridge 2, Colombia Solidarity, World Trade) now show the City of Laredo's two still images for that bridge, into the U.S. and toward Mexico, right where the other camera pages show cameras: after the one commercial spot. Before, the pages had only a link out to the city. Each load adds a cache buster; a Refresh button reloads both; a failed image says so instead of showing a broken box. The prerendered page carries the same images with alt text, so crawlers and image search see them.
+- Search Console, last 28 days to Dec 3: queries about Laredo bridge cameras brought 2,082 impressions and 4 clicks to the Laredo pages at positions 8 to 13. The city site and Fila de Puentes, which shows these stills, hold the top spots.
+
+### Changed
+- Titles, descriptions and headings for 16 bridges use the names searchers type instead of the CBP fallback ("Laredo - Bridge I", "Calexico - East", "Hidalgo/Pharr - Pharr"): the four Laredo bridges, San Luis II, Calexico East, Ysleta-Zaragoza, Santa Fe (Paso del Norte), Stanton (Lerdo), Pharr-Reynosa, Del Rio, Naco, Douglas, Rio Grande City, Roma and Columbus, each with its Mexican twin city. Spanish titles are now Spanish (they read "Calexico - East" before). None of the 15 pages frozen until Dec 28 changes; their snippet test still passes.
+- The camera block on crossing pages now loads on demand, and only for crossings that have cameras, to keep the crossing page inside its JavaScript budget.
 
 ## 2026-12-02 - Shorter search titles and descriptions; site links point crossing searches to crossing pages (EN/ES)
 

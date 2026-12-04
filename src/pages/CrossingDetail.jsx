@@ -6,9 +6,10 @@ import AnswerCard from '@/components/crossing/AnswerCard';
 import LaneRow from '@/components/dashboard/LaneRow';
 import CrossingShare, { ACTION_TILE, ACTION_TILE_PRIMARY, ACTION_TEXT } from '@/components/dashboard/CrossingShare';
 const CrossingPhotoCard = React.lazy(() => import('@/components/dashboard/CrossingPhotoCard'));
+// Cameras load on demand, only for crossings that have them (crossing page JS budget).
+const CrossingCameras = React.lazy(() => import('@/components/dashboard/CrossingCameras'));
 // The embed dialog brings the dialog library with it; load it on first use.
 const EmbedSnippetModal = React.lazy(() => import('@/components/dashboard/EmbedSnippetModal'));
-import CrossingCameras from '@/components/dashboard/CrossingCameras';
 import { cameraSourceFor } from '@/lib/cameras';
 import { crossingDisplayName } from '@/lib/crossingNames';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '@/lib/crossingSeo';
@@ -35,7 +36,7 @@ import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
-import { reportCityForSlug } from '@/lib/cityReports';
+import { reportCityForSlug } from '@/lib/reportCities';
 import { reportAge } from '@/lib/reportAge';
 import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
 import { crossingShareText } from '@/lib/shareText';
@@ -137,6 +138,14 @@ const DAY_FULL = {
 const RX_GUIDE = {
   en: 'bringing-prescription-medication-back-from-mexico',
   es: 'traer-medicamentos-con-receta-de-mexico',
+};
+
+// CBP posts northbound waits only. Searchers at San Luis ask for the line to
+// leave for Mexico ("fila para salir a México"), so both San Luis pages point
+// to the southbound guide.
+const SOUTHBOUND_GUIDE = {
+  '260801': { en: 'southbound-line-san-luis-arizona-to-mexico', es: 'fila-para-salir-a-mexico-san-luis-arizona' },
+  '260802': { en: 'southbound-line-san-luis-arizona-to-mexico', es: 'fila-para-salir-a-mexico-san-luis-arizona' },
 };
 
 // CBP writes "At 5:00 pm PST". In a tight row the "At" is noise.
@@ -602,10 +611,11 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           </div>
 
           {/* One commercial spot after the answer: the network ad sits here,
-              a sponsor card takes its place in the side column instead. */}
+              a sponsor card takes its place in the side column instead, and
+              the network ad then moves to the end of the page (BottomAdSlot). */}
           {!sponsor && (
             <div className="order-4">
-              <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={language} />
+              <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={language} slot="crossing-native" />
             </div>
           )}
 
@@ -614,7 +624,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
               just under the answer, and the owner wants them kept in view
               wherever a crossing has them. Empty (no cameras), the element takes no space. */}
           <div id="cameras" className="order-5 scroll-mt-20 empty:hidden">
-            <CrossingCameras key={canonicalSlug} crossing={crossing} language={language} />
+            {cameraSourceFor(crossing.port_number) && <Suspense fallback={null}><CrossingCameras key={canonicalSlug} crossing={crossing} language={language} /></Suspense>}
           </div>
 
           {aggregate && aggregate.by_hour && aggregate.by_hour.length > 0 && (
@@ -887,7 +897,8 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             </footer>
           </section>
 
-          {/* Second ad position, at the very end. Empty until src/lib/adSlots.js names a placement. */}
+          {/* Second ad position, at the very end. With a sponsor it carries the
+              network ad; without one it is empty until src/lib/adSlots.js names a placement. */}
           <div className="order-14 empty:hidden">
             <BottomAdSlot language={language} sponsored={Boolean(sponsor)} />
           </div>
@@ -962,6 +973,14 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
                   onClick={guideClick(sponsorCity.medicalGuide[es ? 'es' : 'en'], 'crossing-plan')}
                   title={es ? `Dentista, farmacia o médico en ${sponsorCity.name}` : `Dentist, pharmacy or doctor in ${sponsorCity.name}`}
                   sub={es ? 'Guía de cruce' : 'Crossing guide'}
+                />
+              )}
+              {SOUTHBOUND_GUIDE[String(port)] && (
+                <PlanLink
+                  to={`/blog/${SOUTHBOUND_GUIDE[String(port)][es ? 'es' : 'en']}/`}
+                  onClick={guideClick(SOUTHBOUND_GUIDE[String(port)][es ? 'es' : 'en'], 'crossing-plan')}
+                  title={es ? 'Fila para salir a México' : 'Southbound line into Mexico'}
+                  sub={es ? 'Cámaras de la ciudad y la última vuelta' : "The city's cameras and the last U-turn"}
                 />
               )}
               <PlanLink

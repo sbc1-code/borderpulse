@@ -43,7 +43,7 @@ export async function checkLaneContext(browser, baseUrl, viewport = { width: 390
       await lane().selectOption('passenger_sentri');
       await page.waitForURL(url => url.searchParams.get('lane') === 'passenger_sentri');
       await waitForPrimary('SENTRI', '30');
-      assert.ok((await primary().getByTestId('cbp-report-time').innerText()).includes('2:00 PM PDT'));
+      assert.match(await primary().getByTestId('cbp-report-time').innerText(), /2:00 (PM|p\. m\.) PDT/);
       assert.equal(await primary().getByText(/Steady|Estable|vs. typical|vs. lo normal/).count(), 0);
       await page.reload(); await waitForPrimary('SENTRI', '30');
       assert.equal(await lane().inputValue(), 'passenger_sentri');

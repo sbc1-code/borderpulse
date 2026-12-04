@@ -1,3 +1,4 @@
+import { cbpClock } from './cbpClock.js';
 // Shared trust-state model: freshness, missing values, and summary semantics.
 //
 // One place to decide "how confident is the UI allowed to sound", so a badge,
@@ -84,7 +85,8 @@ export function fetchLabel(state, age, language = 'en') {
 
 /**
  * CBP lane update_time is clock-only text, often with a timezone abbreviation.
- * Preserve it as supplied; the feed's export date and our fetch time cannot
+ * Preserve it as supplied (Spanish pages get the same clock in Spanish words,
+ * src/lib/cbpClock.js); the feed's export date and our fetch time cannot
  * establish the lane's report date, midnight rollover or DST occurrence.
  */
 export function reportTimeLabel(updateTime, language = 'en') {
@@ -92,7 +94,7 @@ export function reportTimeLabel(updateTime, language = 'en') {
   if (typeof updateTime !== 'string' || !updateTime.trim()) {
     return en ? 'CBP report time unavailable' : 'Hora del reporte CBP no disponible';
   }
-  return `${en ? 'CBP reported' : 'Reporte CBP'}: ${updateTime}`;
+  return `${en ? 'CBP reported' : 'Reporte CBP'}: ${cbpClock(updateTime, language)}`;
 }
 
 /**

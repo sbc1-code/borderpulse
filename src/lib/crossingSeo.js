@@ -29,6 +29,24 @@ const SEARCH_NAMES = {
   '260401': 'Nogales DeConcini',
   '260402': 'Nogales Mariposa',
   '260403': 'Nogales Morley Gate',
+  // Added 2026-12-03 from Search Console: pages ranking 7 to 13 whose fallback
+  // names read "Laredo - Bridge I" or "Calexico - East". Not in the frozen 15.
+  '230401': { en: 'Laredo International Bridge 1', es: 'el Puente Internacional 1 (Nuevo Laredo)' },
+  '230402': { en: 'Laredo International Bridge 2', es: 'el Puente Internacional 2 (Nuevo Laredo)' },
+  '230403': { en: 'Colombia Solidarity Bridge (Laredo)', es: 'el Puente Solidaridad Colombia (Laredo)' },
+  '230404': { en: 'World Trade Bridge (Laredo)', es: 'el Puente Comercio Mundial (Laredo)' },
+  '260802': { en: 'San Luis II, AZ (San Luis Río Colorado)', es: 'San Luis Río Colorado II (San Luis, AZ)' },
+  '250301': { en: 'Calexico East (Mexicali)', es: 'la garita Mexicali Oriente (Calexico East)' },
+  '240104': { en: 'Ysleta-Zaragoza Bridge El Paso', es: 'el puente Zaragoza-Ysleta (Juárez-El Paso)' },
+  '240202': { en: 'Santa Fe Bridge (Paso del Norte) El Paso', es: 'el puente Santa Fe (Paso del Norte) Juárez-El Paso' },
+  '240204': { en: 'Stanton Street Bridge (Lerdo) El Paso', es: 'el puente Lerdo-Stanton (Juárez-El Paso)' },
+  '230502': { en: 'Pharr-Reynosa International Bridge', es: 'el puente Pharr-Reynosa' },
+  '230201': { en: 'Del Rio International Bridge (Ciudad Acuña)', es: 'el puente Ciudad Acuña-Del Rio' },
+  '260301': { en: 'Naco, AZ (Naco, Sonora)', es: 'Naco, Sonora (Naco, AZ)' },
+  '260101': { en: 'Douglas (Agua Prieta)', es: 'Agua Prieta (Douglas, AZ)' },
+  '230701': { en: 'Rio Grande City Bridge (Camargo)', es: 'el puente Camargo-Rio Grande City' },
+  '231001': { en: 'Roma International Bridge (Miguel Alemán)', es: 'el puente Miguel Alemán-Roma' },
+  '240601': { en: 'Columbus, NM (Palomas)', es: 'Palomas (Columbus, NM)' },
 };
 export function crossingSearchName(crossing, language = 'en') {
   const entry = SEARCH_NAMES[String(crossing?.port_number)];

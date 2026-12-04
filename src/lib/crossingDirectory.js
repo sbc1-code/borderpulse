@@ -1,7 +1,7 @@
 // The home list: every crossing, west to east, grouped the way people think
 // about them: by state, then by the city they cross from. A crossing that
 // belongs to no city report is listed under its state.
-import { REPORT_CITIES } from './cityReports.js';
+import { REPORT_CITIES } from './reportCities.js';
 
 export const STATE_ORDER = ['CA', 'AZ', 'NM', 'TX'];
 export const STATE_NAMES = {

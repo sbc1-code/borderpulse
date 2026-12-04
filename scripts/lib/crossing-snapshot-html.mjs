@@ -1,9 +1,10 @@
 import { availableLaneWait } from '../../src/lib/crossingAvailability.js';
 import { crossingDisplayName } from '../../src/lib/crossingNames.js';
 import { CORRIDORS } from '../../src/lib/corridors.js';
-import { cameraSourceFor } from '../../src/lib/cameras.js';
+import { cameraSourceFor, camerasFor } from '../../src/lib/cameras.js';
 import { crossingSearchHeading, crossingSearchName } from '../../src/lib/crossingSeo.js';
 import { buildSlugMap } from '../../src/lib/slugs.js';
+import { cbpClock } from '../../src/lib/cbpClock.js';
 
 const BASE = 'https://borderpulse.com';
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -39,6 +40,7 @@ const COPY = {
     cameraLabel: owner => `View official camera sources: ${owner}`,
     approach: 'These are U.S. road approaches, not the inspection queue from Mexico into the U.S.',
     provider: 'Camera access and availability are controlled by the provider.',
+    stills: owner => `Bridge cameras: still images from the ${owner}`,
     pageTitle: 'Published snapshot | Border Pulse',
   },
   es: {
@@ -71,6 +73,7 @@ const COPY = {
     cameraLabel: owner => `Ver fuentes oficiales de cámaras: ${owner}`,
     approach: 'Son accesos viales de EE.UU., no la fila de inspección de México hacia EE.UU.',
     provider: 'El acceso y la disponibilidad de la cámara los controla el proveedor.',
+    stills: owner => `Cámaras del puente: imágenes fijas de ${owner}`,
     pageTitle: 'Instantánea publicada | Border Pulse',
   },
 };
@@ -98,11 +101,13 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     const value = closed ? t.closed : wait == null ? t.missing : `${wait} min`;
     const name = esc(crossingDisplayName(c));
     const nameCell = slug ? link(`/${lang === 'es' ? 'cruce' : 'crossing'}/${slug}/`, name, framed) : name;
-    return `<tr><th scope="row" style="text-align:left;padding:12px">${nameCell}</th><td style="padding:12px">${esc(value)}</td><td style="padding:12px">${esc(lane?.update_time || t.reportUnavailable)}</td><td style="padding:12px">${esc(c.hours || t.hoursUnavailable)}</td></tr>`;
+    return `<tr><th scope="row" style="text-align:left;padding:12px">${nameCell}</th><td style="padding:12px">${esc(value)}</td><td style="padding:12px">${esc(cbpClock(lane?.update_time, lang) || t.reportUnavailable)}</td><td style="padding:12px">${esc(c.hours || t.hoursUnavailable)}</td></tr>`;
   }).join('');
   const cameraSource = single && cameraSourceFor(crossings[0]?.port_number);
   const cameraLink = cameraSource
     ? `<p>${link(cameraSource.sourceUrl, esc(t.cameraLabel(cameraSource.owner)), framed, true)}. ${esc(cameraSource.kind === 'approach' ? t.approach : t.provider)}</p>` : '';
+  const stills = cameraSource?.stills
+    ? `<section><h2>${esc(t.stills(cameraSource.owner))}</h2>${camerasFor(crossings[0].port_number).map(cam => `<figure style="display:inline-block;margin:0 12px 12px 0;max-width:480px"><img src="${esc(cam.imageUrl)}" alt="${esc(`${crossingSearchName(crossings[0], lang)}: ${lang === 'es' ? cam.es : cam.en}`)}" width="480" height="270" loading="lazy" style="width:100%;height:auto"><figcaption>${esc(lang === 'es' ? cam.es : cam.en)}</figcaption></figure>`).join('')}</section>` : '';
   return `<main data-prerender="crossing-snapshot" lang="${lang}" style="max-width:1100px;margin:0 auto;padding:24px;color:#0f172a;background:#fff;font-family:system-ui,sans-serif">
     <h1>${esc(heading)}</h1>
     <p>${esc(single ? t.singleIntro(crossingSearchName(crossings[0], lang), crossings[0]?.hours) : t.intro)}</p>
@@ -110,6 +115,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)} ${link('https://bwt.cbp.gov/', esc(t.source), framed, true)} ${esc(t.beforeLeaving)}</p>
     ${areas}
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption)}</caption><thead><tr><th scope="col">${esc(t.crossing)}</th><th scope="col">${esc(t.wait)}</th><th scope="col">${esc(t.clock)}</th><th scope="col">${esc(t.hours)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${stills}
     ${cameraLink}
     <p>${esc(t.consider)} ${link(t.methodHref, esc(t.method), framed)}</p>
   </main>`;
