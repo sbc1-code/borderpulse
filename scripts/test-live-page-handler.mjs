@@ -81,8 +81,8 @@ test('a crossing page gets the live CBP block with the prerendered head and h1, 
   assert.equal(res.statusCode, 200);
   assert.equal(res.headers['X-BP-Live'], 'live');
   assert.equal(res.headers['Content-Type'], 'text/html; charset=utf-8');
-  assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=300, stale-while-revalidate=600');
-  assert.equal(res.headers['CDN-Cache-Control'], 'public, s-maxage=300, stale-while-revalidate=600');
+  assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=300, stale-while-revalidate=3600');
+  assert.equal(res.headers['CDN-Cache-Control'], 'public, s-maxage=300, stale-while-revalidate=3600');
   assert.equal(res.headers['Cache-Control'], 'public, max-age=0, must-revalidate');
   assert.equal(headOf(res.body), headOf(sanYsidro));
   assert.deepEqual(h1Of(res.body), ['<h1>San Ysidro border wait times</h1>']);
@@ -104,7 +104,7 @@ for (const [label, cbp] of [
   assert.equal(res.statusCode, 200);
   assert.equal(res.body, sanYsidro);
   assert.equal(res.headers['X-BP-Live'], 'static: live-data-unavailable');
-  assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=60, stale-while-revalidate=600');
+  assert.equal(res.headers['Vercel-CDN-Cache-Control'], 'public, s-maxage=60, stale-while-revalidate=3600');
 });
 
 test('a changed h1 in the live feed serves the prerendered page unchanged', async t => {
@@ -156,6 +156,34 @@ test('an unreadable staged page redirects to the static copy instead of failing'
     assert.equal(res.headers['Cache-Control'], 'no-store');
     t.mock.restoreAll();
   }
+});
+
+test('a login page or redirect from the first host is never served; the next host is tried', async t => {
+  const calls = [];
+  t.mock.method(globalThis, 'fetch', async (url, options = {}) => {
+    calls.push({ url: String(url), redirect: options.redirect });
+    if (String(url) === CBP_URL) return new Response(rawFeed);
+    if (String(url).startsWith('https://borderpulse.com/')) return new Response('', { status: 302, headers: { Location: '/login' } });
+    return new Response(sanYsidro, { headers: { 'Content-Type': 'text/html' } });
+  });
+  const saved = { ...process.env };
+  process.env.VERCEL_URL = 'bp-abc.vercel.app';
+  t.after(() => { for (const k of ['VERCEL_URL']) if (!(k in saved)) delete process.env[k]; else process.env[k] = saved[k]; });
+  const res = response();
+  await (await freshHandler())(request('crossing', 'san-ysidro'), res);
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.headers['X-BP-Live'], 'live');
+  const own = calls.filter(c => c.url.endsWith('/_live/crossing/san-ysidro/'));
+  assert.deepEqual(own.map(c => new URL(c.url).host), ['borderpulse.com', 'bp-abc.vercel.app']);
+  assert.ok(own.every(c => c.redirect === 'manual'));
+});
+
+test('a 200 page without the snapshot block is not served or cached as the page', async t => {
+  t.mock.method(globalThis, 'fetch', network({ pages: { '/_live/crossing/san-ysidro/': '<!doctype html><title>Log in</title><p>Vercel</p>' } }).impl);
+  const res = response();
+  await (await freshHandler())(request('crossing', 'san-ysidro'), res);
+  assert.equal(res.statusCode, 307);
+  assert.equal(res.headers['Cache-Control'], 'no-store');
 });
 
 test('bad input never reaches the network', async t => {

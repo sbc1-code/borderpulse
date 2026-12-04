@@ -9,16 +9,18 @@ import { livePageTarget } from '../scripts/lib/live-page-paths.mjs';
 // byte for byte from the prerendered page (scripts/lib/live-page.mjs).
 // On any failure (CBP down or slow, parse error, missing crossing, changed h1)
 // the prerendered page is served unchanged. The CDN reuses a response for
-// five minutes, then may serve it for ten more while it revalidates, so the
-// function runs about twelve times an hour per page, not once per visitor.
+// five minutes, then may serve it for up to an hour more while it revalidates
+// in the background, so a quiet page never makes its next reader wait on CBP.
+// The function runs at most about twelve times an hour per page, not once per
+// visitor.
 // The page keeps its own CBP retrieval and lane report clocks.
 export const config = { maxDuration: 10 };
 
-const FRESH = 'public, s-maxage=300, stale-while-revalidate=600';
+const FRESH = 'public, s-maxage=300, stale-while-revalidate=3600';
 // A fallback page is reused for a shorter time so the next try comes sooner.
-const FALLBACK = 'public, s-maxage=60, stale-while-revalidate=600';
+const FALLBACK = 'public, s-maxage=60, stale-while-revalidate=3600';
 const STATIC_TIMEOUT_MS = 3_000;
-const CBP_TIMEOUT_MS = 4_000;
+const CBP_TIMEOUT_MS = 2_500;
 const AGGREGATE_TIMEOUT_MS = 2_500;
 // One CBP read per warm instance per minute, shared by every page it renders,
 // so query strings that split the CDN cache do not multiply CBP requests.
@@ -56,14 +58,20 @@ function queryValue(req, key) {
   }
 }
 
-function selfOrigin(req) {
+// Hosts to read this deployment's own files from, best first: the host the
+// reader used (when it is ours), then in production the public domain (never
+// behind Vercel Authentication), then the deployment URL.
+function selfOrigins(req) {
+  const env = process.env;
   const host = req.headers?.host;
-  const allowed = [
-    'borderpulse.com', 'www.borderpulse.com',
-    process.env.VERCEL_URL, process.env.VERCEL_BRANCH_URL, process.env.VERCEL_PROJECT_PRODUCTION_URL,
+  const allowed = ['borderpulse.com', 'www.borderpulse.com', env.VERCEL_URL, env.VERCEL_BRANCH_URL, env.VERCEL_PROJECT_PRODUCTION_URL].filter(Boolean);
+  const order = [
+    host && allowed.includes(host) ? host : null,
+    env.VERCEL_ENV === 'production' ? (env.VERCEL_PROJECT_PRODUCTION_URL || 'borderpulse.com') : null,
+    env.VERCEL_URL,
+    env.VERCEL_PROJECT_PRODUCTION_URL || 'borderpulse.com',
   ].filter(Boolean);
-  if (host && allowed.includes(host)) return `https://${host}`;
-  return `https://${process.env.VERCEL_URL || process.env.VERCEL_PROJECT_PRODUCTION_URL || 'borderpulse.com'}`;
+  return [...new Set(order)].map(h => `https://${h}`);
 }
 
 // Preview deployments can sit behind Vercel Authentication. Pass the
@@ -77,12 +85,26 @@ function selfHeaders(req) {
   return headers;
 }
 
-async function readStatic(origin, target, headers) {
-  const response = await fetch(`${origin}${target.internalPath}`, {
-    headers,
-    signal: AbortSignal.timeout(STATIC_TIMEOUT_MS),
-  });
-  return { status: response.status, body: await response.text() };
+// A redirect or login page is never taken as the page: only 200 or 404 count.
+// One retry on the next host, so a locked host does not send readers away.
+async function readStatic(origins, target, headers) {
+  let last;
+  for (const origin of origins.slice(0, 2)) {
+    try {
+      const response = await fetch(`${origin}${target.internalPath}`, {
+        headers,
+        redirect: 'manual',
+        signal: AbortSignal.timeout(STATIC_TIMEOUT_MS),
+      });
+      if (response.status === 200 || response.status === 404) {
+        return { status: response.status, body: await response.text(), origin };
+      }
+      last = new Error(`status ${response.status} from ${origin}`);
+    } catch (error) {
+      last = error;
+    }
+  }
+  throw last;
 }
 
 async function readCbp() {
@@ -150,16 +172,15 @@ async function handle(req, res) {
     return send(res, 405, 'Method not allowed', null, 'method');
   }
 
-  const origin = selfOrigin(req);
+  const origins = selfOrigins(req);
   const headers = selfHeaders(req);
-  const staticRead = readStatic(origin, target, headers);
-  const liveRead = readLive(target, origin, headers);
+  const staticRead = readStatic(origins, target, headers);
+  const liveRead = readLive(target, origins[0], headers);
   // Both settle on their own; neither rejection is left unhandled.
   const [staticResult, liveResult] = await Promise.allSettled([staticRead, liveRead]);
 
-  if (staticResult.status === 'rejected' || ![200, 404].includes(staticResult.value.status)) {
-    const why = staticResult.status === 'rejected' ? staticResult.reason : `status ${staticResult.value.status}`;
-    console.error('[live-page] prerendered page unreadable', target.internalPath, why);
+  if (staticResult.status === 'rejected') {
+    console.error('[live-page] prerendered page unreadable', target.internalPath, staticResult.reason);
     return redirectToStatic(res, target);
   }
   const page = staticResult.value;
@@ -171,9 +192,15 @@ async function handle(req, res) {
   }
   const { lib, payload, aggregates } = liveResult.value;
   const out = lib.liveHtml(page.body, target, payload, aggregates);
+  // Every staged crossing and city page has exactly one block; a page without
+  // one is not ours (a login or challenge page), so it is never cached as ours.
+  if (out.reason === 'no-block') {
+    console.error('[live-page] staged page has no snapshot block', target.internalPath);
+    return redirectToStatic(res, target);
+  }
   if (!out.live) {
-    if (out.reason !== 'no-block') console.error('[live-page] served prerendered page', target.publicPath, out.reason);
-    return send(res, 200, out.html, out.reason === 'no-block' ? FRESH : FALLBACK, `static: ${out.reason}`);
+    console.error('[live-page] served prerendered page', target.publicPath, out.reason);
+    return send(res, 200, out.html, FALLBACK, `static: ${out.reason}`);
   }
   return send(res, 200, out.html, FRESH, 'live');
 }
