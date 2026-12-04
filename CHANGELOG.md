@@ -4,7 +4,8 @@
 
 ### Changed
 - The advertise page (/feature-your-business/, /anunciate/) replaces its one dated line (51.1K impressions through Nov 10) with a "Who sees it" block: 3,740 visitors and 6,760 page views in 30 days (Umami, to Dec 4), 114K Google search impressions in 28 days and 92% of search clicks from phones (Search Console, Nov 5 to Dec 2), and visitors by country (81% United States, 11% Mexico). The block names its sources and dates and says the totals are site-wide.
-- The page and the disclosures page (/disclosures/#sponsored, /avisos/#sponsored) no longer say a sponsor replaces the ad or that a page never shows both: since #257 a sponsored page can carry one network ad further down. The rule now reads: nothing paid above the wait times, at most one network ad besides the card. Legal pages dated Dec 4.
+- The page and the disclosures page (/disclosures/#sponsored, /avisos/#sponsored) no longer say a sponsor replaces the ad or that a page never shows both: since #257 a sponsored page can carry one network ad further down. The rule now reads: nothing paid above the wait times; a crossing page or guide shows one card and at most one network ad further down; a city page lists one card per category and no network ad. Legal pages dated Dec 4.
+- The media kit's month comes from the date the figures were read, so the monthly refresh of `src/lib/audience.js` moves it too.
 - "What you get" also names the city page, the exclusivity per category, and how cancelling works (from the terms). The rules add that sponsors never change wait times or the order of crossings, with a link to the disclosures.
 
 ### Added

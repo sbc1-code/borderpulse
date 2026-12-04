@@ -8,6 +8,13 @@ import { CITIES, CATEGORIES, LISTING_PRICE_USD } from '../../src/lib/sponsors.js
 
 const BASE = 'https://borderpulse.com';
 
+// The kit's month follows the date the figures were read, so a refresh of
+// audience.js moves it too.
+function monthLabel(lang) {
+  const s = new Date(`${AUDIENCE_READ}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 const COPY = {
@@ -15,7 +22,6 @@ const COPY = {
     title: 'Media kit | Border Pulse',
     desc: 'Border Pulse audience figures, where a sponsored listing shows, what it includes and what it costs.',
     kicker: 'Media kit',
-    month: 'December 2026',
     h1: 'Sponsor a spot on Border Pulse',
     intro: 'Border Pulse shows official CBP wait times for U.S.-Mexico border crossings, in English and Spanish. It is free to use. Ads and sponsored listings pay for it.',
     whereTitle: 'Where your card shows',
@@ -40,7 +46,6 @@ const COPY = {
     title: 'Kit de medios | Border Pulse',
     desc: 'Cifras de audiencia de Border Pulse, dónde aparece un anuncio patrocinado, qué incluye y cuánto cuesta.',
     kicker: 'Kit de medios',
-    month: 'Diciembre de 2026',
     h1: 'Patrocina un espacio en Border Pulse',
     intro: 'Border Pulse muestra los tiempos de espera oficiales de CBP en los cruces entre EE. UU. y México, en inglés y español. Es gratis. La publicidad y los anuncios patrocinados lo pagan.',
     whereTitle: 'Dónde aparece tu tarjeta',
@@ -104,11 +109,15 @@ a{color:#047857}
 }
 @media print{
   @page{size:letter;margin:.4in}
-  body{background:#fff;font-size:11.5px}
+  body{background:#fff;font-size:10.5px;line-height:1.4}
   .sheet{max-width:none;padding:0}
-  .lang{display:none}
-  h1{font-size:22px;margin:10px 0 4px}
-  .card{padding:10px 12px;margin-top:8px;break-inside:avoid}
+  .lang,.example{display:none}
+  .kicker{margin-top:8px!important}
+  h1{font-size:20px;margin:4px 0 2px}
+  h2{font-size:12px;margin-bottom:4px}
+  li,.cities li{margin:1px 0}
+  .price{font-size:16px}
+  .card{padding:8px 10px;margin-top:6px;break-inside:avoid}
   .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
   .cols{grid-template-columns:1fr 1fr;gap:8px}
   .stat dd{font-size:18px}
@@ -160,7 +169,7 @@ ${head.hreflangs.map((h) => `<link rel="alternate" hreflang="${h.lang}" href="${
     <a class="brand" href="${l === 'es' ? '/es/' : '/'}"><img src="/favicon.svg?v=2" alt="" />Border Pulse</a>
     <a class="lang" href="${MEDIA_KIT_PATHS[head.other]}" hreflang="${head.other}">${esc(t.otherLang)}</a>
   </div>
-  <p class="kicker" style="margin-top:18px">${esc(t.kicker)} · ${esc(t.month)}</p>
+  <p class="kicker" style="margin-top:18px">${esc(t.kicker)} · ${esc(monthLabel(lang))}</p>
   <h1>${esc(t.h1)}</h1>
   <p class="intro">${esc(t.intro)}</p>
 
