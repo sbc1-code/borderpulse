@@ -186,6 +186,7 @@ adjacent job, not a paid-stack build.
 
 Ranked roughly by leverage. Pick what fits the available time.
 
+- [ ] **Read the crossing-hours guide in Search Console** (shipped 2026-12-03, daily build). Compare "hours" and "horario" query impressions, clicks and CTR for Dec 4-31 against Nov 4-Dec 1 (1,350 + 407 impressions, 12 clicks). The guide quotes hours read on December 3; if CBP changes a port's hours, update the guide or render the list from `public/data/crossings.json`.
 - [ ] **Read the live-cameras guide in Search Console** (shipped 2026-12-02, daily build). Compare camera-query impressions and clicks for Dec 3-30 against Nov 1-28 (Nogales, Eagle Pass and Bridge 2 camera queries: 953 impressions). The Eagle Pass camera page also links International Bridge I cameras and Piedras Negras traffic cameras; neither is verified or in `src/lib/cameras.js` yet.
 
 ### Search snippet follow-ups (added 2026-12-02)
