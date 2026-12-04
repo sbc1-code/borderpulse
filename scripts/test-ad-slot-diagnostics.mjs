@@ -209,3 +209,21 @@ test('a genuinely new slot has a fresh bound; no persistent session or visitor s
 test('missing DOM refs are harmless', () => {
   assert.doesNotThrow(() => observeAdSlot(null, null, new Set())());
 });
+
+test('placement slot names are a fixed list; anything else reports as the home slot', () => {
+  for (const [given, expected] of [
+    ['crossing-native', 'crossing-native'],
+    ['crossing-bottom', 'crossing-bottom'],
+    ['guide-native', 'guide-native'],
+    ['city-native', 'city-native'],
+    ['page-native', 'page-native'],
+    ['bottom-banner', 'bottom-banner'],
+    ['/blog/some-slug/', 'dashboard-native'],
+    [undefined, 'dashboard-native'],
+  ]) {
+    const f = fixture();
+    observeAdSlot(f.script, f.container, f.seen, given);
+    f.script.dispatchEvent(new Event('load'));
+    assert.deepEqual(f.events, [{ event: 'ad-slot-diagnostic', data: { slot: expected, state: 'script-ready' } }]);
+  }
+});

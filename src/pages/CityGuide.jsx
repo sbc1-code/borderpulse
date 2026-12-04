@@ -228,7 +228,7 @@ export default function CityGuide({ lang = 'en' }) {
         </section>
 
         {!feed.loading && (<>
-        {liveSponsors.length === 0 && <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} />}
+        {liveSponsors.length === 0 && <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} slot="city-native" />}
 
         {city.listings && (
           <section aria-labelledby="local-businesses" className="space-y-3">

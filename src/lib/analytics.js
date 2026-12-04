@@ -86,7 +86,10 @@
 //   wait-alert-sent       (server) one dispatch run; push and email counts
 //
 // Diagnostics (not audited ad-network statistics):
-//   ad-slot-diagnostic  slot=dashboard-native; state=script-ready|script-error|
+//   ad-slot-diagnostic  slot=dashboard-native|crossing-native|crossing-bottom|
+//                       guide-native|city-native|page-native|bottom-banner
+//                       (src/lib/adSlotDiagnostics.js AD_SLOTS);
+//                       state=script-ready|script-error|
 //                       container-populated|slot-visible. At most once per
 //                       state per mounted slot, including effect replays.
 //                       DOM/geometry only, not impressions or revenue.

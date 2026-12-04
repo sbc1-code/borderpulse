@@ -36,6 +36,8 @@ export default function AdsterraBanner({
   // the Native Banner: pass its key, width and height. Adsterra allows one
   // Native Banner per website, so a second position on a page needs this.
   banner = null,
+  // Placement name for the fill diagnostics (src/lib/adSlotDiagnostics.js).
+  slot = 'dashboard-native',
 }) {
   const hostRef = useRef(null);
   const containerRef = useRef(null);
@@ -65,7 +67,7 @@ export default function AdsterraBanner({
       s.src = scriptSrc;
       scriptRef.current = s;
     }
-    const cleanup = observeAdSlot(scriptRef.current, containerRef.current, diagnosticsRef.current);
+    const cleanup = observeAdSlot(scriptRef.current, containerRef.current, diagnosticsRef.current, slot);
     const script = scriptRef.current;
     const container = containerRef.current;
     const release = () => setReserve(false);
