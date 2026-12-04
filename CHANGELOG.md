@@ -12,6 +12,10 @@
 - A contact line under the lead and a Questions section with hello@borderpulse.com, so a business can ask before paying. Taps are tracked as `sponsor-contact` (method=email|media-kit).
 - One-page media kit at /media-kit/ and /kit-de-medios/: audience figures, where the card shows (each sponsor city and its crossings), price, categories, an example card, what a listing includes, the rules and how to buy. Static HTML built by prerender, no app script, noindex, prints to one letter sheet. Figures and offer come from `src/lib/audience.js`, the same file the advertise page reads, and `scripts/test-media-kit.mjs` checks they match.
 
+## 2026-12-04 - Guide to the line into Mexico at every crossing (EN/ES)
+
+### Added
+- New guide pair, "Fila para salir a México" and "Southbound wait times into Mexico", for searches like "fila para salir a México" that land on the homepage today (about 170 impressions a month at position 9, no clicks, Search Console to Dec 2). It points to the official sources that show the southbound line: Caltrans minutes for San Ysidro (I-5, I-805) and Otay Mesa (SR-905), the Fideicomiso de Puentes Fronterizos de Chihuahua cameras, the City of Laredo and City of McAllen bridge cameras, and the San Luis guide. It names the crossings where no official southbound source was found, and links each crossing page for the wait coming back. Sources checked December 4, 2026.
 ## 2026-12-04 - Fort Hancock page uses the bridge's full name (EN/ES)
 
 ### Changed
