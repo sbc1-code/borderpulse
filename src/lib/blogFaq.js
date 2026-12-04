@@ -1,26 +1,7 @@
 // Optional per-post FAQ: `faq` in frontmatter is a list of { q, a }. Each
-// answer must also appear, word for word, in the post's visible text, so the
+// answer must also appear, word for word, in the post's visible text
+// (faqAnswersMissing in blog-schema.js, checked by build-blog-index), so the
 // FAQPage structured data never says something the page does not.
-
-// Visible text of an MDX body for the match: no bold or italic markers, no
-// link targets, one space between words.
-export function visibleText(body) {
-  return String(body || '')
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
-    .replace(/\*\*|__/g, '')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function normalize(s) {
-  return String(s || '').replace(/\s+/g, ' ').trim();
-}
-
-// Questions whose answer is missing from the visible body.
-export function faqAnswersMissing(faq, body) {
-  const text = visibleText(body);
-  return (faq || []).filter((f) => !text.includes(normalize(f.a))).map((f) => f.q);
-}
 
 export function blogFaqJsonLd(post, canonical) {
   if (!post.faq || !post.faq.length) return null;

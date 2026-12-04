@@ -2,8 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
-import { frontmatterSchema } from '../src/lib/blog-schema.js';
-import { faqAnswersMissing } from '../src/lib/blogFaq.js';
+import { faqAnswersMissing, frontmatterSchema } from '../src/lib/blog-schema.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');

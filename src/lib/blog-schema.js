@@ -36,6 +36,26 @@ export const faqItemSchema = z.object({
   a: z.string().min(1).max(600),
 });
 
+// Visible text of an MDX body for the match: no bold or italic markers, no
+// link targets, one space between words.
+export function visibleText(body) {
+  return String(body || '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\*\*|__/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function normalize(s) {
+  return String(s || '').replace(/\s+/g, ' ').trim();
+}
+
+// Questions whose answer is missing from the visible body.
+export function faqAnswersMissing(faq, body) {
+  const text = visibleText(body);
+  return (faq || []).filter((f) => !text.includes(normalize(f.a))).map((f) => f.q);
+}
+
 export const SOURCES = ['human', 'auto-a', 'auto-b', 'curated', 'daily-pilot', 'ai-editorial', 'mega-build'];
 
 export const frontmatterSchema = z.object({

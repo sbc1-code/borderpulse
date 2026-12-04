@@ -4,8 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
-import { frontmatterSchema } from '../src/lib/blog-schema.js';
-import { blogFaqJsonLd, faqAnswersMissing, visibleText } from '../src/lib/blogFaq.js';
+import { faqAnswersMissing, frontmatterSchema, visibleText } from '../src/lib/blog-schema.js';
+import { blogFaqJsonLd } from '../src/lib/blogFaq.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const blogDir = path.join(root, 'src/content/blog');
