@@ -4,18 +4,20 @@ import assert from 'node:assert/strict';
 export async function checkSentriRenewal(page, context, baseUrl) {
   const versions = [
     { slug: 'sentri-renewal-2026-step-by-step', lang: 'en',
-      title: 'SENTRI Renewal Steps: Apply, Pending Status, Interview',
+      title: 'SENTRI Renewal: Cost, When to Renew, Pending Status',
       cta: 'Renew SENTRI in the official TTP portal (opens a new tab)',
       waits: 'Check current northbound crossing reports', twin: 'Español',
-      published: 'May 9, 2026', updated: 'Updated October 22, 2026',
+      published: 'May 9, 2026', updated: 'Updated December 3, 2026',
+      fee: '$120 per applicant, non-refundable, for a five-year membership',
       late: 'do not assume that submitting late restores lane access',
       pending: 'For questions about continued benefits, consult the renewal FAQ and CBP support; this guide cannot confirm your lane access.',
       conditional: 'Conditional approval by itself is not a statement that you may use a SENTRI lane.' },
     { slug: 'renovacion-sentri-2026-paso-a-paso', lang: 'es',
-      title: 'Renovar SENTRI paso a paso: portal TTP, entrevista y tarjeta',
+      title: 'Renovación SENTRI: costo, cuándo renovar y estado pendiente',
       cta: 'Renueva SENTRI en el portal oficial TTP (abre otra pestaña)',
       waits: 'Consulta los reportes actuales de cruces hacia Estados Unidos', twin: 'English',
-      published: '9 de mayo de 2026', updated: 'Actualizado 22 de octubre de 2026',
+      published: '9 de mayo de 2026', updated: 'Actualizado 3 de diciembre de 2026',
+      fee: '$120 dólares por solicitante, no reembolsables, por una membresía de cinco años',
       late: 'no supongas que presentar tarde restablece el acceso al carril',
       pending: 'Si tienes dudas sobre la continuidad de beneficios, consulta la FAQ de renovación y el soporte CBP; esta guía no puede confirmar tu acceso al carril.',
       conditional: 'La aprobación condicional, por sí sola, no indica que puedas usar un carril SENTRI.' },
@@ -38,7 +40,7 @@ export async function checkSentriRenewal(page, context, baseUrl) {
       const article = page.locator('#root article');
       assert.equal(await article.getAttribute('lang'), version.lang);
       const content = await article.innerText();
-      for (const answer of [version.late, version.pending, version.conditional]) assert.ok(content.includes(answer));
+      for (const answer of [version.late, version.pending, version.conditional, version.fee]) assert.ok(content.includes(answer));
       assert.ok(!/If you see "Conditionally Approved", you are good|If you see "Pending Review" past|Si ves "Conditionally Approved", estás bien|Si ves "Pending Review" pasada|24-48|10 business days|10 días hábiles/.test(content), 'unsupported eligibility and timing promises must not return');
       const cta = article.getByRole('link', { name: version.cta, exact: true });
       assert.equal(await cta.getAttribute('href'), 'https://ttp.dhs.gov/');
@@ -70,7 +72,7 @@ export async function checkSentriRenewal(page, context, baseUrl) {
       const schema = (await page.locator('script[type="application/ld+json"]').allTextContents())
         .map(text => JSON.parse(text)).find(value => value['@type'] === 'BlogPosting');
       assert.equal(schema.datePublished, '2026-05-09T12:00:00Z');
-      assert.equal(schema.dateModified, '2026-10-22T12:00:00Z');
+      assert.equal(schema.dateModified, '2026-12-03T12:00:00Z');
       await article.getByRole('link', { name: version.waits, exact: true }).click();
       await page.waitForURL(url => url.pathname === '/');
       await page.goBack();
