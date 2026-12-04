@@ -86,9 +86,18 @@ test('retrieval labels never claim the lane report itself is live', () => {
 });
 
 test('official report times preserve raw midnight, locale and DST text without inferred dates or ages', () => {
-  for (const raw of ['At 11:00 pm MST', 'At Midnight PDT', 'At 1:00 am PST', 'At 1:00 am PDT', 'A las 11:00 pm MST']) {
+  // English keeps CBP's text exactly. Spanish keeps the same hour, minutes and
+  // zone in Spanish words (src/lib/cbpClock.js); text that is not a plain
+  // English clock, like CBP's own Spanish locale, stays exactly as sent.
+  for (const [raw, es] of [
+    ['At 11:00 pm MST', '11:00 p. m. MST'],
+    ['At Midnight PDT', '12:00 a. m. PDT'],
+    ['At 1:00 am PST', '1:00 a. m. PST'],
+    ['At 1:00 am PDT', '1:00 a. m. PDT'],
+    ['A las 11:00 pm MST', 'A las 11:00 pm MST'],
+  ]) {
     assert.equal(reportTimeLabel(raw, 'en'), `CBP reported: ${raw}`);
-    assert.equal(reportTimeLabel(raw, 'es'), `Reporte CBP: ${raw}`);
+    assert.equal(reportTimeLabel(raw, 'es'), `Reporte CBP: ${es}`);
   }
 });
 

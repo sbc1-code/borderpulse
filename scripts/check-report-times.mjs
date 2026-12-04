@@ -1,3 +1,4 @@
+import { cbpClock } from '../src/lib/cbpClock.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 
@@ -19,8 +20,9 @@ const LANE_LABELS = {
   commercial_fast: { en: 'FAST', es: 'FAST' },
 };
 
+// Spanish shows the same clock in Spanish words (src/lib/cbpClock.js).
 const reportLabel = (language, raw) => raw
-  ? `${language === 'en' ? 'CBP reported: ' : 'Reporte CBP: '}${raw}`
+  ? `${language === 'en' ? 'CBP reported: ' : 'Reporte CBP: '}${cbpClock(raw, language)}`
   : (language === 'en' ? 'CBP report time unavailable' : 'Hora del reporte CBP no disponible');
 const freshLabel = language => language === 'en' ? 'Fetched just now' : 'Consulta: ahora mismo';
 const lane = (delay_minutes, update_time, status = 'delay') => ({

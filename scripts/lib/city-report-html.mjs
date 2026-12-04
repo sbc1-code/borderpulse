@@ -1,6 +1,7 @@
 import {
   cityBestHours, cityReportMeta, cityReportRows, shortestStandard, shortestSummary, formatHourLabel, reportDateLabel, weekdayPlural, REPORT_CITIES,
 } from '../../src/lib/cityReports.js';
+import { cbpClock } from '../../src/lib/cbpClock.js';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -50,7 +51,7 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
     if (row.closed || row.lanes.length === 0) {
       return `<tr><th scope="row" style="${cell}">${name}</th><td colspan="4" style="${cell}">${esc(row.closed ? t.closed : t.missing)}</td></tr>`;
     }
-    return row.lanes.map((lane, i) => `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${row.lanes.length}" style="${cell};vertical-align:top">${name}</th>` : ''}<td style="${cell}">${esc(lane[l])}</td><td style="${cell}">${lane.wait} ${t.minutes}</td><td style="${cell}">${lane.lanesOpen ?? ''}</td><td style="${cell}">${esc(lane.updateTime || t.unavailable)}</td></tr>`).join('');
+    return row.lanes.map((lane, i) => `<tr>${i === 0 ? `<th scope="rowgroup" rowspan="${row.lanes.length}" style="${cell};vertical-align:top">${name}</th>` : ''}<td style="${cell}">${esc(lane[l])}</td><td style="${cell}">${lane.wait} ${t.minutes}</td><td style="${cell}">${lane.lanesOpen ?? ''}</td><td style="${cell}">${esc(cbpClock(lane.updateTime, l) || t.unavailable)}</td></tr>`).join('');
   }).join('');
   const dated = reportDateLabel(fetchedAt, city, l);
   const reportDate = Number.isFinite(Date.parse(fetchedAt)) ? new Date(fetchedAt) : new Date();
