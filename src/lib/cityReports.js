@@ -1,68 +1,11 @@
 import { fitDescription, fitTitle } from './searchSnippet.js';
-import { CITIES } from './sponsors.js';
 import { availableLaneWait } from './crossingAvailability.js';
 import { buildSlugMap } from './slugs.js';
 import { pickLightestHour } from './recommendations.js';
 import { nowInTz } from '../components/utils/crossingMeta.js';
 import { hasCameras } from './cameraPorts.js';
 
-// One live wait report per border city: every crossing into the U.S. from that
-// city, by lane, from the same CBP feed as the crossing pages. The five sponsor
-// cities keep their business listings below the report. The rest are report
-// only until a city has listings to sell. Single-crossing towns are left to
-// their crossing page, which already answers the same question.
-//
-// `term` is what people in that city call the crossing: "garita" in Baja
-// California and Sonora, "puente" along the Rio Grande.
-const REPORT_SETTINGS = {
-  juarez: { term: 'puentes', tz: 'America/Denver' },
-  tijuana: { term: 'garitas', tz: 'America/Los_Angeles' },
-  algodones: { term: 'garita', tz: 'America/Los_Angeles' },
-  nogales: { term: 'garitas', tz: 'America/Phoenix' },
-  progreso: { term: 'puentes', tz: 'America/Chicago' },
-};
-
-const REPORT_ONLY_CITIES = [
-  {
-    id: 'mexicali', name: 'Mexicali', from: { en: 'Calexico', es: 'Calexico' },
-    term: 'garitas', tz: 'America/Los_Angeles',
-    crossings: [['calexico-west', 'Calexico West'], ['calexico-east', 'Calexico East']],
-  },
-  {
-    id: 'san-luis-rio-colorado', name: 'San Luis Río Colorado', from: { en: 'San Luis, Arizona', es: 'San Luis, Arizona' },
-    term: 'garitas', tz: 'America/Phoenix',
-    crossings: [['san-luis-san-luis-i', 'San Luis I'], ['san-luis-san-luis-ii', 'San Luis II']],
-  },
-  {
-    id: 'piedras-negras', name: 'Piedras Negras', from: { en: 'Eagle Pass', es: 'Eagle Pass' },
-    term: 'puentes', tz: 'America/Chicago',
-    crossings: [['eagle-pass-bridge-i', 'Eagle Pass Bridge I'], ['eagle-pass-bridge-ii', 'Eagle Pass Bridge II']],
-  },
-  {
-    id: 'nuevo-laredo', name: 'Nuevo Laredo', from: { en: 'Laredo', es: 'Laredo' },
-    term: 'puentes', tz: 'America/Chicago',
-    crossings: [
-      ['laredo-bridge-i', 'Laredo Bridge I'], ['laredo-bridge-ii', 'Laredo Bridge II'],
-      ['laredo-colombia-solidarity', 'Colombia Solidarity'],
-    ],
-  },
-  {
-    id: 'reynosa', name: 'Reynosa', from: { en: 'McAllen', es: 'McAllen' },
-    term: 'puentes', tz: 'America/Chicago',
-    crossings: [
-      ['hidalgo-pharr-hidalgo', 'Hidalgo'], ['hidalgo-pharr-pharr', 'Pharr'],
-      ['hidalgo-pharr-anzalduas-international-bridge', 'Anzalduas'],
-    ],
-  },
-  {
-    id: 'matamoros', name: 'Matamoros', from: { en: 'Brownsville', es: 'Brownsville' },
-    term: 'puentes', tz: 'America/Chicago',
-    crossings: [
-      ['brownsville-gateway', 'Gateway'], ['brownsville-b-and-m', 'B&M'],
-      ['brownsville-veterans-international', 'Veterans'], ['brownsville-los-indios', 'Los Indios'],
-    ],
-  },
-];
+export { REPORT_CITIES, reportCityById, reportCityForSlug, formatHourLabel, weekdayPlural } from './reportCities.js';
 
 // What people on the Mexican side call each crossing, for the Spanish pages:
 // `full` keeps the U.S. name beside the local one so either reader finds it,
@@ -102,14 +45,6 @@ export function crossingName(slug, label, lang = 'en', form = 'full') {
 
 // How people search for the city on each side when it differs from its name.
 const SEARCH_NAMES = { juarez: 'Juárez' };
-
-export const REPORT_CITIES = [
-  ...CITIES.map(city => ({ ...city, ...REPORT_SETTINGS[city.id], listings: true })),
-  ...REPORT_ONLY_CITIES.map(city => ({ ...city, listings: false })),
-];
-
-export const reportCityById = id => REPORT_CITIES.find(c => c.id === id) || null;
-export const reportCityForSlug = slug => REPORT_CITIES.find(c => c.crossings.some(([s]) => s === slug)) || null;
 
 // Lanes a traveler chooses between. Commercial lanes stay on the crossing page.
 export const REPORT_LANES = [
@@ -247,17 +182,6 @@ export function reportDateLabel(fetchedAt, city, lang = 'en') {
 // weekday, from the 30-day aggregates. The same statistic and filters as the
 // crossing cards (sample floor, posted hours): it covers the whole local day,
 // may already have passed and is not a forecast. Callers must say so.
-const WEEKDAYS = {
-  en: ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'],
-  es: ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'],
-};
-export const weekdayPlural = (day, lang = 'en') => WEEKDAYS[lang === 'es' ? 'es' : 'en'][day] ?? '';
-
-export function formatHourLabel(hour, lang = 'en') {
-  if (!Number.isInteger(hour)) return '';
-  const suffix = hour >= 12 ? (lang === 'es' ? 'p. m.' : 'PM') : (lang === 'es' ? 'a. m.' : 'AM');
-  return `${hour % 12 || 12} ${suffix}`;
-}
 
 export function cityBestHours(city, crossings = [], aggregatesBySlug = {}, date = new Date(), lang = 'en') {
   const { day } = nowInTz(city.tz, date);
