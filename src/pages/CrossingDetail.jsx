@@ -36,7 +36,7 @@ import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
-import { reportCityForSlug } from '@/lib/cityReports';
+import { reportCityForSlug } from '@/lib/reportCities';
 import { reportAge } from '@/lib/reportAge';
 import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
 import { crossingShareText } from '@/lib/shareText';

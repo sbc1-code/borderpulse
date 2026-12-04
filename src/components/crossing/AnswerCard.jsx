@@ -8,7 +8,7 @@ import { reportAge, olderReportNote } from '@/lib/reportAge';
 import { WAIT_STATUS, waitStatusKey, statusLabel } from '@/lib/waitStatus';
 import { isSparseCell } from '@/lib/aggregates';
 import { pickLightestHour } from '@/lib/recommendations';
-import { formatHourLabel, weekdayPlural } from '@/lib/cityReports';
+import { formatHourLabel, weekdayPlural } from '@/lib/reportCities';
 import { getOperationalNotice, getPortStatus, getPortTimezone, nowInPortTz } from '@/components/utils/crossingMeta';
 import { laneReport, missingWaitReason } from '@/lib/laneState';
 import { track } from '@/lib/analytics';

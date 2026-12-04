@@ -23,7 +23,7 @@ import MyCrossingHero from '@/components/dashboard/MyCrossingHero';
 import { Link } from 'react-router-dom';
 import { FRESHNESS, freshnessOf, fetchLabel } from '@/lib/trustState';
 import { readSavedLane, syncMyCrossing, writeSavedLane } from '@/lib/myCrossing';
-import { reportCityForSlug } from '@/lib/cityReports';
+import { reportCityForSlug } from '@/lib/reportCities';
 import { currentSearchParams } from '@/lib/queryState';
 import { canonicalPortNumber } from '@/lib/portIdentity';
 import { normalizeLane, laneLabel } from '@/lib/laneContext';
