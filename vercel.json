@@ -1,11 +1,14 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "VITE_PUBLIC_CBP_API=true npm run build",
+  "buildCommand": "VITE_PUBLIC_CBP_API=true npm run build && node scripts/stage-live-pages.mjs",
   "outputDirectory": "dist",
   "functions": {
     "api/share.js": { "includeFiles": "api/_share/*.otf" }
   },
+  "headers": [
+    { "source": "/_live/(.*)", "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }] }
+  ],
   "rewrites": [
     { "source": "/s/:slug/:v/card.png", "destination": "/api/share?slug=:slug&v=:v&card=1" },
     { "source": "/s/:slug/:v", "destination": "/api/share?slug=:slug&v=:v" },
@@ -15,6 +18,14 @@
     { "source": "/snapshot/", "destination": "/api/public/snapshot" },
     { "source": "/snapshot/es", "destination": "/api/public/snapshot?lang=es" },
     { "source": "/snapshot/es/", "destination": "/api/public/snapshot?lang=es" },
+    { "source": "/crossing/:slug", "destination": "/api/live-page?__bp_kind=crossing&__bp_slug=:slug" },
+    { "source": "/crossing/:slug/", "destination": "/api/live-page?__bp_kind=crossing&__bp_slug=:slug" },
+    { "source": "/cruce/:slug", "destination": "/api/live-page?__bp_kind=cruce&__bp_slug=:slug" },
+    { "source": "/cruce/:slug/", "destination": "/api/live-page?__bp_kind=cruce&__bp_slug=:slug" },
+    { "source": "/city/:slug", "destination": "/api/live-page?__bp_kind=city&__bp_slug=:slug" },
+    { "source": "/city/:slug/", "destination": "/api/live-page?__bp_kind=city&__bp_slug=:slug" },
+    { "source": "/ciudad/:slug", "destination": "/api/live-page?__bp_kind=ciudad&__bp_slug=:slug" },
+    { "source": "/ciudad/:slug/", "destination": "/api/live-page?__bp_kind=ciudad&__bp_slug=:slug" },
     { "source": "/data/latest/crossings.json", "destination": "https://raw.githubusercontent.com/sbc1-code/borderpulse/main/public/data/crossings.json" }
   ]
 }
