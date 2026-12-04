@@ -18,7 +18,7 @@ import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
-import { postedHoursText } from '../src/lib/postedHours.js';
+import { crossingFaq, crossingFaqJsonLd } from '../src/lib/crossingFaq.js';
 import { googlePrivacyNotice } from '../src/lib/googlePrivacyNotice.js';
 import { privacyParagraphs, privacyRightsSections } from '../src/lib/privacyParagraphs.js';
 import { LEGAL_ROUTES, legalPage } from '../src/lib/legalPages.js';
@@ -35,43 +35,7 @@ function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 
-function faqItems(crossing, aggregate, lang = 'en') {
-  const name = crossing.name;
-  const hours = postedHoursText(crossing.hours, lang) || (lang === 'es' ? 'consulta el horario oficial de CBP' : 'check official CBP hours');
-  const items = lang === 'es' ? [
-    {
-      q: `¿Cuáles son los tiempos de espera actuales en ${name}?`,
-      a: `Border Pulse consulta los tiempos de espera más recientes en ${name} de U.S. Customs and Border Protection (CBP) de forma periódica.`,
-    },
-    {
-      q: `¿Cuál es el horario de ${name}?`,
-      a: `Horario oficial publicado por CBP: ${hours}. Los horarios pueden cambiar en días festivos de EE.UU.`,
-    },
-  ] : [
-    {
-      q: `What are the current wait times at ${name}?`,
-      a: `Border Pulse pulls the latest wait time for ${name} from U.S. Customs and Border Protection on a regular schedule.`,
-    },
-    {
-      q: `What hours is ${name} open?`,
-      a: `Official hours posted by CBP: ${hours}. Hours can change on U.S. federal holidays.`,
-    },
-  ];
-  if (aggregate && aggregate.overall_best_hour != null) {
-    const h = aggregate.overall_best_hour;
-    const hourLabel = `${h % 12 || 12} ${h >= 12 ? 'PM' : 'AM'}`;
-    items.push(lang === 'es' ? {
-      q: `¿Qué muestra el patrón histórico de espera en ${name}?`,
-      a: `Los últimos 30 días de datos de CBP para autos estándar muestran el punto más bajo alrededor de las ${hourLabel} en ${name} (mediana de ${aggregate.overall_best_median} min). Este patrón de día completo incluye horas ya pasadas y no es un pronóstico.`,
-    } : {
-      q: `What does the historical wait pattern show at ${name}?`,
-      a: `The last 30 days of standard-passenger CBP data show an overall historical low around ${hourLabel} at ${name} (median ${aggregate.overall_best_median} min). This full-day pattern includes hours already passed and is not a forecast.`,
-    });
-  }
-  return items;
-}
-
-function renderCrossingHead(crossing, slug, aggregate, lang = 'en') {
+function renderCrossingHead(crossing, slug, aggregate, lang = 'en', { fetchedAt = null, pages = null } = {}) {
   // Title pattern matches what wins these SERPs: keyword-first, "today"/live
   // freshness signal, current year. Brand goes last where truncation is cheap.
   const es = lang === 'es';
@@ -93,15 +57,9 @@ function renderCrossingHead(crossing, slug, aggregate, lang = 'en') {
     },
   };
 
-  const faq = {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faqItems(crossing, aggregate, es ? 'es' : 'en').map((f) => ({
-      '@type': 'Question',
-      name: f.q,
-      acceptedAnswer: { '@type': 'Answer', text: f.a },
-    })),
-  };
+  // Same questions and words as the visible FAQ on the page (src/lib/crossingFaq.js),
+  // answered from this build's CBP snapshot.
+  const faq = crossingFaqJsonLd(crossingFaq(crossing, { lang: es ? 'es' : 'en', slug, aggregate, fetchedAt, pages }));
 
   const breadcrumb = {
     '@context': 'https://schema.org',
@@ -596,6 +554,7 @@ async function main() {
   }
 
   const aggregatesDir = path.resolve(root, 'public/data/aggregates');
+  const pages = new Set(Object.values(portToSlug));
   let crossingCount = 0;
   let spanishCrossingCount = 0;
   for (const c of crossings) {
@@ -608,14 +567,14 @@ async function main() {
         aggregate = JSON.parse(fs.readFileSync(aggPath, 'utf8'));
       } catch {}
     }
-    const head = renderCrossingHead(c, slug, aggregate);
+    const head = renderCrossingHead(c, slug, aggregate, 'en', { fetchedAt: doc.fetched_at, pages });
     const html = injectSnapshot(rewriteIndex(indexWithLinks, head), snapshotHtml([c], portToSlug, doc.fetched_at, true));
     const outDir = path.resolve(distDir, 'crossing', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
     crossingCount++;
 
-    const esCrossingHead = renderCrossingHead(c, slug, aggregate, 'es');
+    const esCrossingHead = renderCrossingHead(c, slug, aggregate, 'es', { fetchedAt: doc.fetched_at, pages });
     let esCrossingHtml = injectSnapshot(
       rewriteIndex(indexWithLinks, esCrossingHead),
       snapshotHtml([c], portToSlug, doc.fetched_at, true, { lang: 'es' }),
