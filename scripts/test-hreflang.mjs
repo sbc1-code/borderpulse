@@ -105,3 +105,51 @@ test('SPA metadata replaces stale/duplicate hreflangs and preserves other altern
     }
   } finally { globalThis.document = previous; }
 });
+
+// Spanish crossing pages only rank if Spanish pages point at them. Guides
+// written in Spanish link /cruce/, every link uses the canonical slug (an
+// alias such as el-paso-ysleta is a redirect, and on /cruce/ it was a 404),
+// and blog components follow the post's language.
+test('Spanish guides link Spanish crossing pages by canonical slug', async () => {
+  const fs = await import('node:fs');
+  const { buildSlugMap } = await import('../src/lib/slugs.js');
+  const root = new URL('../', import.meta.url);
+  const crossings = JSON.parse(fs.readFileSync(new URL('public/data/crossings.json', root), 'utf8')).crossings;
+  const canonical = new Set(Object.values(buildSlugMap(crossings).portToSlug));
+  const dir = new URL('src/content/blog/', root);
+  let spanish = 0;
+  for (const file of fs.readdirSync(dir).filter((f) => f.endsWith('.mdx'))) {
+    const raw = fs.readFileSync(new URL(file, dir), 'utf8');
+    const es = /^lang:\s*['"]?es\b/m.test(raw);
+    if (es) spanish++;
+    const links = [...raw.matchAll(/\]\(\/(crossing|cruce)\/([^/)]+)\//g)].map((m) => [m[1], m[2]]);
+    const waitItems = [...raw.matchAll(/<CrossingWaitLinks[\s\S]*?\/>/g)]
+      .flatMap((m) => [...m[0].matchAll(/\[\s*["']([a-z0-9-]+)["']\s*,/g)].map((x) => [es ? 'cruce' : 'crossing', x[1]]));
+    for (const [base, slug] of [...links, ...waitItems]) {
+      assert.ok(canonical.has(slug), `${file}: /${base}/${slug}/ is not a canonical crossing slug`);
+      if (es) assert.equal(base, 'cruce', `${file}: Spanish guide links the English page /crossing/${slug}/`);
+    }
+  }
+  assert.ok(spanish > 20, 'expected the Spanish guides to be read');
+  for (const file of ['CrossingRankings.jsx', 'MdxComponents.jsx']) {
+    const source = fs.readFileSync(new URL(`src/components/blog/${file}`, root), 'utf8');
+    assert.doesNotMatch(source, /to=\{`\/crossing\//, `${file} hardcodes /crossing/ inside Spanish posts`);
+    assert.match(source, /'cruce' : 'crossing'/, `${file} picks the crossing route by language`);
+  }
+  const daily = fs.readFileSync(new URL('scripts/lib/daily-blog.mjs', root), 'utf8');
+  assert.match(daily, /Consulta el reporte actual de CBP en BorderPulse\]\(https:\/\/borderpulse\.com\/cruce\//);
+});
+
+test('crossing snapshots link their language twin, and Spanish ones the Spanish home', async () => {
+  const { snapshotHtml } = await import('./lib/crossing-snapshot-html.mjs');
+  const crossing = { port_number: '535503', name: 'Brownsville - Los Indios', hours: '6 am-10 pm', lanes: {} };
+  const slugs = { '535503': 'brownsville-los-indios' };
+  const hrefs = (html) => [...html.matchAll(/href="([^"]+)"/g)].map((m) => m[1]).filter((h) => h.startsWith('/'));
+  const en = hrefs(snapshotHtml([crossing], slugs, '2026-12-04T00:00:00Z', true));
+  const es = hrefs(snapshotHtml([crossing], slugs, '2026-12-04T00:00:00Z', true, { lang: 'es' }));
+  assert.ok(en.includes('/cruce/brownsville-los-indios/'), 'English crossing page links its Spanish twin');
+  assert.ok(es.includes('/crossing/brownsville-los-indios/'), 'Spanish crossing page links its English twin');
+  assert.ok(es.includes('/es/'), 'Spanish crossing page links the Spanish home');
+  assert.ok(!es.includes('/'), 'Spanish crossing page no longer sends its home link to the English home');
+  assert.ok(es.includes('/metodologia/') && !es.includes('/methodology/'));
+});
