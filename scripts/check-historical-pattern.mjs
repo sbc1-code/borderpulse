@@ -79,7 +79,7 @@ export async function checkHistoricalPatterns(owner, context, baseUrl) {
         assert.ok(await page.locator('html').evaluate(node => node.classList.contains('dark')));
         assert.doesNotMatch(await panel.getAttribute('class'), /emerald|green/);
         assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
-        await page.locator('#root a[href="/crossing/calexico-west/"]').first().click();
+        await page.locator('#root a[href="/crossing/calexico-west/"]:visible').first().click();
         await page.waitForFunction(() => location.pathname === '/crossing/calexico-west/');
         // History updates before React commits the new crossing. The previous
         // port's h1 is still visible during that transition; verify the target
