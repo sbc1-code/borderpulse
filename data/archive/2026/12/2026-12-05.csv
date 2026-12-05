@@ -1670,3 +1670,22 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-05T13:38:17.123Z,260801,260801,passenger_ready,Lanes Closed,,,,12/5/2026 06:35:08,Open
 2026-12-05T13:38:17.123Z,260801,260801,passenger_sentri,no delay,5,3,At 6:00 am MST,12/5/2026 06:35:08,Open
 2026-12-05T13:38:17.123Z,260801,260801,pedestrian_standard,delay,90,4,At 6:00 am MST,12/5/2026 06:35:08,Open
+2026-12-05T13:46:11.751Z,260301,260301,passenger_standard,delay,20,1,At 6:00 am PST,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,260301,260301,passenger_ready,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,260301,260301,passenger_sentri,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,260301,260301,pedestrian_standard,no delay,1,1,At 6:00 am PST,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,260301,260301,pedestrian_ready,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,260301,260301,commercial_standard,Lanes Closed,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,260301,260301,commercial_fast,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250401,250401,passenger_standard,delay,100,3,At 6:00 am PST,12/5/2026 05:45:08,Open
+2026-12-05T13:46:11.751Z,250401,250401,passenger_ready,delay,90,14,At 6:00 am PST,12/5/2026 05:45:08,Open
+2026-12-05T13:46:11.751Z,250401,250401,passenger_sentri,no delay,5,8,At 6:00 am PST,12/5/2026 05:45:08,Open
+2026-12-05T13:46:11.751Z,250401,250401,pedestrian_standard,delay,15,22,At 6:00 am PST,12/5/2026 05:45:08,Open
+2026-12-05T13:46:11.751Z,250401,250401,pedestrian_ready,no delay,1,1,At 6:00 am PST,12/5/2026 05:45:08,Open
+2026-12-05T13:46:11.751Z,250501,250501,passenger_standard,delay,60,2,At 6:00 am PST,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250501,250501,passenger_ready,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250501,250501,passenger_sentri,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250501,250501,pedestrian_standard,delay,25,4,At 6:00 am PST,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250501,250501,pedestrian_ready,N/A,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250501,250501,commercial_standard,Lanes Closed,,,,12/5/2026 05:45:08,Closed
+2026-12-05T13:46:11.751Z,250501,250501,commercial_fast,N/A,,,,12/5/2026 05:45:08,Closed
