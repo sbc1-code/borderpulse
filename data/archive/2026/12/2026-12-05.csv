@@ -2499,3 +2499,7 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-05T21:38:17.710Z,240104,240104,commercial_fast,no delay,5,3,At 2:00 pm MST,12/5/2026 14:35:40,Open
 2026-12-05T21:38:17.710Z,250601,250601,commercial_standard,no delay,5,2,At 1:00 pm PST,12/5/2026 13:35:40,Open
 2026-12-05T21:38:17.710Z,250601,250601,commercial_fast,no delay,5,2,At 1:00 pm PST,12/5/2026 13:35:40,Open
+2026-12-05T21:53:13.508Z,230201,230201,passenger_standard,delay,30,1,At 3:00 pm CST,12/5/2026 15:45:40,Open
+2026-12-05T21:53:13.508Z,230201,230201,passenger_ready,delay,30,2,At 3:00 pm CST,12/5/2026 15:45:40,Open
+2026-12-05T21:53:13.508Z,230201,230201,passenger_sentri,no delay,0,1,At 3:00 pm CST,12/5/2026 15:45:40,Open
+2026-12-05T21:53:13.508Z,230201,230201,commercial_standard,no delay,0,1,At 3:00 pm CST,12/5/2026 15:45:40,Open
