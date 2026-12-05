@@ -10,6 +10,10 @@ const CrossingPhotoCard = React.lazy(() => import('@/components/dashboard/Crossi
 const CrossingCameras = React.lazy(() => import('@/components/dashboard/CrossingCameras'));
 // The embed dialog brings the dialog library with it; load it on first use.
 const EmbedSnippetModal = React.lazy(() => import('@/components/dashboard/EmbedSnippetModal'));
+// The FAQ answers near the end of the page load on demand (crossing page JS budget).
+// If the chunk cannot load, the list is left out rather than the page failing.
+const CrossingFaq = React.lazy(() => importWithRetry(() => import('@/components/crossing/CrossingFaq'))
+  .catch(() => ({ default: () => null })));
 import { cameraSourceFor } from '@/lib/cameras';
 import { crossingDisplayName } from '@/lib/crossingNames';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '@/lib/crossingSeo';
@@ -42,6 +46,7 @@ import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
 import { crossingShareText } from '@/lib/shareText';
 import { syncMyCrossing, writeSavedLane } from '@/lib/myCrossing';
 import { missingWaitReason } from '@/lib/laneState';
+import { importWithRetry } from '@/lib/lazyWithRetry';
 
 const DAY_LABELS = {
   en: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
@@ -70,64 +75,6 @@ function formatHourCompact(h) {
 // (src/lib/waitStatus.js): under 15 light, 15 to 44 moderate, 45 or more heavy.
 function tierFor(val) {
   return val == null ? 'unknown' : waitStatusKey(val);
-}
-
-function faqItems(crossing, aggregate, lang) {
-  const name = crossing.name;
-  const hours = crossing.hours || (lang === 'en' ? 'check official CBP hours' : 'consultar horario oficial de CBP');
-  const out = [];
-
-  out.push({
-    q: lang === 'en' ? `What are the current wait times at ${name}?` : `¿Cuáles son los tiempos de espera actuales en ${name}?`,
-    a: lang === 'en'
-      ? `Border Pulse pulls the latest wait time for ${name} from U.S. Customs and Border Protection on a regular schedule. Check the lane report clock and retrieval age shown above.`
-      : `Border Pulse toma el tiempo de espera más reciente de ${name} de U.S. Customs and Border Protection con regularidad. Consulta arriba la hora del reporte de CBP por carril y hace cuánto se consultó.`,
-  });
-
-  out.push({
-    q: lang === 'en' ? `What hours is ${name} open?` : `¿En qué horario abre ${name}?`,
-    a: lang === 'en'
-      ? `Official hours posted by CBP: ${hours}. Hours can change on U.S. federal holidays.`
-      : `Horario oficial publicado por CBP: ${hours}. El horario puede cambiar en días festivos federales de EE.UU.`,
-  });
-
-  if (aggregate && aggregate.by_hour && aggregate.by_hour.length) {
-    // Buckets are port-local; "today" must be the port's day, not the browser's.
-    const today = nowInPortTz(crossing).day;
-    const best = pickLightestHour(crossing, aggregate.by_hour, today);
-    if (best) {
-      out.push({
-        q: lang === 'en' ? `What does the historical wait pattern show at ${name}?` : `¿Qué muestra el patrón histórico de espera en ${name}?`,
-        a: lang === 'en'
-          ? `In the last 30 days of standard-passenger CBP data, the hour with the lowest median for the full local weekday (${DAY_LABELS.en[today]}) at ${name} is ${formatHour12(best.hour, 'en')} (median ${best.median} min). This hour may have passed; it is not a forecast.`
-          : `En los últimos 30 días de datos CBP de auto estándar, la hora con menor mediana del día local completo (${DAY_LABELS.es[today]}) en ${name} es ${formatHour12(best.hour, 'es')} (mediana ${best.median} min). Esa hora puede haber pasado; no es un pronóstico.`,
-      });
-    }
-  }
-
-  const laneList = [];
-  const l = crossing.lanes || {};
-  // Closed and N/A used to be missing objects. Keeping the status must not
-  // add those lanes to this list.
-  const listed = (lane) => {
-    if (!lane || typeof lane !== 'object') return false;
-    const status = String(lane.status || '').trim().toLowerCase();
-    return status !== 'lanes closed' && status !== 'n/a';
-  };
-  if (listed(l.passenger_sentri)) laneList.push('SENTRI');
-  if (listed(l.passenger_ready)) laneList.push('Ready Lane');
-  if (listed(l.pedestrian_standard) || listed(l.pedestrian_ready)) laneList.push(lang === 'en' ? 'pedestrian' : 'peatonal');
-  if (listed(l.commercial_standard) || listed(l.commercial_fast)) laneList.push(lang === 'en' ? 'commercial' : 'comercial');
-  if (laneList.length) {
-    out.push({
-      q: lang === 'en' ? `What lanes are available at ${name}?` : `¿Qué carriles están disponibles en ${name}?`,
-      a: lang === 'en'
-        ? `${name} reports data for standard passenger plus: ${laneList.join(', ')}.`
-        : `${name} reporta datos para pasajero estándar más: ${laneList.join(', ')}.`,
-    });
-  }
-
-  return out;
 }
 
 const DAY_FULL = {
@@ -430,7 +377,6 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
   };
 
   const hoursSummary = getHoursSummary(crossing, language);
-  const faqs = faqItems(crossing, aggregate, language);
   const sponsor = sponsorForPort(port);
   const sponsorCity = cityForPort(port);
   const tripCity = tripGuideCityForPort(port);
@@ -846,15 +792,17 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           <section className="order-12">
             <SectionTitle>{es ? `Preguntas sobre ${shortName}` : `Questions about ${shortName}`}</SectionTitle>
             <div className={`${PANEL} divide-y divide-slate-100 py-0 dark:divide-slate-800`}>
-              {faqs.map((f, i) => (
-                <details key={i} className="group">
-                  <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 py-2 text-[15px] font-semibold text-slate-900 dark:text-white [&::-webkit-details-marker]:hidden">
-                    <h3 className="text-[15px] font-semibold">{f.q}</h3>
-                    <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-400 transition-transform group-open:rotate-90" />
-                  </summary>
-                  <p className="pb-3 text-sm leading-6 text-slate-700 dark:text-slate-200">{f.a}</p>
-                </details>
-              ))}
+              {/* Same questions and words as the page's FAQPage structured data (scripts/prerender.mjs). */}
+              <Suspense fallback={null}>
+                <CrossingFaq
+                  crossing={crossing}
+                  language={language}
+                  slug={canonicalSlug}
+                  aggregate={aggregate}
+                  fetchedAt={state.fetchedAt}
+                  pages={new Set(Object.keys(slugToPort))}
+                />
+              </Suspense>
             </div>
           </section>
 

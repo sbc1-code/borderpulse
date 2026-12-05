@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { crossingFaq, crossingFaqJsonLd } from '../src/lib/crossingFaq.js';
+import { buildSlugMap } from '../src/lib/slugs.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://borderpulse.com';
@@ -136,7 +138,8 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
       const faqs = allNodes.filter((node) => node['@type'] === 'FAQPage');
       assert.equal(faqs.length, 1, 'crossing must have only its own FAQ');
       assert.ok(faqs[0].mainEntity.length >= 2, 'crossing FAQ must retain its questions');
-      assert.ok(faqs[0].mainEntity.every((question) => question.name.includes('San Ysidro')), 'crossing FAQ must be crossing-specific');
+      // Every question names the crossing, except the one about the other Tijuana crossings.
+      assert.ok(faqs[0].mainEntity.every((question) => question.name.includes('San Ysidro') || question.name === 'Which Tijuana crossing should I use?'), 'crossing FAQ must be crossing-specific');
       assert.equal(allNodes.find((node) => node['@type'] === 'Place')?.url, canonical);
     }
     if ([enArticle, esArticle].includes(sample.route)) {
@@ -149,7 +152,39 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
       assert.equal(article.dateModified, '2026-10-11T12:00:00Z');
     }
   }
+  const faqPages = checkBuiltCrossingFaqs(distDir);
+  console.log(`[faq-scope] PASS: ${faqPages} crossing FAQs match src/lib/crossingFaq.js`);
   console.log(`[faq-scope] PASS: ${files.length} HTML files, ${blockCount} valid JSON-LD blocks; no shared homepage FAQ or active-southbound claim; ${representatives.length} metadata samples`);
+}
+
+// Every prerendered crossing page carries exactly the FAQ that the visible list
+// renders (src/lib/crossingFaq.js), from the same CBP snapshot the build used.
+export function checkBuiltCrossingFaqs(distDir = path.join(root, 'dist'), dataDir = path.join(root, 'public/data')) {
+  const doc = JSON.parse(fs.readFileSync(path.join(dataDir, 'crossings.json'), 'utf8'));
+  const { portToSlug } = buildSlugMap(doc.crossings || []);
+  const pages = new Set(Object.values(portToSlug));
+  let count = 0;
+  for (const crossing of doc.crossings || []) {
+    const slug = portToSlug[crossing.port_number];
+    if (!slug) continue;
+    let aggregate = null;
+    try { aggregate = JSON.parse(fs.readFileSync(path.join(dataDir, 'aggregates', `${slug}.json`), 'utf8')); } catch {}
+    for (const [lang, prefix] of [['en', 'crossing'], ['es', 'cruce']]) {
+      const file = path.join(distDir, prefix, slug, 'index.html');
+      if (!fs.existsSync(file)) continue;
+      const html = fs.readFileSync(file, 'utf8');
+      if (html.includes('http-equiv="refresh"')) continue;
+      const route = `/${prefix}/${slug}/`;
+      const faqs = nodes(parseJsonLd(html, route)).filter((node) => node['@type'] === 'FAQPage');
+      assert.equal(faqs.length, 1, `${route}: one FAQPage`);
+      const expected = crossingFaqJsonLd(crossingFaq(crossing, { lang, slug, aggregate, fetchedAt: doc.fetched_at, pages }));
+      assert.deepEqual(faqs[0].mainEntity, expected.mainEntity, `${route}: FAQPage differs from the visible FAQ`);
+      assert.ok(faqs[0].mainEntity.length <= 6, `${route}: at most six questions`);
+      count++;
+    }
+  }
+  assert.ok(count > 0, 'no crossing FAQ checked');
+  return count;
 }
 
 // Keep this deliberately limited to the removed shared FAQ and existing

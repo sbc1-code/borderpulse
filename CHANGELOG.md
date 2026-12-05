@@ -12,6 +12,16 @@
 ### Tests
 - `scripts/test-hreflang.mjs`: Spanish guides may not link `/crossing/`, every crossing link and wait-link item in a guide must use a canonical slug, the blog components pick the route by language, and crossing snapshots link their twin (Spanish ones also `/es/`, not `/`).
 - `scripts/check-hreflang.mjs` (route smoke after build): every slug alias has a redirect under both `/crossing/` and `/cruce/`, each pointing at its own language.
+## 2026-12-04 - Crossing pages: direct answers in the FAQ (EN/ES)
+
+### Changed
+- The crossing page FAQ now answers with the data the page already has, in the visible list and in the FAQPage structured data. Current wait: "At 2:00 pm PST, CBP reported 90 minutes for standard passenger cars at Otay Mesa, with 2 lanes open", with the time Border Pulse checked CBP, and the old generic sentence when CBP has no standard-lane number (closed port, lanes closed, update pending). Hours: "Is Otay Mesa open 24 hours?" answered "Yes. Otay Mesa is open 24 hours a day, per CBP." where CBP posts 24 hours, otherwise the posted hours and "It is not open 24 hours". Spanish answers say the same in Spanish, with CBP's clock and hours in Spanish words.
+- New questions where the data exists: "Which Nogales crossing should I use?" on crossings in a city with more than one crossing, naming every crossing in that city with links and pointing to the city report, without ranking them; and "Is there a live camera at ...?" on crossings with a camera source, naming who publishes it (Caltrans road approach, the Fideicomiso, the City of Laredo stills, the Nogales municipal government and others) and pointing to the page's camera section. At most six questions; the historical pattern question stays, now the same 30-day overall low in both places.
+- Search Console, Nov 6 to Dec 3: "is otay border open" at position 10.7, "garita de otay wait time" 93 impressions at 9.2, "los indios international bridge hours" 47 at 4.5 with no clicks, "puente los indios horario" 66 at 7.2, "nogales border wait times" 169 at 6.8 with 1 click, landing on the DeConcini page although Nogales has three crossings.
+
+### Added
+- `src/lib/crossingFaq.js` builds the questions once for both places, from the existing helpers (standardPassengerWait, cbpClock, postedHoursText, snapshotStamp, cameraSourceFor, reportCityForSlug). The visible list is its own small chunk (`src/components/crossing/CrossingFaq.jsx`), loaded on demand like the cameras, so the answer text stays out of the crossing page's up-front JavaScript.
+- `scripts/test-faq-scope.mjs` pins the new answers in both languages, the no-data fallback, the camera and same-city conditions, the six-question cap and that the structured data text equals the visible text. The built-site check now compares every prerendered crossing page's FAQPage with the shared module. Titles, descriptions, headings, canonicals, hreflang and ad positions are unchanged.
 
 ## 2026-12-04 - llms.txt for AI answer engines
 

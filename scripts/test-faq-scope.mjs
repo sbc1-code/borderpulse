@@ -1,6 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { assertNoGlobalFaq, checkHtmlFaqScope, parseJsonLd } from './check-faq-scope.mjs';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { assertNoGlobalFaq, checkBuiltCrossingFaqs, checkHtmlFaqScope, parseJsonLd } from './check-faq-scope.mjs';
+import { crossingFaq, crossingFaqJsonLd, faqText } from '../src/lib/crossingFaq.js';
 
 const script = (value) => `<script type="application/ld+json">${JSON.stringify(value).replace(/<\/script/gi, '<\\/script')}</script>`;
 
@@ -47,4 +51,154 @@ test('allows a crossing-specific FAQ and leaves visible homepage answers outside
 test('rejects the stale active-southbound claim outside JSON-LD too', () => {
   const html = '<p>Border Pulse estimates delay at major crossings using live routing conditions and crossing-specific baseline travel times.</p>';
   assert.throws(() => checkHtmlFaqScope(html, 'fixture'), /active southbound routing claim/);
+});
+
+// Crossing page FAQ: one source (src/lib/crossingFaq.js) for the visible list
+// and the FAQPage structured data. Direct answers first, dated, from the data
+// the page already has.
+const otay = {
+  port_number: '250601', name: 'Otay Mesa', state: 'CA', hours: '24 hrs/day', port_status: 'Open',
+  lanes: {
+    passenger_standard: { status: 'delay', delay_minutes: 90, lanes_open: 2, update_time: 'At 2:00 pm PST' },
+    passenger_sentri: { status: 'delay', delay_minutes: 30, lanes_open: 1, update_time: 'At 2:00 pm PST' },
+  },
+};
+const deconcini = {
+  port_number: '260401', name: 'Nogales - Deconcini', state: 'AZ', hours: '24 hrs/day', port_status: 'Open',
+  lanes: { passenger_standard: { status: 'delay', delay_minutes: 75, lanes_open: 3, update_time: 'At 1:00 pm MST' } },
+};
+const losIndios = {
+  port_number: '535503', name: 'Brownsville - Los Indios', state: 'TX', hours: '6 am-10 pm', port_status: 'Open',
+  lanes: { passenger_standard: { status: 'Update Pending', delay_minutes: null, lanes_open: null, update_time: null } },
+};
+const fetchedAt = '2026-12-04T23:25:14.760Z';
+const aggregate = { overall_best_hour: 1, overall_best_median: 25 };
+const faq = (crossing, slug, lang, extra = {}) => crossingFaq(crossing, { lang, slug, aggregate, fetchedAt, ...extra });
+const answer = (items, start) => faqText(items.find((item) => item.q.startsWith(start)).a);
+
+test('current wait answers with the CBP number, report clock, lanes and the check time', () => {
+  assert.equal(answer(faq(otay, 'otay-mesa', 'en'), 'What are the current'),
+    'At 2:00 pm PST, CBP reported 90 minutes for standard passenger cars at Otay Mesa, with 2 lanes open. Border Pulse checked CBP on Friday, December 4, 2026 at 3:25 PM PST. Waits change through the day, so check the latest report before you leave.');
+  assert.equal(answer(faq(otay, 'otay-mesa', 'es'), '¿Cuáles son'),
+    'A las 2:00 p. m. PST, CBP reportó 90 minutos para autos estándar en Otay Mesa, con 2 carriles abiertos. Border Pulse consultó a CBP el viernes, 4 de diciembre de 2026, 3:25 p.m. PST. La espera cambia durante el día; revisa el reporte más reciente antes de salir.');
+  assert.match(answer(faq(deconcini, 'nogales-deconcini', 'es'), '¿Cuáles son'), /^A la 1:00 p\. m\. MST, CBP reportó 75 minutos/);
+  const oneLane = { ...otay, lanes: { passenger_standard: { status: 'no delay', delay_minutes: 1, lanes_open: 1, update_time: 'At 2:00 pm PST' } } };
+  assert.match(answer(faq(oneLane, 'otay-mesa', 'en'), 'What are the current'), /reported 1 minute for standard passenger cars at Otay Mesa, with 1 lane open\./);
+  const noLanes = { ...otay, lanes: { passenger_standard: { status: 'no delay', delay_minutes: 0, lanes_open: null, update_time: 'At 2:00 pm PST' } } };
+  assert.match(answer(faq(noLanes, 'otay-mesa', 'en', { fetchedAt: null }), 'What are the current'), /^At 2:00 pm PST, CBP reported 0 minutes for standard passenger cars at Otay Mesa\. Waits change/);
+});
+
+test('current wait falls back to the generic answer when CBP has no standard-lane number', () => {
+  const generic = {
+    en: 'Border Pulse pulls the latest wait time for Brownsville - Los Indios from U.S. Customs and Border Protection on a regular schedule.',
+    es: 'Border Pulse toma el tiempo de espera más reciente de Brownsville - Los Indios de U.S. Customs and Border Protection (CBP) con regularidad.',
+  };
+  for (const lang of ['en', 'es']) {
+    assert.equal(answer(faq(losIndios, 'brownsville-los-indios', lang), lang === 'es' ? '¿Cuáles son' : 'What are the current'), generic[lang]);
+    for (const lanes of [{}, { passenger_standard: { status: 'Lanes Closed', delay_minutes: null } }]) {
+      assert.equal(answer(faq({ ...losIndios, lanes }, 'brownsville-los-indios', lang), lang === 'es' ? '¿Cuáles son' : 'What are the current'), generic[lang]);
+    }
+    // A closed port never shows a retained number.
+    assert.doesNotMatch(answer(faq({ ...otay, port_status: 'Closed' }, 'otay-mesa', lang), lang === 'es' ? '¿Cuáles son' : 'What are the current'), /90/);
+  }
+});
+
+test('hours lead with a yes for 24-hour crossings and give posted hours otherwise', () => {
+  const en = faq(otay, 'otay-mesa', 'en');
+  assert.equal(answer(en, 'Is Otay Mesa open 24 hours?'), 'Yes. Otay Mesa is open 24 hours a day, per CBP. Hours can change on U.S. federal holidays.');
+  assert.equal(answer(faq(otay, 'otay-mesa', 'es'), '¿Otay Mesa abre las 24 horas?'), 'Sí. Otay Mesa abre las 24 horas del día, según CBP. El horario puede cambiar en días festivos federales de EE.UU.');
+  assert.equal(answer(faq(losIndios, 'brownsville-los-indios', 'en'), 'What hours is Brownsville - Los Indios open?'),
+    'Brownsville - Los Indios is open 6 am-10 pm, per the hours CBP posts. It is not open 24 hours. Hours can change on U.S. federal holidays.');
+  assert.equal(answer(faq(losIndios, 'brownsville-los-indios', 'es'), '¿Cuál es el horario de Brownsville - Los Indios?'),
+    'Horario publicado por CBP para Brownsville - Los Indios: 6 a. m. a 10 p. m. No abre las 24 horas. El horario puede cambiar en días festivos federales de EE.UU.');
+  assert.equal(answer(faq({ ...losIndios, hours: '' }, 'brownsville-los-indios', 'en'), 'What hours'), 'Check the official CBP hours for Brownsville - Los Indios. Hours can change on U.S. federal holidays.');
+});
+
+test('camera question only where a camera source exists, naming who publishes it', () => {
+  assert.equal(answer(faq(otay, 'otay-mesa', 'en'), 'Is there a live camera at Otay Mesa?'),
+    'Caltrans publishes a camera on the U.S. road approach to Otay Mesa, shown in the cameras section of this page. It shows U.S. roads, not the inspection line from Mexico into the U.S.');
+  assert.match(answer(faq(deconcini, 'nogales-deconcini', 'en'), 'Is there a live camera'), /^The Gobierno Municipal de Nogales publishes camera views for Nogales - Deconcini on its own site/);
+  assert.match(answer(faq({ ...otay, port_number: '240202', name: 'El Paso - Paso Del Norte (PDN)' }, 'el-paso-paso-del-norte-pdn', 'es'), '¿Hay cámara'), /^Sí\. El Fideicomiso de Puentes Fronterizos de Chihuahua publica cámaras en vivo/);
+  assert.match(answer(faq({ ...otay, port_number: '230401', name: 'Laredo - Bridge I' }, 'laredo-bridge-i', 'en'), 'Is there a live camera'), /still images .* They are not live video\.$/);
+  const link = faq(otay, 'otay-mesa', 'en').find((item) => item.q.startsWith('Is there a live camera')).a.find((part) => typeof part === 'object');
+  assert.deepEqual(link, { text: 'cameras section', href: '#cameras' });
+  for (const lang of ['en', 'es']) {
+    assert.ok(!faq(losIndios, 'brownsville-los-indios', lang).some((item) => /camera|cámara/i.test(item.q)));
+  }
+});
+
+test('same-city question names every local crossing neutrally, links them and the city report', () => {
+  const en = faq(deconcini, 'nogales-deconcini', 'en').find((item) => item.q === 'Which Nogales crossing should I use?');
+  assert.equal(faqText(en.a), 'Border Pulse reports 3 crossings into the U.S. from Nogales: DeConcini, Mariposa and Morley Gate. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the Nogales report.');
+  assert.deepEqual(en.a.filter((part) => typeof part === 'object').map((part) => part.href), ['/crossing/nogales-mariposa/', '/crossing/nogales-morley-gate/', '/city/nogales/']);
+  const es = faq(deconcini, 'nogales-deconcini', 'es').find((item) => item.q === '¿Qué garita de Nogales me conviene?');
+  assert.equal(faqText(es.a), 'Border Pulse reporta 3 garitas de Nogales hacia EE.UU.: DeConcini, Mariposa y Morley Gate. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nogales.');
+  assert.deepEqual(es.a.filter((part) => typeof part === 'object').map((part) => part.href), ['/cruce/nogales-mariposa/', '/cruce/nogales-morley-gate/', '/ciudad/nogales/']);
+  // Never ranks crossings: no "faster", "fastest", "best", "más rápida".
+  for (const item of [en, es]) assert.doesNotMatch(faqText(item.a), /fast|best|quick|rápid|mejor/i);
+  // Crossings without a page are left out; one crossing alone gets no question.
+  const pages = new Set(['nogales-deconcini', 'nogales-mariposa']);
+  assert.match(faqText(faq(deconcini, 'nogales-deconcini', 'en', { pages }).find((item) => item.q.startsWith('Which')).a), /2 crossings into the U\.S\. from Nogales: DeConcini and Mariposa\./);
+  assert.ok(!faq(deconcini, 'nogales-deconcini', 'en', { pages: new Set(['nogales-deconcini']) }).some((item) => item.q.startsWith('Which')));
+  assert.ok(!faq({ ...otay, port_number: '250201', name: 'Andrade' }, 'andrade', 'en').some((item) => item.q.startsWith('Which')));
+  assert.ok(!faq(otay, null, 'en').some((item) => item.q.startsWith('Which')));
+});
+
+test('keeps the historical pattern, at most six questions, and one plain text for both places', () => {
+  for (const lang of ['en', 'es']) {
+    for (const [crossing, slug] of [[otay, 'otay-mesa'], [deconcini, 'nogales-deconcini'], [losIndios, 'brownsville-los-indios']]) {
+      const items = faq(crossing, slug, lang);
+      assert.ok(items.length <= 6, `${slug} ${lang}: ${items.length} questions`);
+      assert.ok(items.some((item) => /historical wait pattern|patrón histórico/.test(item.q)), `${slug} ${lang}: historical item`);
+      const schema = crossingFaqJsonLd(items);
+      assert.equal(schema['@type'], 'FAQPage');
+      assert.deepEqual(schema.mainEntity.map((entry) => entry.name), items.map((item) => item.q));
+      // The visible list renders each part's text in order; the schema has the same words.
+      assert.deepEqual(schema.mainEntity.map((entry) => entry.acceptedAnswer.text),
+        items.map((item) => item.a.map((part) => (typeof part === 'string' ? part : part.text)).join('')));
+      const words = JSON.stringify(schema);
+      assert.doesNotMatch(words, /\u2014/, 'no em dashes');
+      assert.doesNotMatch(words, /\bsafe\b|\bsegur[oa]s?\b/i, 'never describes a place as safe');
+    }
+  }
+  assert.match(answer(faq(otay, 'otay-mesa', 'es'), '¿Qué muestra'), /alrededor de la 1 a\. m\. en Otay Mesa \(mediana de 25 min\)/);
+  assert.ok(!faq(otay, 'otay-mesa', 'en', { aggregate: { overall_best_hour: null } }).some((item) => /historical/.test(item.q)));
+});
+
+test('the page and the prerender both build the FAQ from the shared module', () => {
+  const page = fs.readFileSync(new URL('../src/pages/CrossingDetail.jsx', import.meta.url), 'utf8');
+  const list = fs.readFileSync(new URL('../src/components/crossing/CrossingFaq.jsx', import.meta.url), 'utf8');
+  const prerender = fs.readFileSync(new URL('./prerender.mjs', import.meta.url), 'utf8');
+  // The page loads the visible list on demand; the list renders the shared module's parts.
+  assert.match(page, /import\('@\/components\/crossing\/CrossingFaq'\)/);
+  assert.match(page, /<CrossingFaq\b/);
+  assert.match(list, /import \{ crossingFaq \} from '@\/lib\/crossingFaq'/);
+  assert.match(list, /typeof part === 'string'\) return part/);
+  assert.match(list, /\{part\.text\}<\/a>/);
+  assert.match(list, /\{part\.text\}<\/Link>/);
+  assert.match(prerender, /import \{ crossingFaq, crossingFaqJsonLd \} from '\.\.\/src\/lib\/crossingFaq\.js'/);
+  for (const source of [page, list, prerender]) assert.doesNotMatch(source, /function faqItems/);
+});
+
+test('built crossing pages are checked against the shared FAQ', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-faq-'));
+  try {
+    const data = path.join(dir, 'data');
+    fs.mkdirSync(path.join(data, 'aggregates'), { recursive: true });
+    fs.writeFileSync(path.join(data, 'crossings.json'), JSON.stringify({ fetched_at: fetchedAt, crossings: [otay] }));
+    fs.writeFileSync(path.join(data, 'aggregates', 'otay-mesa.json'), JSON.stringify(aggregate));
+    const write = (prefix, lang, schema) => {
+      fs.mkdirSync(path.join(dir, 'dist', prefix, 'otay-mesa'), { recursive: true });
+      fs.writeFileSync(path.join(dir, 'dist', prefix, 'otay-mesa', 'index.html'), script(schema));
+    };
+    const pages = new Set(['otay-mesa']);
+    for (const [prefix, lang] of [['crossing', 'en'], ['cruce', 'es']]) {
+      write(prefix, lang, crossingFaqJsonLd(crossingFaq(otay, { lang, slug: 'otay-mesa', aggregate, fetchedAt, pages })));
+    }
+    assert.equal(checkBuiltCrossingFaqs(path.join(dir, 'dist'), data), 2);
+    write('cruce', 'es', crossingFaqJsonLd(crossingFaq(otay, { lang: 'en', slug: 'otay-mesa', aggregate, fetchedAt, pages })));
+    assert.throws(() => checkBuiltCrossingFaqs(path.join(dir, 'dist'), data), /\/cruce\/otay-mesa\/: FAQPage differs from the visible FAQ/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
 });
