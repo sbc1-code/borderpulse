@@ -1,5 +1,21 @@
 # CHANGELOG
 
+## 2026-12-05 - Crossing pages: Spanish names in same-city answers and a southbound line answer
+
+### Changed
+- Before: the Spanish same-city FAQ answer on a `/cruce/` page listed the English labels. On a Juárez crossing it read "Border Pulse reporta 4 puentes de Ciudad Juárez hacia EE.UU.: Paso del Norte (PDN), Bridge of the Americas (BOTA), Ysleta (Zaragoza) y Stanton DCL." On a Nuevo Laredo crossing: "Laredo Bridge I, Laredo Bridge II y Colombia Solidarity."
+- After: it uses the same Spanish names as the Spanish city report it links to: "Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta) y Lerdo (Stanton, Línea Exprés)" for Juárez, and "Puente 1 (Puerta de las Américas), Puente 2 (Juárez-Lincoln) y Puente Colombia (Solidaridad)" for Nuevo Laredo. Crossings without a Spanish name in the repo (San Ysidro, Mariposa, Morley Gate, Los Indios, San Luis I and II) keep their label. Links still go to `/cruce/` pages and `/ciudad/` reports, and the answer still does not rank crossings. English answers are unchanged.
+- The names come from the list the Spanish city report already uses (checked against N+, Posta, El Imparcial and the Fideicomiso de Puentes Fronterizos de Chihuahua on 2026-12-03). It moved from `src/lib/cityReports.js` to `src/lib/crossingEsNames.js` so the FAQ can use it without loading the city report code; `cityReports.js` re-exports `crossingName`.
+
+### Added
+- Before: the San Luis I and San Luis II crossing pages answered northbound questions only, while Search Console (Nov 7 to Dec 4) showed "fila" searches landing on them: 480 impressions and no clicks at 9.6 on San Luis I, 325 impressions and 2 clicks at 9.8 on San Luis II ("fila san luis az" 201, "fila para salir san luis az" 178, "fila para salir a san luis mexico" 122).
+- After: both pages answer "How do I see the southbound line into Mexico at San Luis?" / "¿Cómo veo la fila para salir a México en San Luis?" with what the San Luis southbound guide says (CBP posts waits into the U.S. only, no official source posts the southbound time, the City of San Luis cameras on Main Street are the closest live reading, the last U-turn is at Urtuzuastegui and Main Street) and a link to the guide in the page's language. No number. Only crossings with a southbound guide written for them get the question, which today is San Luis I and II. The guide map moved from `src/pages/CrossingDetail.jsx` to `src/lib/southboundGuides.js` so the plan section and the FAQ share it.
+- Six questions at most still holds. San Luis II also has a camera question, so its FAQ drops the lanes question (the last one); San Luis I keeps it.
+- No title, meta description, heading, canonical, hreflang, sitemap, ad slot or camera section changed.
+
+### Tests
+- `scripts/test-faq-scope.mjs` pins the Spanish same-city answers for Juárez, Nuevo Laredo, Nogales and Matamoros with their `/cruce/` and `/ciudad/` links, the southbound answers in both languages with their guide links and no number, the lanes drop on San Luis II only, and no southbound question on San Ysidro, Otay Mesa, Nogales or Los Indios.
+
 ## 2026-12-04 - Spanish crossing pages: Spanish guides link /cruce/, old slugs redirect on /cruce/, twin links in the page body
 
 ### Fixed

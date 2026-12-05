@@ -132,7 +132,8 @@ test('same-city question names every local crossing neutrally, links them and th
   assert.equal(faqText(en.a), 'Border Pulse reports 3 crossings into the U.S. from Nogales: DeConcini, Mariposa and Morley Gate. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the Nogales report.');
   assert.deepEqual(en.a.filter((part) => typeof part === 'object').map((part) => part.href), ['/crossing/nogales-mariposa/', '/crossing/nogales-morley-gate/', '/city/nogales/']);
   const es = faq(deconcini, 'nogales-deconcini', 'es').find((item) => item.q === '¿Qué garita de Nogales me conviene?');
-  assert.equal(faqText(es.a), 'Border Pulse reporta 3 garitas de Nogales hacia EE.UU.: DeConcini, Mariposa y Morley Gate. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nogales.');
+  // Spanish answers use the Spanish city report's names; Mariposa and Morley Gate have none.
+  assert.equal(faqText(es.a), 'Border Pulse reporta 3 garitas de Nogales hacia EE.UU.: Dennis DeConcini, Mariposa y Morley Gate. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nogales.');
   assert.deepEqual(es.a.filter((part) => typeof part === 'object').map((part) => part.href), ['/cruce/nogales-mariposa/', '/cruce/nogales-morley-gate/', '/ciudad/nogales/']);
   // Never ranks crossings: no "faster", "fastest", "best", "más rápida".
   for (const item of [en, es]) assert.doesNotMatch(faqText(item.a), /fast|best|quick|rápid|mejor/i);
@@ -144,9 +145,69 @@ test('same-city question names every local crossing neutrally, links them and th
   assert.ok(!faq(otay, null, 'en').some((item) => item.q.startsWith('Which')));
 });
 
+test('Spanish same-city answers name crossings as the Spanish city report does and link /cruce/ and /ciudad/', () => {
+  const bota = { ...otay, port_number: '240201', name: 'El Paso - Bridge of the Americas (BOTA)' };
+  const juarez = (lang) => faq(bota, 'el-paso-bridge-of-the-americas-bota', lang).find((item) => /conviene|should I use/.test(item.q));
+  const es = juarez('es');
+  assert.equal(es.q, '¿Qué puente de Ciudad Juárez me conviene?');
+  assert.equal(faqText(es.a), 'Border Pulse reporta 4 puentes de Ciudad Juárez hacia EE.UU.: Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta) y Lerdo (Stanton, Línea Exprés). Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Ciudad Juárez.');
+  assert.deepEqual(es.a.filter((part) => typeof part === 'object'), [
+    { text: 'Santa Fe (Paso del Norte)', href: '/cruce/el-paso-paso-del-norte-pdn/' },
+    { text: 'Zaragoza (Ysleta)', href: '/cruce/ysleta/' },
+    { text: 'Lerdo (Stanton, Línea Exprés)', href: '/cruce/el-paso-stanton-dcl/' },
+    { text: 'reporte de Ciudad Juárez', href: '/ciudad/juarez/' },
+  ]);
+  // English keeps the English labels.
+  assert.match(faqText(juarez('en').a), /from Ciudad Juárez: Paso del Norte \(PDN\), Bridge of the Americas \(BOTA\), Ysleta \(Zaragoza\) and Stanton DCL\./);
+  const laredo = faq({ ...otay, port_number: '230401', name: 'Laredo - Bridge I' }, 'laredo-bridge-i', 'es').find((item) => item.q.endsWith('me conviene?'));
+  assert.equal(faqText(laredo.a), 'Border Pulse reporta 3 puentes de Nuevo Laredo hacia EE.UU.: Puente 1 (Puerta de las Américas), Puente 2 (Juárez-Lincoln) y Puente Colombia (Solidaridad). Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nuevo Laredo.');
+  // A crossing with no Spanish name keeps its label (Los Indios in Matamoros).
+  const matamoros = faq(losIndios, 'brownsville-los-indios', 'es').find((item) => item.q.endsWith('me conviene?'));
+  assert.match(faqText(matamoros.a), /Puente Nuevo \(Gateway\), Puente Viejo \(B&M\), Los Tomates \(Veterans\) y Los Indios\./);
+  for (const item of [es, laredo, matamoros]) assert.doesNotMatch(faqText(item.a), /fast|best|quick|rápid|mejor/i);
+});
+
+// San Luis: searchers ask for the line into Mexico, which CBP does not post.
+const sanLuisI = {
+  port_number: '260801', name: 'San Luis - San Luis I', state: 'AZ', hours: '24 hrs/day', port_status: 'Open',
+  lanes: {
+    passenger_standard: { status: 'delay', delay_minutes: 40, lanes_open: 4, update_time: 'At 2:00 pm MST' },
+    passenger_sentri: { status: 'delay', delay_minutes: 10, lanes_open: 1, update_time: 'At 2:00 pm MST' },
+  },
+};
+const sanLuisII = { ...sanLuisI, port_number: '260802', name: 'San Luis - San Luis II', hours: '9 am-5 pm' };
+
+test('southbound question only where a crossing-specific guide exists, linking it, with no number', () => {
+  const en = faq(sanLuisI, 'san-luis-san-luis-i', 'en').find((item) => item.q === 'How do I see the southbound line into Mexico at San Luis?');
+  assert.equal(faqText(en.a), 'CBP posts wait times for entering the U.S. only, and no official source posts how long the southbound line into Mexico takes. The closest live reading is the City of San Luis cameras on Main Street, the street you take to Mexico. The southbound line guide links those cameras and the last U-turn before Mexico, at Urtuzuastegui and Main Street.');
+  assert.deepEqual(en.a.filter((part) => typeof part === 'object'), [{ text: 'southbound line guide', href: '/blog/southbound-line-san-luis-arizona-to-mexico/' }]);
+  const es = faq(sanLuisI, 'san-luis-san-luis-i', 'es').find((item) => item.q === '¿Cómo veo la fila para salir a México en San Luis?');
+  assert.equal(faqText(es.a), 'CBP publica la espera solo para entrar a EE.UU.; ninguna fuente oficial publica cuántos minutos tarda la fila para salir a México. Lo más cercano a un dato en vivo son las cámaras de la Ciudad de San Luis sobre Main Street, la calle por la que se sale a México. La guía de la fila para salir a México tiene el enlace a esas cámaras y la última vuelta antes de México, en Urtuzuastegui y Main Street.');
+  assert.deepEqual(es.a.filter((part) => typeof part === 'object'), [{ text: 'guía de la fila para salir a México', href: '/blog/fila-para-salir-a-mexico-san-luis-arizona/' }]);
+  for (const item of [en, es]) assert.doesNotMatch(faqText(item.a), /\d+\s*(min|minutes|minutos)/i, 'no southbound number');
+  // San Luis I has no camera question, so it keeps all six, lanes included.
+  for (const lang of ['en', 'es']) {
+    const items = faq(sanLuisI, 'san-luis-san-luis-i', lang);
+    assert.equal(items.length, 6);
+    assert.ok(items.some((item) => /lanes are available|carriles están/.test(item.q)));
+  }
+  // San Luis II also has a camera question: seven would exceed six, so lanes is dropped there only.
+  for (const lang of ['en', 'es']) {
+    const items = faq(sanLuisII, 'san-luis-san-luis-ii', lang);
+    assert.equal(items.length, 6);
+    assert.ok(items.some((item) => /southbound line|fila para salir/.test(item.q)));
+    assert.ok(items.some((item) => /live camera|cámara en vivo/.test(item.q)));
+    assert.ok(!items.some((item) => /lanes are available|carriles están/.test(item.q)));
+  }
+  // Every other crossing, San Ysidro and Otay Mesa included, gets no southbound question.
+  for (const [crossing, slug] of [[otay, 'otay-mesa'], [{ ...otay, port_number: '250401', name: 'San Ysidro' }, 'san-ysidro'], [deconcini, 'nogales-deconcini'], [losIndios, 'brownsville-los-indios']]) {
+    for (const lang of ['en', 'es']) assert.ok(!faq(crossing, slug, lang).some((item) => /southbound|salir a México/.test(item.q)), `${slug} ${lang}`);
+  }
+});
+
 test('keeps the historical pattern, at most six questions, and one plain text for both places', () => {
   for (const lang of ['en', 'es']) {
-    for (const [crossing, slug] of [[otay, 'otay-mesa'], [deconcini, 'nogales-deconcini'], [losIndios, 'brownsville-los-indios']]) {
+    for (const [crossing, slug] of [[otay, 'otay-mesa'], [deconcini, 'nogales-deconcini'], [losIndios, 'brownsville-los-indios'], [sanLuisI, 'san-luis-san-luis-i'], [sanLuisII, 'san-luis-san-luis-ii']]) {
       const items = faq(crossing, slug, lang);
       assert.ok(items.length <= 6, `${slug} ${lang}: ${items.length} questions`);
       assert.ok(items.some((item) => /historical wait pattern|patrón histórico/.test(item.q)), `${slug} ${lang}: historical item`);

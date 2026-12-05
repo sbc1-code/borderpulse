@@ -14,6 +14,8 @@ import { postedHoursText, snapshotStamp } from './postedHours.js';
 import { standardPassengerWait } from './standardPassengerWait.js';
 import { cameraSourceFor } from './cameras.js';
 import { reportCityForSlug, formatHourLabel } from './reportCities.js';
+import { crossingName } from './crossingEsNames.js';
+import { SOUTHBOUND_GUIDE } from './southboundGuides.js';
 import { getPortTimezone } from '../components/utils/crossingMeta.js';
 
 const ALWAYS_OPEN = /^24\s*hrs?\s*\/\s*day$/i;
@@ -81,9 +83,13 @@ function hours(crossing, name, es) {
 
 // Other crossings from the same city, named without ranking them. Which is
 // quicker changes by the hour, so the answer points to the current reports.
+// Spanish answers use the names the Spanish city report uses (crossingEsNames.js);
+// a crossing without one keeps its English label.
 function sameCity(slug, es, pages) {
   const city = reportCityForSlug(slug);
-  const rows = (city?.crossings || []).filter(([s]) => s === slug || !pages || pages.has(s));
+  const rows = (city?.crossings || [])
+    .filter(([s]) => s === slug || !pages || pages.has(s))
+    .map(([s, label]) => [s, crossingName(s, label, es ? 'es' : 'en')]);
   if (rows.length < 2) return null;
   const names = rows.map(([s, label]) => (s === slug ? label : { text: label, href: `/${es ? 'cruce' : 'crossing'}/${s}/` }));
   const report = { text: es ? `reporte de ${city.name}` : `${city.name} report`, href: `/${es ? 'ciudad' : 'city'}/${city.id}/` };
@@ -101,6 +107,21 @@ function sameCity(slug, es, pages) {
   return {
     q: `Which ${city.name} crossing should I use?`,
     a: [`Border Pulse reports ${rows.length} crossings into the U.S. from ${city.name}: `, ...linkedList(names, false), '. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the ', report, '.'],
+  };
+}
+
+// CBP posts waits into the U.S. only, and searchers ask for the line into
+// Mexico. Only crossings with their own southbound guide get this question,
+// and the answer says only what that guide says: no number, a pointer to it.
+function southbound(crossing, es) {
+  const guide = SOUTHBOUND_GUIDE[String(crossing.port_number)];
+  if (!guide) return null;
+  return es ? {
+    q: '¿Cómo veo la fila para salir a México en San Luis?',
+    a: ['CBP publica la espera solo para entrar a EE.UU.; ninguna fuente oficial publica cuántos minutos tarda la fila para salir a México. Lo más cercano a un dato en vivo son las cámaras de la Ciudad de San Luis sobre Main Street, la calle por la que se sale a México. La ', { text: 'guía de la fila para salir a México', href: `/blog/${guide.es}/` }, ' tiene el enlace a esas cámaras y la última vuelta antes de México, en Urtuzuastegui y Main Street.'],
+  } : {
+    q: 'How do I see the southbound line into Mexico at San Luis?',
+    a: ['CBP posts wait times for entering the U.S. only, and no official source posts how long the southbound line into Mexico takes. The closest live reading is the City of San Luis cameras on Main Street, the street you take to Mexico. The ', { text: 'southbound line guide', href: `/blog/${guide.en}/` }, ' links those cameras and the last U-turn before Mexico, at Urtuzuastegui and Main Street.'],
   };
 }
 
@@ -165,6 +186,8 @@ function lanes(crossing, name, es) {
 
 // At most six questions, in this order. `pages` (optional) is the set of
 // crossing slugs that have a page; other crossings are not linked or named.
+// Lanes comes last, so a page with all seven (San Luis II, with its southbound
+// question) drops lanes and keeps the rest.
 export function crossingFaq(crossing, { lang = 'en', slug = null, aggregate = null, fetchedAt = null, pages = null } = {}) {
   const es = lang === 'es';
   const name = crossing.name;
@@ -174,6 +197,7 @@ export function crossingFaq(crossing, { lang = 'en', slug = null, aggregate = nu
     slug ? sameCity(slug, es, pages) : null,
     camera(crossing, name, es),
     historical(aggregate, name, es),
+    southbound(crossing, es),
     lanes(crossing, name, es),
   ].filter(Boolean).slice(0, 6);
 }

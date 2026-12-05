@@ -41,6 +41,7 @@ import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
 import { reportCityForSlug } from '@/lib/reportCities';
+import { SOUTHBOUND_GUIDE } from '@/lib/southboundGuides';
 import { reportAge } from '@/lib/reportAge';
 import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
 import { crossingShareText } from '@/lib/shareText';
@@ -85,14 +86,6 @@ const DAY_FULL = {
 const RX_GUIDE = {
   en: 'bringing-prescription-medication-back-from-mexico',
   es: 'traer-medicamentos-con-receta-de-mexico',
-};
-
-// CBP posts northbound waits only. Searchers at San Luis ask for the line to
-// leave for Mexico ("fila para salir a México"), so both San Luis pages point
-// to the southbound guide.
-const SOUTHBOUND_GUIDE = {
-  '260801': { en: 'southbound-line-san-luis-arizona-to-mexico', es: 'fila-para-salir-a-mexico-san-luis-arizona' },
-  '260802': { en: 'southbound-line-san-luis-arizona-to-mexico', es: 'fila-para-salir-a-mexico-san-luis-arizona' },
 };
 
 // CBP writes "At 5:00 pm PST". In a tight row the "At" is noise.
