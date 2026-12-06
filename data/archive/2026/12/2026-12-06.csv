@@ -1272,3 +1272,21 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-06T08:23:28.146Z,250401,250401,pedestrian_ready,no delay,5,1,At Midnight PST,12/6/2026 00:16:25,Open
 2026-12-06T08:23:28.146Z,250401,250401,commercial_standard,N/A,,,,12/6/2026 00:16:25,Open
 2026-12-06T08:23:28.146Z,250401,250401,commercial_fast,N/A,,,,12/6/2026 00:16:25,Open
+2026-12-06T08:38:22.181Z,230302,230302,passenger_standard,delay,10,2,At 2:00 am CST,12/6/2026 02:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,passenger_standard,delay,45,1,At 1:00 am MST,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,passenger_ready,delay,35,2,At 1:00 am MST,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,passenger_sentri,no delay,1,1,At 1:00 am MST,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,pedestrian_standard,no delay,5,3,At 1:00 am MST,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,pedestrian_ready,Lanes Closed,,,,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,commercial_standard,N/A,,,,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240202,240202,commercial_fast,N/A,,,,12/6/2026 01:36:28,Open
+2026-12-06T08:38:22.181Z,240204,240204,passenger_standard,Lanes Closed,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,240204,240204,passenger_ready,N/A,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,240204,240204,passenger_sentri,Lanes Closed,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,240204,240204,pedestrian_standard,N/A,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,240204,240204,pedestrian_ready,N/A,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,240204,240204,commercial_standard,N/A,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,240204,240204,commercial_fast,N/A,,,,12/6/2026 01:36:28,Closed
+2026-12-06T08:38:22.181Z,230501,230501,passenger_standard,delay,45,1,At 2:00 am CST,12/6/2026 02:36:28,Open
+2026-12-06T08:38:22.181Z,230501,230501,passenger_ready,delay,40,1,At 2:00 am CST,12/6/2026 02:36:28,Open
+2026-12-06T08:38:22.181Z,230501,230501,pedestrian_standard,no delay,0,1,At 2:00 am CST,12/6/2026 02:36:28,Open
