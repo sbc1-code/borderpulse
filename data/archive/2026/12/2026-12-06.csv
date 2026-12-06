@@ -996,3 +996,22 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-06T06:23:23.461Z,230501,230501,pedestrian_ready,N/A,,,,12/6/2026 00:16:16,Open
 2026-12-06T06:23:23.461Z,230501,230501,commercial_standard,N/A,,,,12/6/2026 00:16:16,Open
 2026-12-06T06:23:23.461Z,230501,230501,commercial_fast,N/A,,,,12/6/2026 00:16:16,Open
+2026-12-06T06:53:07.273Z,250302,250302,passenger_standard,delay,80,2,At 11:00 pm PST,12/5/2026 22:51:18,Open
+2026-12-06T06:53:07.273Z,250302,250302,passenger_ready,delay,80,3,At 11:00 pm PST,12/5/2026 22:51:18,Open
+2026-12-06T06:53:07.273Z,250302,250302,passenger_sentri,delay,10,4,At 11:00 pm PST,12/5/2026 22:51:18,Open
+2026-12-06T06:53:07.273Z,250302,250302,pedestrian_standard,no delay,5,2,At 11:00 pm PST,12/5/2026 22:51:18,Open
+2026-12-06T06:53:07.273Z,250302,250302,pedestrian_ready,no delay,5,3,At 11:00 pm PST,12/5/2026 22:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,passenger_standard,delay,20,2,At Midnight CST,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,passenger_ready,Lanes Closed,,,,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,passenger_sentri,no delay,1,1,At Midnight CST,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,pedestrian_standard,N/A,,,,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,pedestrian_ready,N/A,,,,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,commercial_standard,Lanes Closed,,,,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230302,230302,commercial_fast,Lanes Closed,,,,12/6/2026 00:51:18,Open
+2026-12-06T06:53:07.273Z,230901,230901,passenger_standard,delay,10,1,At Midnight CST,12/6/2026 00:51:19,Open
+2026-12-06T06:53:07.273Z,230901,230901,passenger_ready,Lanes Closed,,,,12/6/2026 00:51:19,Open
+2026-12-06T06:53:07.273Z,230901,230901,passenger_sentri,N/A,,,,12/6/2026 00:51:19,Open
+2026-12-06T06:53:07.273Z,230901,230901,pedestrian_standard,Lanes Closed,,,,12/6/2026 00:51:19,Open
+2026-12-06T06:53:07.273Z,230901,230901,pedestrian_ready,Lanes Closed,,,,12/6/2026 00:51:19,Open
+2026-12-06T06:53:07.273Z,230901,230901,commercial_standard,Lanes Closed,,,,12/6/2026 00:51:19,Open
+2026-12-06T06:53:07.273Z,230901,230901,commercial_fast,N/A,,,,12/6/2026 00:51:19,Open
