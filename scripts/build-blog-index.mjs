@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
-import { frontmatterSchema } from '../src/lib/blog-schema.js';
+import { faqAnswersMissing, frontmatterSchema } from '../src/lib/blog-schema.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -48,7 +48,7 @@ async function main() {
   for (const file of files) {
     const fullPath = path.join(blogDir, file);
     const raw = fs.readFileSync(fullPath, 'utf8');
-    const { data } = matter(raw);
+    const { data, content } = matter(raw);
     const fileSlug = file.replace(/\.mdx$/, '');
 
     const result = frontmatterSchema.safeParse(data);
@@ -57,6 +57,11 @@ async function main() {
       continue;
     }
     const fm = result.data;
+    const unmatchedFaq = faqAnswersMissing(fm.faq, content);
+    if (unmatchedFaq.length) {
+      errors.push(`[${file}] faq answers must appear word for word in the visible text: ${unmatchedFaq.join(' | ')}`);
+      continue;
+    }
     if (fm.slug !== fileSlug) {
       errors.push(`[${file}] frontmatter.slug "${fm.slug}" must match filename "${fileSlug}"`);
       continue;

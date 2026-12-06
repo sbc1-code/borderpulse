@@ -12,6 +12,68 @@
 - A contact line under the lead and a Questions section with hello@borderpulse.com, so a business can ask before paying. Taps are tracked as `sponsor-contact` (method=email|media-kit).
 - One-page media kit at /media-kit/ and /kit-de-medios/: audience figures, where the card shows (each sponsor city and its crossings), price, categories, an example card, what a listing includes, the rules and how to buy. Static HTML built by prerender, no app script, noindex, prints to one letter sheet. Figures and offer come from `src/lib/audience.js`, the same file the advertise page reads, and `scripts/test-media-kit.mjs` checks they match.
 
+## 2026-12-05 - Crossing pages: Spanish names in same-city answers and a southbound line answer
+
+### Changed
+- Before: the Spanish same-city FAQ answer on a `/cruce/` page listed the English labels. On a Juárez crossing it read "Border Pulse reporta 4 puentes de Ciudad Juárez hacia EE.UU.: Paso del Norte (PDN), Bridge of the Americas (BOTA), Ysleta (Zaragoza) y Stanton DCL." On a Nuevo Laredo crossing: "Laredo Bridge I, Laredo Bridge II y Colombia Solidarity."
+- After: it uses the same Spanish names as the Spanish city report it links to: "Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta) y Lerdo (Stanton, Línea Exprés)" for Juárez, and "Puente 1 (Puerta de las Américas), Puente 2 (Juárez-Lincoln) y Puente Colombia (Solidaridad)" for Nuevo Laredo. Crossings without a Spanish name in the repo (San Ysidro, Mariposa, Morley Gate, Los Indios, San Luis I and II) keep their label. Links still go to `/cruce/` pages and `/ciudad/` reports, and the answer still does not rank crossings. English answers are unchanged.
+- The names come from the list the Spanish city report already uses (checked against N+, Posta, El Imparcial and the Fideicomiso de Puentes Fronterizos de Chihuahua on 2026-12-03). It moved from `src/lib/cityReports.js` to `src/lib/crossingEsNames.js` so the FAQ can use it without loading the city report code; `cityReports.js` re-exports `crossingName`.
+
+### Added
+- Before: the San Luis I and San Luis II crossing pages answered northbound questions only, while Search Console (Nov 7 to Dec 4) showed "fila" searches landing on them: 480 impressions and no clicks at 9.6 on San Luis I, 325 impressions and 2 clicks at 9.8 on San Luis II ("fila san luis az" 201, "fila para salir san luis az" 178, "fila para salir a san luis mexico" 122).
+- After: both pages answer "How do I see the southbound line into Mexico at San Luis?" / "¿Cómo veo la fila para salir a México en San Luis?" with what the San Luis southbound guide says (CBP posts waits into the U.S. only, no official source posts the southbound time, the City of San Luis cameras on Main Street are the closest live reading, the last U-turn is at Urtuzuastegui and Main Street) and a link to the guide in the page's language. No number. Only crossings with a southbound guide written for them get the question, which today is San Luis I and II. The guide map moved from `src/pages/CrossingDetail.jsx` to `src/lib/southboundGuides.js` so the plan section and the FAQ share it.
+- Six questions at most still holds. San Luis II also has a camera question, so its FAQ drops the lanes question (the last one); San Luis I keeps it.
+- No title, meta description, heading, canonical, hreflang, sitemap, ad slot or camera section changed.
+
+### Tests
+- `scripts/test-faq-scope.mjs` pins the Spanish same-city answers for Juárez, Nuevo Laredo, Nogales and Matamoros with their `/cruce/` and `/ciudad/` links, the southbound answers in both languages with their guide links and no number, the lanes drop on San Luis II only, and no southbound question on San Ysidro, Otay Mesa, Nogales or Los Indios.
+
+## 2026-12-04 - Spanish crossing pages: Spanish guides link /cruce/, old slugs redirect on /cruce/, twin links in the page body
+
+### Fixed
+- Search Console, Nov 6 to Dec 3: only 11 `/cruce/` pages had impressions, while Spanish queries landed on English crossing pages (for example "puente los indios" on `/crossing/brownsville-los-indios/`, 141 impressions at 9.5, with no impressions on `/cruce/brownsville-los-indios/`). The `/cruce/` pages only went live on Nov 25. Their head was already right (`lang="es"`, self canonical, reciprocal en/es/x-default alternates, Spanish snapshot body, indexable, in the sitemap with alternates), but almost nothing in Spanish pointed at them.
+- 17 Spanish guides had 52 links to English `/crossing/` pages. They now link `/cruce/`. The busiest and fastest ranking table and the `CrossingLink` component also follow the post's language now, so the Spanish ranking guide links 42 `/cruce/` pages instead of 42 `/crossing/` pages. The daily data report's Spanish template links `/cruce/` too.
+- `/cruce/el-paso-ysleta/` returned a 404. Seven Spanish guides linked it (the canonical page is `/cruce/ysleta/`). Every old crossing slug that redirects under `/crossing/` now also redirects under `/cruce/` to the Spanish page, and guide links (EN and ES) use the canonical slug instead of a redirect.
+- The prerendered body of a Spanish crossing page said there is a Spanish home page but linked the English home. Each crossing page now links its twin in the other language, and a Spanish crossing page also links `/es/`. This gives every `/cruce/` page a plain link from the English page Google already ranks for these Spanish searches.
+- No title, meta description or heading changed (frozen until Dec 28). No ad slot changed.
+
+### Tests
+- `scripts/test-hreflang.mjs`: Spanish guides may not link `/crossing/`, every crossing link and wait-link item in a guide must use a canonical slug, the blog components pick the route by language, and crossing snapshots link their twin (Spanish ones also `/es/`, not `/`).
+- `scripts/check-hreflang.mjs` (route smoke after build): every slug alias has a redirect under both `/crossing/` and `/cruce/`, each pointing at its own language.
+## 2026-12-04 - Crossing pages: direct answers in the FAQ (EN/ES)
+
+### Changed
+- The crossing page FAQ now answers with the data the page already has, in the visible list and in the FAQPage structured data. Current wait: "At 2:00 pm PST, CBP reported 90 minutes for standard passenger cars at Otay Mesa, with 2 lanes open", with the time Border Pulse checked CBP, and the old generic sentence when CBP has no standard-lane number (closed port, lanes closed, update pending). Hours: "Is Otay Mesa open 24 hours?" answered "Yes. Otay Mesa is open 24 hours a day, per CBP." where CBP posts 24 hours, otherwise the posted hours and "It is not open 24 hours". Spanish answers say the same in Spanish, with CBP's clock and hours in Spanish words.
+- New questions where the data exists: "Which Nogales crossing should I use?" on crossings in a city with more than one crossing, naming every crossing in that city with links and pointing to the city report, without ranking them; and "Is there a live camera at ...?" on crossings with a camera source, naming who publishes it (Caltrans road approach, the Fideicomiso, the City of Laredo stills, the Nogales municipal government and others) and pointing to the page's camera section. At most six questions; the historical pattern question stays, now the same 30-day overall low in both places.
+- Search Console, Nov 6 to Dec 3: "is otay border open" at position 10.7, "garita de otay wait time" 93 impressions at 9.2, "los indios international bridge hours" 47 at 4.5 with no clicks, "puente los indios horario" 66 at 7.2, "nogales border wait times" 169 at 6.8 with 1 click, landing on the DeConcini page although Nogales has three crossings.
+
+### Added
+- `src/lib/crossingFaq.js` builds the questions once for both places, from the existing helpers (standardPassengerWait, cbpClock, postedHoursText, snapshotStamp, cameraSourceFor, reportCityForSlug). The visible list is its own small chunk (`src/components/crossing/CrossingFaq.jsx`), loaded on demand like the cameras, so the answer text stays out of the crossing page's up-front JavaScript.
+- `scripts/test-faq-scope.mjs` pins the new answers in both languages, the no-data fallback, the camera and same-city conditions, the six-question cap and that the structured data text equals the visible text. The built-site check now compares every prerendered crossing page's FAQPage with the shared module. Titles, descriptions, headings, canonicals, hreflang and ad positions are unchanged.
+
+## 2026-12-04 - llms.txt for AI answer engines
+
+### Added
+- `/llms.txt` and `/llms-full.txt` (llmstxt.org format) tell AI answer engines such as Google AI Overviews, ChatGPT, Perplexity and Claude what the site is and which page answers what. They say where the waits come from (CBP's public Border Wait Times feed), that the headline number is CBP's reported standard passenger lane delay northbound, how fresh it is (the live endpoint is cached about 5 minutes and open pages ask again every 5 minutes; the collector saves a snapshot every 15 minutes; prerendered HTML is from the last build), that history is a 30-day median and not a forecast, and how to cite a page. Then they list the home pages, methodology, the 11 city reports (EN/ES), every crossing page by state (EN/ES), the tool pages and the guides with their Spanish twins. The full file adds each crossing's CBP port, posted hours, best-time and walk-or-drive pages, the comparison pages, day trips and dated road notices.
+- `scripts/build-llms.mjs` writes both files at the end of prebuild from the CBP snapshot, the report cities and the blog index, so they never go stale. The files are build output and are not committed. A failure is logged and does not block the data build.
+- `scripts/test-llms-txt.mjs` (in `test:metadata`) checks the H1, the summary line, the dated build line, that both files ship in `dist`, that every link is a page in the sitemap, and that there are no em dashes.
+- robots.txt points to `/llms.txt` in a comment. No page title, description or heading changed.
+
+## 2026-12-04 - Medication guide: quick answers by drug (EN/ES)
+
+### Changed
+- The prescription medication guides (EN/ES) now open, right after the TL;DR, with quick answers by medication: tramadol, testosterone, Farmapram (a Mexican brand of alprazolam), Xanax, Z-Pak (azithromycin), Viagra (sildenafil), antibiotics in general, how much in total, and on a cruise. Each line gives the answer first: controlled drugs share the 50-dosage-unit combined cap for U.S. residents under 21 CFR 1301.26 (original container, declared), and drugs that are not controlled follow FDA's 90-day rule of thumb. The cruise line rests on DEA's 2004 rule, which covers residents returning "at any location and by any means". Sources checked December 4, 2026: 21 CFR 1301.26 and its 2004 Federal Register rule, DEA's controlled substances list (November 2026), FDA's personal importation and traveling-with-medication pages, and the Vademecum Mexico and Drugs.com drug databases. Titles, descriptions, slugs and headings stay frozen until Dec 28; the ad positions are unchanged.
+- Search Console, Nov 26 to Dec 2: the English guide ranks 3 to 5 for these exact questions ("can you bring back testosterone from mexico" 36 impressions at 3.7, "can you bring tramadol back from mexico" 21 at 4.7, "can you bring farmapram back from mexico" 12 at 4.6) with no clicks on them, and weekly clicks fell from 38 to 23.
+
+### Added
+- Blog posts can carry an optional `faq` list of `{q, a}` in frontmatter. The prerendered page emits it as FAQPage structured data, and the blog index build fails if an answer does not appear word for word in the post's visible text. Both medication guides use it for the nine questions above.
+
+## 2026-12-04 - Crossing pages: posted hours in Spanish and a readable snapshot time (EN/ES)
+
+### Changed
+- Spanish crossing pages showed CBP's posted hours in English ("24 hrs/day") in three places: the intro line, the hours column and the hours FAQ answer. They now say them in Spanish ("24 horas al día", "6 a. m. a 10 p. m.", "6 a. m. a medianoche"). The times stay exactly as CBP posts them; any hours text that is not one of these plain forms stays as sent. English pages keep CBP's wording.
+- The prerendered snapshot time on crossing pages and the home snapshot showed a raw timestamp ("2026-12-04T21:38:46.838Z") in both languages. It now reads as a date and time with its zone: "viernes, 4 de diciembre de 2026, 2:38 p.m. MST" and "Friday, December 4, 2026 at 2:38 PM MST", in the crossing's own time zone (Pacific for the multi-crossing home snapshot). The machine-readable value stays in the time tag's datetime attribute.
+
 ## 2026-12-04 - Guide to the line into Mexico at every crossing (EN/ES)
 
 ### Added
