@@ -38,4 +38,17 @@ export async function checkChunkFallback(context, baseUrl) {
       await page.close();
     }
   }
+
+  // Healthy load: once the MDX body renders, the offscreen prerendered article
+  // is removed so the hydrated document contains a single <h1>.
+  const healthyPage = await context.newPage();
+  healthyPage.setDefaultTimeout(8_000);
+  try {
+    await healthyPage.goto(new URL(`/blog/${posts[0].slug}/`, baseUrl).href);
+    await healthyPage.locator('#root article[lang="en"] .prose h2').first().waitFor();
+    await healthyPage.waitForFunction(() => !document.querySelector('article[data-prerender="blog-post"]'));
+    assert.equal(await healthyPage.locator('h1').count(), 1, 'hydrated blog post must have a single <h1>');
+  } finally {
+    await healthyPage.close();
+  }
 }

@@ -205,7 +205,11 @@ export default function AnswerCard({
             <>
               <span
                 aria-hidden="true"
-                className={`h-4 w-4 rounded-full ${!row.selectable ? 'border border-transparent' : selected ? 'border-[5px] border-slate-900 dark:border-white' : 'border-[1.5px] border-slate-400'}`}
+                className={!row.selectable
+                  ? 'mx-1 h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600'
+                  : selected
+                    ? 'h-4 w-4 rounded-full border-[5px] border-slate-900 dark:border-white'
+                    : 'h-4 w-4 rounded-full border-[1.5px] border-slate-400'}
               />
               <span className="flex min-w-0 items-center gap-1.5">
                 <Icon aria-hidden="true" className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />

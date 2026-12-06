@@ -129,6 +129,13 @@
   }
 }
 
+/* Prevent injected third-party ad creatives from widening mobile viewports
+   while preserving position: sticky (clip does not create a scroll container). */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 @utility bp-shell {
   background-color: #f4f6f5;
 }

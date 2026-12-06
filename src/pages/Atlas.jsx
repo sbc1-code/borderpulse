@@ -50,11 +50,11 @@ const COPY = {
     globeTitle: 'North America border globe',
     resetView: 'Reset view',
     dragHint: 'Drag or use arrow keys to rotate · Home resets · Tap any pin',
-    sourceFoot: 'Natural Earth offline geometry · Zero passive API cost',
+    sourceFoot: 'Map geometry: Natural Earth',
     savedLabel: 'Saved crossings',
     corridorLabel: 'Corridor',
     corridorMx: 'US – Mexico (42)',
-    corridorCa: 'Canada – US (3 pilot)',
+    corridorCa: 'Canada – US (sample)',
     crossingLabel: 'Select crossing',
     searchPlaceholder: 'Filter by port or city (Tijuana, Juárez, Mexicali…)',
     noPortMatches: 'No ports match that search.',
@@ -64,13 +64,14 @@ const COPY = {
     intoUs: 'Into United States',
     passenger: 'Passenger',
     commercial: 'Commercial',
-    caCoverage: 'Three Washington–BC crossings paired across CBSA (Canada entry) and U.S. CBP (U.S. entry). Stale reports stay clearly labeled.',
+    caCoverage: 'Archived Nov 24, 2026 pilot sample across three Washington–BC crossings (CBSA and U.S. CBP). Not a live feed.',
+    caArchiveNotice: 'Static pilot sample captured Nov 24, 2026 (07:40 UTC). These waits are not live; check CBSA or CBP before crossing.',
     mxCoverage: '42 US–Mexico crossings backed by live CBP feeds (40 mapped pins; El Paso Downtown and San Luis II appear in the selector).',
     unknown: 'Unknown',
     noDelay: 'No delay (0–5m)',
     closed: 'Closed',
     na: 'Not applicable',
-    old: 'old',
+    old: 'old at capture',
     liveLanes: 'Live northbound CBP lanes',
     standard: 'Standard',
     ready: 'Ready Lane',
@@ -102,11 +103,11 @@ const COPY = {
     globeTitle: 'Globo fronterizo de Norteamérica',
     resetView: 'Restablecer vista',
     dragHint: 'Arrastra o usa las flechas para rotar · Inicio restablece · Toca un punto',
-    sourceFoot: 'Geografía sin conexión de Natural Earth · Costo pasivo de API $0',
+    sourceFoot: 'Geografía del mapa: Natural Earth',
     savedLabel: 'Cruces guardados',
     corridorLabel: 'Corredor',
     corridorMx: 'EE.UU. – México (42)',
-    corridorCa: 'Canadá – EE.UU. (3 piloto)',
+    corridorCa: 'Canadá – EE.UU. (muestra)',
     crossingLabel: 'Elige un cruce',
     searchPlaceholder: 'Filtrar por garita o ciudad (Tijuana, Juárez, Reynosa…)',
     noPortMatches: 'Sin garitas que coincidan.',
@@ -116,13 +117,14 @@ const COPY = {
     intoUs: 'Hacia Estados Unidos',
     passenger: 'Autos',
     commercial: 'Comercial',
-    caCoverage: 'Tres cruces Washington–Columbia Británica con datos de CBSA (hacia Canadá) y CBP (hacia EE.UU.). Los reportes antiguos se etiquetan claro.',
+    caCoverage: 'Muestra piloto archivada del 24 nov 2026 para tres cruces Washington–Columbia Británica (CBSA y CBP). No es en vivo.',
+    caArchiveNotice: 'Muestra piloto estática capturada el 24 nov 2026 (07:40 UTC). Estas esperas no son en vivo; consulta CBSA o CBP antes de cruzar.',
     mxCoverage: '42 cruces entre EE.UU. y México con datos en vivo de CBP (40 pines en el globo; El Paso Downtown y San Luis II están en el selector).',
     unknown: 'Desconocido',
     noDelay: 'Sin demora (0–5m)',
     closed: 'Cerrado',
     na: 'No aplica',
-    old: 'de antigüedad',
+    old: 'al corte',
     liveLanes: 'Carriles CBP en vivo hacia EE.UU.',
     standard: 'Estándar',
     ready: 'Ready Lane',
@@ -510,9 +512,16 @@ export default function Atlas({ lang = 'en' }) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || typeof ResizeObserver === 'undefined') return undefined;
-    const ro = new ResizeObserver(() => drawGlobe());
+    let frame = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => drawGlobe());
+    });
     ro.observe(canvas);
-    return () => ro.disconnect();
+    return () => {
+      cancelAnimationFrame(frame);
+      ro.disconnect();
+    };
   }, [drawGlobe]);
 
   const rotateBy = (dLon, dLat) => {
@@ -619,18 +628,18 @@ export default function Atlas({ lang = 'en' }) {
   return (
     <div className="mx-auto max-w-[1100px] p-3 sm:p-4 lg:p-6">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex flex-wrap items-center gap-2">
-          <Button asChild variant="ghost" size="sm" className="min-h-11 -ml-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <Button asChild variant="ghost" size="sm" className="min-h-11 -ml-2 px-2.5 text-xs sm:text-sm">
             <Link to={es ? '/es/' : '/'}>{t.allCrossings}</Link>
           </Button>
-          <Button asChild variant="outline" size="sm" className="min-h-11 gap-1.5">
+          <Button asChild variant="outline" size="sm" className="min-h-11 gap-1.5 px-2.5 text-xs sm:text-sm">
             <Link to={es ? '/ciudad/tijuana/' : '/city/tijuana/'}>
-              <Building2 className="h-4 w-4" aria-hidden="true" />
+              <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               {t.citiesLink}
             </Link>
           </Button>
         </div>
-        <Button variant="outline" size="sm" onClick={copyCurrentLink} className="min-h-11 gap-1.5">
+        <Button variant="outline" size="sm" onClick={copyCurrentLink} className="min-h-11 gap-1.5 px-2.5 text-xs sm:text-sm">
           {copyMessage === t.copied ? <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" /> : <Copy className="h-4 w-4" aria-hidden="true" />}
           <span>{copyMessage === t.copied ? t.copied : t.copyLink}</span>
         </Button>
@@ -973,6 +982,9 @@ export default function Atlas({ lang = 'en' }) {
               </div>
             ) : (
               <div className="space-y-4">
+                <p role="note" className="rounded-lg border border-amber-300 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-950 dark:border-amber-700 dark:bg-amber-950/40 dark:text-amber-100">
+                  {t.caArchiveNotice}
+                </p>
                 <div>
                   <label htmlFor="atlas-ca-select" className="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
                     {t.crossingLabel}
@@ -1045,7 +1057,11 @@ export default function Atlas({ lang = 'en' }) {
 
                 <div className="rounded-xl border border-slate-200 dark:border-gray-800 bg-slate-50 dark:bg-gray-800 p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
                   <div className="font-semibold text-slate-900 dark:text-white">{selectedCa.location}</div>
-                  <div>{caDir === 'CA' ? `CBSA (${selectedCa.rawTimestamp})` : `U.S. CBP · ${usFixture.laneType}`}</div>
+                  <div>
+                    {caDir === 'CA'
+                      ? `CBSA (${selectedCa.rawTimestamp})`
+                      : `U.S. CBP · ${usFixture.laneType} (${selectedUs?.[caMode]?.reportedAt ? selectedUs[caMode].reportedAt.replace('T', ' ').replace('.000Z', ' UTC') : '2026-11-24 07:40 UTC'})`}
+                  </div>
                   <div className="text-slate-500 dark:text-slate-400">
                     {formatCaObs(caDir === 'CA' ? selectedCa.flows?.CA?.[caMode] : selectedUs?.[caMode], caDir === 'CA' ? canadaFixture.fetchedAt : usFixture.fetchedAt, t)}
                   </div>

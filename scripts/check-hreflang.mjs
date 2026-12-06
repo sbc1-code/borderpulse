@@ -171,7 +171,16 @@ export async function checkHreflangNavigation(page, baseUrl) {
   await inspect('/cruce/san-ysidro/', crossingPair);
   await page.getByRole('button', { name: 'EN, Switch to English', exact: true }).filter({ visible: true }).click();
   await inspect('/crossing/san-ysidro/', crossingPair);
-  console.log('[hreflang] PASS: SPA home/language switch → crossing/cruce → best-time → Back → compare → blog → EN/ES article → Back → home');
+  // City reports keep reciprocal hreflang after React hydration and switch cleanly on EN/ES click.
+  const juarezPair = pair('/city/juarez/', '/ciudad/juarez/');
+  await page.goto(new URL('/city/juarez/', baseUrl).href);
+  await page.evaluate((value) => { window.hreflangDocument = value; }, marker);
+  await inspect('/city/juarez/', juarezPair);
+  await page.getByRole('button', { name: 'ES, Cambiar a español', exact: true }).filter({ visible: true }).click();
+  await inspect('/ciudad/juarez/', juarezPair);
+  await page.getByRole('button', { name: 'EN, Switch to English', exact: true }).filter({ visible: true }).click();
+  await inspect('/city/juarez/', juarezPair);
+  console.log('[hreflang] PASS: SPA home/language switch → crossing/cruce → city/ciudad → best-time → Back → compare → blog → EN/ES article → Back → home');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) checkBuiltHreflangs();
