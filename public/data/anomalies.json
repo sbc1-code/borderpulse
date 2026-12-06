@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-05T22:58:30.458Z",
-  "snapshot_at": "2026-12-05T22:53:11.071Z",
+  "generated_at": "2026-12-06T03:50:26.977Z",
+  "snapshot_at": "2026-12-06T03:38:11.448Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -72,23 +72,6 @@
     },
     {
       "type": "sunday_spike",
-      "port_slug": "otay-mesa",
-      "port_name": "Otay Mesa",
-      "state": "CA",
-      "severity": 1.6615384615384614,
-      "detected_at": "2026-12-05T22:58:30.458Z",
-      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 173 min around 8 PM — ~266% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 173 min cerca de las 8 PM — ~266% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 173,
-        "overall_median": 65,
-        "samples": 16,
-        "ratio": 2.6615384615384614
-      }
-    },
-    {
-      "type": "sunday_spike",
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
@@ -102,6 +85,40 @@
         "overall_median": 80,
         "samples": 16,
         "ratio": 2.475
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "otay-mesa",
+      "port_name": "Otay Mesa",
+      "state": "CA",
+      "severity": 1.4714285714285715,
+      "detected_at": "2026-12-06T03:50:26.977Z",
+      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 173 min around 8 PM — ~247% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 173 min cerca de las 8 PM — ~247% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 173,
+        "overall_median": 70,
+        "samples": 16,
+        "ratio": 2.4714285714285715
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "nogales-deconcini",
+      "port_name": "Nogales - Deconcini",
+      "state": "AZ",
+      "severity": 1.2857142857142856,
+      "detected_at": "2026-12-06T03:50:26.977Z",
+      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 80 min around 8 PM — ~229% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 80 min cerca de las 8 PM — ~229% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 80,
+        "overall_median": 35,
+        "samples": 18,
+        "ratio": 2.2857142857142856
       }
     },
     {
@@ -127,33 +144,16 @@
       "port_name": "Nogales - Deconcini",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-05T16:13:20.739Z",
-      "summary_en": "Right now Nogales - Deconcini's lightest Saturday hour so far is 3 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Nogales - Deconcini es 3 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
+      "detected_at": "2026-12-06T03:50:26.977Z",
+      "summary_en": "Right now Nogales - Deconcini's lightest Saturday hour so far is 3 AM (median 0 min) — ~100% below the 30-day baseline of 35 min.",
+      "summary_es": "Ahora mismo la hora más ligera del sábado en Nogales - Deconcini es 3 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 35 min.",
       "evidence": {
         "day_of_week": 6,
         "day_label": "Sat",
         "best_hour": 3,
         "best_median": 0,
-        "overall_median": 40,
+        "overall_median": 35,
         "samples": 20
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "nogales-deconcini",
-      "port_name": "Nogales - Deconcini",
-      "state": "AZ",
-      "severity": 1,
-      "detected_at": "2026-12-04T07:06:55.914Z",
-      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 80 min around 8 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 80 min cerca de las 8 PM — ~200% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 80,
-        "overall_median": 40,
-        "samples": 18,
-        "ratio": 2
       }
     },
     {
@@ -303,16 +303,16 @@
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
-      "severity": 0.8461538461538461,
-      "detected_at": "2026-12-05T22:58:30.458Z",
-      "summary_en": "Right now Otay Mesa's lightest Saturday hour so far is 3 AM (median 10 min) — ~85% below the 30-day baseline of 65 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Otay Mesa es 3 AM (mediana 10 min) — ~85% debajo de la base de 30 días de 65 min.",
+      "severity": 0.8571428571428572,
+      "detected_at": "2026-12-06T03:50:26.977Z",
+      "summary_en": "Right now Otay Mesa's lightest Saturday hour so far is 3 AM (median 10 min) — ~86% below the 30-day baseline of 70 min.",
+      "summary_es": "Ahora mismo la hora más ligera del sábado en Otay Mesa es 3 AM (mediana 10 min) — ~86% debajo de la base de 30 días de 70 min.",
       "evidence": {
         "day_of_week": 6,
         "day_label": "Sat",
         "best_hour": 3,
         "best_median": 10,
-        "overall_median": 65,
+        "overall_median": 70,
         "samples": 20
       }
     },
