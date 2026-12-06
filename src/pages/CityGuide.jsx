@@ -10,7 +10,7 @@ import TripGuideLinks from '@/components/TripGuideLinks';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
-  REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, formatHourLabel, reportCityById, reportDateLabel,
+  REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, cityTypicalNow, formatHourLabel, reportCityById, reportDateLabel,
   shortestStandard, shortestSummary, weekdayPlural,
 } from '@/lib/cityReports';
 
@@ -81,6 +81,7 @@ export default function CityGuide({ lang = 'en' }) {
   const dated = reportDateLabel(feed.fetchedAt, city, l);
   const base = es ? 'cruce' : 'crossing';
   const best = cityBestHours(city, feed.crossings, aggregates, new Date(now), l);
+  const typicalNow = cityTypicalNow(city, aggregates, new Date(now));
   const summary = shortest ? shortestSummary(rows, shortest, l) : null;
   const hasBest = best.rows.some(row => row.hour != null);
 
@@ -162,7 +163,21 @@ export default function CityGuide({ lang = 'en' }) {
                 {row.closed ? (
                   <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'CBP lo reporta cerrado en esta consulta.' : 'CBP reports it closed in this snapshot.'}</p>
                 ) : row.lanes.length === 0 ? (
-                  <p className="text-sm text-slate-700 dark:text-slate-300">{es ? 'Sin espera reportada por CBP en esta consulta.' : 'No wait reported by CBP in this snapshot.'}</p>
+                  <div className="space-y-1 text-sm text-slate-700 dark:text-slate-300">
+                    <p>{es ? 'Sin espera reportada por CBP en esta consulta.' : 'No wait reported by CBP in this snapshot.'}</p>
+                    {row.hours && (
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        {es ? `Horario publicado: ${row.hours}` : `Posted hours: ${row.hours}`}
+                      </p>
+                    )}
+                    {typicalNow[row.slug] && (
+                      <p className="text-xs text-slate-600 dark:text-slate-400">
+                        {es
+                          ? `Típico a las ${formatHourLabel(typicalNow[row.slug].hour, 'es')}: ${typicalNow[row.slug].median} min (mediana de 30 días en auto normal, no es en vivo).`
+                          : `Typical around ${formatHourLabel(typicalNow[row.slug].hour, 'en')}: ${typicalNow[row.slug].median} min (30-day standard car median, not live).`}
+                      </p>
+                    )}
+                  </div>
                 ) : (
                   <dl className="divide-y divide-slate-100 text-sm dark:divide-gray-800">
                     {row.lanes.map(lane => (

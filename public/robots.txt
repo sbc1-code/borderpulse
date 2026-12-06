@@ -5,8 +5,8 @@ Disallow: /feed/
 Disallow: /tags/
 Disallow: /category/
 # Embed widgets are meant for iframe use on third-party sites, not search.
-# They also have <meta name="robots" content="noindex"> as a second guard.
-Disallow: /embed/
+# They carry <meta name="robots" content="noindex, follow"> and X-Robots-Tag: noindex, follow;
+# keeping them crawlable lets Googlebot read the noindex directive instead of indexing bare URLs.
 # Snapshot frames are noindex supplements for the home page, not extra landing pages.
 Disallow: /snapshot/
 
