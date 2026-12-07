@@ -12,6 +12,18 @@
 - A contact line under the lead and a Questions section with hello@borderpulse.com, so a business can ask before paying. Taps are tracked as `sponsor-contact` (method=email|media-kit).
 - One-page media kit at /media-kit/ and /kit-de-medios/: audience figures, where the card shows (each sponsor city and its crossings), price, categories, an example card, what a listing includes, the rules and how to buy. Static HTML built by prerender, no app script, noindex, prints to one letter sheet. Figures and offer come from `src/lib/audience.js`, the same file the advertise page reads, and `scripts/test-media-kit.mjs` checks they match.
 
+## 2026-12-05 - Laredo bridge cameras guide (EN/ES)
+
+### Added
+- Before: searches for Laredo's bridge cameras landed on the Laredo Bridge I and Bridge II crossing pages at positions 11 to 15. Search Console, Nov 7 to Dec 5: 40 Laredo camera queries, 1,924 impressions and 4 clicks ("laredo bridge cameras" 329 at 11.9, "bridge cameras laredo" 192, "laredo bridges cameras" 170, "laredo bridge cam" 142, "laredo international bridge cameras" 133, "laredo international bridge 2 cameras" 128). Umami, last 30 days: about 100 visits across all Laredo pages.
+- After: a guide pair, "Laredo bridge cameras: latest images from all 4 bridges" (`/blog/laredo-bridge-cameras/`) and "Cámaras de los puentes de Laredo y Nuevo Laredo" (`/blog/camaras-puentes-laredo/`), shows the City of Laredo's still images for Bridge I, Bridge II, Colombia Solidarity and the World Trade Bridge on one page, each pair with a refresh button and a link to that bridge's CBP wait in the page's language. CBP's posted hours and Bridge II's Ready Lane notice come from the CBP feed. Three FAQ answers (cameras, 24-hour bridges, cameras are not minutes) feed FAQPage structured data. It points to the State Department advisory for Tamaulipas without a level, because the advisory page sat behind a bot check on Dec 5.
+- `src/components/blog/BridgeStills.jsx`: one bridge's official stills inside a guide, reusing `camerasFor`. It renders nothing for a port without a stills source.
+- The general camera guides (EN/ES) link the new guide from their Laredo section.
+- `BridgeStills` loads on demand (`React.lazy`) from `MdxComponents.jsx`, so the camera table stays out of every other guide's bundle. Together with the 2026-12-06 audit pass the guide page measured 125.9 KB against its 125 KB budget; this keeps it under.
+
+### Changed
+- The Laredo still captions said "View into the U.S." and "View toward Mexico". The City of Laredo's camera page labels each pair "Laredo side" and "Mexico side" (rechecked Dec 5), which is where the camera stands, not which way it faces. Captions and alt text now use the city's labels ("Lado de Laredo", "Lado de México" in Spanish), on crossing pages too. No title, description, heading or ad slot changed.
+
 ## 2026-12-05 - Crossing pages: Spanish names in same-city answers and a southbound line answer
 
 ### Changed
