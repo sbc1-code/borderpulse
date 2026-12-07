@@ -1,5 +1,37 @@
 # CHANGELOG
 
+## 2026-12-06 - SEO, product truth, and UX audit pass
+
+### Fixed
+- **Mobile ad overflow containment:** Live third-party native ad creatives up to 992px wide pushed mobile viewports past 390px and caused horizontal scrolling. `src/components/ads/AdsterraBanner.jsx` now enforces `overflow-x-clip`, `max-w-full`, and CSS `contain: layout inline-size`, and `src/index.css` sets `html, body { overflow-x: clip; max-width: 100%; }` (preserving `position: sticky`).
+- **Reciprocal `hreflang` on hydrated routes:** `src/lib/hreflang.js` lacked pairs for `/city/:slug/` <-> `/ciudad/:slug/` and `/feature-your-business/` <-> `/anunciate/`, so client hydration wiped prerendered alternates on those pages. Both pairs are now included in `pageHreflangs()`.
+- **Header `EN`/`ES` switcher on fixed-language pages:** `src/Layout.jsx` now matches the active `EN`/`ES` button to fixed-language routes (`/city/`, `/ciudad/`, legal/methodology/feature routes) and navigates directly to the paired route (including blog twins via the `<link rel="alternate">` hreflang tag) instead of leaving users on an unswitched page.
+- **Atlas Canada-US archive truth and ResizeObserver console error:** `src/pages/Atlas.jsx` now labels the Canada-US corridor as an archived static pilot sample from Nov 24, 2026 (07:40 UTC) with a prominent disclosure banner, adds the capture timestamp to US-bound pilot cards, replaces dev jargon ("Zero passive API cost") with "Map geometry: Natural Earth", wraps globe resize redraws in `requestAnimationFrame` to eliminate the `ResizeObserver loop` console error, and tightens mobile top-bar button spacing.
+- **Duplicate `<h1>` on hydrated blog posts:** `src/pages/BlogPost.jsx` now removes the offscreen prerendered `<article data-prerender="blog-post">` only after the lazy MDX body commits inside `<Suspense>`, keeping a single `<h1>` in hydrated pages while preserving the chunk-load fallback when scripts fail.
+- **Spanish guide CTA and Spanglish meta fallback:** `src/pages/BlogPost.jsx` now links Spanish guides' "Tiempos de espera actuales" CTA to `/es/`, and `src/pages/Dashboard.jsx` replaces the legacy `"mediante un job programado"` meta fallback with `SPANISH_HOME.description`.
+- **Dark-mode skeleton flash on light backgrounds:** `src/components/dashboard/SkeletonCard.jsx` now uses light-mode surfaces by default and dark surfaces only under `dark:`.
+
+### Changed
+- **Structured data scoping, PNG logos, and `og:locale`:** `index.html` now scopes sitewide JSON-LD to `Organization` (with PNG `icon-512.png` logo and `sameAs` links) and `WebSite` (`SearchAction`), removes dead `bwt.cbp.gov` preconnect and obsolete `<meta name="keywords">`. `scripts/prerender.mjs` emits localized `WebApplication` and `Dataset` JSON-LD only on `/` and `/es/`, updates `BlogPosting.publisher.logo` to PNG `icon-512.png`, and sets `og:locale` to `es_MX` on Spanish pages.
+- **Prerendered HTML coverage and multi-lane snapshots:** `scripts/prerender.mjs` restricts the 218-link hidden crawler nav to `/` and `/es/` only and adds visible semantic `#root` HTML to `/blog/`, `/methodology/`, `/metodologia/`, `/feature-your-business/`, `/anunciate/`, `/about/`, `/best-time/`, `/best-time/:slug/`, `/compare/:pair/`, and `/walk-or-drive/:slug/`. `scripts/lib/crossing-snapshot-html.mjs` adds a multi-lane `<dl>` readout (Ready Lane, SENTRI, Pedestrian, Commercial, FAST) to crossing snapshots while keeping the primary `<table>` row count unchanged.
+- **Sitemap `lastmod` accuracy and `/embed/` crawlability:** `scripts/build-sitemap.mjs` keys live crossing/city/home dates to `crossings.json` `fetched_at` and static/legal routes to git file modification dates instead of stamping every route with build time. `public/robots.txt` removes `Disallow: /embed/` and `vercel.json` serves `X-Robots-Tag: noindex, follow` on `/embed/(.*)` so crawlers can read the `noindex` directive.
+- **Commuter and guide UX upgrades:**
+  - `src/pages/Dashboard.jsx`: adds a 1-tap horizontal lane switcher (`Standard passenger`, `Ready Lane`, `SENTRI`, `Pedestrian`) directly in the default by-city view and shortens the search placeholder so it fits 390px viewports.
+  - `src/pages/Blog.jsx`: adds guide search and topic filter pills, and orders active-language guides first in the default "All" tab while keeping all 112 guides visible.
+  - `src/pages/BlogPost.jsx`: adds a 3-item same-language "Related guides" section scored by shared pillar and tags.
+  - `src/pages/CrossingDetail.jsx` and `src/components/crossing/AnswerCard.jsx`: adds a 1-tap `#cameras` jump link beside "Embed this wait" when cameras exist, links the paused-southbound footnote to the relevant southbound guide, and replaces the invisible circle placeholder on non-selectable `Pedestrian Ready` rows with a subtle muted dot.
+  - `src/lib/cityReports.js` and `src/pages/CityGuide.jsx`: adds posted hours and clearly labeled 30-day typical wait context (marked not live) when CBP omits a current wait on a city card.
+- No frozen search snippet titles, descriptions, or headings (frozen until Dec 28) were altered. No ad slot placement config (`src/lib/adSlots.js`) or `.mdx` blog content files were modified.
+
+### Tests
+- `scripts/test-ad-slot-diagnostics.mjs` and `scripts/check-ad-slot-diagnostics.mjs`: verify CSS overflow containment and inject a 992px-wide synthetic creative at 390px mobile to guard against horizontal scroll regression.
+- `scripts/test-hreflang.mjs` and `scripts/check-hreflang.mjs`: cover `/city/` <-> `/ciudad/`, `/feature-your-business/` <-> `/anunciate/`, `/widget/` <-> `/es/widget/`, and legal pairs in both static and SPA checks.
+- `scripts/check-document-language.mjs`: verifies fixed-language route purity and direct twin navigation across all fixed EN/ES pairs, `/city/juarez/` <-> `/ciudad/juarez/`, and blog twins.
+- `scripts/check-faq-scope.mjs`: enforces scoped `WebApplication`/`Dataset` JSON-LD on `/` and `/es/` only, plus `og:locale` verification across 452 built HTML files (1,227 JSON-LD blocks).
+- `scripts/check-chunk-fallback.mjs`: adds a hydrated single-`<h1>` check confirming `article[data-prerender="blog-post"]` is removed on healthy loads while chunk fallback remains intact on failure.
+- `scripts/check-growth-interactions.mjs`: verifies Spanish guide CTAs navigate to `/es/`.
+- Full verification passed: all 14 unit/metadata suites (74/74 metadata tests), `test:audit` (0 advisories), `test:bundle` (all 9 budgets under cap; shell 82.7/84 KB, home 122.6/125 KB, crossing 135.4/139 KB, city 107.7/108 KB, guide 122.8/125 KB, CSS 16.9/18 KB), and `test:routes` (806 desktop/mobile browser navigations).
+
 ## 2026-12-05 - Laredo bridge cameras guide (EN/ES)
 
 ### Added
