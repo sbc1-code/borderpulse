@@ -8,7 +8,7 @@ import { snapshotHtml } from './lib/crossing-snapshot-html.mjs';
 
 const LAREDO = { '230401': 'bridge1', '230402': 'bridge2', '230403': 'bridge3', '230404': 'bridge4' };
 
-test('each Laredo bridge has two official still views, into the U.S. and toward Mexico', () => {
+test('each Laredo bridge has two official still views, labeled Laredo side and Mexico side like the city page', () => {
   for (const [port, prefix] of Object.entries(LAREDO)) {
     const source = cameraSourceFor(port);
     assert.equal(source.owner, 'City of Laredo');
@@ -37,8 +37,8 @@ test('the prerendered Laredo page carries the still images for crawlers, in both
   const slugs = new Map([['230401', 'laredo-bridge-i']]);
   const en = snapshotHtml([crossing], slugs, '2026-12-03T22:00:00Z', true, { lang: 'en' });
   assert.match(en, /<img src="https:\/\/www\.openlaredo\.com\/bridge\/BridgeWebCamStills\/bridge1US\.jpg"/);
-  assert.match(en, /alt="Laredo International Bridge 1: View into the U\.S\."/);
+  assert.match(en, /alt="Laredo International Bridge 1: Laredo side"/);
   assert.match(en, /Bridge cameras: still images from the City of Laredo/);
   const es = snapshotHtml([crossing], slugs, '2026-12-03T22:00:00Z', true, { lang: 'es' });
-  assert.match(es, /Vista hacia México/);
+  assert.match(es, /Lado de México/);
 });
