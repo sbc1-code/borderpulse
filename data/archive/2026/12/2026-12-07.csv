@@ -1360,3 +1360,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-07T10:08:11.799Z,250401,250401,passenger_sentri,delay,10,5,At 2:00 am PST,12/7/2026 02:04:05,Open
 2026-12-07T10:08:11.799Z,250401,250401,pedestrian_standard,delay,10,13,At 2:00 am PST,12/7/2026 02:04:05,Open
 2026-12-07T10:08:11.799Z,250401,250401,pedestrian_ready,no delay,5,1,At 2:00 am PST,12/7/2026 02:04:05,Open
+2026-12-07T10:23:19.923Z,535501,535501,passenger_standard,delay,15,2,At 4:00 am CST,12/7/2026 04:19:07,Open
+2026-12-07T10:23:19.923Z,535504,535504,passenger_standard,delay,30,2,At 4:00 am CST,12/7/2026 04:19:07,Open
+2026-12-07T10:23:19.923Z,535504,535504,passenger_ready,no delay,0,1,At 4:00 am CST,12/7/2026 04:19:07,Open
+2026-12-07T10:23:19.923Z,535504,535504,pedestrian_standard,Lanes Closed,,,,12/7/2026 04:19:07,Open
+2026-12-07T10:23:19.923Z,240601,240601,passenger_standard,no delay,5,1,At 3:00 am MST,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,240601,240601,pedestrian_standard,no delay,2,1,At 3:00 am MST,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,240104,240104,passenger_ready,delay,15,2,At 3:00 am MST,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,240104,240104,passenger_sentri,no delay,1,1,At 3:00 am MST,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,240104,240104,pedestrian_standard,no delay,1,2,At 3:00 am MST,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,260401,260401,passenger_standard,delay,40,2,At 3:00 am MST,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,260401,260401,pedestrian_standard,Lanes Closed,,,,12/7/2026 03:19:07,Open
+2026-12-07T10:23:19.923Z,250601,250601,passenger_standard,delay,15,2,At 2:00 am PST,12/7/2026 02:19:07,Open
+2026-12-07T10:23:19.923Z,250601,250601,passenger_ready,delay,15,2,At 2:00 am PST,12/7/2026 02:19:07,Open
+2026-12-07T10:23:19.923Z,250601,250601,pedestrian_standard,no delay,0,4,At 2:00 am PST,12/7/2026 02:19:07,Open
+2026-12-07T10:23:19.923Z,230901,230901,passenger_standard,delay,10,2,At 4:00 am CST,12/7/2026 04:19:07,Open
