@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T21:40:37.323Z",
-  "snapshot_at": "2026-12-06T21:37:53.910Z",
+  "generated_at": "2026-12-07T03:08:19.557Z",
+  "snapshot_at": "2026-12-07T02:53:22.384Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -8,14 +8,14 @@
       "port_name": "Laredo - Colombia Solidarity",
       "state": "TX",
       "severity": 8,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Laredo - Colombia Solidarity's Sunday peak hits 45 min around 5 PM — ~900% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Laredo - Colombia Solidarity alcanza 45 min cerca de las 5 PM — ~900% de la mediana de 30 días. Planea alrededor.",
+      "detected_at": "2026-12-07T03:08:19.557Z",
+      "summary_en": "Heads up: Laredo - Colombia Solidarity's Sunday peak hits 45 min around 4 PM — ~900% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Laredo - Colombia Solidarity alcanza 45 min cerca de las 4 PM — ~900% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
-        "peak_hour": 17,
+        "peak_hour": 16,
         "peak_median": 45,
         "overall_median": 5,
-        "samples": 17,
+        "samples": 20,
         "ratio": 9
       }
     },
@@ -55,36 +55,19 @@
     },
     {
       "type": "sunday_spike",
-      "port_slug": "brownsville-gateway",
-      "port_name": "Brownsville - Gateway",
-      "state": "TX",
-      "severity": 1.6666666666666665,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Brownsville - Gateway's Sunday peak hits 120 min around 7 PM — ~267% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Brownsville - Gateway alcanza 120 min cerca de las 7 PM — ~267% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 19,
-        "peak_median": 120,
-        "overall_median": 45,
-        "samples": 18,
-        "ratio": 2.6666666666666665
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "san-ysidro",
-      "port_name": "San Ysidro",
+      "port_slug": "tecate",
+      "port_name": "Tecate",
       "state": "CA",
-      "severity": 1.475,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: San Ysidro's Sunday peak hits 198 min around 4 PM — ~248% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 198 min cerca de las 4 PM — ~248% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.5,
+      "detected_at": "2026-12-07T03:08:19.557Z",
+      "summary_en": "Heads up: Tecate's Sunday peak hits 150 min around 6 PM — ~250% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Tecate alcanza 150 min cerca de las 6 PM — ~250% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
-        "peak_hour": 16,
-        "peak_median": 198,
-        "overall_median": 80,
-        "samples": 16,
-        "ratio": 2.475
+        "peak_hour": 18,
+        "peak_median": 150,
+        "overall_median": 60,
+        "samples": 20,
+        "ratio": 2.5
       }
     },
     {
@@ -123,17 +106,17 @@
     },
     {
       "type": "sunday_spike",
-      "port_slug": "tecate",
-      "port_name": "Tecate",
+      "port_slug": "san-ysidro",
+      "port_name": "San Ysidro",
       "state": "CA",
       "severity": 1.25,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Tecate's Sunday peak hits 135 min around 7 PM — ~225% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Tecate alcanza 135 min cerca de las 7 PM — ~225% de la mediana de 30 días. Planea alrededor.",
+      "detected_at": "2026-12-07T03:08:19.557Z",
+      "summary_en": "Heads up: San Ysidro's Sunday peak hits 180 min around 7 PM — ~225% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 180 min cerca de las 7 PM — ~225% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 19,
-        "peak_median": 135,
-        "overall_median": 60,
+        "peak_median": 180,
+        "overall_median": 80,
         "samples": 18,
         "ratio": 2.25
       }
@@ -194,6 +177,23 @@
     },
     {
       "type": "sunday_spike",
+      "port_slug": "hidalgo-pharr-hidalgo",
+      "port_name": "Hidalgo/Pharr - Hidalgo",
+      "state": "TX",
+      "severity": 1,
+      "detected_at": "2026-12-07T03:08:19.557Z",
+      "summary_en": "Heads up: Hidalgo/Pharr - Hidalgo's Sunday peak hits 90 min around 6 PM — ~200% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Hidalgo/Pharr - Hidalgo alcanza 90 min cerca de las 6 PM — ~200% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 18,
+        "peak_median": 90,
+        "overall_median": 45,
+        "samples": 20,
+        "ratio": 2
+      }
+    },
+    {
+      "type": "sunday_spike",
       "port_slug": "hidalgo-pharr-pharr",
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
@@ -206,6 +206,23 @@
         "peak_median": 60,
         "overall_median": 30,
         "samples": 18,
+        "ratio": 2
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "brownsville-gateway",
+      "port_name": "Brownsville - Gateway",
+      "state": "TX",
+      "severity": 1,
+      "detected_at": "2026-12-07T03:08:19.557Z",
+      "summary_en": "Heads up: Brownsville - Gateway's Sunday peak hits 90 min around 10 PM — ~200% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Brownsville - Gateway alcanza 90 min cerca de las 10 PM — ~200% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 22,
+        "peak_median": 90,
+        "overall_median": 45,
+        "samples": 16,
         "ratio": 2
       }
     },
@@ -264,23 +281,6 @@
       }
     },
     {
-      "type": "sunday_spike",
-      "port_slug": "nogales-mariposa",
-      "port_name": "Nogales - Mariposa",
-      "state": "AZ",
-      "severity": 0.875,
-      "detected_at": "2026-12-04T23:42:04.650Z",
-      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 75 min around 4 PM — ~188% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 75 min cerca de las 4 PM — ~188% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 16,
-        "peak_median": 75,
-        "overall_median": 40,
-        "samples": 17,
-        "ratio": 1.875
-      }
-    },
-    {
       "type": "lowest_today",
       "port_slug": "nogales-deconcini",
       "port_name": "Nogales - Deconcini",
@@ -321,16 +321,16 @@
       "port_slug": "el-paso-bridge-of-the-americas-bota",
       "port_name": "El Paso - Bridge of the Americas (BOTA)",
       "state": "TX",
-      "severity": 0.7619047619047619,
-      "detected_at": "2026-12-06T21:40:37.323Z",
-      "summary_en": "Right now El Paso - Bridge of the Americas (BOTA)'s lightest Sunday hour so far is 5 AM (median 15 min) — ~76% below the 30-day baseline of 63 min.",
-      "summary_es": "Ahora mismo la hora más ligera del domingo en El Paso - Bridge of the Americas (BOTA) es 5 AM (mediana 15 min) — ~76% debajo de la base de 30 días de 63 min.",
+      "severity": 0.7692307692307692,
+      "detected_at": "2026-12-07T03:08:19.557Z",
+      "summary_en": "Right now El Paso - Bridge of the Americas (BOTA)'s lightest Sunday hour so far is 5 AM (median 15 min) — ~77% below the 30-day baseline of 65 min.",
+      "summary_es": "Ahora mismo la hora más ligera del domingo en El Paso - Bridge of the Americas (BOTA) es 5 AM (mediana 15 min) — ~77% debajo de la base de 30 días de 65 min.",
       "evidence": {
         "day_of_week": 0,
         "day_label": "Sun",
         "best_hour": 5,
         "best_median": 15,
-        "overall_median": 63,
+        "overall_median": 65,
         "samples": 20
       }
     },
@@ -350,23 +350,6 @@
         "best_median": 15,
         "overall_median": 60,
         "samples": 20
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "hidalgo-pharr-hidalgo",
-      "port_name": "Hidalgo/Pharr - Hidalgo",
-      "state": "TX",
-      "severity": 0.6666666666666667,
-      "detected_at": "2026-12-02T07:42:22.330Z",
-      "summary_en": "Heads up: Hidalgo/Pharr - Hidalgo's Sunday peak hits 75 min around 6 PM — ~167% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Hidalgo/Pharr - Hidalgo alcanza 75 min cerca de las 6 PM — ~167% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 18,
-        "peak_median": 75,
-        "overall_median": 45,
-        "samples": 16,
-        "ratio": 1.6666666666666667
       }
     },
     {
