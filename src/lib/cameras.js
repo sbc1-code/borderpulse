@@ -17,6 +17,8 @@ const LAREDO_SOURCE = 'https://www.cityoflaredo.com/departments/bridge-system/br
 // its official bridge camera page (reviewed 2026-12-03, after the city moved
 // the direct links on Dec 1). The city refreshes the files; we add a cache
 // buster on each load. Bridge 3 is Colombia Solidarity, bridge 4 World Trade.
+// The city labels each pair "Laredo side" and "Mexico side" (rechecked
+// 2026-12-05), which is where the camera stands, not which way it looks.
 const LAREDO_STILLS = { '230401': ['bridge1US', 'bridge1MEX'], '230402': ['bridge2US', 'bridge2MEX'], '230403': ['bridge3US', 'bridge3MEX'], '230404': ['bridge4US', 'bridge4Mex'] };
 const LAREDO = { owner: 'City of Laredo', provider: 'City of Laredo', sourceUrl: LAREDO_SOURCE, kind: 'crossing', stills: true };
 const CHIHUAHUA = { owner: 'Fideicomiso de Puentes Fronterizos de Chihuahua', provider: 'YouTube', sourceUrl: CAMERA_SOURCE, kind: 'crossing' };
@@ -46,7 +48,7 @@ export function camerasFor(port) {
   const source = cameraSourceFor(key);
   if (!source) return [];
   if (source.kind === 'external') return [{ id: key, en: 'Open official camera source', es: 'Abrir fuente oficial de cámaras', watchUrl: source.sourceUrl, kind: 'external' }];
-  if (LAREDO_STILLS[key]) return LAREDO_STILLS[key].map((file, i) => ({ id: file, en: i === 0 ? 'View into the U.S.' : 'View toward Mexico', es: i === 0 ? 'Vista hacia EE. UU.' : 'Vista hacia México', kind: 'crossing', imageUrl: `https://www.openlaredo.com/bridge/BridgeWebCamStills/${file}.jpg`, watchUrl: LAREDO_SOURCE }));
+  if (LAREDO_STILLS[key]) return LAREDO_STILLS[key].map((file, i) => ({ id: file, en: i === 0 ? 'Laredo side' : 'Mexico side', es: i === 0 ? 'Lado de Laredo' : 'Lado de México', kind: 'crossing', imageUrl: `https://www.openlaredo.com/bridge/BridgeWebCamStills/${file}.jpg`, watchUrl: LAREDO_SOURCE }));
   if (CALTRANS_VIEWS[key]) return CALTRANS_VIEWS[key].map(([id, en, es, slug]) => ({ id, en, es, kind: 'approach', imageUrl: `https://cwwp2.dot.ca.gov/data/d11/cctv/image/${slug}/${slug}.jpg`, embedUrl: `https://cwwp2.dot.ca.gov/vm/loc/d11/${slug}.htm`, watchUrl: `https://cwwp2.dot.ca.gov/vm/loc/d11/${slug}.htm` }));
   if (key === '230302') return ['67231a475ead1', '639ba5d96b3f6', '639ba81bb4b49', '68f3f8b846277'].map((id, i) => ({ id, en: `Bridge II view ${i + 1}`, es: `Vista ${i + 1} del Puente II`, kind: 'crossing', embedUrl: `https://g1.ipcamlive.com/player/player.php?alias=${id}`, watchUrl: `https://g1.ipcamlive.com/player/player.php?alias=${id}` }));
   return (CAMERA_VIEWS[key] || []).map(([id, en, es]) => ({ id, en, es, kind: 'crossing', embedUrl: `https://www.youtube-nocookie.com/embed/${id}?rel=0`, watchUrl: `https://www.youtube.com/watch?v=${id}` }));

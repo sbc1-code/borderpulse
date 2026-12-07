@@ -26,10 +26,10 @@
  "pending_backfill_days": 0,
  "empty_days": [],
  "totals": {
-  "days": 233,
-  "snapshots": 9114,
-  "rows": 367041,
-  "bytes": 39121217
+  "days": 234,
+  "snapshots": 9279,
+  "rows": 371322,
+  "bytes": 39569054
  },
  "days": {
   "2026-04-15": {
@@ -1890,11 +1890,19 @@
   },
   "2026-12-06": {
    "file": "data/archive/2026/12/2026-12-06.csv",
-   "snapshots": 32,
-   "rows": 1174,
-   "bytes": 120786,
+   "snapshots": 99,
+   "rows": 2638,
+   "bytes": 274698,
    "first": "2026-12-06T00:08:09.630Z",
-   "last": "2026-12-06T07:38:11.037Z"
+   "last": "2026-12-06T23:53:18.757Z"
+  },
+  "2026-12-07": {
+   "file": "data/archive/2026/12/2026-12-07.csv",
+   "snapshots": 98,
+   "rows": 2817,
+   "bytes": 293925,
+   "first": "2026-12-07T00:08:22.951Z",
+   "last": "2026-12-07T23:53:17.769Z"
   }
  }
 }
