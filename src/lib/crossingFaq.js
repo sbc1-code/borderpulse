@@ -38,8 +38,8 @@ function currentWait(crossing, name, es, fetchedAt) {
   const q = es ? `¿Cuáles son los tiempos de espera actuales en ${name}?` : `What are the current wait times at ${name}?`;
   if (minutes == null) {
     return { q, a: [es
-      ? `Border Pulse toma el tiempo de espera más reciente de ${name} de U.S. Customs and Border Protection (CBP) con regularidad.`
-      : `Border Pulse pulls the latest wait time for ${name} from U.S. Customs and Border Protection on a regular schedule.`] };
+      ? `BorderPulse toma el tiempo de espera más reciente de ${name} de U.S. Customs and Border Protection (CBP) con regularidad.`
+      : `BorderPulse pulls the latest wait time for ${name} from U.S. Customs and Border Protection on a regular schedule.`] };
   }
   const lane = crossing.lanes.passenger_standard;
   const open = typeof lane.lanes_open === 'number' && lane.lanes_open > 0 ? lane.lanes_open : null;
@@ -51,13 +51,13 @@ function currentWait(crossing, name, es, fetchedAt) {
     const lead = raw && clock !== raw ? `A la${/^1:/.test(clock) ? '' : 's'} ${clock}, CBP reportó` : 'CBP reportó';
     const lanes = open ? `, con ${open} ${open === 1 ? 'carril abierto' : 'carriles abiertos'}` : '';
     const when = raw && clock === raw ? ` Hora del reporte de CBP: ${raw}.` : '';
-    const checked = stamp ? ` Border Pulse consultó a CBP el ${stamp}.` : '';
+    const checked = stamp ? ` BorderPulse consultó a CBP el ${stamp}.` : '';
     return { q, a: [`${lead} ${minutes} ${minutes === 1 ? 'minuto' : 'minutos'} para autos estándar en ${name}${lanes}.${when}${checked} La espera cambia durante el día; revisa el reporte más reciente antes de salir.`] };
   }
   const clock = raw.replace(/^at\s+/i, '');
   const lead = clock ? `At ${clock}, CBP reported` : 'CBP reported';
   const lanes = open ? `, with ${open} ${open === 1 ? 'lane' : 'lanes'} open` : '';
-  const checked = stamp ? ` Border Pulse checked CBP on ${stamp}.` : '';
+  const checked = stamp ? ` BorderPulse checked CBP on ${stamp}.` : '';
   return { q, a: [`${lead} ${minutes} ${minutes === 1 ? 'minute' : 'minutes'} for standard passenger cars at ${name}${lanes}.${checked} Waits change through the day, so check the latest report before you leave.`] };
 }
 
@@ -101,12 +101,12 @@ function sameCity(slug, es, pages) {
     if (/^h?i/i.test(last)) list[list.length - 2] = ' e ';
     return {
       q: `¿Qué ${term} de ${city.name} me conviene?`,
-      a: [`Border Pulse reporta ${rows.length} ${city.term} de ${city.name} hacia EE.UU.: `, ...list, '. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el ', report, '.'],
+      a: [`BorderPulse reporta ${rows.length} ${city.term} de ${city.name} hacia EE.UU.: `, ...list, '. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el ', report, '.'],
     };
   }
   return {
     q: `Which ${city.name} crossing should I use?`,
-    a: [`Border Pulse reports ${rows.length} crossings into the U.S. from ${city.name}: `, ...linkedList(names, false), '. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the ', report, '.'],
+    a: [`BorderPulse reports ${rows.length} crossings into the U.S. from ${city.name}: `, ...linkedList(names, false), '. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the ', report, '.'],
   };
 }
 

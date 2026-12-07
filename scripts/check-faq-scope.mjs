@@ -14,7 +14,7 @@ const removedQuestions = [
   'What does no current wait time mean?',
   'What runs in my browser?',
 ];
-const activeSouthboundClaim = 'Border Pulse estimates delay at major crossings using live routing conditions';
+const activeSouthboundClaim = 'estimates delay at major crossings using live routing conditions';
 const enArticle = '/blog/san-ysidro-vs-otay-mesa/';
 const esArticle = '/blog/san-ysidro-vs-otay-cual-es-mas-rapida/';
 
@@ -109,7 +109,7 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
     { route: '/privacy/', title: 'Privacy and advertising |', forbid: ['WebApplication', 'Dataset'], hreflangs: twins('/privacy/', '/privacidad/') },
     { route: '/privacidad/', title: 'Privacidad y publicidad |', lang: 'es', forbid: ['WebApplication', 'Dataset'], hreflangs: twins('/privacy/', '/privacidad/') },
     { route: '/crossing/san-ysidro/', title: 'San Ysidro border wait times today', types: ['Place', 'FAQPage', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'] },
-    { route: '/blog/', title: 'Border Pulse Blog |', types: ['Blog', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'] },
+    { route: '/blog/', title: 'BorderPulse Blog |', types: ['Blog', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'] },
     { route: enArticle, title: 'San Ysidro vs Otay Mesa:', types: ['BlogPosting', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'], hreflangs: twins(enArticle, esArticle) },
     { route: esArticle, title: 'San Ysidro vs Otay Mesa:', lang: 'es', types: ['BlogPosting', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'], hreflangs: twins(enArticle, esArticle) },
   ];
@@ -220,14 +220,14 @@ export async function checkFaqNavigation(page, baseUrl) {
   const faq = page.locator('#root details').filter({ hasText: 'Frequently asked questions' });
   await faq.locator('summary').click();
   await faq.getByText('Where do northbound wait times come from?', { exact: true }).waitFor();
-  await faq.getByText('CBP does not publish southbound wait times. Border Pulse has paused its paid estimates and currently shows official northbound data only.', { exact: true }).waitFor();
+  await faq.getByText('CBP does not publish southbound wait times. BorderPulse has paused its paid estimates and currently shows official northbound data only.', { exact: true }).waitFor();
   await page.getByRole('searchbox', { name: 'Search crossings by name or city', exact: true }).fill('San Ysidro');
   await page.locator('#root a[href="/crossing/san-ysidro/"]:visible').first().click();
   await inspect('/crossing/san-ysidro/');
   const menu = page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ });
   if (await menu.isVisible()) await menu.click();
   await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Guides', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'Border Pulse Blog', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'BorderPulse Blog', exact: true }).waitFor();
   await inspect('/blog/');
   await page.locator(`#root a[href="${enArticle}"]`).click();
   await page.locator('#root article[lang="en"]').waitFor();

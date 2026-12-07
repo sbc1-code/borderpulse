@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-07 - The name is BorderPulse, one word, everywhere
+
+### Changed
+- Before: the site called itself "Border Pulse" (two words) in page text, legal pages, guides, the media kit, the web app manifest, OG cards and most page titles, while the structured data from 2026-12-06 said "BorderPulse".
+- After: every place the site names itself reads "BorderPulse", in English and Spanish. The structured data keeps "Border Pulse" as `alternateName`, so the two-word search still matches.
+- Held until the measurement window closes (2026-12-28): the `<title>` suffix on crossing pages (`crossingSearchTitle`) and on guides (`BlogPost.jsx`, prerendered guides) still ends "| Border Pulse", because `scripts/test-frozen-search-snippets.mjs` pins those titles. Swap them when that test is deleted.
+- The blog index's no-JS list used an em dash between title and description; it now uses a colon.
+
 ## 2026-12-06 - SEO, product truth, and UX audit pass
 
 ### Fixed

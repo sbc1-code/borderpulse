@@ -65,7 +65,7 @@ function renderCrossingHead(crossing, slug, aggregate, lang = 'en', { fetchedAt 
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: es ? `${BASE}/es/` : `${BASE}/` },
+      { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: es ? `${BASE}/es/` : `${BASE}/` },
       { '@type': 'ListItem', position: 2, name: crossing.name, item: canonical },
     ],
   };
@@ -81,7 +81,7 @@ function renderCrossingHead(crossing, slug, aggregate, lang = 'en', { fetchedAt 
 }
 
 function renderBlogIndexHead(posts) {
-  const title = 'Border Pulse Blog | Crossing data, guides, and program explainers';
+  const title = 'BorderPulse Blog | Crossing data, guides, and program explainers';
   const desc = 'Data-driven guides to crossing the U.S.-Mexico border. Hour by hour patterns, neutral program explainers, and trip planning. Every program rule links to the official source.';
   const canonical = `${BASE}/blog/`;
   const ogImage = `${BASE}/og-card.png`;
@@ -90,7 +90,7 @@ function renderBlogIndexHead(posts) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: BASE + '/' },
+      { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: BASE + '/' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: canonical },
     ],
   };
@@ -98,7 +98,7 @@ function renderBlogIndexHead(posts) {
   const blogJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    name: 'Border Pulse Blog',
+    name: 'BorderPulse Blog',
     url: canonical,
     description: desc,
     blogPost: posts.slice(0, 20).map((p) => ({
@@ -158,7 +158,7 @@ function renderBlogPostHead(post, author, allPosts) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: BASE + '/' },
+      { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: BASE + '/' },
       { '@type': 'ListItem', position: 2, name: 'Blog', item: `${BASE}/blog/` },
       { '@type': 'ListItem', position: 3, name: post.title, item: canonical },
     ],
@@ -306,7 +306,7 @@ function rewriteIndex(indexHtml, head) {
 function renderBestTimeHead(crossing, slug, aggregate) {
   const bestHour = aggregate?.overall_best_hour;
   const bestMedian = aggregate?.overall_best_median;
-  const title = `Best Time to Cross ${crossing.name}: Hour-by-Hour CBP Data (2026) | Border Pulse`;
+  const title = `Best Time to Cross ${crossing.name}: Hour-by-Hour CBP Data (2026) | BorderPulse`;
   const desc = bestHour != null && bestMedian != null
     ? `Historical lightest hour across the weekly pattern at ${crossing.name}: ${bestHour % 12 || 12} ${bestHour >= 12 ? 'PM' : 'AM'} (median ${bestMedian} min). From 30 days of standard-passenger CBP data; not a forecast.`
     : `Historical standard-passenger wait patterns at ${crossing.name} from 30 days of CBP data, by hour and weekday. Not a forecast.`;
@@ -332,7 +332,7 @@ function renderBestTimeHead(crossing, slug, aggregate) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: BASE + '/' },
+      { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: BASE + '/' },
       { '@type': 'ListItem', position: 2, name: crossing.name, item: `${BASE}/crossing/${slug}/` },
       { '@type': 'ListItem', position: 3, name: 'Best time to cross', item: canonical },
     ],
@@ -342,7 +342,7 @@ function renderBestTimeHead(crossing, slug, aggregate) {
 }
 
 function renderEmbedHead(crossing, slug) {
-  const title = `${crossing.name} wait time | Border Pulse`;
+  const title = `${crossing.name} wait time | BorderPulse`;
   const desc = `Reported wait time at ${crossing.name}, refreshed regularly.`;
   // Canonical points to the full crossing page so search engines consolidate
   // any accidental indexing on the canonical URL.
@@ -378,7 +378,7 @@ function renderRedirectPage(targetUrl) {
     <meta name="robots" content="noindex, follow" />
     <meta http-equiv="refresh" content="0; url=${esc(localTarget)}" />
     <link rel="canonical" href="${esc(targetUrl)}" />
-    <title>Redirecting | Border Pulse</title>
+    <title>Redirecting | BorderPulse</title>
     <script>window.location.replace(${JSON.stringify(localTarget)} + window.location.search + window.location.hash);</script>
   </head>
   <body>
@@ -440,7 +440,7 @@ ${crossingLinks}
   <ul>
 ${cityLinks}
   </ul>
-${postLinks ? `  <h2>Border Pulse Blog</h2>\n  <ul>\n${postLinks}\n  </ul>` : ''}
+${postLinks ? `  <h2>BorderPulse Blog</h2>\n  <ul>\n${postLinks}\n  </ul>` : ''}
 </nav>
 `;
 
@@ -639,7 +639,7 @@ async function main() {
       <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
       <meta name="robots" content="noindex, follow" />
       <meta http-equiv="refresh" content="0; url=/?area=san-diego-tijuana&amp;display=map" />
-      <link rel="canonical" href="${BASE}/" /><title>Redirecting | Border Pulse</title>
+      <link rel="canonical" href="${BASE}/" /><title>Redirecting | BorderPulse</title>
       <script>const next=new URL('/',location.origin);next.search=location.search;next.searchParams.set('area','san-diego-tijuana');next.searchParams.set('display','map');next.hash=location.hash;location.replace(next.pathname+next.search+next.hash);</script>
       </head><body><p><a href="/?area=san-diego-tijuana&amp;display=map">Open San Diego–Tijuana in the border map</a></p></body></html>`;
     const outDir = path.resolve(distDir, `.${CONSOLE_PATH}`);
@@ -652,10 +652,10 @@ async function main() {
   if (posts.length > 0) {
     const indexHead = renderBlogIndexHead(posts);
     const blogListItems = posts
-      .map((p) => `<li><a href="/blog/${esc(p.slug)}/" lang="${esc(p.lang || 'en')}">${esc(p.title)}</a> — ${esc(p.description || '')}</li>`)
+      .map((p) => `<li><a href="/blog/${esc(p.slug)}/" lang="${esc(p.lang || 'en')}">${esc(p.title)}</a>: ${esc(p.description || '')}</li>`)
       .join('\n      ');
     const blogIndexBody = `<main style="max-width:860px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
-    <h1>Border Pulse Blog</h1>
+    <h1>BorderPulse Blog</h1>
     <p>${esc(indexHead.desc)}</p>
     <ul>
       ${blogListItems}
@@ -744,7 +744,7 @@ async function main() {
     for (const city of CITIES) {
       const canonical = `${BASE}/city/${city.id}/`;
       const head = {
-        title: `${city.name} border wait times | Border Pulse`,
+        title: `${city.name} border wait times | BorderPulse`,
         desc: `Reported wait times at the crossings into ${city.name}, refreshed regularly.`,
         canonical,
         ogImage: `${BASE}/og-card.png`,
@@ -776,13 +776,13 @@ async function main() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: BASE + '/' },
+        { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: label, item: canonical },
       ],
     });
     const enHead = {
       lang: 'en',
-      title: 'Methodology | Border Pulse',
+      title: 'Methodology | BorderPulse',
       desc: 'CBP sources, report and retrieval clocks, medians, historical coverage and BorderPulse limits.',
       canonical: enCanonical,
       ogImage: `${BASE}/og-card.png`,
@@ -791,7 +791,7 @@ async function main() {
     };
     const esHead = {
       lang: 'es',
-      title: 'Metodología | Border Pulse',
+      title: 'Metodología | BorderPulse',
       desc: 'Fuentes de CBP, horas de reporte y consulta, medianas, cobertura histórica y límites de BorderPulse.',
       canonical: esCanonical,
       ogImage: `${BASE}/og-card.png`,
@@ -822,16 +822,16 @@ async function main() {
     const heads = [
       ['feature-your-business', {
         lang: 'en',
-        title: 'Feature your business | Border Pulse',
-        desc: 'A labeled spot on Border Pulse crossing pages for one business per category in each border city. $99 a month.',
+        title: 'Feature your business | BorderPulse',
+        desc: 'A labeled spot on BorderPulse crossing pages for one business per category in each border city. $99 a month.',
         canonical: enCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-      }, `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/anunciate/">Español</a></p><h1>Put your business in front of people crossing the border</h1><p>A labeled spot on Border Pulse crossing pages for one business per category in each border city. $99 a month.</p></main>`],
+      }, `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/anunciate/">Español</a></p><h1>Put your business in front of people crossing the border</h1><p>A labeled spot on BorderPulse crossing pages for one business per category in each border city. $99 a month.</p></main>`],
       ['anunciate', {
         lang: 'es',
-        title: 'Anuncia tu negocio | Border Pulse',
-        desc: 'Un espacio patrocinado en las páginas de cruces de Border Pulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
+        title: 'Anuncia tu negocio | BorderPulse',
+        desc: 'Un espacio patrocinado en las páginas de cruces de BorderPulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
         canonical: esCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-      }, `<main lang="es" style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/es/">Todos los cruces</a> · <a href="/feature-your-business/">English</a></p><h1>Pon tu negocio frente a quienes cruzan la frontera</h1><p>Un espacio patrocinado en las páginas de cruces de Border Pulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.</p></main>`],
+      }, `<main lang="es" style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/es/">Todos los cruces</a> · <a href="/feature-your-business/">English</a></p><h1>Pon tu negocio frente a quienes cruzan la frontera</h1><p>Un espacio patrocinado en las páginas de cruces de BorderPulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.</p></main>`],
     ];
     for (const [route, head, body] of heads) {
       const outDir = path.resolve(distDir, route);
@@ -901,7 +901,7 @@ async function main() {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: `${BASE}/` },
+            { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: `${BASE}/` },
             { '@type': 'ListItem', position: 2, name: 'Crossing Atlas', item: enCanonical },
           ],
         }],
@@ -917,7 +917,7 @@ async function main() {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: `${BASE}/es/` },
+            { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: `${BASE}/es/` },
             { '@type': 'ListItem', position: 2, name: 'Atlas de cruces', item: esCanonical },
           ],
         }],
@@ -946,7 +946,7 @@ async function main() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: home },
+        { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: home },
         { '@type': 'ListItem', position: 2, name: label, item: canonical },
       ],
     });
@@ -990,8 +990,8 @@ async function main() {
     ];
     const enHead = {
       lang: 'en',
-      title: 'Privacy and advertising | Border Pulse',
-      desc: 'How Border Pulse uses browser preferences, analytics, and third-party advertising.',
+      title: 'Privacy and advertising | BorderPulse',
+      desc: 'How BorderPulse uses browser preferences, analytics, and third-party advertising.',
       canonical: enCanonical,
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [],
@@ -1000,8 +1000,8 @@ async function main() {
     const esHead = {
       ...enHead,
       lang: 'es',
-      title: 'Privacidad y publicidad | Border Pulse',
-      desc: 'Cómo Border Pulse usa preferencias del navegador, analítica y publicidad de terceros.',
+      title: 'Privacidad y publicidad | BorderPulse',
+      desc: 'Cómo BorderPulse usa preferencias del navegador, analítica y publicidad de terceros.',
       canonical: esCanonical,
     };
     for (const [route, head] of [['privacy', enHead], ['privacidad', esHead]]) {
@@ -1079,7 +1079,7 @@ async function main() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: `${BASE}/` },
+        { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: `${BASE}/` },
         { '@type': 'ListItem', position: 2, name: 'Best time to cross', item: canonical },
       ],
     };
@@ -1163,7 +1163,7 @@ async function main() {
     const cB = slugToCrossing[bSlug];
     if (!cA || !cB) continue;
     const pair = `${aSlug}-vs-${bSlug}`;
-    const title = `${cA.name} vs ${cB.name}: Reported Northbound Waits | Border Pulse`;
+    const title = `${cA.name} vs ${cB.name}: Reported Northbound Waits | BorderPulse`;
     const desc = `CBP-reported northbound standard-passenger waits, historical lightest hour, and 30-day patterns at ${cA.name} and ${cB.name} side by side. These figures do not include total trip time.`;
     const canonical = `${BASE}/compare/${pair}/`;
     const ogImage = `${BASE}/og-card.png`;
@@ -1171,7 +1171,7 @@ async function main() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: BASE + '/' },
+        { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: cA.name, item: `${BASE}/crossing/${aSlug}/` },
         { '@type': 'ListItem', position: 3, name: `vs ${cB.name}`, item: canonical },
       ],
@@ -1203,7 +1203,7 @@ async function main() {
   for (const c of crossings.filter(hasPedestrianLane)) {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
-    const title = `Walk or Drive Across ${c.name}? CBP Wait Comparison | Border Pulse`;
+    const title = `Walk or Drive Across ${c.name}? CBP Wait Comparison | BorderPulse`;
     const desc = `Compare reported pedestrian and vehicle wait times at ${c.name} from CBP. See whether walking saves enough minutes to be worth parking.`;
     const canonical = `${BASE}/walk-or-drive/${slug}/`;
     const ogImage = `${BASE}/og/${slug}.png`;
@@ -1211,7 +1211,7 @@ async function main() {
       '@context': 'https://schema.org',
       '@type': 'BreadcrumbList',
       itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: BASE + '/' },
+        { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: c.name, item: `${BASE}/crossing/${slug}/` },
         { '@type': 'ListItem', position: 3, name: 'Walk or drive', item: canonical },
       ],
@@ -1268,7 +1268,7 @@ async function main() {
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: `${BASE}/` },
+          { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: `${BASE}/` },
           { '@type': 'ListItem', position: 2, name: 'Lane Flip Watch', item: indexCanonical },
         ],
       }, {
@@ -1302,7 +1302,7 @@ async function main() {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
-            { '@type': 'ListItem', position: 1, name: 'Border Pulse', item: `${BASE}/` },
+            { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: `${BASE}/` },
             { '@type': 'ListItem', position: 2, name: 'Lane Flip Watch', item: indexCanonical },
             { '@type': 'ListItem', position: 3, name: entry.name, item: canonical },
           ],

@@ -48,7 +48,7 @@ const COPY = {
     stills: owner => `Bridge cameras: still images from the ${owner}`,
     allLanes: 'Other reported lanes',
     openLanes: n => `${n} open`,
-    pageTitle: 'Published snapshot | Border Pulse',
+    pageTitle: 'Published snapshot | BorderPulse',
   },
   es: {
     heading: 'Tiempos de espera en la frontera EE.UU.-México',
@@ -89,7 +89,7 @@ const COPY = {
     stills: owner => `Cámaras del puente: imágenes fijas de ${owner}`,
     allLanes: 'Otros carriles reportados',
     openLanes: n => `${n} ${n === 1 ? 'abierta' : 'abiertas'}`,
-    pageTitle: 'Instantánea publicada | Border Pulse',
+    pageTitle: 'Instantánea publicada | BorderPulse',
   },
 };
 

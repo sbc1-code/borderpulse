@@ -72,7 +72,7 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
         </div>
 
         <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
-          {es ? 'Espacio patrocinado. Border Pulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. Border Pulse has not evaluated this business’s care.'}
+          {es ? 'Espacio patrocinado. BorderPulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. BorderPulse has not evaluated this business’s care.'}
           {' '}
           <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline hover:text-slate-900 dark:hover:text-white">
             {es ? 'Anuncia tu negocio' : 'Feature your business'}
@@ -88,8 +88,8 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
 }
 
 // The same placement in the sponsor's own look (`brand` in src/lib/sponsors.js):
-// its colors, typeface, photo and pill buttons, so it stands apart from Border
-// Pulse's own cards. The label, links, tracking and disclosure stay identical.
+// its colors, typeface, photo and pill buttons, so it stands apart from BorderPulse's
+// own cards. The label, links, tracking and disclosure stay identical.
 function BrandedSponsoredCard({ sponsor, placement, language }) {
   const es = language === 'es';
   const lang = es ? 'es' : 'en';
@@ -182,7 +182,7 @@ function BrandedSponsoredCard({ sponsor, placement, language }) {
         </div>
 
         <p className="mt-3 text-xs text-[var(--sp-muted)] dark:text-slate-300">
-          {es ? 'Espacio patrocinado. Border Pulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. Border Pulse has not evaluated this business’s care.'}
+          {es ? 'Espacio patrocinado. BorderPulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. BorderPulse has not evaluated this business’s care.'}
           {' '}
           <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">
             {es ? 'Anuncia tu negocio' : 'Feature your business'}

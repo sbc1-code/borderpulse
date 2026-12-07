@@ -35,7 +35,7 @@ export function formatHour(hour, language = 'en') {
 
 export function indexTitle(language = 'en') {
   return language === 'es'
-    ? 'Ready y SENTRI frente al carril general | Border Pulse'
+    ? 'Ready y SENTRI frente al carril general | BorderPulse'
     : fitTitle(['Lane Flip Watch: when Ready or SENTRI is reported slower', 'Lane Flip Watch: when Ready or SENTRI is slower']);
 }
 

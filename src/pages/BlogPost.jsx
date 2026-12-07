@@ -17,7 +17,7 @@ const STRINGS = {
     allPosts: 'All posts',
     by: 'By',
     updated: 'Updated',
-    footer: 'Border Pulse publishes data and links to official sources. Always verify program rules at',
+    footer: 'BorderPulse publishes data and links to official sources. Always verify program rules at',
     and: 'and',
     beforeTravel: 'before you travel.',
     alsoIn: 'Also available in',
@@ -31,7 +31,7 @@ const STRINGS = {
     madeByAi: 'Written by AI, or from AI-assisted templates, using CBP data and recorded sources, and published without individual human review.',
     howMade: 'How guides are made',
     medicalTitle: 'Travel information, not medical advice',
-    medicalBody: 'Border Pulse does not examine, rate or recommend any clinic, dentist, doctor or pharmacy, and the businesses named or listed here are independent. Check a provider’s license, talk with your own doctor before treatment, and check official rules for bringing medicine back.',
+    medicalBody: 'BorderPulse does not examine, rate or recommend any clinic, dentist, doctor or pharmacy, and the businesses named or listed here are independent. Check a provider’s license, talk with your own doctor before treatment, and check official rules for bringing medicine back.',
     terms: 'Terms of use',
     related: 'Related guides',
   },
@@ -39,7 +39,7 @@ const STRINGS = {
     allPosts: 'Todos los posts',
     by: 'Por',
     updated: 'Actualizado',
-    footer: 'Border Pulse publica datos y enlaces a fuentes oficiales. Siempre verifica las reglas en',
+    footer: 'BorderPulse publica datos y enlaces a fuentes oficiales. Siempre verifica las reglas en',
     and: 'y',
     beforeTravel: 'antes de viajar.',
     alsoIn: 'Disponible en',
@@ -53,7 +53,7 @@ const STRINGS = {
     madeByAi: 'Escrito por IA, o con plantillas asistidas por IA, con datos de CBP y fuentes registradas, y publicado sin revisión humana individual.',
     howMade: 'Cómo se hacen las guías',
     medicalTitle: 'Información de viaje, no consejo médico',
-    medicalBody: 'Border Pulse no examina, califica ni recomienda ninguna clínica, dentista, médico o farmacia, y los negocios mencionados o anunciados aquí son independientes. Revisa la cédula del proveedor, habla con tu propio médico antes de un tratamiento y consulta las reglas oficiales para traer medicamentos.',
+    medicalBody: 'BorderPulse no examina, califica ni recomienda ninguna clínica, dentista, médico o farmacia, y los negocios mencionados o anunciados aquí son independientes. Revisa la cédula del proveedor, habla con tu propio médico antes de un tratamiento y consulta las reglas oficiales para traer medicamentos.',
     terms: 'Términos de uso',
     related: 'Guías relacionadas',
   },
@@ -145,8 +145,8 @@ export default function BlogPost() {
   const whatsappUrl = `${guideUrl}?utm_source=whatsapp&utm_medium=share&utm_campaign=guide`;
   const copyUrl = `${guideUrl}?utm_source=copy&utm_medium=share&utm_campaign=guide`;
   const shareText = lang === 'es'
-    ? `Lee esta guía de Border Pulse: ${fm.title}`
-    : `Read this Border Pulse guide: ${fm.title}`;
+    ? `Lee esta guía de BorderPulse: ${fm.title}`
+    : `Read this BorderPulse guide: ${fm.title}`;
   const copyGuideLink = async () => {
     try {
       await navigator.clipboard.writeText(copyUrl);

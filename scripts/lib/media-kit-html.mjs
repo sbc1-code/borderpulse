@@ -19,14 +19,14 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 
 const COPY = {
   en: {
-    title: 'Media kit | Border Pulse',
-    desc: 'Border Pulse audience figures, where a sponsored listing shows, what it includes and what it costs.',
+    title: 'Media kit | BorderPulse',
+    desc: 'BorderPulse audience figures, where a sponsored listing shows, what it includes and what it costs.',
     kicker: 'Media kit',
-    h1: 'Sponsor a spot on Border Pulse',
-    intro: 'Border Pulse shows official CBP wait times for U.S.-Mexico border crossings, in English and Spanish. It is free to use. Ads and sponsored listings pay for it.',
+    h1: 'Sponsor a spot on BorderPulse',
+    intro: 'BorderPulse shows official CBP wait times for U.S.-Mexico border crossings, in English and Spanish. It is free to use. Ads and sponsored listings pay for it.',
     whereTitle: 'Where your card shows',
     from: 'from',
-    cityPage: 'Plus the city’s own page on Border Pulse.',
+    cityPage: 'Plus the city’s own page on BorderPulse.',
     getTitle: 'What a listing includes',
     rulesTitle: 'The rules',
     priceTitle: 'Price',
@@ -43,14 +43,14 @@ const COPY = {
     otherLang: 'Versión en español',
   },
   es: {
-    title: 'Kit de medios | Border Pulse',
-    desc: 'Cifras de audiencia de Border Pulse, dónde aparece un anuncio patrocinado, qué incluye y cuánto cuesta.',
+    title: 'Kit de medios | BorderPulse',
+    desc: 'Cifras de audiencia de BorderPulse, dónde aparece un anuncio patrocinado, qué incluye y cuánto cuesta.',
     kicker: 'Kit de medios',
-    h1: 'Patrocina un espacio en Border Pulse',
-    intro: 'Border Pulse muestra los tiempos de espera oficiales de CBP en los cruces entre EE. UU. y México, en inglés y español. Es gratis. La publicidad y los anuncios patrocinados lo pagan.',
+    h1: 'Patrocina un espacio en BorderPulse',
+    intro: 'BorderPulse muestra los tiempos de espera oficiales de CBP en los cruces entre EE. UU. y México, en inglés y español. Es gratis. La publicidad y los anuncios patrocinados lo pagan.',
     whereTitle: 'Dónde aparece tu tarjeta',
     from: 'desde',
-    cityPage: 'Además, la página de la ciudad en Border Pulse.',
+    cityPage: 'Además, la página de la ciudad en BorderPulse.',
     getTitle: 'Qué incluye un anuncio',
     rulesTitle: 'Las reglas',
     priceTitle: 'Precio',
@@ -166,7 +166,7 @@ ${head.hreflangs.map((h) => `<link rel="alternate" hreflang="${h.lang}" href="${
 <body>
 <main class="sheet" data-read="${AUDIENCE_READ}">
   <div class="top">
-    <a class="brand" href="${l === 'es' ? '/es/' : '/'}"><img src="/favicon.svg?v=2" alt="" />Border Pulse</a>
+    <a class="brand" href="${l === 'es' ? '/es/' : '/'}"><img src="/favicon.svg?v=2" alt="" />BorderPulse</a>
     <a class="lang" href="${MEDIA_KIT_PATHS[head.other]}" hreflang="${head.other}">${esc(t.otherLang)}</a>
   </div>
   <p class="kicker" style="margin-top:18px">${esc(t.kicker)} · ${esc(monthLabel(lang))}</p>

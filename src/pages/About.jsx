@@ -84,7 +84,7 @@ export default function About() {
 
       <header className="mb-6">
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          {language === 'en' ? 'About Border Pulse' : 'Acerca de Border Pulse'}
+          {language === 'en' ? 'About BorderPulse' : 'Acerca de BorderPulse'}
         </h1>
         <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
           {language === 'en'
@@ -221,8 +221,8 @@ export default function About() {
       <footer className="text-xs text-slate-500 dark:text-slate-400 border-t border-slate-200 dark:border-gray-700 pt-3">
         <p>
           {language === 'en'
-            ? 'Border Pulse is an independent project. Not affiliated with U.S. Customs and Border Protection or any government agency. Wait time data is sourced from CBP\'s public feed at '
-            : 'Border Pulse es un proyecto independiente. No afiliado a U.S. Customs and Border Protection ni a ninguna agencia gubernamental. Los datos provienen del feed público de CBP en '}
+            ? 'BorderPulse is an independent project. Not affiliated with U.S. Customs and Border Protection or any government agency. Wait time data is sourced from CBP\'s public feed at '
+            : 'BorderPulse es un proyecto independiente. No afiliado a U.S. Customs and Border Protection ni a ninguna agencia gubernamental. Los datos provienen del feed público de CBP en '}
           <a href="https://bwt.cbp.gov/" target="_blank" rel="noopener noreferrer" className="underline inline-flex items-center gap-1">
             bwt.cbp.gov <ExternalLink className="w-3 h-3" />
           </a>

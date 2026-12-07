@@ -392,7 +392,7 @@ Snapshot of features live on borderpulse.com today.
 - [x] Sponsored card and `src/lib/sponsors.js`, one commercial spot per page (#190).
 - [x] First sponsor live on five El Paso/Juárez crossing pages and four guides (#190, #191).
 - [x] Juárez dentist crossing guide, EN and ES (#190).
-- [x] Sponsor WhatsApp message names Border Pulse (#192).
+- [x] Sponsor WhatsApp message names BorderPulse (#192).
 
 ### Checks due
 

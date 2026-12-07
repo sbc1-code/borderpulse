@@ -13,11 +13,11 @@ export default function Privacy({ lang = 'en' }) {
   const rights = privacyRightsSections(lang);
 
   useEffect(() => {
-    const title = es ? 'Privacidad | Border Pulse' : 'Privacy | Border Pulse';
+    const title = es ? 'Privacidad | BorderPulse' : 'Privacy | BorderPulse';
     const canonical = `https://borderpulse.com/${es ? 'privacidad' : 'privacy'}/`;
     const description = es
-      ? 'Aviso sobre preferencias del navegador, analítica y publicidad de terceros en Border Pulse.'
-      : 'Notice about browser preferences, analytics, and third-party advertising on Border Pulse.';
+      ? 'Aviso sobre preferencias del navegador, analítica y publicidad de terceros en BorderPulse.'
+      : 'Notice about browser preferences, analytics, and third-party advertising on BorderPulse.';
     updatePageMeta({ title, description, ogTitle: title, ogDescription: description, ogUrl: canonical, canonical, lang: es ? 'es' : 'en' });
     return () => resetPageMeta();
   }, [es]);
@@ -36,8 +36,8 @@ export default function Privacy({ lang = 'en' }) {
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
           {es
-            ? 'Este aviso describe los servicios y las preferencias que utiliza el sitio público de Border Pulse.'
-            : 'This notice describes the services and preferences used by the public Border Pulse site.'}
+            ? 'Este aviso describe los servicios y las preferencias que utiliza el sitio público de BorderPulse.'
+            : 'This notice describes the services and preferences used by the public BorderPulse site.'}
         </p>
       </header>
 

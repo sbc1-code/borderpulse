@@ -10,7 +10,7 @@ const PILLARS = ['crossing-guides', 'data-analysis', 'policy-programs', 'travele
 
 const STRINGS = {
   en: {
-    title: 'Border Pulse Blog',
+    title: 'BorderPulse Blog',
     subtitle:
       'Data-driven guides to crossing the U.S.-Mexico border. Hour by hour patterns, neutral program explainers, and trip planning for the people who actually cross. Every program rule links to the official source.',
     none: 'No matching guides.',
@@ -24,7 +24,7 @@ const STRINGS = {
     resetFilters: 'Show all guides',
   },
   es: {
-    title: 'Blog de Border Pulse',
+    title: 'Blog de BorderPulse',
     subtitle:
       'Guías basadas en datos para cruzar la frontera EE.UU.-México. Patrones hora por hora, explicaciones neutrales de programas y planeación de viaje para quienes cruzan a diario. Cada regla enlaza a su fuente oficial.',
     none: 'No hay guías que coincidan.',
@@ -83,7 +83,7 @@ export default function Blog() {
   }, [langPosts, pillar, query]);
 
   useEffect(() => {
-    const title = 'Border Pulse Blog | Crossing data, guides, and program explainers';
+    const title = 'BorderPulse Blog | Crossing data, guides, and program explainers';
     const description = 'Data-driven guides to crossing the U.S.-Mexico border. Hour by hour patterns, neutral program explainers, and trip planning. Every program rule links to the official source.';
     updatePageMeta({
       title,
