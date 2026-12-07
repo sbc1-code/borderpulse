@@ -69,6 +69,8 @@
 // Sponsors:
 //   sponsor-click       sponsor id, placement (crossing-<slug> | guide-<slug>), action=site|whatsapp
 //   sponsor-checkout    open listing spot tapped; slot, placement=city (none on the sales page)
+//   sponsor-contact     a business opens the sales email or the media kit; method=email|media-kit,
+//                       source=advertise (the advertise page)
 //
 // Clinic requests (Juárez medical guides, src/components/blog/ClinicRequest.jsx):
 //   clinic-request-start   first focus in the form; slug only
