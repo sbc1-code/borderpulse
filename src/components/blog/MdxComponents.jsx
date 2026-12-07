@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '@/lib/LangContext';
 import OfficialSource from './OfficialSource';
@@ -7,6 +8,11 @@ import InArticleAd from './InArticleAd';
 import CrossingWaitLinks from './CrossingWaitLinks';
 import FeaturedSponsor from './FeaturedSponsor';
 import ClinicRequest from './ClinicRequest';
+import BottomAdSlot from '@/components/ads/BottomAdSlot';
+import { lazyWithRetry } from '@/lib/lazyWithRetry';
+
+// Camera players load in their own chunk, only on guides that use them.
+const CrossingCameras = lazyWithRetry(() => import('./CrossingCameras'));
 
 // Spanish posts link the Spanish crossing page, like CrossingWaitLinks.
 function CrossingLink({ slug, children }) {
@@ -27,6 +33,8 @@ export const mdxComponents = {
   CrossingWaitLinks,
   FeaturedSponsor,
   ClinicRequest,
+  CrossingCameras: (props) => <Suspense fallback={null}><CrossingCameras {...props} /></Suspense>,
+  BottomAdSlot: (props) => <div className="not-prose"><BottomAdSlot {...props} /></div>,
   a: (props) => {
     const isExternal = /^https?:\/\//.test(props.href || '');
     if (isExternal) {
