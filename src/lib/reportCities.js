@@ -69,6 +69,14 @@ export const REPORT_CITIES = [
 export const reportCityById = id => REPORT_CITIES.find(c => c.id === id) || null;
 export const reportCityForSlug = slug => REPORT_CITIES.find(c => c.crossings.some(([s]) => s === slug)) || null;
 
+// The report's own name, as its h1 starts: "Nogales border wait times today",
+// "Garitas de Nogales hoy". Links to the report use it as their words, so they
+// carry what people search for the city ("nogales border wait times today").
+export function cityReportName(city, lang = 'en') {
+  if (lang === 'es') return `${city.term.charAt(0).toUpperCase()}${city.term.slice(1)} de ${city.name} hoy`;
+  return `${city.name} border wait times today`;
+}
+
 const WEEKDAYS = {
   en: ['Sundays', 'Mondays', 'Tuesdays', 'Wednesdays', 'Thursdays', 'Fridays', 'Saturdays'],
   es: ['domingos', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábados'],

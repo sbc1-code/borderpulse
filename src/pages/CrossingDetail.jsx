@@ -40,7 +40,7 @@ import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
-import { reportCityForSlug } from '@/lib/reportCities';
+import { cityReportName, reportCityForSlug } from '@/lib/reportCities';
 import { SOUTHBOUND_GUIDE } from '@/lib/southboundGuides';
 import { reportAge } from '@/lib/reportAge';
 import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
@@ -388,7 +388,8 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
 
   const coords = getCrossingCoords(crossing);
   const externalMaps = coords ? mapAppLinks(coords.lat, coords.lng, crossingDisplayName(crossing, language)) : [];
-  const cityTerm = city ? `${city.term.charAt(0).toUpperCase()}${city.term.slice(1)}` : '';
+  // Same words as the city report's h1: "Nogales border wait times today", "Garitas de Nogales hoy".
+  const cityReport = city ? cityReportName(city, language) : '';
   // "Bridge of the Americas (BOTA)", not CBP's "El Paso - Bridge of the Americas (BOTA)".
   const shortName = city?.crossings.find(([citySlug]) => citySlug === canonicalSlug)?.[1] || crossing.name;
   const cityHref = city ? `/${es ? 'ciudad' : 'city'}/${city.id}/` : null;
@@ -433,7 +434,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             <>
               <span aria-hidden="true"> · </span>
               <Link to={cityHref} className="font-medium text-emerald-800 underline underline-offset-2 dark:text-emerald-300">
-                {es ? `${cityTerm} de ${city.name}` : `${city.name} report`}
+                {cityReport}
               </Link>
             </>
           )}
@@ -897,7 +898,7 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
               {cityHref && (
                 <PlanLink
                   to={cityHref}
-                  title={es ? `${cityTerm} de ${city.name} hoy` : `${city.name} border report`}
+                  title={cityReport}
                   sub={es ? 'Todos los cruces, cada carril' : 'Every crossing, every lane'}
                 />
               )}

@@ -5,8 +5,9 @@ import { pickLightestHour } from './recommendations.js';
 import { nowInTz } from '../components/utils/crossingMeta.js';
 import { hasCameras } from './cameraPorts.js';
 import { crossingName } from './crossingEsNames.js';
+import { cityReportName } from './reportCities.js';
 
-export { REPORT_CITIES, reportCityById, reportCityForSlug, formatHourLabel, weekdayPlural } from './reportCities.js';
+export { REPORT_CITIES, reportCityById, reportCityForSlug, cityReportName, formatHourLabel, weekdayPlural } from './reportCities.js';
 export { crossingName } from './crossingEsNames.js';
 
 // How people search for the city on each side when it differs from its name.
@@ -51,7 +52,7 @@ export function cityReportMeta(city, lang = 'en') {
     const search = SEARCH_NAMES[city.id] || city.name;
     const shortWhere = joinLabels(shorts, 'es');
     return {
-      h1: `${term} de ${city.name} hoy: ${waits}`,
+      h1: `${cityReportName(city, 'es')}: ${waits}`,
       title: fitTitle([
         ...lists.map(list => `Reporte de ${city.term} ${search} hoy: ${list}`),
         ...lists.map(list => `${term} de ${city.name} hoy: ${list}`),
@@ -70,7 +71,7 @@ export function cityReportMeta(city, lang = 'en') {
     };
   }
   return {
-    h1: `${city.name} border wait times today`,
+    h1: cityReportName(city, 'en'),
     title: fitTitle([`${city.name} border wait times today: ${labels.join(', ')}`, `${city.name} border wait times today, by lane`, `${city.name} border wait times today`]),
     desc: fitDescription([
       `CBP-reported waits to enter the U.S. from ${city.name}: ${where}. Cars, Ready Lane, SENTRI and pedestrians, each with its report time.`,

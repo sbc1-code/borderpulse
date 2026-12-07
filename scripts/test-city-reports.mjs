@@ -178,3 +178,21 @@ test('the city page camera list matches cameras.js for every published crossing'
   assert.ok(ports.length > 30);
   for (const port of ports) assert.equal(hasCameras(port), Boolean(cameraSourceFor(port)), port);
 });
+
+test('crossing pages link their city report with the words of its h1', async () => {
+  const { cityReportName } = await import('../src/lib/reportCities.js');
+  assert.equal(cityReportName(reportCityById('nogales'), 'en'), 'Nogales border wait times today');
+  assert.equal(cityReportName(reportCityById('nogales'), 'es'), 'Garitas de Nogales hoy');
+  assert.equal(cityReportName(reportCityById('juarez'), 'es'), 'Puentes de Ciudad Juárez hoy');
+  assert.equal(cityReportName(reportCityById('mexicali'), 'en'), 'Mexicali border wait times today');
+  for (const city of REPORT_CITIES) {
+    assert.equal(cityReportMeta(city, 'en').h1, cityReportName(city, 'en'));
+    assert.ok(cityReportMeta(city, 'es').h1.startsWith(`${cityReportName(city, 'es')}: `), city.id);
+  }
+  // Both links on the crossing page (header and "Plan around the wait") use it,
+  // not the old "Nogales report" / "Nogales border report" words.
+  const page = fs.readFileSync(new URL('../src/pages/CrossingDetail.jsx', import.meta.url), 'utf8');
+  assert.match(page, /import \{[^}]*\bcityReportName\b[^}]*\} from '@\/lib\/reportCities'/);
+  assert.doesNotMatch(page, /city\.name\} (border )?report`/);
+  assert.equal((page.match(/\{cityReport\}|title=\{cityReport\}/g) || []).length, 2);
+});
