@@ -66,7 +66,7 @@ export default class ErrorBoundary extends React.Component {
                 Something went wrong
               </h2>
               <p className="text-sm text-slate-400">
-                Border Pulse encountered an error. This is usually temporary
+                BorderPulse encountered an error. This is usually temporary
                 — try refreshing.
               </p>
               <Button

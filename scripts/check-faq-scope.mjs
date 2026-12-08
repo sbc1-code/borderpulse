@@ -7,14 +7,14 @@ import { buildSlugMap } from '../src/lib/slugs.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const origin = 'https://borderpulse.com';
-const sharedTypes = ['WebApplication', 'Dataset', 'Organization', 'WebSite'];
+const sharedTypes = ['Organization', 'WebSite'];
 const removedQuestions = [
   'Where do northbound wait times come from?',
   'How are southbound delays estimated?',
   'What does no current wait time mean?',
   'What runs in my browser?',
 ];
-const activeSouthboundClaim = 'Border Pulse estimates delay at major crossings using live routing conditions';
+const activeSouthboundClaim = 'estimates delay at major crossings using live routing conditions';
 const enArticle = '/blog/san-ysidro-vs-otay-mesa/';
 const esArticle = '/blog/san-ysidro-vs-otay-cual-es-mas-rapida/';
 
@@ -102,16 +102,16 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
 
   const twins = (en, es) => ({ en, es, 'x-default': en });
   const representatives = [
-    { route: '/', title: 'US-Mexico Border Wait Times by Crossing |', hreflangs: twins('/', '/es/') },
-    { route: '/es/', title: 'Garitas y puentes: tiempos de espera hoy |', lang: 'es', hreflangs: twins('/', '/es/') },
-    { route: '/methodology/', title: 'Methodology |', types: ['BreadcrumbList'], hreflangs: twins('/methodology/', '/metodologia/') },
-    { route: '/metodologia/', title: 'Metodología |', lang: 'es', types: ['BreadcrumbList'], hreflangs: twins('/methodology/', '/metodologia/') },
-    { route: '/privacy/', title: 'Privacy and advertising |', hreflangs: twins('/privacy/', '/privacidad/') },
-    { route: '/privacidad/', title: 'Privacidad y publicidad |', lang: 'es', hreflangs: twins('/privacy/', '/privacidad/') },
-    { route: '/crossing/san-ysidro/', title: 'San Ysidro border wait times today', types: ['Place', 'FAQPage', 'BreadcrumbList'] },
-    { route: '/blog/', title: 'Border Pulse Blog |', types: ['Blog', 'BreadcrumbList'] },
-    { route: enArticle, title: 'San Ysidro vs Otay Mesa:', types: ['BlogPosting', 'BreadcrumbList'], hreflangs: twins(enArticle, esArticle) },
-    { route: esArticle, title: 'San Ysidro vs Otay Mesa:', lang: 'es', types: ['BlogPosting', 'BreadcrumbList'], hreflangs: twins(enArticle, esArticle) },
+    { route: '/', title: 'US-Mexico Border Wait Times by Crossing |', types: ['WebApplication', 'Dataset'], hreflangs: twins('/', '/es/') },
+    { route: '/es/', title: 'Garitas y puentes: tiempos de espera hoy |', lang: 'es', types: ['WebApplication', 'Dataset'], hreflangs: twins('/', '/es/') },
+    { route: '/methodology/', title: 'Methodology |', types: ['BreadcrumbList'], forbid: ['WebApplication', 'Dataset'], hreflangs: twins('/methodology/', '/metodologia/') },
+    { route: '/metodologia/', title: 'Metodología |', lang: 'es', types: ['BreadcrumbList'], forbid: ['WebApplication', 'Dataset'], hreflangs: twins('/methodology/', '/metodologia/') },
+    { route: '/privacy/', title: 'Privacy and advertising |', forbid: ['WebApplication', 'Dataset'], hreflangs: twins('/privacy/', '/privacidad/') },
+    { route: '/privacidad/', title: 'Privacidad y publicidad |', lang: 'es', forbid: ['WebApplication', 'Dataset'], hreflangs: twins('/privacy/', '/privacidad/') },
+    { route: '/crossing/san-ysidro/', title: 'San Ysidro border wait times today', types: ['Place', 'FAQPage', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'] },
+    { route: '/blog/', title: 'BorderPulse Blog |', types: ['Blog', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'] },
+    { route: enArticle, title: 'San Ysidro vs Otay Mesa:', types: ['BlogPosting', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'], hreflangs: twins(enArticle, esArticle) },
+    { route: esArticle, title: 'San Ysidro vs Otay Mesa:', lang: 'es', types: ['BlogPosting', 'BreadcrumbList'], forbid: ['WebApplication', 'Dataset'], hreflangs: twins(enArticle, esArticle) },
   ];
   for (const sample of representatives) {
     const html = fs.readFileSync(path.join(distDir, sample.route, 'index.html'), 'utf8');
@@ -124,10 +124,17 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
     const meta = tags(html, 'meta');
     assert.ok(meta.find((tag) => tag.name === 'description')?.content, `${sample.route}: missing description`);
     assert.equal(meta.find((tag) => tag.property === 'og:url')?.content, canonical, `${sample.route}: og:url changed`);
+    assert.equal(meta.find((tag) => tag.property === 'og:locale')?.content, sample.lang === 'es' ? 'es_MX' : 'en_US', `${sample.route}: og:locale mismatch`);
     for (const name of ['og:title', 'og:description', 'og:image', 'twitter:title', 'twitter:description', 'twitter:image']) {
       assert.ok(meta.find((tag) => (tag.property || tag.name) === name)?.content, `${sample.route}: missing ${name}`);
     }
     assertTypes(schemas, [...sharedTypes, ...(sample.types || [])], sample.route);
+    if (sample.forbid) {
+      const actualTypes = new Set(allNodes.map((node) => node['@type']));
+      for (const forbidden of sample.forbid) {
+        assert.ok(!actualTypes.has(forbidden), `${sample.route}: must not inherit homepage ${forbidden} schema`);
+      }
+    }
     const graph = schemas.find((schema) => Array.isArray(schema?.['@graph']))?.['@graph'];
     assert.deepEqual(graph?.map((node) => node['@type']), sharedTypes, `${sample.route}: shared graph changed`);
     if (sample.hreflangs) assertHreflangs(html, sample.hreflangs, sample.route);
@@ -213,14 +220,14 @@ export async function checkFaqNavigation(page, baseUrl) {
   const faq = page.locator('#root details').filter({ hasText: 'Frequently asked questions' });
   await faq.locator('summary').click();
   await faq.getByText('Where do northbound wait times come from?', { exact: true }).waitFor();
-  await faq.getByText('CBP does not publish southbound wait times. Border Pulse has paused its paid estimates and currently shows official northbound data only.', { exact: true }).waitFor();
+  await faq.getByText('CBP does not publish southbound wait times. BorderPulse has paused its paid estimates and currently shows official northbound data only.', { exact: true }).waitFor();
   await page.getByRole('searchbox', { name: 'Search crossings by name or city', exact: true }).fill('San Ysidro');
   await page.locator('#root a[href="/crossing/san-ysidro/"]:visible').first().click();
   await inspect('/crossing/san-ysidro/');
   const menu = page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ });
   if (await menu.isVisible()) await menu.click();
   await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Guides', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'Border Pulse Blog', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'BorderPulse Blog', exact: true }).waitFor();
   await inspect('/blog/');
   await page.locator(`#root a[href="${enArticle}"]`).click();
   await page.locator('#root article[lang="en"]').waitFor();

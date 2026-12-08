@@ -27,6 +27,8 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     ['/privacy/', pair('/privacy/', '/privacidad/')],
     ['/privacidad/', pair('/privacy/', '/privacidad/')],
     ['/terms/', pair('/terms/', '/terminos/')],
+    ['/media-kit/', pair('/media-kit/', '/kit-de-medios/')],
+    ['/kit-de-medios/', pair('/media-kit/', '/kit-de-medios/')],
     ['/terminos/', pair('/terms/', '/terminos/')],
     ['/disclosures/', pair('/disclosures/', '/avisos/')],
     ['/avisos/', pair('/disclosures/', '/avisos/')],
@@ -148,7 +150,7 @@ export async function checkHreflangNavigation(page, baseUrl) {
   const menu = page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ });
   if (await menu.isVisible()) await menu.click();
   await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Guides', exact: true }).click();
-  await page.getByRole('heading', { level: 1, name: 'Border Pulse Blog', exact: true }).waitFor();
+  await page.getByRole('heading', { level: 1, name: 'BorderPulse Blog', exact: true }).waitFor();
   await inspect('/blog/');
   await click(enArticle);
   await inspect(enArticle, pair(enArticle, esArticle));
@@ -171,7 +173,16 @@ export async function checkHreflangNavigation(page, baseUrl) {
   await inspect('/cruce/san-ysidro/', crossingPair);
   await page.getByRole('button', { name: 'EN, Switch to English', exact: true }).filter({ visible: true }).click();
   await inspect('/crossing/san-ysidro/', crossingPair);
-  console.log('[hreflang] PASS: SPA home/language switch → crossing/cruce → best-time → Back → compare → blog → EN/ES article → Back → home');
+  // City reports keep reciprocal hreflang after React hydration and switch cleanly on EN/ES click.
+  const juarezPair = pair('/city/juarez/', '/ciudad/juarez/');
+  await page.goto(new URL('/city/juarez/', baseUrl).href);
+  await page.evaluate((value) => { window.hreflangDocument = value; }, marker);
+  await inspect('/city/juarez/', juarezPair);
+  await page.getByRole('button', { name: 'ES, Cambiar a español', exact: true }).filter({ visible: true }).click();
+  await inspect('/ciudad/juarez/', juarezPair);
+  await page.getByRole('button', { name: 'EN, Switch to English', exact: true }).filter({ visible: true }).click();
+  await inspect('/city/juarez/', juarezPair);
+  console.log('[hreflang] PASS: SPA home/language switch → crossing/cruce → city/ciudad → best-time → Back → compare → blog → EN/ES article → Back → home');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) checkBuiltHreflangs();

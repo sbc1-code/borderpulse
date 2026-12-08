@@ -40,14 +40,14 @@ export const PREPARED_LEGAL_TEXT = {
     en: {
       checkbox: 'Send me an alert when the wait at this crossing drops below the time I chose. I can turn it off at any time.',
       privacy: [
-        'Wait alerts are optional. To send one, Border Pulse stores the crossing, the lane and the wait you chose, together with a browser push subscription (for push alerts) or your email address (for email alerts). It uses them only to send the alerts you asked for.',
+        'Wait alerts are optional. To send one, BorderPulse stores the crossing, the lane and the wait you chose, together with a browser push subscription (for push alerts) or your email address (for email alerts). It uses them only to send the alerts you asked for.',
         'Every alert has a way to turn it off: the bell on the crossing page for push, or the link in each email. Turning an alert off deletes its subscription.',
       ],
     },
     es: {
       checkbox: 'Envíame un aviso cuando la línea de este cruce baje del tiempo que elegí. Puedo apagarlo cuando quiera.',
       privacy: [
-        'Los avisos de la línea son opcionales. Para enviarlos, Border Pulse guarda el cruce, el carril y el tiempo que elegiste, junto con una suscripción de notificaciones del navegador (para avisos push) o tu correo (para avisos por correo). Los usa solo para enviarte los avisos que pediste.',
+        'Los avisos de la línea son opcionales. Para enviarlos, BorderPulse guarda el cruce, el carril y el tiempo que elegiste, junto con una suscripción de notificaciones del navegador (para avisos push) o tu correo (para avisos por correo). Los usa solo para enviarte los avisos que pediste.',
         'Cada aviso tiene una forma de apagarse: la campana en la página del cruce para push, o el enlace en cada correo. Al apagar un aviso se borra su suscripción.',
       ],
     },

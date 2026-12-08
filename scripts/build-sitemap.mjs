@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
@@ -9,6 +10,14 @@ import { homeHreflangs } from '../src/lib/hreflang.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
+
+function fileLastmod(relPath, fallback) {
+  try {
+    const out = execFileSync('git', ['log', '-1', '--format=%cs', '--', relPath], { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(out)) return out;
+  } catch { /* shallow or non-git build */ }
+  return fallback;
+}
 
 async function loadSlugBuilder() {
   const mod = await import(path.resolve(root, 'src/lib/slugs.js'));
@@ -49,7 +58,16 @@ async function main() {
   const doc = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
   const crossings = doc.crossings || [];
   const { portToSlug } = buildSlugMap(crossings);
-  const today = new Date().toISOString().slice(0, 10);
+  const dataDate = /^\d{4}-\d{2}-\d{2}/.test(String(doc.fetched_at || ''))
+    ? String(doc.fetched_at).slice(0, 10)
+    : new Date().toISOString().slice(0, 10);
+  const aboutDate = fileLastmod('src/pages/About.jsx', '2026-12-01');
+  const privacyDate = fileLastmod('src/lib/privacyParagraphs.js', '2026-12-01');
+  const methodologyDate = fileLastmod('src/pages/Methodology.jsx', '2026-12-01');
+  const featureDate = fileLastmod('src/pages/FeatureBusiness.jsx', '2026-12-01');
+  const widgetDate = fileLastmod('src/lib/embedWidget.js', '2026-12-01');
+  const legalDate = fileLastmod('src/lib/legalPages.js', '2026-12-01');
+  const today = dataDate;
 
   const methodologyAlternates = [
     { lang: 'en', href: `${BASE}/methodology/` },
@@ -81,16 +99,16 @@ async function main() {
     { loc: `${BASE}/es/`, changefreq: 'hourly', priority: '0.9', lastmod: today, alternates: homeHreflangs() },
     { loc: `${BASE}/atlas/`, changefreq: 'daily', priority: '0.8', lastmod: today, alternates: atlasAlternates },
     { loc: `${BASE}/es/atlas/`, changefreq: 'daily', priority: '0.8', lastmod: today, alternates: atlasAlternates },
-    { loc: `${BASE}/about/`, changefreq: 'monthly', priority: '0.5', lastmod: today },
+    { loc: `${BASE}/about/`, changefreq: 'monthly', priority: '0.5', lastmod: aboutDate },
     { loc: `${BASE}/best-time/`, changefreq: 'daily', priority: '0.7', lastmod: today },
-    { loc: `${BASE}/privacy/`, changefreq: 'yearly', priority: '0.2', lastmod: today, alternates: privacyAlternates },
-    { loc: `${BASE}/privacidad/`, changefreq: 'yearly', priority: '0.2', lastmod: today, alternates: privacyAlternates },
-    { loc: `${BASE}/methodology/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: methodologyAlternates },
-    { loc: `${BASE}/metodologia/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: methodologyAlternates },
-    { loc: `${BASE}/feature-your-business/`, changefreq: 'monthly', priority: '0.4', lastmod: today, alternates: featureAlternates },
-    { loc: `${BASE}/anunciate/`, changefreq: 'monthly', priority: '0.4', lastmod: today, alternates: featureAlternates },
-    { loc: `${BASE}/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
-    { loc: `${BASE}/es/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: today, alternates: widgetAlternates },
+    { loc: `${BASE}/privacy/`, changefreq: 'yearly', priority: '0.2', lastmod: privacyDate, alternates: privacyAlternates },
+    { loc: `${BASE}/privacidad/`, changefreq: 'yearly', priority: '0.2', lastmod: privacyDate, alternates: privacyAlternates },
+    { loc: `${BASE}/methodology/`, changefreq: 'monthly', priority: '0.5', lastmod: methodologyDate, alternates: methodologyAlternates },
+    { loc: `${BASE}/metodologia/`, changefreq: 'monthly', priority: '0.5', lastmod: methodologyDate, alternates: methodologyAlternates },
+    { loc: `${BASE}/feature-your-business/`, changefreq: 'monthly', priority: '0.4', lastmod: featureDate, alternates: featureAlternates },
+    { loc: `${BASE}/anunciate/`, changefreq: 'monthly', priority: '0.4', lastmod: featureDate, alternates: featureAlternates },
+    { loc: `${BASE}/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: widgetDate, alternates: widgetAlternates },
+    { loc: `${BASE}/es/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: widgetDate, alternates: widgetAlternates },
   ];
   // Terms, disclosures and accessibility, each with its Spanish twin.
   const { LEGAL_PAGES } = await import('../src/lib/legalPages.js');
@@ -101,7 +119,7 @@ async function main() {
       { lang: 'x-default', href: `${BASE}${page.paths.en}` },
     ];
     for (const lang of ['en', 'es']) {
-      urls.push({ loc: `${BASE}${page.paths[lang]}`, changefreq: 'yearly', priority: '0.2', lastmod: today, alternates });
+      urls.push({ loc: `${BASE}${page.paths[lang]}`, changefreq: 'yearly', priority: '0.2', lastmod: legalDate, alternates });
     }
   }
   const { REPORT_CITIES } = await import('../src/lib/cityReports.js');

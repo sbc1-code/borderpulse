@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '@/lib/LangContext';
 import OfficialSource from './OfficialSource';
@@ -7,6 +8,16 @@ import InArticleAd from './InArticleAd';
 import CrossingWaitLinks from './CrossingWaitLinks';
 import FeaturedSponsor from './FeaturedSponsor';
 import ClinicRequest from './ClinicRequest';
+// Only the Laredo bridge cameras guides use this, and it pulls in the camera
+// table, so it loads on demand instead of riding in every guide's bundle.
+const BridgeStillsLazy = lazy(() => import('./BridgeStills'));
+function BridgeStills(props) {
+  return (
+    <Suspense fallback={null}>
+      <BridgeStillsLazy {...props} />
+    </Suspense>
+  );
+}
 
 // Spanish posts link the Spanish crossing page, like CrossingWaitLinks.
 function CrossingLink({ slug, children }) {
@@ -27,6 +38,7 @@ export const mdxComponents = {
   CrossingWaitLinks,
   FeaturedSponsor,
   ClinicRequest,
+  BridgeStills,
   a: (props) => {
     const isExternal = /^https?:\/\//.test(props.href || '');
     if (isExternal) {

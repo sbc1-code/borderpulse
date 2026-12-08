@@ -133,7 +133,7 @@ test('dispatch only accepts this repo collector on main', async () => {
 
 const ENV = {
   BLOB_READ_WRITE_TOKEN: 'x', ALERTS_SECRET: 's'.repeat(40), VAPID_PUBLIC_KEY: 'p', VAPID_PRIVATE_KEY: 'k',
-  RESEND_API_KEY: 'r', ALERTS_FROM_EMAIL: 'Border Pulse <alerts@borderpulse.com>',
+  RESEND_API_KEY: 'r', ALERTS_FROM_EMAIL: 'BorderPulse <alerts@borderpulse.com>',
 };
 const CROSSINGS = { 240201: { slug: 'el-paso-bridge-of-the-americas-bota', name: { en: 'BOTA', es: 'Puente Libre' } } };
 

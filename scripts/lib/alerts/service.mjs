@@ -318,8 +318,8 @@ function footer(lang, env) {
   const address = typeof env.ALERTS_POSTAL_ADDRESS === 'string' && env.ALERTS_POSTAL_ADDRESS.trim() ? env.ALERTS_POSTAL_ADDRESS.trim() : '';
   const lines = [
     lang === 'es'
-      ? 'Border Pulse · borderpulse.com · Tiempos de espera reportados por U.S. Customs and Border Protection.'
-      : 'Border Pulse · borderpulse.com · Wait times as reported by U.S. Customs and Border Protection.',
+      ? 'BorderPulse · borderpulse.com · Tiempos de espera reportados por U.S. Customs and Border Protection.'
+      : 'BorderPulse · borderpulse.com · Wait times as reported by U.S. Customs and Border Protection.',
   ];
   if (address) lines.push(address);
   return lines;
@@ -336,7 +336,7 @@ function htmlBody(paragraphs, { button, unsubscribeUrl, unsubscribeLabel, footer
 export function confirmationEmail({ to, lang, lane, threshold, name, confirmUrl, unsubscribeUrl }, env = process.env) {
   const es = lang === 'es';
   const laneName = alertLaneName(lane, lang);
-  const subject = es ? 'Confirma tu alerta de Border Pulse' : 'Confirm your Border Pulse wait alert';
+  const subject = es ? 'Confirma tu alerta de BorderPulse' : 'Confirm your BorderPulse wait alert';
   const paragraphs = es
     ? [
         `Confirma para recibir un correo cuando CBP reporte ${threshold} minutos o menos en el ${laneName} de ${name}, hacia EE.UU.`,

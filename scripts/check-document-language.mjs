@@ -105,16 +105,35 @@ export async function checkDocumentLanguage(page, context, baseUrl) {
     await inspect(esArticle, 'es');
     await click('/');
     await inspect('/', 'es');
-    // Explicit EN/ES routes must not inherit a contradictory UI preference.
-    for (const [route, lang] of [['/methodology/', 'en'], ['/metodologia/', 'es'], ['/privacy/', 'en'], ['/privacidad/', 'es'], ['/terms/', 'en'], ['/terminos/', 'es'], ['/disclosures/', 'en'], ['/avisos/', 'es'], ['/accessibility/', 'en'], ['/accesibilidad/', 'es'], ['/feature-your-business/', 'en'], ['/anunciate/', 'es']]) {
-      await page.goto(new URL(route, baseUrl).href);
-      await inspect(route, lang);
-      await switchTo(lang === 'en' ? 'es' : 'en');
-      await inspect(route, lang);
-      await page.evaluate(() => {
-        localStorage.setItem('borderPulse_language', 'es');
-      });
+    // Explicit EN/ES routes must not inherit a contradictory UI preference,
+    // and clicking the header EN/ES toggle navigates directly to the twin route.
+    for (const [enRoute, esRoute] of [
+      ['/methodology/', '/metodologia/'],
+      ['/privacy/', '/privacidad/'],
+      ['/terms/', '/terminos/'],
+      ['/disclosures/', '/avisos/'],
+      ['/accessibility/', '/accesibilidad/'],
+      ['/feature-your-business/', '/anunciate/'],
+      ['/city/juarez/', '/ciudad/juarez/'],
+    ]) {
+      await page.evaluate(() => { localStorage.setItem('borderPulse_language', 'es'); });
+      await page.goto(new URL(enRoute, baseUrl).href);
+      await inspect(enRoute, 'en');
+      await switchTo('es');
+      await inspect(esRoute, 'es');
+      await page.evaluate(() => { localStorage.setItem('borderPulse_language', 'en'); });
+      await page.goto(new URL(esRoute, baseUrl).href);
+      await inspect(esRoute, 'es');
+      await switchTo('en');
+      await inspect(enRoute, 'en');
     }
+    // Blog guide toggle also navigates to the translation twin when present.
+    await page.goto(new URL(enArticle, baseUrl).href);
+    await inspect(enArticle, 'en');
+    await switchTo('es');
+    await inspect(esArticle, 'es');
+    await switchTo('en');
+    await inspect(enArticle, 'en');
     for (const preference of [null, 'en']) {
       await page.evaluate(value => {
         if (value === null) localStorage.removeItem('borderPulse_language');

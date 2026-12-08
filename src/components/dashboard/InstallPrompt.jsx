@@ -27,7 +27,7 @@ function setDismissed() {
 const COPY = {
   en: {
     title: 'Your crossing, one tap away',
-    add: 'Add Border Pulse to your home screen.',
+    add: 'Add BorderPulse to your home screen.',
     ios: 'Tap Share in your browser, then Add to Home Screen.',
     button: 'Add',
     later: 'Not now',
@@ -35,7 +35,7 @@ const COPY = {
   },
   es: {
     title: 'Tu cruce a un toque',
-    add: 'Agrega Border Pulse a tu pantalla de inicio.',
+    add: 'Agrega BorderPulse a tu pantalla de inicio.',
     ios: 'Toca Compartir en tu navegador y luego Agregar a inicio.',
     button: 'Agregar',
     later: 'Ahora no',

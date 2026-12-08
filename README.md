@@ -1,4 +1,4 @@
-# Border Pulse
+# BorderPulse
 
 Reported northbound US-Mexico border waits and historical planning views at [borderpulse.com](https://borderpulse.com). Check each lane’s report clock and the snapshot retrieval date.
 
