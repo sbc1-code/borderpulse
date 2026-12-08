@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T14:55:36.670Z",
-  "snapshot_at": "2026-12-07T14:53:25.917Z",
+  "generated_at": "2026-12-08T04:07:25.807Z",
+  "snapshot_at": "2026-12-08T03:53:19.508Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -55,6 +55,23 @@
     },
     {
       "type": "sunday_spike",
+      "port_slug": "otay-mesa",
+      "port_name": "Otay Mesa",
+      "state": "CA",
+      "severity": 1.6153846153846154,
+      "detected_at": "2026-12-08T04:07:25.807Z",
+      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 170 min around 8 PM — ~262% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 170 min cerca de las 8 PM — ~262% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 170,
+        "overall_median": 65,
+        "samples": 20,
+        "ratio": 2.6153846153846154
+      }
+    },
+    {
+      "type": "sunday_spike",
       "port_slug": "tecate",
       "port_name": "Tecate",
       "state": "CA",
@@ -72,23 +89,6 @@
     },
     {
       "type": "sunday_spike",
-      "port_slug": "otay-mesa",
-      "port_name": "Otay Mesa",
-      "state": "CA",
-      "severity": 1.4285714285714284,
-      "detected_at": "2026-12-07T14:55:36.670Z",
-      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 170 min around 8 PM — ~243% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 170 min cerca de las 8 PM — ~243% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 170,
-        "overall_median": 70,
-        "samples": 20,
-        "ratio": 2.4285714285714284
-      }
-    },
-    {
-      "type": "sunday_spike",
       "port_slug": "nogales-deconcini",
       "port_name": "Nogales - Deconcini",
       "state": "AZ",
@@ -102,6 +102,23 @@
         "overall_median": 35,
         "samples": 22,
         "ratio": 2.2857142857142856
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "brownsville-gateway",
+      "port_name": "Brownsville - Gateway",
+      "state": "TX",
+      "severity": 1.25,
+      "detected_at": "2026-12-08T04:07:25.807Z",
+      "summary_en": "Heads up: Brownsville - Gateway's Sunday peak hits 90 min around 7 PM — ~225% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Brownsville - Gateway alcanza 90 min cerca de las 7 PM — ~225% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 19,
+        "peak_median": 90,
+        "overall_median": 40,
+        "samples": 23,
+        "ratio": 2.25
       }
     },
     {
@@ -127,15 +144,15 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-07T14:55:36.670Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Monday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
-      "summary_es": "Ahora mismo la hora más ligera del lunes en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
+      "detected_at": "2026-12-08T04:07:25.807Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Monday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 35 min.",
+      "summary_es": "Ahora mismo la hora más ligera del lunes en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 35 min.",
       "evidence": {
         "day_of_week": 1,
         "day_label": "Mon",
         "best_hour": 0,
         "best_median": 0,
-        "overall_median": 40,
+        "overall_median": 35,
         "samples": 16
       }
     },
@@ -188,23 +205,6 @@
         "peak_median": 60,
         "overall_median": 30,
         "samples": 22,
-        "ratio": 2
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "brownsville-gateway",
-      "port_name": "Brownsville - Gateway",
-      "state": "TX",
-      "severity": 1,
-      "detected_at": "2026-12-07T14:55:36.670Z",
-      "summary_en": "Heads up: Brownsville - Gateway's Sunday peak hits 90 min around 7 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Brownsville - Gateway alcanza 90 min cerca de las 7 PM — ~200% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 19,
-        "peak_median": 90,
-        "overall_median": 45,
-        "samples": 23,
         "ratio": 2
       }
     },
@@ -267,16 +267,16 @@
       "port_slug": "brownsville-gateway",
       "port_name": "Brownsville - Gateway",
       "state": "TX",
-      "severity": 0.9333333333333333,
-      "detected_at": "2026-12-07T14:55:36.670Z",
-      "summary_en": "Right now Brownsville - Gateway's lightest Monday hour so far is 11 PM (median 3 min) — ~93% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del lunes en Brownsville - Gateway es 11 PM (mediana 3 min) — ~93% debajo de la base de 30 días de 45 min.",
+      "severity": 0.925,
+      "detected_at": "2026-12-08T04:07:25.807Z",
+      "summary_en": "Right now Brownsville - Gateway's lightest Monday hour so far is 11 PM (median 3 min) — ~93% below the 30-day baseline of 40 min.",
+      "summary_es": "Ahora mismo la hora más ligera del lunes en Brownsville - Gateway es 11 PM (mediana 3 min) — ~93% debajo de la base de 30 días de 40 min.",
       "evidence": {
         "day_of_week": 1,
         "day_label": "Mon",
         "best_hour": 23,
         "best_median": 3,
-        "overall_median": 45,
+        "overall_median": 40,
         "samples": 16
       }
     },
@@ -336,24 +336,6 @@
     },
     {
       "type": "lowest_today",
-      "port_slug": "otay-mesa",
-      "port_name": "Otay Mesa",
-      "state": "CA",
-      "severity": 0.6428571428571428,
-      "detected_at": "2026-12-07T14:55:36.670Z",
-      "summary_en": "Right now Otay Mesa's lightest Monday hour so far is 2 AM (median 25 min) — ~64% below the 30-day baseline of 70 min.",
-      "summary_es": "Ahora mismo la hora más ligera del lunes en Otay Mesa es 2 AM (mediana 25 min) — ~64% debajo de la base de 30 días de 70 min.",
-      "evidence": {
-        "day_of_week": 1,
-        "day_label": "Mon",
-        "best_hour": 2,
-        "best_median": 25,
-        "overall_median": 70,
-        "samples": 20
-      }
-    },
-    {
-      "type": "lowest_today",
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
@@ -368,6 +350,24 @@
         "best_median": 30,
         "overall_median": 80,
         "samples": 13
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "otay-mesa",
+      "port_name": "Otay Mesa",
+      "state": "CA",
+      "severity": 0.6153846153846154,
+      "detected_at": "2026-12-08T04:07:25.807Z",
+      "summary_en": "Right now Otay Mesa's lightest Monday hour so far is 2 AM (median 25 min) — ~62% below the 30-day baseline of 65 min.",
+      "summary_es": "Ahora mismo la hora más ligera del lunes en Otay Mesa es 2 AM (mediana 25 min) — ~62% debajo de la base de 30 días de 65 min.",
+      "evidence": {
+        "day_of_week": 1,
+        "day_label": "Mon",
+        "best_hour": 2,
+        "best_median": 25,
+        "overall_median": 65,
+        "samples": 20
       }
     },
     {
