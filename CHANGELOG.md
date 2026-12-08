@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-07 - Southbound guides: one network ad per page
+
+### Fixed
+- Before: four guides placed the in-article ad in the body but did not set `inArticleAd: true`, so the page also rendered the end-of-post ad. Both use the same `guide-native` slot, which is meant to show once per page: `southbound-line-san-luis-arizona-to-mexico`, `fila-para-salir-a-mexico-san-luis-arizona`, `southbound-wait-times-into-mexico`, `fila-para-salir-a-mexico`.
+- After: each sets `inArticleAd: true`, like every other guide that places the ad in its body. One ad after the answer, nothing at the top. No copy, title or description changed.
 ## 2026-12-07 - Eagle Pass Bridge 2 camera guide (EN/ES)
 
 ### Added
