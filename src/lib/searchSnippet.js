@@ -3,7 +3,7 @@
 // brand suffix; the suffix is the first thing dropped, the meaning the last.
 export const TITLE_MAX = 60;
 export const DESCRIPTION_MAX = 160;
-export const BRAND_SUFFIX = ' | Border Pulse';
+export const BRAND_SUFFIX = ' | BorderPulse';
 
 const len = text => [...text].length;
 

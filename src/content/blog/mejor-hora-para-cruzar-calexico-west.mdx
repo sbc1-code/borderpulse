@@ -52,7 +52,7 @@ El Valle Imperial tiene dos garitas de CBP, y la elección no siempre es obvia.
 - **Calexico West (centro)** es la garita histórica y la más cercana al centro de Mexicali. Más tráfico, infraestructura más vieja, pero viaje total más corto si tu destino es El Centro o el Valle Imperial central.
 - **[Calexico East](/cruce/calexico-east/)** es más nuevo, diseñado para autos y tráfico comercial, y generalmente corre esperas más cortas entre semana. Es la mejor opción si tienes flexibilidad en la ruta del lado de EE.UU. y quieres tiempos predecibles.
 
-Abre las dos tarjetas en vivo en pestañas y elige el número más bajo cuando salgas. El [dashboard principal](/) de Border Pulse las muestra lado a lado.
+Abre las dos tarjetas en vivo en pestañas y elige el número más bajo cuando salgas. El [dashboard principal](/) de BorderPulse las muestra lado a lado.
 
 ## Estándar, Ready Lane y SENTRI
 
@@ -87,7 +87,7 @@ La alerta de viaje del DOS para México se actualiza periódicamente y aplica a 
 
 ## Cómo calculamos estos números
 
-Border Pulse jala el tiempo de espera oficial de CBP para Calexico West y guarda una snapshot. La gráfica de arriba es la **mediana** de espera por celda (día de la semana, hora del día) sobre los últimos 30 días, construida con unas 380 muestras individuales. Como una cuadrícula de 7 por 24 es más fina de lo que la cadencia de refresco puede llenar, cada celda se estima con una ventana centrada en esa hora, ampliada como máximo dos horas hacia cada lado y solo lo necesario. Las celdas que aun así no llegan a cinco observaciones se muestran como "datos insuficientes" en lugar de un número. Nunca promediamos entre días, porque el día de la semana es el patrón. La ventana es móvil, así que estas cifras se mueven conforme entran snapshots nuevos y salen los viejos. Los números citados en esta página se recalcularon el 27 de julio de 2026; la gráfica integrada muestra el historial publicado por separado; revisa sus fechas de origen y cobertura. Mediana es más honesta que promedio porque un solo outlier de 240 minutos infla el promedio de una hora típica de 80 minutos a más de 100.
+BorderPulse jala el tiempo de espera oficial de CBP para Calexico West y guarda una snapshot. La gráfica de arriba es la **mediana** de espera por celda (día de la semana, hora del día) sobre los últimos 30 días, construida con unas 380 muestras individuales. Como una cuadrícula de 7 por 24 es más fina de lo que la cadencia de refresco puede llenar, cada celda se estima con una ventana centrada en esa hora, ampliada como máximo dos horas hacia cada lado y solo lo necesario. Las celdas que aun así no llegan a cinco observaciones se muestran como "datos insuficientes" en lugar de un número. Nunca promediamos entre días, porque el día de la semana es el patrón. La ventana es móvil, así que estas cifras se mueven conforme entran snapshots nuevos y salen los viejos. Los números citados en esta página se recalcularon el 27 de julio de 2026; la gráfica integrada muestra el historial publicado por separado; revisa sus fechas de origen y cobertura. Mediana es más honesta que promedio porque un solo outlier de 240 minutos infla el promedio de una hora típica de 80 minutos a más de 100.
 
 Los datos crudos y la metodología viven en [nuestro repo público](https://github.com/sbc1-code/borderpulse). Las snapshots vienen del [feed público de CBP BWT](https://bwt.cbp.gov/), que es la fuente canónica.
 

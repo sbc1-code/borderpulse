@@ -1,6 +1,6 @@
 // Sponsored placements from local businesses. One commercial spot per page; every
 // card is labeled Sponsored. Keep entries factual: name, city, what the business
-// itself lists, links. No medical or price claims in Border Pulse's voice; the
+// itself lists, links. No medical or price claims in BorderPulse's voice; the
 // business owns its own claims, and they are shown as the business's.
 // Remove an entry (or set `until`) to end a placement.
 
@@ -223,7 +223,7 @@ export const CATEGORIES = [
 
 // One Stripe Payment Link per open spot, each limited to one completed
 // purchase. Stripe deactivates a link after its sale, so a spot cannot be sold
-// twice; a second buyer sees "this spot was just taken". Border Pulse reviews
+// twice; a second buyer sees "this spot was just taken". BorderPulse reviews
 // each listing before adding it below, then removes that slot from this map.
 export const LISTING_PRICE_USD = 99;
 export const SLOT_CHECKOUT = {
@@ -278,7 +278,7 @@ export const SPONSORS = [
     },
     url: 'https://constandse-dental.vercel.app/',
     // The card takes the clinic's own look (its site: black and white, tan accent,
-    // Outfit 800, pill buttons) so it reads as the clinic's, not Border Pulse's.
+    // Outfit 800, pill buttons) so it reads as the clinic's, not BorderPulse's.
     // Photo cropped from the clinic's own site; font self-hosted with its license.
     brand: {
       font: 'Outfit',
@@ -294,8 +294,8 @@ export const SPONSORS = [
     whatsapp: '19153007751',
     // Prefilled so the business sees where the patient came from.
     whatsappText: {
-      en: 'Hi, I found your clinic on Border Pulse and would like to book an appointment.',
-      es: 'Hola, encontré su consultorio en Border Pulse y quiero agendar una cita.',
+      en: 'Hi, I found your clinic on BorderPulse and would like to book an appointment.',
+      es: 'Hola, encontré su consultorio en BorderPulse y quiero agendar una cita.',
     },
     guides: [
       'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
@@ -356,7 +356,7 @@ export function offerFor(sponsor, today = todayIso()) {
   return o && (!o.until || today <= o.until) ? o : null;
 }
 
-// Outbound link with UTM so the business can see Border Pulse in its own analytics.
+// Outbound link with UTM so the business can see BorderPulse in its own analytics.
 export function sponsorUrl(sponsor, placement) {
   const u = new URL(sponsor.url);
   u.searchParams.set('utm_source', 'borderpulse');

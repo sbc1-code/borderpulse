@@ -1,4 +1,4 @@
-import { Suspense } from 'react';
+import { lazy, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { useLang } from '@/lib/LangContext';
 import OfficialSource from './OfficialSource';
@@ -13,6 +13,16 @@ import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
 // Camera players load in their own chunk, only on guides that use them.
 const CrossingCameras = lazyWithRetry(() => import('./CrossingCameras'));
+// Only the Laredo bridge cameras guides use this, and it pulls in the camera
+// table, so it loads on demand instead of riding in every guide's bundle.
+const BridgeStillsLazy = lazy(() => import('./BridgeStills'));
+function BridgeStills(props) {
+  return (
+    <Suspense fallback={null}>
+      <BridgeStillsLazy {...props} />
+    </Suspense>
+  );
+}
 
 // Spanish posts link the Spanish crossing page, like CrossingWaitLinks.
 function CrossingLink({ slug, children }) {
@@ -35,6 +45,7 @@ export const mdxComponents = {
   ClinicRequest,
   CrossingCameras: (props) => <Suspense fallback={null}><CrossingCameras {...props} /></Suspense>,
   BottomAdSlot: (props) => <div className="not-prose"><BottomAdSlot {...props} /></div>,
+  BridgeStills,
   a: (props) => {
     const isExternal = /^https?:\/\//.test(props.href || '');
     if (isExternal) {

@@ -285,7 +285,7 @@ async function main() {
     // First-run case only: write a seed empty payload so downstream readers
     // have a well-formed file to parse. Never reached after the first success.
     const empty = {
-      source: 'Border Pulse southbound model (Google Maps Platform Distance Matrix API)',
+      source: 'BorderPulse southbound model (Google Maps Platform Distance Matrix API)',
       source_url: 'https://developers.google.com/maps/documentation/distance-matrix',
       fetched_at: fetchedAt,
       coverage: 'Major passenger crossings only',
@@ -324,14 +324,14 @@ async function main() {
   }
 
   const payload = {
-    source: 'Border Pulse southbound model (Google Maps Platform Distance Matrix API)',
+    source: 'BorderPulse southbound model (Google Maps Platform Distance Matrix API)',
     source_url: 'https://developers.google.com/maps/documentation/distance-matrix',
     fetched_at: fetchedAt,
     coverage: 'Major passenger crossings only',
     count: successes.length,
     crossings: successes,
     errors,
-    note: 'Southbound values are Border Pulse estimates based on live routing conditions near the border, not an official government wait-time feed.',
+    note: 'Southbound values are BorderPulse estimates based on live routing conditions near the border, not an official government wait-time feed.',
   };
 
   await writePayload(payload);

@@ -90,7 +90,7 @@ export default function EmbedSnippetModal({ open, onOpenChange, slug, label, lan
               <iframe
                 key={previewSrc}
                 src={previewSrc}
-                title="Border Pulse embed preview"
+                title="BorderPulse embed preview"
                 width={previewWidth}
                 height={size.h}
                 style={{ border: 0, maxWidth: '100%' }}

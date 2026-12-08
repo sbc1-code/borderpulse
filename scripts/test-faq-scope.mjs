@@ -9,7 +9,7 @@ import { crossingFaq, crossingFaqJsonLd, faqText } from '../src/lib/crossingFaq.
 const script = (value) => `<script type="application/ld+json">${JSON.stringify(value).replace(/<\/script/gi, '<\\/script')}</script>`;
 
 test('parses every JSON-LD block with arrays, graphs, and safe script escaping', () => {
-  const graph = { '@graph': [{ '@type': 'WebSite', name: 'Border Pulse' }] };
+  const graph = { '@graph': [{ '@type': 'WebSite', name: 'BorderPulse' }] };
   const array = [{ '@type': 'Place', name: '</script><script>example</script>' }];
   const html = `${script(graph)}<script>not JSON</script>${script(array).replace('type="application/ld+json"', "id='route' type='application/ld+json'")}`;
   assert.deepEqual(parseJsonLd(html, 'fixture'), [graph, array]);
@@ -36,7 +36,7 @@ test('rejects each removed homepage question, including escaped JSON text', () =
 
 test('rejects the active-southbound claim even without the original questions', () => {
   const schema = { '@type': 'FAQPage', mainEntity: [{ acceptedAnswer: {
-    text: 'CBP does not publish southbound wait times. Border Pulse estimates delay at major crossings using live routing conditions and crossing-specific baseline travel times.',
+    text: 'CBP does not publish southbound wait times. BorderPulse estimates delay at major crossings using live routing conditions and crossing-specific baseline travel times.',
   } }] };
   assert.throws(() => assertNoGlobalFaq([schema], 'fixture'), /active southbound routing claim/);
 });
@@ -49,7 +49,7 @@ test('allows a crossing-specific FAQ and leaves visible homepage answers outside
 
 
 test('rejects the stale active-southbound claim outside JSON-LD too', () => {
-  const html = '<p>Border Pulse estimates delay at major crossings using live routing conditions and crossing-specific baseline travel times.</p>';
+  const html = '<p>BorderPulse estimates delay at major crossings using live routing conditions and crossing-specific baseline travel times.</p>';
   assert.throws(() => checkHtmlFaqScope(html, 'fixture'), /active southbound routing claim/);
 });
 
@@ -78,9 +78,9 @@ const answer = (items, start) => faqText(items.find((item) => item.q.startsWith(
 
 test('current wait answers with the CBP number, report clock, lanes and the check time', () => {
   assert.equal(answer(faq(otay, 'otay-mesa', 'en'), 'What are the current'),
-    'At 2:00 pm PST, CBP reported 90 minutes for standard passenger cars at Otay Mesa, with 2 lanes open. Border Pulse checked CBP on Friday, December 4, 2026 at 3:25 PM PST. Waits change through the day, so check the latest report before you leave.');
+    'At 2:00 pm PST, CBP reported 90 minutes for standard passenger cars at Otay Mesa, with 2 lanes open. BorderPulse checked CBP on Friday, December 4, 2026 at 3:25 PM PST. Waits change through the day, so check the latest report before you leave.');
   assert.equal(answer(faq(otay, 'otay-mesa', 'es'), '¿Cuáles son'),
-    'A las 2:00 p. m. PST, CBP reportó 90 minutos para autos estándar en Otay Mesa, con 2 carriles abiertos. Border Pulse consultó a CBP el viernes, 4 de diciembre de 2026, 3:25 p.m. PST. La espera cambia durante el día; revisa el reporte más reciente antes de salir.');
+    'A las 2:00 p. m. PST, CBP reportó 90 minutos para autos estándar en Otay Mesa, con 2 carriles abiertos. BorderPulse consultó a CBP el viernes, 4 de diciembre de 2026, 3:25 p.m. PST. La espera cambia durante el día; revisa el reporte más reciente antes de salir.');
   assert.match(answer(faq(deconcini, 'nogales-deconcini', 'es'), '¿Cuáles son'), /^A la 1:00 p\. m\. MST, CBP reportó 75 minutos/);
   const oneLane = { ...otay, lanes: { passenger_standard: { status: 'no delay', delay_minutes: 1, lanes_open: 1, update_time: 'At 2:00 pm PST' } } };
   assert.match(answer(faq(oneLane, 'otay-mesa', 'en'), 'What are the current'), /reported 1 minute for standard passenger cars at Otay Mesa, with 1 lane open\./);
@@ -90,8 +90,8 @@ test('current wait answers with the CBP number, report clock, lanes and the chec
 
 test('current wait falls back to the generic answer when CBP has no standard-lane number', () => {
   const generic = {
-    en: 'Border Pulse pulls the latest wait time for Brownsville - Los Indios from U.S. Customs and Border Protection on a regular schedule.',
-    es: 'Border Pulse toma el tiempo de espera más reciente de Brownsville - Los Indios de U.S. Customs and Border Protection (CBP) con regularidad.',
+    en: 'BorderPulse pulls the latest wait time for Brownsville - Los Indios from U.S. Customs and Border Protection on a regular schedule.',
+    es: 'BorderPulse toma el tiempo de espera más reciente de Brownsville - Los Indios de U.S. Customs and Border Protection (CBP) con regularidad.',
   };
   for (const lang of ['en', 'es']) {
     assert.equal(answer(faq(losIndios, 'brownsville-los-indios', lang), lang === 'es' ? '¿Cuáles son' : 'What are the current'), generic[lang]);
@@ -129,11 +129,11 @@ test('camera question only where a camera source exists, naming who publishes it
 
 test('same-city question names every local crossing neutrally, links them and the city report', () => {
   const en = faq(deconcini, 'nogales-deconcini', 'en').find((item) => item.q === 'Which Nogales crossing should I use?');
-  assert.equal(faqText(en.a), 'Border Pulse reports 3 crossings into the U.S. from Nogales: DeConcini, Mariposa and Morley Gate. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the Nogales report.');
+  assert.equal(faqText(en.a), 'BorderPulse reports 3 crossings into the U.S. from Nogales: DeConcini, Mariposa and Morley Gate. Each has its own lanes, posted hours and wait, so compare the latest CBP report for each one on the Nogales report.');
   assert.deepEqual(en.a.filter((part) => typeof part === 'object').map((part) => part.href), ['/crossing/nogales-mariposa/', '/crossing/nogales-morley-gate/', '/city/nogales/']);
   const es = faq(deconcini, 'nogales-deconcini', 'es').find((item) => item.q === '¿Qué garita de Nogales me conviene?');
   // Spanish answers use the Spanish city report's names; Mariposa and Morley Gate have none.
-  assert.equal(faqText(es.a), 'Border Pulse reporta 3 garitas de Nogales hacia EE.UU.: Dennis DeConcini, Mariposa y Morley Gate. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nogales.');
+  assert.equal(faqText(es.a), 'BorderPulse reporta 3 garitas de Nogales hacia EE.UU.: Dennis DeConcini, Mariposa y Morley Gate. Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nogales.');
   assert.deepEqual(es.a.filter((part) => typeof part === 'object').map((part) => part.href), ['/cruce/nogales-mariposa/', '/cruce/nogales-morley-gate/', '/ciudad/nogales/']);
   // Never ranks crossings: no "faster", "fastest", "best", "más rápida".
   for (const item of [en, es]) assert.doesNotMatch(faqText(item.a), /fast|best|quick|rápid|mejor/i);
@@ -150,7 +150,7 @@ test('Spanish same-city answers name crossings as the Spanish city report does a
   const juarez = (lang) => faq(bota, 'el-paso-bridge-of-the-americas-bota', lang).find((item) => /conviene|should I use/.test(item.q));
   const es = juarez('es');
   assert.equal(es.q, '¿Qué puente de Ciudad Juárez me conviene?');
-  assert.equal(faqText(es.a), 'Border Pulse reporta 4 puentes de Ciudad Juárez hacia EE.UU.: Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta) y Lerdo (Stanton, Línea Exprés). Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Ciudad Juárez.');
+  assert.equal(faqText(es.a), 'BorderPulse reporta 4 puentes de Ciudad Juárez hacia EE.UU.: Santa Fe (Paso del Norte), Puente Libre (Córdova de las Américas), Zaragoza (Ysleta) y Lerdo (Stanton, Línea Exprés). Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Ciudad Juárez.');
   assert.deepEqual(es.a.filter((part) => typeof part === 'object'), [
     { text: 'Santa Fe (Paso del Norte)', href: '/cruce/el-paso-paso-del-norte-pdn/' },
     { text: 'Zaragoza (Ysleta)', href: '/cruce/ysleta/' },
@@ -160,7 +160,7 @@ test('Spanish same-city answers name crossings as the Spanish city report does a
   // English keeps the English labels.
   assert.match(faqText(juarez('en').a), /from Ciudad Juárez: Paso del Norte \(PDN\), Bridge of the Americas \(BOTA\), Ysleta \(Zaragoza\) and Stanton DCL\./);
   const laredo = faq({ ...otay, port_number: '230401', name: 'Laredo - Bridge I' }, 'laredo-bridge-i', 'es').find((item) => item.q.endsWith('me conviene?'));
-  assert.equal(faqText(laredo.a), 'Border Pulse reporta 3 puentes de Nuevo Laredo hacia EE.UU.: Puente 1 (Puerta de las Américas), Puente 2 (Juárez-Lincoln) y Puente Colombia (Solidaridad). Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nuevo Laredo.');
+  assert.equal(faqText(laredo.a), 'BorderPulse reporta 3 puentes de Nuevo Laredo hacia EE.UU.: Puente 1 (Puerta de las Américas), Puente 2 (Juárez-Lincoln) y Puente Colombia (Solidaridad). Cada cruce tiene sus propios carriles, horario publicado y tiempo de espera; compara el reporte más reciente de CBP de cada uno en el reporte de Nuevo Laredo.');
   // A crossing with no Spanish name keeps its label (Los Indios in Matamoros).
   const matamoros = faq(losIndios, 'brownsville-los-indios', 'es').find((item) => item.q.endsWith('me conviene?'));
   assert.match(faqText(matamoros.a), /Puente Nuevo \(Gateway\), Puente Viejo \(B&M\), Los Tomates \(Veterans\) y Los Indios\./);

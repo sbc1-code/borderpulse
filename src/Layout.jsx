@@ -22,7 +22,7 @@ function WaitsIcon({ className }) {
 const COPY = {
   en: {
     skip: 'Skip to content',
-    home: 'Border Pulse home',
+    home: 'BorderPulse home',
     main: 'Main navigation',
     tabs: 'Shortcuts',
     waits: 'Waits',
@@ -49,11 +49,11 @@ const COPY = {
     bestLong: 'Best time to cross',
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
     cityReports: 'City reports',
-    site: 'Border Pulse',
+    site: 'BorderPulse',
   },
   es: {
     skip: 'Ir al contenido',
-    home: 'Inicio de Border Pulse',
+    home: 'Inicio de BorderPulse',
     main: 'Navegación principal',
     tabs: 'Atajos',
     waits: 'La línea',
@@ -80,7 +80,7 @@ const COPY = {
     bestLong: 'Mejor hora para cruzar',
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
     cityReports: 'Reportes por ciudad',
-    site: 'Border Pulse',
+    site: 'BorderPulse',
   },
 };
 
@@ -92,7 +92,13 @@ export default function Layout({ children }) {
   const spanishCrossing = /^\/cruce\/[^/]+\/?$/.test(location.pathname);
   const spanishAtlas = /^\/es\/atlas\/?$/.test(location.pathname);
   const spanishWidget = /^\/es\/widget\/?$/.test(location.pathname);
-  const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget ? 'es' : storedLanguage;
+  const spanishFixedRoute = /^\/(ciudad\/[^/]+|metodologia|privacidad|terminos|avisos|accesibilidad|anunciate)\/?$/.test(location.pathname);
+  const englishFixedRoute = /^\/(city\/[^/]+|methodology|privacy|terms|disclosures|accessibility|feature-your-business)\/?$/.test(location.pathname);
+  const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget || spanishFixedRoute
+    ? 'es'
+    : englishFixedRoute
+      ? 'en'
+      : storedLanguage;
   const es = language === 'es';
   const t = COPY[es ? 'es' : 'en'];
   useEffect(() => {
@@ -150,18 +156,58 @@ export default function Layout({ children }) {
   const changeLanguage = (lang) => {
     writeStorage('borderPulse_language', lang);
     window.dispatchEvent(new StorageEvent('storage', { key: 'borderPulse_language', newValue: lang }));
-    if (lang === 'en' && spanishHome) navigate({ pathname: '/', search: location.search, hash: location.hash });
+    if (lang === 'en' && spanishHome) {
+      navigate({ pathname: '/', search: location.search, hash: location.hash });
+      return;
+    }
     if (lang === 'en' && spanishCrossing) {
       navigate({
         pathname: location.pathname.replace(/^\/cruce/, '/crossing'),
         search: location.search,
         hash: location.hash,
       });
+      return;
     }
-    if (lang === 'en' && spanishAtlas) navigate({ pathname: '/atlas/', search: location.search, hash: location.hash });
-    if (lang === 'es' && /^\/atlas\/?$/.test(location.pathname)) navigate({ pathname: '/es/atlas/', search: location.search, hash: location.hash });
-    if (lang === 'en' && spanishWidget) navigate({ pathname: '/widget/', search: location.search, hash: location.hash });
-    if (lang === 'es' && /^\/widget\/?$/.test(location.pathname)) navigate({ pathname: '/es/widget/', search: location.search, hash: location.hash });
+    const normalized = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+    const fixedPairs = [
+      ['/methodology/', '/metodologia/'],
+      ['/privacy/', '/privacidad/'],
+      ['/terms/', '/terminos/'],
+      ['/disclosures/', '/avisos/'],
+      ['/accessibility/', '/accesibilidad/'],
+      ['/feature-your-business/', '/anunciate/'],
+      ['/atlas/', '/es/atlas/'],
+      ['/widget/', '/es/widget/'],
+    ];
+    for (const [enPath, esPath] of fixedPairs) {
+      if (lang === 'es' && normalized === enPath) {
+        navigate({ pathname: esPath, search: location.search, hash: location.hash });
+        return;
+      }
+      if (lang === 'en' && normalized === esPath) {
+        navigate({ pathname: enPath, search: location.search, hash: location.hash });
+        return;
+      }
+    }
+    if (lang === 'es' && /^\/city\/[^/]+\/$/.test(normalized)) {
+      navigate({ pathname: normalized.replace(/^\/city\//, '/ciudad/'), search: location.search, hash: location.hash });
+      return;
+    }
+    if (lang === 'en' && /^\/ciudad\/[^/]+\/$/.test(normalized)) {
+      navigate({ pathname: normalized.replace(/^\/ciudad\//, '/city/'), search: location.search, hash: location.hash });
+      return;
+    }
+    if (/^\/blog\/[^/]+\/$/.test(normalized) && typeof document !== 'undefined') {
+      const alt = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`)?.getAttribute('href');
+      if (alt) {
+        try {
+          const target = new URL(alt, window.location.origin);
+          if (target.pathname !== normalized && target.pathname.startsWith('/blog/')) {
+            navigate({ pathname: target.pathname, search: location.search, hash: location.hash });
+          }
+        } catch { /* ignore invalid alternate URL */ }
+      }
+    }
   };
 
   const isDark = theme === 'dark';
@@ -232,7 +278,7 @@ export default function Layout({ children }) {
         <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-1 px-2 sm:px-4">
           <Link to={spanishHome ? `/es/${location.search}` : '/'} aria-label={t.home} className="flex min-h-11 shrink-0 items-center gap-2 rounded-md pl-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
             <BorderPulseLogo size={28} />
-            <span className="hidden text-base font-bold tracking-tight text-slate-900 min-[360px]:inline dark:text-white">Border Pulse</span>
+            <span className="hidden text-base font-bold tracking-tight text-slate-900 min-[360px]:inline dark:text-white">BorderPulse</span>
           </Link>
 
           <nav aria-label={t.main} className="ml-3 hidden items-center gap-0.5 lg:flex">
@@ -332,7 +378,7 @@ export default function Layout({ children }) {
               </Link>
             ))}
           </p>
-          <p>© {new Date().getFullYear()} Border Pulse</p>
+          <p>© {new Date().getFullYear()} BorderPulse</p>
         </div>
       </footer>
 

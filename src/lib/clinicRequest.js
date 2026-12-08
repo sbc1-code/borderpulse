@@ -78,7 +78,7 @@ export function buildRequestEmail(fields, { lang = 'en', slug = '' } = {}) {
     : `Juárez clinic request: ${treatment}`;
   const lines = es
     ? [
-        'Solicitud desde Border Pulse',
+        'Solicitud desde BorderPulse',
         '',
         `Nombre: ${String(fields.name || '').trim()}`,
         `Responder por: ${reply}`,
@@ -86,11 +86,11 @@ export function buildRequestEmail(fields, { lang = 'en', slug = '' } = {}) {
         `Cuándo: ${timing}`,
         `Nota: ${note || '(ninguna)'}`,
         '',
-        'Acepto que Border Pulse comparta esta solicitud con una clínica de Ciudad Juárez que ofrezca este tratamiento para que me responda.',
+        'Acepto que BorderPulse comparta esta solicitud con una clínica de Ciudad Juárez que ofrezca este tratamiento para que me responda.',
         `Página: https://borderpulse.com/blog/${slug}/`,
       ]
     : [
-        'Request from Border Pulse',
+        'Request from BorderPulse',
         '',
         `Name: ${String(fields.name || '').trim()}`,
         `Reply by: ${reply}`,
@@ -98,7 +98,7 @@ export function buildRequestEmail(fields, { lang = 'en', slug = '' } = {}) {
         `When: ${timing}`,
         `Note: ${note || '(none)'}`,
         '',
-        'I agree that Border Pulse may share this request with a clinic in Ciudad Juárez that offers this treatment so it can reply to me.',
+        'I agree that BorderPulse may share this request with a clinic in Ciudad Juárez that offers this treatment so it can reply to me.',
         `Page: https://borderpulse.com/blog/${slug}/`,
       ];
   return { to: LEAD_INBOX, subject, body: lines.join('\n') };

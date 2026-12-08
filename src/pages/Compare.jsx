@@ -191,8 +191,8 @@ export default function Compare() {
   useEffect(() => {
     if (!crossingA || !crossingB) return;
     const title = language === 'en'
-      ? `${crossingA.name} vs ${crossingB.name}: reported waits | Border Pulse`
-      : `${crossingA.name} vs ${crossingB.name}: esperas reportadas | Border Pulse`;
+      ? `${crossingA.name} vs ${crossingB.name}: reported waits | BorderPulse`
+      : `${crossingA.name} vs ${crossingB.name}: esperas reportadas | BorderPulse`;
     const desc = language === 'en'
       ? `CBP-reported northbound standard-passenger waits, historical lightest hour, and 30-day patterns at ${crossingA.name} and ${crossingB.name} side by side.`
       : `Esperas reportadas por CBP para autos en carril estándar hacia EE. UU., hora histórica más ligera y patrones de 30 días en ${crossingA.name} y ${crossingB.name}.`;
@@ -217,8 +217,8 @@ export default function Compare() {
   const canCompare = freshness.usable && waitA != null && waitB != null;
   const compareUrl = `https://borderpulse.com/compare/${aSlug}-vs-${bSlug}/`;
   const shareText = language === 'en'
-    ? `Compare ${crossingA.name} and ${crossingB.name} northbound waits on Border Pulse. Check the data time before you travel.`
-    : `Compara las esperas hacia EE. UU. en ${crossingA.name} y ${crossingB.name} en Border Pulse. Revisa la hora de los datos antes de salir.`;
+    ? `Compare ${crossingA.name} and ${crossingB.name} northbound waits on BorderPulse. Check the data time before you travel.`
+    : `Compara las esperas hacia EE. UU. en ${crossingA.name} y ${crossingB.name} en BorderPulse. Revisa la hora de los datos antes de salir.`;
   const recordFeedback = (answer) => {
     if (feedback) return;
     setFeedback(answer);
@@ -386,7 +386,7 @@ export default function Compare() {
           </p>
           {feedback ? (
             <p className="mt-2 text-sm text-emerald-800 dark:text-emerald-300" role="status">
-              {language === 'en' ? 'Thanks for helping us improve Border Pulse.' : 'Gracias por ayudarnos a mejorar Border Pulse.'}
+              {language === 'en' ? 'Thanks for helping us improve BorderPulse.' : 'Gracias por ayudarnos a mejorar BorderPulse.'}
             </p>
           ) : (
             <div className="mt-2 flex flex-wrap gap-2">
