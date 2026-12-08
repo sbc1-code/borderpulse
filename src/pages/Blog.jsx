@@ -1,28 +1,50 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Search, X } from 'lucide-react';
 import { listPosts, pillarLabel } from '@/lib/blog-runtime';
 import { resetPageMeta, updatePageMeta } from '@/lib/seo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import PageAdSlot from '@/components/ads/PageAdSlot';
+
+const PILLARS = ['crossing-guides', 'data-analysis', 'policy-programs', 'traveler-tips'];
 
 const STRINGS = {
   en: {
     title: 'Border Pulse Blog',
     subtitle:
       'Data-driven guides to crossing the U.S.-Mexico border. Hour by hour patterns, neutral program explainers, and trip planning for the people who actually cross. Every program rule links to the official source.',
-    none: 'No posts yet.',
+    none: 'No matching guides.',
     all: 'All',
+    allTopics: 'All topics',
     filter: 'Filter posts by language',
+    topicFilter: 'Filter posts by topic',
+    searchPlaceholder: 'Search guides (SENTRI, Juárez, Tijuana, pedestrian…)',
+    searchLabel: 'Search guides',
+    clearSearch: 'Clear search',
+    resetFilters: 'Show all guides',
   },
   es: {
     title: 'Blog de Border Pulse',
     subtitle:
       'Guías basadas en datos para cruzar la frontera EE.UU.-México. Patrones hora por hora, explicaciones neutrales de programas y planeación de viaje para quienes cruzan a diario. Cada regla enlaza a su fuente oficial.',
-    none: 'Aún no hay posts.',
+    none: 'No hay guías que coincidan.',
     all: 'Todos',
+    allTopics: 'Todos los temas',
     filter: 'Filtrar posts por idioma',
+    topicFilter: 'Filtrar posts por tema',
+    searchPlaceholder: 'Buscar guías (SENTRI, Juárez, Tijuana, a pie…)',
+    searchLabel: 'Buscar guías',
+    clearSearch: 'Borrar búsqueda',
+    resetFilters: 'Ver todas las guías',
   },
 };
+
+function normalizeText(value) {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+}
 
 function formatDate(iso, lang) {
   const [y, m, d] = iso.split('-').map(Number);
@@ -35,12 +57,30 @@ export default function Blog() {
   const language = usePersistentLanguage();
   const t = STRINGS[language] || STRINGS.en;
   const [filter, setFilter] = useState('all');
+  const [pillar, setPillar] = useState('all');
+  const [query, setQuery] = useState('');
   const en = listPosts({ lang: 'en' });
   const es = listPosts({ lang: 'es' });
-  const all = [...en, ...es].sort((a, b) =>
-    (b.frontmatter.date || '').localeCompare(a.frontmatter.date || ''),
-  );
-  const posts = filter === 'en' ? en : filter === 'es' ? es : all;
+  // Keep every guide discoverable in "All" while showing the reader's active
+  // language first instead of interleaving EN/ES duplicates back to back.
+  const all = useMemo(() => [...en, ...es].sort((a, b) => {
+    const aMatch = (a.frontmatter.lang || 'en') === language ? 1 : 0;
+    const bMatch = (b.frontmatter.lang || 'en') === language ? 1 : 0;
+    if (aMatch !== bMatch) return bMatch - aMatch;
+    return (b.frontmatter.date || '').localeCompare(a.frontmatter.date || '');
+  }), [en, es, language]);
+
+  const langPosts = filter === 'en' ? en : filter === 'es' ? es : all;
+  const posts = useMemo(() => {
+    const needle = normalizeText(query.trim());
+    return langPosts.filter((p) => {
+      const fm = p.frontmatter;
+      if (pillar !== 'all' && fm.pillar !== pillar) return false;
+      if (!needle) return true;
+      const haystack = normalizeText([fm.title, fm.description, ...(fm.tags || [])].join(' '));
+      return haystack.includes(needle);
+    });
+  }, [langPosts, pillar, query]);
 
   useEffect(() => {
     const title = 'Border Pulse Blog | Crossing data, guides, and program explainers';
@@ -57,7 +97,7 @@ export default function Blog() {
   }, []);
 
   const tabClass = (active) =>
-    `px-3 py-1.5 text-xs font-medium rounded-full transition-colors ${
+    `min-h-11 px-3 py-1.5 text-xs font-medium rounded-full transition-colors ${
       active
         ? 'bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300'
         : 'bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-gray-800 dark:text-slate-300 dark:hover:bg-gray-700'
@@ -74,22 +114,67 @@ export default function Blog() {
         </p>
       </header>
 
-      <div className="mb-6 flex items-center gap-2" role="group" aria-label={t.filter}>
-        <button onClick={() => setFilter('all')} className={tabClass(filter === 'all')} aria-pressed={filter === 'all'}>
-          {t.all} ({all.length})
-        </button>
-        <button onClick={() => setFilter('en')} className={tabClass(filter === 'en')} aria-pressed={filter === 'en'}>
-          English ({en.length})
-        </button>
-        <button onClick={() => setFilter('es')} className={tabClass(filter === 'es')} aria-pressed={filter === 'es'}>
-          Español ({es.length})
-        </button>
+      <div className="mb-6 space-y-3">
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" aria-hidden="true" />
+          <input
+            type="search"
+            inputMode="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t.searchPlaceholder}
+            aria-label={t.searchLabel}
+            className="h-11 w-full rounded-lg border border-slate-200 bg-white pl-9 pr-11 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-hidden focus:ring-2 focus:ring-emerald-600/30 dark:border-gray-700 dark:bg-gray-900 dark:text-white"
+          />
+          {query && (
+            <button
+              type="button"
+              onClick={() => setQuery('')}
+              aria-label={t.clearSearch}
+              className="absolute right-0 top-0 flex h-11 w-11 items-center justify-center rounded-md hover:bg-slate-100 dark:hover:bg-gray-800"
+            >
+              <X className="h-4 w-4 text-slate-400" aria-hidden="true" />
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.filter}>
+          <button type="button" onClick={() => setFilter('all')} className={tabClass(filter === 'all')} aria-pressed={filter === 'all'}>
+            {t.all} ({all.length})
+          </button>
+          <button type="button" onClick={() => setFilter('en')} className={tabClass(filter === 'en')} aria-pressed={filter === 'en'}>
+            English ({en.length})
+          </button>
+          <button type="button" onClick={() => setFilter('es')} className={tabClass(filter === 'es')} aria-pressed={filter === 'es'}>
+            Español ({es.length})
+          </button>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2" role="group" aria-label={t.topicFilter}>
+          <button type="button" onClick={() => setPillar('all')} className={tabClass(pillar === 'all')} aria-pressed={pillar === 'all'}>
+            {t.allTopics}
+          </button>
+          {PILLARS.map((key) => (
+            <button key={key} type="button" onClick={() => setPillar(key)} className={tabClass(pillar === key)} aria-pressed={pillar === key}>
+              {pillarLabel(key, language)}
+            </button>
+          ))}
+        </div>
       </div>
 
       {posts.length === 0 ? (
-        <p className="text-sm text-slate-500">
-          {t.none}
-        </p>
+        <div className="rounded-xl border border-dashed border-slate-300 p-6 text-center dark:border-gray-700">
+          <p className="text-sm text-slate-600 dark:text-slate-300">{t.none}</p>
+          {(query || pillar !== 'all' || filter !== 'all') && (
+            <button
+              type="button"
+              onClick={() => { setQuery(''); setPillar('all'); setFilter('all'); }}
+              className="mt-3 inline-flex min-h-11 items-center rounded-md bg-emerald-700 px-3 text-xs font-semibold text-white hover:bg-emerald-800"
+            >
+              {t.resetFilters}
+            </button>
+          )}
+        </div>
       ) : (
         <ul className="space-y-6">
           {posts.map((p) => {

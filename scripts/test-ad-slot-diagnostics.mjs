@@ -255,3 +255,10 @@ test('every caller passes a literal slot name from the fixed list, never a path 
   }
   assert.ok(literals >= 8, `expected the known callers, found ${literals}`);
 });
+
+test('AdsterraBanner constrains both native and fixed ad containers against mobile horizontal overflow', () => {
+  const bannerSrc = fs.readFileSync(new URL('../src/components/ads/AdsterraBanner.jsx', import.meta.url), 'utf8');
+  assert.match(bannerSrc, /overflow-x-clip/, 'ad wrappers must clip horizontal overflow from injected creatives');
+  assert.match(bannerSrc, /contain:\s*['"]layout inline-size['"]/, 'ad host must isolate inline-size layout');
+  assert.match(bannerSrc, /width:\s*'100%',\s*maxWidth:\s*'100%'/, 'native banner container must clamp width to 100%');
+});

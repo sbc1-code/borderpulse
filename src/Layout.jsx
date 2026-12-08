@@ -92,7 +92,13 @@ export default function Layout({ children }) {
   const spanishCrossing = /^\/cruce\/[^/]+\/?$/.test(location.pathname);
   const spanishAtlas = /^\/es\/atlas\/?$/.test(location.pathname);
   const spanishWidget = /^\/es\/widget\/?$/.test(location.pathname);
-  const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget ? 'es' : storedLanguage;
+  const spanishFixedRoute = /^\/(ciudad\/[^/]+|metodologia|privacidad|terminos|avisos|accesibilidad|anunciate)\/?$/.test(location.pathname);
+  const englishFixedRoute = /^\/(city\/[^/]+|methodology|privacy|terms|disclosures|accessibility|feature-your-business)\/?$/.test(location.pathname);
+  const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget || spanishFixedRoute
+    ? 'es'
+    : englishFixedRoute
+      ? 'en'
+      : storedLanguage;
   const es = language === 'es';
   const t = COPY[es ? 'es' : 'en'];
   useEffect(() => {
@@ -150,18 +156,58 @@ export default function Layout({ children }) {
   const changeLanguage = (lang) => {
     writeStorage('borderPulse_language', lang);
     window.dispatchEvent(new StorageEvent('storage', { key: 'borderPulse_language', newValue: lang }));
-    if (lang === 'en' && spanishHome) navigate({ pathname: '/', search: location.search, hash: location.hash });
+    if (lang === 'en' && spanishHome) {
+      navigate({ pathname: '/', search: location.search, hash: location.hash });
+      return;
+    }
     if (lang === 'en' && spanishCrossing) {
       navigate({
         pathname: location.pathname.replace(/^\/cruce/, '/crossing'),
         search: location.search,
         hash: location.hash,
       });
+      return;
     }
-    if (lang === 'en' && spanishAtlas) navigate({ pathname: '/atlas/', search: location.search, hash: location.hash });
-    if (lang === 'es' && /^\/atlas\/?$/.test(location.pathname)) navigate({ pathname: '/es/atlas/', search: location.search, hash: location.hash });
-    if (lang === 'en' && spanishWidget) navigate({ pathname: '/widget/', search: location.search, hash: location.hash });
-    if (lang === 'es' && /^\/widget\/?$/.test(location.pathname)) navigate({ pathname: '/es/widget/', search: location.search, hash: location.hash });
+    const normalized = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
+    const fixedPairs = [
+      ['/methodology/', '/metodologia/'],
+      ['/privacy/', '/privacidad/'],
+      ['/terms/', '/terminos/'],
+      ['/disclosures/', '/avisos/'],
+      ['/accessibility/', '/accesibilidad/'],
+      ['/feature-your-business/', '/anunciate/'],
+      ['/atlas/', '/es/atlas/'],
+      ['/widget/', '/es/widget/'],
+    ];
+    for (const [enPath, esPath] of fixedPairs) {
+      if (lang === 'es' && normalized === enPath) {
+        navigate({ pathname: esPath, search: location.search, hash: location.hash });
+        return;
+      }
+      if (lang === 'en' && normalized === esPath) {
+        navigate({ pathname: enPath, search: location.search, hash: location.hash });
+        return;
+      }
+    }
+    if (lang === 'es' && /^\/city\/[^/]+\/$/.test(normalized)) {
+      navigate({ pathname: normalized.replace(/^\/city\//, '/ciudad/'), search: location.search, hash: location.hash });
+      return;
+    }
+    if (lang === 'en' && /^\/ciudad\/[^/]+\/$/.test(normalized)) {
+      navigate({ pathname: normalized.replace(/^\/ciudad\//, '/city/'), search: location.search, hash: location.hash });
+      return;
+    }
+    if (/^\/blog\/[^/]+\/$/.test(normalized) && typeof document !== 'undefined') {
+      const alt = document.querySelector(`link[rel="alternate"][hreflang="${lang}"]`)?.getAttribute('href');
+      if (alt) {
+        try {
+          const target = new URL(alt, window.location.origin);
+          if (target.pathname !== normalized && target.pathname.startsWith('/blog/')) {
+            navigate({ pathname: target.pathname, search: location.search, hash: location.hash });
+          }
+        } catch { /* ignore invalid alternate URL */ }
+      }
+    }
   };
 
   const isDark = theme === 'dark';

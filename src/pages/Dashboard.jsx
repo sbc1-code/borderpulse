@@ -26,7 +26,7 @@ import { readSavedLane, syncMyCrossing, writeSavedLane } from '@/lib/myCrossing'
 import { reportCityForSlug } from '@/lib/reportCities';
 import { currentSearchParams } from '@/lib/queryState';
 import { canonicalPortNumber } from '@/lib/portIdentity';
-import { normalizeLane, laneLabel } from '@/lib/laneContext';
+import { LOCAL_LANES, normalizeLane, laneLabel } from '@/lib/laneContext';
 import { availableLaneWait } from '@/lib/crossingAvailability';
 import { CORRIDORS, corridorFor } from '@/lib/corridors';
 import { crossingSearchTerms } from '@/lib/crossingNames';
@@ -248,7 +248,7 @@ export default function Dashboard() {
       ? SPANISH_HOME.description
       : language === 'en'
         ? ENGLISH_HOME.description
-        : 'Tiempos de espera en cruces fronterizos EE.UU.-México. Datos oficiales de CBP, actualizados con regularidad mediante un job programado. Bilingüe EN/ES.';
+        : SPANISH_HOME.description;
     const canonical = spanishHome ? 'https://borderpulse.com/es/' : 'https://borderpulse.com/';
     updatePageMeta({
       title,
@@ -559,7 +559,7 @@ export default function Dashboard() {
               <input
                 type="search"
                 inputMode="search"
-                placeholder={language === 'en' ? 'Search crossing or city (Tijuana, San Ysidro, Juárez, Laredo…)' : 'Buscar cruce o ciudad (Tijuana, Juárez, Mexicali, Reynosa…)'}
+                placeholder={language === 'en' ? 'Search crossing or city (Tijuana, Juárez…)' : 'Buscar garita o ciudad (Tijuana, Juárez…)'}
                 value={searchInput}
                 onFocus={ensureCityTerms}
                 onChange={(e) => { ensureCityTerms(); changeSearch(e.target.value); }}
@@ -608,27 +608,46 @@ export default function Dashboard() {
 
 
           {presentation === 'city' ? (
-            <details className="mt-1 text-sm">
-              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-[13px] text-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
-                <span>
-                  {es ? 'Mostrando: ' : 'Showing: '}
-                  <strong>{laneLabel(lane, language)}</strong>
-                  {' · '}
-                  {corridorFor(corridor)?.name || (region !== 'ALL' ? regionLabelFor(region, language) : (es ? 'toda la frontera' : 'the whole border'))}
-                </span>
-                <span className="ml-1 font-semibold text-emerald-800 underline underline-offset-2 dark:text-emerald-300">{es ? 'Cambiar' : 'Change'}</span>
-              </summary>
-              <div className={`${styles.areaRow} mb-2`}>
-                <div className={styles.area}>
-                  <label htmlFor="local-corridor" className="text-sm font-medium text-slate-700 dark:text-slate-300">{language === 'es' ? 'Tu zona de cruce' : 'Your crossing area'}</label>
-                  <select id="local-corridor" value={corridor} onChange={e => changeCorridor(e.target.value)} className="min-h-11 min-w-0 max-w-full flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
-                    <option value="">{language === 'es' ? 'Todos los cruces' : 'All crossings'}</option>
-                    {CORRIDORS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
-                  </select>
-                </div>
-                <LaneSelector lane={lane} onChange={changeLane} language={language} />
+            <div className="mt-2 space-y-1">
+              <div className={styles.regions} role="group" aria-label={es ? 'Cambiar carril' : 'Switch lane'}>
+                {LOCAL_LANES.map((item) => {
+                  const active = lane === item.key;
+                  return (
+                    <Button
+                      key={item.key}
+                      variant={active ? 'default' : 'outline'}
+                      size="sm"
+                      onClick={() => changeLane(item.key)}
+                      className="h-11 shrink-0 px-3 text-xs"
+                      aria-pressed={active}
+                    >
+                      {es ? item.es : item.en}
+                    </Button>
+                  );
+                })}
               </div>
-            </details>
+              <details className="text-sm">
+                <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 text-[13px] text-slate-700 dark:text-slate-200 [&::-webkit-details-marker]:hidden">
+                  <span>
+                    {es ? 'Mostrando: ' : 'Showing: '}
+                    <strong>{laneLabel(lane, language)}</strong>
+                    {' · '}
+                    {corridorFor(corridor)?.name || (region !== 'ALL' ? regionLabelFor(region, language) : (es ? 'toda la frontera' : 'the whole border'))}
+                  </span>
+                  <span className="ml-1 font-semibold text-emerald-800 underline underline-offset-2 dark:text-emerald-300">{es ? 'Cambiar' : 'Change'}</span>
+                </summary>
+                <div className={`${styles.areaRow} mb-2`}>
+                  <div className={styles.area}>
+                    <label htmlFor="local-corridor" className="text-sm font-medium text-slate-700 dark:text-slate-300">{language === 'es' ? 'Tu zona de cruce' : 'Your crossing area'}</label>
+                    <select id="local-corridor" value={corridor} onChange={e => changeCorridor(e.target.value)} className="min-h-11 min-w-0 max-w-full flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-900 dark:border-gray-600 dark:bg-gray-900 dark:text-white">
+                      <option value="">{language === 'es' ? 'Todos los cruces' : 'All crossings'}</option>
+                      {CORRIDORS.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    </select>
+                  </div>
+                  <LaneSelector lane={lane} onChange={changeLane} language={language} />
+                </div>
+              </details>
+            </div>
           ) : (
           <div className={styles.areaRow}>
           <div className={styles.area}>
