@@ -840,6 +840,18 @@ async function main() {
     }
   }
 
+  // /media-kit + /kit-de-medios: one-page media kit for sponsors. Static, no app
+  // script, noindex, hreflang-paired. Kept out of the sitemap; asserted in
+  // check-sponsor-example.mjs instead.
+  {
+    const { mediaKitHtml } = await import('./lib/media-kit-html.mjs');
+    for (const [route, lang] of [['media-kit', 'en'], ['kit-de-medios', 'es']]) {
+      const outDir = path.resolve(distDir, route);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), mediaKitHtml(lang));
+    }
+  }
+
   // /city/:id + /ciudad/:id — one live wait report per border city (sponsor
   // cities also list businesses), hreflang-paired, with a visible snapshot.
   {
