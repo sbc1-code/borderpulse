@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 - Nogales border cameras guide (EN/ES)
+
+### Added
+- Before: Nogales camera searches landed on the DeConcini and Mariposa crossing pages, whose titles are frozen and can't be retitled for them. Search Console, Nov 8 to Dec 6: 18 Nogales camera queries, 1,093 impressions, 32 clicks ("nogales border crossing camera live today" 593 impressions at 7.3, "mariposa border crossing camera live" 99 at 4.1, "border cameras nogales" 83 at 6.8, "mariposa border crossing camera today" 71 at 3.7).
+- After: one guide per language answers where to watch first, with the Gobierno Municipal de Nogales webcams page as the main link (an external link, no embed), then what the city's page shows (checked Dec 7), what a camera does not tell you (no minutes; CBP posts waits for entering the U.S. only), the CBP waits for DeConcini, Mariposa and Morley Gate, the Nogales city report ("Nogales border wait times today" / "Garitas de Nogales hoy"), the DeConcini vs Mariposa guide, the State Department advisory for Sonora (no level quoted) and three quick answers that also go into FAQPage structured data.
+  - EN: `/blog/nogales-border-cameras/` "Nogales border cameras: DeConcini and Mariposa live views"
+  - ES: `/blog/camaras-garitas-nogales/` "Cámaras de las garitas de Nogales en vivo"
+- One ad, right after the answer (`inArticleAd: true`, so no end-of-post slot, since the guide placement renders once per page). No ad above the answer.
+- No existing page, title, description, heading, camera source or ad slot changed.
 ## 2026-12-07 - Crossing pages: city report links use the words people search (EN/ES)
 
 ### Changed
