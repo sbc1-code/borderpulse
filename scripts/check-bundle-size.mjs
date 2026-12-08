@@ -45,7 +45,9 @@ const ROUTE_BUDGETS = [
   // 120 -> 125 and 111 -> 116 (2026-12-02): every published guide adds its index entry (title,
   // description, tags) to the shared blog index, about 0.15 KB each. The one-time mega build adds
   // 24 guides, measured at +3.3 KB on both pages (120.3 to 123.5, 110.7 to 114.0).
-  { label: 'guide', route: 'BlogPost', maxGzipKb: 125 },
+  // 125 -> 126 (2026-12-07): the new camera guides add their index entries and the guide page
+  // registers the on-demand camera block and end-of-guide ad spot: 124.5 to 125.2.
+  { label: 'guide', route: 'BlogPost', maxGzipKb: 126 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
   { label: 'best time', route: 'BestTime', maxGzipKb: 107 },
 ];
