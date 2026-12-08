@@ -13,9 +13,8 @@
 
     <title>US-Mexico Border Wait Times by Crossing | Border Pulse</title>
     <meta name="description" content="Current US-Mexico border wait times from CBP, by crossing and lane: cars, Ready Lane, SENTRI and on foot. In English and Spanish." />
-    <meta name="keywords" content="border wait times, US Mexico border, CBP wait times, San Ysidro wait time, Otay Mesa wait time, Bridge of the Americas, Paso del Norte, Nogales Mariposa, Hidalgo Pharr, Laredo bridge, Eagle Pass wait, El Paso border, Tijuana border, Ciudad Juarez border, tiempos de espera frontera, cruces fronterizos, frontera México Estados Unidos" />
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
-    <meta name="author" content="Border Pulse" />
+    <meta name="author" content="BorderPulse" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Border Pulse" />
@@ -42,51 +41,42 @@
       "@context": "https://schema.org",
       "@graph": [
         {
-          "@type": "WebApplication",
-          "name": "Border Pulse",
-          "url": "https://borderpulse.com",
-          "description": "Reported northbound US-Mexico border crossing waits. Official CBP data, refreshed regularly.",
-          "applicationCategory": "TravelApplication",
-          "operatingSystem": "Web",
-          "inLanguage": ["en-US", "es-MX"],
-          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "isAccessibleForFree": true
-        },
-        {
-          "@type": "Dataset",
-          "name": "US-Mexico Border Crossing Wait Times",
-          "description": "Available CBP reports for northbound passenger, pedestrian and commercial lanes at US-Mexico border crossings. Lane coverage and report clocks vary.",
-          "url": "https://borderpulse.com",
-          "creator": { "@type": "Organization", "name": "U.S. Customs and Border Protection", "url": "https://bwt.cbp.gov/" },
-          "publisher": { "@type": "Organization", "name": "Border Pulse", "url": "https://borderpulse.com" },
-          "license": "https://www.usa.gov/government-works",
-          "spatialCoverage": "United States-Mexico border (California, Arizona, New Mexico, Texas)",
-          "temporalCoverage": "2026-04/..",
-          "keywords": ["border wait times", "CBP", "US Mexico border", "port of entry", "SENTRI", "Ready Lane"]
-        },
-        {
           "@type": "Organization",
           "@id": "https://borderpulse.com/#org",
-          "name": "Border Pulse",
+          "name": "BorderPulse",
+          "alternateName": "Border Pulse",
           "url": "https://borderpulse.com/",
-          "logo": "https://borderpulse.com/favicon.svg",
-          "sameAs": ["https://github.com/sbc1-code/borderpulse"]
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://borderpulse.com/icons/icon-512.png",
+            "width": 512,
+            "height": 512
+          },
+          "sameAs": [
+            "https://github.com/sbc1-code/borderpulse",
+            "https://digito.technology/"
+          ]
         },
         {
           "@type": "WebSite",
-          "name": "Border Pulse",
-          "alternateName": "BorderPulse",
+          "@id": "https://borderpulse.com/#website",
+          "name": "BorderPulse",
+          "alternateName": "Border Pulse",
           "url": "https://borderpulse.com/",
           "publisher": { "@id": "https://borderpulse.com/#org" },
-          "inLanguage": ["en-US", "es-MX"]
+          "inLanguage": ["en-US", "es-MX"],
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://borderpulse.com/?q={search_term_string}"
+            },
+            "query-input": "required name=search_term_string"
+          }
         }
       ]
     }
     </script>
-
-    <!-- Resource hints for faster data loads -->
-    <link rel="dns-prefetch" href="https://bwt.cbp.gov" />
-    <link rel="preconnect" href="https://bwt.cbp.gov" crossorigin />
   </head>
   <body>
     <div id="root"></div>

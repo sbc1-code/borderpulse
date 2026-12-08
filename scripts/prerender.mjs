@@ -6,7 +6,7 @@ import { mdxBodyToHtml } from './lib/mdx-to-html.mjs';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import EditorialArticle from '../src/components/blog/EditorialArticle.js';
-import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
+import { availableLaneWait, hasPedestrianLane } from '../src/lib/crossingAvailability.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
 import { placesJsonLd } from '../src/lib/destinationGuides.js';
@@ -145,9 +145,9 @@ function renderBlogPostHead(post, author, allPosts) {
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Border Pulse',
+      name: 'BorderPulse',
       url: BASE,
-      logo: { '@type': 'ImageObject', url: `${BASE}/favicon.svg` },
+      logo: { '@type': 'ImageObject', url: `${BASE}/icons/icon-512.png`, width: 512, height: 512 },
     },
     image: [ogImage],
     inLanguage: post.lang === 'es' ? 'es-MX' : 'en-US',
@@ -274,6 +274,12 @@ function rewriteIndex(indexHtml, head) {
     if (!/<meta\s+property=["']article:published_time["']/i.test(html)) {
       html = html.replace(/<\/head>/i, `  ${tags.join('\n  ')}\n  </head>`);
     }
+  }
+
+  if (head.lang === 'es') {
+    html = html
+      .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
+      .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
   }
 
   // Always replace shell alternates, including routes without translated URLs.
@@ -519,9 +525,52 @@ async function main() {
   const posts = readBlogPosts();
   const authors = readAuthors();
 
+  const homeJsonLd = (lang) => {
+    const es = lang === 'es';
+    const url = es ? `${BASE}/es/` : `${BASE}/`;
+    return [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'BorderPulse',
+        alternateName: 'Border Pulse',
+        url,
+        description: es
+          ? 'Tiempos de espera reportados en garitas y puentes de la frontera EE.UU.-México. Datos oficiales de CBP hacia Estados Unidos.'
+          : 'Reported northbound US-Mexico border crossing waits. Official CBP data, refreshed regularly.',
+        applicationCategory: 'TravelApplication',
+        operatingSystem: 'Web',
+        inLanguage: es ? ['es-MX', 'en-US'] : ['en-US', 'es-MX'],
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        isAccessibleForFree: true,
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: es ? 'Tiempos de espera en la frontera EE.UU.-México' : 'US-Mexico Border Crossing Wait Times',
+        description: es
+          ? 'Reportes oficiales de CBP para carriles de autos, peatones y carga hacia EE.UU. en 42 cruces fronterizos. La cobertura y reloj de reporte varían por carril.'
+          : 'Available CBP reports for northbound passenger, pedestrian and commercial lanes at US-Mexico border crossings. Lane coverage and report clocks vary.',
+        url,
+        creator: { '@type': 'Organization', name: 'U.S. Customs and Border Protection', url: 'https://bwt.cbp.gov/' },
+        publisher: { '@id': `${BASE}/#org` },
+        license: 'https://www.usa.gov/government-works',
+        spatialCoverage: 'United States-Mexico border (California, Arizona, New Mexico, Texas)',
+        temporalCoverage: '2026-04/..',
+        keywords: es
+          ? ['tiempos de espera frontera', 'CBP', 'garitas', 'puentes internacionales', 'SENTRI', 'Ready Lane']
+          : ['border wait times', 'CBP', 'US Mexico border', 'port of entry', 'SENTRI', 'Ready Lane'],
+      },
+    ];
+  };
+
   const indexWithLinks = injectCrawlableLinks(originalIndex, crossings, portToSlug, posts);
+  const enHomeJsonLd = homeJsonLd('en')
+    .map((obj) => `  <script type="application/ld+json" data-route-canonical="${BASE}/">${JSON.stringify(obj).replace(/<\/script/gi, '<\\/script')}</script>`)
+    .join('\n');
+  const enHomeIndex = indexWithLinks.replace(/<\/head>/i, `${enHomeJsonLd}\n  </head>`);
   const homeSnapshot = snapshotHtml(crossings, portToSlug, doc.fetched_at);
-  fs.writeFileSync(indexPath, injectSnapshot(indexWithLinks, homeSnapshot, { refresh: true, lang: 'en' }));
+  fs.writeFileSync(indexPath, injectSnapshot(enHomeIndex, homeSnapshot, { refresh: true, lang: 'en' }));
 
   const esCanonical = `${BASE}/es/`;
   const esHead = {
@@ -530,16 +579,13 @@ async function main() {
     desc: SPANISH_HOME.description,
     canonical: esCanonical,
     ogImage: `${BASE}/og/es-home.png`,
-    jsonLd: [],
+    jsonLd: homeJsonLd('es'),
   };
-  let esHtml = injectSnapshot(
+  const esHtml = injectSnapshot(
     rewriteIndex(indexWithLinks, esHead),
     snapshotHtml(crossings, portToSlug, doc.fetched_at, false, { lang: 'es' }),
     { refresh: true, lang: 'es' },
   );
-  esHtml = esHtml
-    .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
-    .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
   const esDir = path.resolve(distDir, 'es');
   fs.mkdirSync(esDir, { recursive: true });
   fs.writeFileSync(path.resolve(esDir, 'index.html'), esHtml);
@@ -568,21 +614,18 @@ async function main() {
       } catch {}
     }
     const head = renderCrossingHead(c, slug, aggregate, 'en', { fetchedAt: doc.fetched_at, pages });
-    const html = injectSnapshot(rewriteIndex(indexWithLinks, head), snapshotHtml([c], portToSlug, doc.fetched_at, true));
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), snapshotHtml([c], portToSlug, doc.fetched_at, true));
     const outDir = path.resolve(distDir, 'crossing', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
     crossingCount++;
 
     const esCrossingHead = renderCrossingHead(c, slug, aggregate, 'es', { fetchedAt: doc.fetched_at, pages });
-    let esCrossingHtml = injectSnapshot(
-      rewriteIndex(indexWithLinks, esCrossingHead),
+    const esCrossingHtml = injectSnapshot(
+      rewriteIndex(originalIndex, esCrossingHead),
       snapshotHtml([c], portToSlug, doc.fetched_at, true, { lang: 'es' }),
       { lang: 'es' },
     );
-    esCrossingHtml = esCrossingHtml
-      .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
-      .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
     const esOutDir = path.resolve(distDir, 'cruce', slug);
     fs.mkdirSync(esOutDir, { recursive: true });
     fs.writeFileSync(path.resolve(esOutDir, 'index.html'), esCrossingHtml);
@@ -608,7 +651,17 @@ async function main() {
   let aliasPageCount = 0;
   if (posts.length > 0) {
     const indexHead = renderBlogIndexHead(posts);
-    const indexHtml = rewriteIndex(indexWithLinks, indexHead);
+    const blogListItems = posts
+      .map((p) => `<li><a href="/blog/${esc(p.slug)}/" lang="${esc(p.lang || 'en')}">${esc(p.title)}</a> — ${esc(p.description || '')}</li>`)
+      .join('\n      ');
+    const blogIndexBody = `<main style="max-width:860px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
+    <h1>Border Pulse Blog</h1>
+    <p>${esc(indexHead.desc)}</p>
+    <ul>
+      ${blogListItems}
+    </ul>
+  </main>`;
+    const indexHtml = injectSnapshot(rewriteIndex(originalIndex, indexHead), blogIndexBody);
     const blogIndexDir = path.resolve(distDir, 'blog');
     fs.mkdirSync(blogIndexDir, { recursive: true });
     fs.writeFileSync(path.resolve(blogIndexDir, 'index.html'), indexHtml);
@@ -617,7 +670,7 @@ async function main() {
     for (const p of posts) {
       const author = authors[p.author];
       const head = renderBlogPostHead(p, author, posts);
-      const headHtml = rewriteIndex(indexWithLinks, head);
+      const headHtml = rewriteIndex(originalIndex, head);
       const articleHtml = renderBlogPostBody(p, author);
       const html = injectBlogBody(headHtml, articleHtml);
       const outDir = path.resolve(distDir, 'blog', p.slug);
@@ -677,7 +730,7 @@ async function main() {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
     const head = renderEmbedHead(c, slug);
-    const html = applyNoindex(rewriteIndex(indexWithLinks, head));
+    const html = applyNoindex(rewriteIndex(originalIndex, head));
     const outDir = path.resolve(distDir, 'embed', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -702,7 +755,7 @@ async function main() {
           { lang: 'x-default', href: canonical },
         ],
       };
-      const html = applyNoindex(rewriteIndex(indexWithLinks, head));
+      const html = applyNoindex(rewriteIndex(originalIndex, head));
       const outDir = path.resolve(distDir, 'embed', 'city', city.id);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -745,8 +798,10 @@ async function main() {
       jsonLd: [breadcrumbFor(esCanonical, 'Metodología')],
       hreflangs,
     };
-    const enHtml = rewriteIndex(indexWithLinks, enHead);
-    const esHtml = rewriteIndex(indexWithLinks, esHead);
+    const enBody = `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/metodologia/">Español</a></p><h1>Methodology</h1><p>${esc(enHead.desc)}</p><p>Northbound waits come from U.S. Customs and Border Protection (CBP). Historical summaries use 30-day medians by local weekday and hour.</p></main>`;
+    const esBody = `<main lang="es" style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/es/">Todos los cruces</a> · <a href="/methodology/">English</a></p><h1>Metodología</h1><p>${esc(esHead.desc)}</p><p>Las esperas hacia EE.UU. provienen de Aduanas y Protección Fronteriza (CBP). Los resúmenes históricos usan medianas de 30 días por día y hora local.</p></main>`;
+    const enHtml = injectSnapshot(rewriteIndex(originalIndex, enHead), enBody);
+    const esHtml = injectSnapshot(rewriteIndex(originalIndex, esHead), esBody);
     const enDir = path.resolve(distDir, 'methodology');
     const esDir = path.resolve(distDir, 'metodologia');
     fs.mkdirSync(enDir, { recursive: true });
@@ -770,18 +825,18 @@ async function main() {
         title: 'Feature your business | Border Pulse',
         desc: 'A labeled spot on Border Pulse crossing pages for one business per category in each border city. $99 a month.',
         canonical: enCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-      }],
+      }, `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/anunciate/">Español</a></p><h1>Put your business in front of people crossing the border</h1><p>A labeled spot on Border Pulse crossing pages for one business per category in each border city. $99 a month.</p></main>`],
       ['anunciate', {
         lang: 'es',
         title: 'Anuncia tu negocio | Border Pulse',
         desc: 'Un espacio patrocinado en las páginas de cruces de Border Pulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
         canonical: esCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-      }],
+      }, `<main lang="es" style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/es/">Todos los cruces</a> · <a href="/feature-your-business/">English</a></p><h1>Pon tu negocio frente a quienes cruzan la frontera</h1><p>Un espacio patrocinado en las páginas de cruces de Border Pulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.</p></main>`],
     ];
-    for (const [route, head] of heads) {
+    for (const [route, head, body] of heads) {
       const outDir = path.resolve(distDir, route);
       fs.mkdirSync(outDir, { recursive: true });
-      fs.writeFileSync(path.resolve(outDir, 'index.html'), rewriteIndex(indexWithLinks, head));
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), injectSnapshot(rewriteIndex(originalIndex, head), body));
     }
   }
 
@@ -820,7 +875,7 @@ async function main() {
         fs.mkdirSync(outDir, { recursive: true });
         fs.writeFileSync(
           path.resolve(outDir, 'index.html'),
-          injectSnapshot(rewriteIndex(indexWithLinks, head), cityReportHtml(city, crossings, doc.fetched_at, lang, cityAggregates)),
+          injectSnapshot(rewriteIndex(originalIndex, head), cityReportHtml(city, crossings, doc.fetched_at, lang, cityAggregates)),
         );
       }
     }
@@ -870,12 +925,7 @@ async function main() {
       }, `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>Atlas de cruces</h1><p>Explora las esperas en vivo entre EE.UU. y México (42 garitas) y el piloto Canadá-EE.UU.</p><p><a href="/es/">Todos los cruces</a> · <a href="/ciudad/tijuana/">Directorios por ciudad</a></p></main>`],
     ];
     for (const [parts, head, body] of atlasPages) {
-      let html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
-      if (head.lang === 'es') {
-        html = html
-          .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
-          .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
-      }
+      const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
       const outDir = path.resolve(distDir, ...parts);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -906,12 +956,7 @@ async function main() {
       [['es', 'widget'], { lang: 'es', title: WIDGET_META.es.title, desc: WIDGET_META.es.desc, canonical: esCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [breadcrumb(`${BASE}/es/`, 'Widget gratis', esCanonical)], hreflangs }, body(WIDGET_META.es, '/es/')],
     ];
     for (const [parts, head, pageBody] of widgetPages) {
-      let html = injectSnapshot(rewriteIndex(indexWithLinks, head), pageBody);
-      if (head.lang === 'es') {
-        html = html
-          .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
-          .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
-      }
+      const html = injectSnapshot(rewriteIndex(originalIndex, head), pageBody);
       const outDir = path.resolve(distDir, ...parts);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -927,7 +972,8 @@ async function main() {
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [],
     };
-    const aboutHtml = rewriteIndex(indexWithLinks, aboutHead);
+    const aboutBody = `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/methodology/">Methodology</a> · <a href="/privacy/">Privacy</a></p><h1>About BorderPulse</h1><p>${esc(ABOUT_META.en.description)}</p></main>`;
+    const aboutHtml = injectSnapshot(rewriteIndex(originalIndex, aboutHead), aboutBody);
     const outDir = path.resolve(distDir, 'about');
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), aboutHtml);
@@ -980,7 +1026,7 @@ async function main() {
         ${privacyRightsSections(head.lang).map(s => section(s.id, s.heading, s.paragraphs, s.links)).join('\n        ')}
         <p>${es ? 'Actualizado: 1 de diciembre de 2026.' : 'Updated: December 1, 2026.'}</p>
       </main>`;
-      const html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
+      const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
     }
   }
@@ -1013,16 +1059,18 @@ async function main() {
         ${sections}
         <p>${esc(page.updated)}</p>
       </main>`;
-    let html = injectSnapshot(rewriteIndex(indexWithLinks, head), body);
-    if (es) {
-      html = html
-        .replace(/<meta\s+property=["']og:locale["'][^>]*>/i, '<meta property="og:locale" content="es_MX" />')
-        .replace(/<meta\s+property=["']og:locale:alternate["'][^>]*>/i, '<meta property="og:locale:alternate" content="en_US" />');
-    }
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
     const outDir = path.resolve(distDir, page.path.replace(/^\/|\/$/g, ''));
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
   }
+
+  const fmtHour = (h) => (Number.isInteger(h) ? `${h % 12 || 12} ${h >= 12 ? 'PM' : 'AM'}` : null);
+  const readAgg = (slug) => {
+    const aggPath = path.resolve(aggregatesDir, `${slug}.json`);
+    if (!fs.existsSync(aggPath)) return null;
+    try { return JSON.parse(fs.readFileSync(aggPath, 'utf8')); } catch { return null; }
+  };
 
   // /best-time index hub — links to every generated best-time page.
   {
@@ -1058,7 +1106,23 @@ async function main() {
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [breadcrumb, itemList],
     };
-    const indexHtml = rewriteIndex(indexWithLinks, indexHead);
+    const bestRows = crossings.map((crossing) => {
+      const slug = portToSlug[crossing.port_number];
+      if (!slug) return '';
+      const agg = readAgg(slug);
+      const h = fmtHour(agg?.overall_best_hour);
+      const detail = h && agg?.overall_best_median != null ? `Lightest around ${h} (median ${agg.overall_best_median} min)` : '30-day pattern';
+      return `<li><a href="/best-time/${esc(slug)}/">${esc(crossing.name)}</a>: ${esc(detail)}</li>`;
+    }).filter(Boolean).join('\n      ');
+    const bestIndexBody = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
+    <p><a href="/">All crossings</a></p>
+    <h1>Best time to cross: historical patterns by crossing</h1>
+    <p>${esc(bestTimeIndex.description)}</p>
+    <ul>
+      ${bestRows}
+    </ul>
+  </main>`;
+    const indexHtml = injectSnapshot(rewriteIndex(originalIndex, indexHead), bestIndexBody);
     const outDir = path.resolve(distDir, 'best-time');
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), indexHtml);
@@ -1068,13 +1132,16 @@ async function main() {
   for (const c of crossings) {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
-    let aggregate = null;
-    const aggPath = path.resolve(aggregatesDir, `${slug}.json`);
-    if (fs.existsSync(aggPath)) {
-      try { aggregate = JSON.parse(fs.readFileSync(aggPath, 'utf8')); } catch {}
-    }
+    const aggregate = readAgg(slug);
     const head = renderBestTimeHead(c, slug, aggregate);
-    const html = rewriteIndex(indexWithLinks, head);
+    const bestH = fmtHour(aggregate?.overall_best_hour);
+    const body = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
+    <p><a href="/">All crossings</a> · <a href="/best-time/">Best time index</a> · <a href="/crossing/${esc(slug)}/">Current ${esc(c.name)} wait</a></p>
+    <h1>Best time to cross ${esc(c.name)}</h1>
+    <p>${esc(head.desc)}</p>
+    ${bestH && aggregate?.overall_best_median != null ? `<p>30-day historical lightest hour (standard passenger cars): <strong>${esc(bestH)}</strong> (median ${esc(aggregate.overall_best_median)} min).</p>` : ''}
+  </main>`;
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
     const outDir = path.resolve(distDir, 'best-time', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -1110,7 +1177,20 @@ async function main() {
       ],
     };
     const head = { title, desc, canonical, ogImage, jsonLd: [breadcrumb] };
-    const html = rewriteIndex(indexWithLinks, head);
+    const waitA = availableLaneWait(cA, 'passenger_standard');
+    const waitB = availableLaneWait(cB, 'passenger_standard');
+    const aggA = readAgg(aSlug);
+    const aggB = readAgg(bSlug);
+    const compareBody = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
+    <p><a href="/">All crossings</a> · <a href="/crossing/${esc(aSlug)}/">${esc(cA.name)}</a> · <a href="/crossing/${esc(bSlug)}/">${esc(cB.name)}</a></p>
+    <h1>${esc(cA.name)} vs ${esc(cB.name)}</h1>
+    <p>${esc(desc)}</p>
+    <ul>
+      <li><strong>${esc(cA.name)}</strong>: ${waitA != null ? `${waitA} min reported` : 'no current report'}${aggA?.overall_median != null ? ` · 30-day median ${aggA.overall_median} min` : ''}</li>
+      <li><strong>${esc(cB.name)}</strong>: ${waitB != null ? `${waitB} min reported` : 'no current report'}${aggB?.overall_median != null ? ` · 30-day median ${aggB.overall_median} min` : ''}</li>
+    </ul>
+  </main>`;
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), compareBody);
     const outDir = path.resolve(distDir, 'compare', pair);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -1137,7 +1217,18 @@ async function main() {
       ],
     };
     const head = { title, desc, canonical, ogImage, jsonLd: [breadcrumb] };
-    const html = rewriteIndex(indexWithLinks, head);
+    const veh = availableLaneWait(c, 'passenger_standard');
+    const ped = availableLaneWait(c, 'pedestrian_standard');
+    const walkBody = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
+    <p><a href="/">All crossings</a> · <a href="/crossing/${esc(slug)}/">${esc(c.name)} report</a></p>
+    <h1>Walk or drive across ${esc(c.name)}?</h1>
+    <p>${esc(desc)}</p>
+    <ul>
+      <li>Standard vehicle lane: ${veh != null ? `${veh} min` : 'no current report'}</li>
+      <li>Standard pedestrian lane: ${ped != null ? `${ped} min` : 'no current report'}</li>
+    </ul>
+  </main>`;
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), walkBody);
     const outDir = path.resolve(distDir, 'walk-or-drive', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -1195,7 +1286,7 @@ async function main() {
     };
     const indexList = entries.map(entry => `    <li><a href="/lane-flip/${esc(entry.slug)}/">${esc(entry.name)}</a></li>`).join('\n');
     const indexHtml = injectSnapshot(
-      rewriteIndex(indexWithLinks, indexHead),
+      rewriteIndex(originalIndex, indexHead),
       `${summary(null)}<ul>\n${indexList}\n</ul>`,
     );
     fs.mkdirSync(path.resolve(distDir, 'lane-flip'), { recursive: true });
@@ -1217,7 +1308,7 @@ async function main() {
           ],
         }],
       };
-      const html = injectSnapshot(rewriteIndex(indexWithLinks, head), summary(entry));
+      const html = injectSnapshot(rewriteIndex(originalIndex, head), summary(entry));
       const outDir = path.resolve(distDir, 'lane-flip', entry.slug);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);

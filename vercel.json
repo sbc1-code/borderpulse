@@ -6,6 +6,14 @@
   "functions": {
     "api/share.js": { "includeFiles": "api/_share/*.otf" }
   },
+  "headers": [
+    {
+      "source": "/embed/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, follow" }
+      ]
+    }
+  ],
   "rewrites": [
     { "source": "/s/:slug/:v/card.png", "destination": "/api/share?slug=:slug&v=:v&card=1" },
     { "source": "/s/:slug/:v", "destination": "/api/share?slug=:slug&v=:v" },

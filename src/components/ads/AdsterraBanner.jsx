@@ -87,7 +87,7 @@ export default function AdsterraBanner({
   if (!allowed) return null;
 
   return (
-    <div className="w-full flex flex-col items-center my-6" data-ad-slot="network">
+    <div className="w-full max-w-full overflow-x-clip flex flex-col items-center my-6" data-ad-slot="network">
       <span className="text-[10px] uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-1">{label}</span>
       <p className="mb-2 text-center text-[11px] text-slate-500">
         {language === 'en' ? 'Ads help support BorderPulse. Served by Adsterra.' : 'Los anuncios ayudan a mantener BorderPulse. Publicados por Adsterra.'}{' '}
@@ -97,10 +97,18 @@ export default function AdsterraBanner({
       </p>
       <div
         ref={hostRef}
-        className={`w-full flex justify-center ${reserve && !banner ? 'min-h-[430px] min-[680px]:min-h-[260px]' : ''}`}
-        style={reserve && banner ? { minHeight: banner.height } : undefined}
+        className={`w-full max-w-full min-w-0 overflow-x-clip flex justify-center ${reserve && !banner ? 'min-h-[430px] min-[680px]:min-h-[260px]' : ''}`}
+        style={{
+          contain: 'layout inline-size',
+          ...(reserve && banner ? { minHeight: banner.height } : {}),
+        }}
       >
-        <div ref={containerRef} id={containerId} style={banner ? { width: banner.width, maxWidth: '100%' } : undefined} />
+        <div
+          ref={containerRef}
+          id={containerId}
+          className="min-w-0 max-w-full overflow-x-clip"
+          style={banner ? { width: banner.width, maxWidth: '100%' } : { width: '100%', maxWidth: '100%' }}
+        />
       </div>
     </div>
   );
