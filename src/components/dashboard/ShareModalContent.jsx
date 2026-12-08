@@ -131,7 +131,7 @@ export default function ShareModal({ open, onOpenChange, crossings, language, di
     if (navigator.share) {
       try {
         const area = corridorFor(corridorId);
-        await navigator.share({ title: 'Border Pulse', text, url: `https://borderpulse.com${withLane(area ? `/?area=${area.id}` : '/', lane)}` });
+        await navigator.share({ title: 'BorderPulse', text, url: `https://borderpulse.com${withLane(area ? `/?area=${area.id}` : '/', lane)}` });
         track('share-status', { direction, method: 'native' });
       } catch {}
     } else {
@@ -167,7 +167,7 @@ export default function ShareModal({ open, onOpenChange, crossings, language, di
 
     ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillStyle = '#f8fafc';
-    ctx.fillText('Border Pulse · CBP Waits', 64, 96);
+    ctx.fillText('BorderPulse · CBP Waits', 64, 96);
 
     ctx.font = '700 44px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillStyle = '#ffffff';

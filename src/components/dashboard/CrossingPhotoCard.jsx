@@ -164,7 +164,7 @@ export default function CrossingPhotoCard({
     ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillStyle = '#f8fafc';
     ctx.textBaseline = 'middle';
-    ctx.fillText('Border Pulse', pad + 60, 94);
+    ctx.fillText('BorderPulse', pad + 60, 94);
 
     ctx.font = '700 24px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
     ctx.fillStyle = '#cbd5e1';

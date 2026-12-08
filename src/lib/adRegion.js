@@ -1,7 +1,7 @@
 // The ad network script (Adsterra) is not loaded for browsers whose clock is
 // set to a time zone in the European Union, the EEA, the United Kingdom or
 // Switzerland. Those places require consent before a third-party ad script
-// reads or stores identifiers, and Border Pulse has no consent banner. Nearly
+// reads or stores identifiers, and BorderPulse has no consent banner. Nearly
 // all visits come from the United States and Mexico, so this costs almost
 // nothing and needs no new service, lookup or cookie.
 //

@@ -384,13 +384,15 @@ Snapshot of features live on borderpulse.com today.
 - [x] Return-trip guide (Phase 4), EN and ES (#199).
 - [x] Markdown tables in guides render as tables (remark-gfm, 2026-11-14).
 - Swap the first sponsor's link to its own domain once it has one (currently constandse-dental.vercel.app).
+- [x] Advertise page with dated audience figures and a contact email, plus a one-page media kit at /media-kit/ and /kit-de-medios/ (2026-12-04).
+- Refresh `src/lib/audience.js` monthly, first around 2026-12-31 (Search Console last 28 days, Umami last 30 days), so the figures never look stale to a buyer.
 
 ### Shipped 2026-11-10
 
 - [x] Sponsored card and `src/lib/sponsors.js`, one commercial spot per page (#190).
 - [x] First sponsor live on five El Paso/Juárez crossing pages and four guides (#190, #191).
 - [x] Juárez dentist crossing guide, EN and ES (#190).
-- [x] Sponsor WhatsApp message names Border Pulse (#192).
+- [x] Sponsor WhatsApp message names BorderPulse (#192).
 
 ### Checks due
 

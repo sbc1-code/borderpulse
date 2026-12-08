@@ -30,7 +30,7 @@ export function clean(text) {
 const linkText = (text) => clean(text).replace(/\[/g, '(').replace(/\]/g, ')');
 const capital = (text) => (text ? text[0].toUpperCase() + text.slice(1) : text);
 const link = (title, url) => `[${linkText(title)}](${url})`;
-const pageTitle = (title) => clean(title).replace(/\s*\|\s*Border Pulse$/, '');
+const pageTitle = (title) => clean(title).replace(/\s*\|\s*BorderPulse$/, '');
 const item = (title, url, note) => `- ${link(title, url)}${note ? `: ${clean(note)}` : ''}`;
 
 const isDayTrip = (post) => (post.tags || []).includes('day-trips');
@@ -78,13 +78,13 @@ function crossingRows(crossings = []) {
 
 function header({ crossingCount, cityCount, generatedAt, fetchedAt }) {
   return [
-    '# Border Pulse',
+    '# BorderPulse',
     '',
     '> Wait times at US-Mexico land border crossings into the United States, in English and Spanish, from U.S. Customs and Border Protection (CBP) data.',
     '',
-    `Border Pulse (borderpulse.com) has a page for each of ${crossingCount} US-Mexico crossings in the CBP feed, in English under /crossing/ and in Spanish under /cruce/, and a report for ${cityCount} border cities that lists every crossing from that city into the U.S.`,
+    `BorderPulse (borderpulse.com) has a page for each of ${crossingCount} US-Mexico crossings in the CBP feed, in English under /crossing/ and in Spanish under /cruce/, and a report for ${cityCount} border cities that lists every crossing from that city into the U.S.`,
     '',
-    'Where the times come from: CBP\'s public Border Wait Times feed (bwt.cbp.gov). Border Pulse does not change the reported lane waits. CBP does not publish southbound wait times into Mexico, so the site does not show a southbound wait.',
+    'Where the times come from: CBP\'s public Border Wait Times feed (bwt.cbp.gov). BorderPulse does not change the reported lane waits. CBP does not publish southbound wait times into Mexico, so the site does not show a southbound wait.',
     '',
     'What the times mean: the headline wait on crossing and city pages is CBP\'s reported delay for the standard passenger vehicle lane, northbound into the U.S. It is an estimate that CBP reports per port, with its own report time, not a measured trip. SENTRI, Ready Lane, pedestrian and commercial lanes are shown separately when CBP reports them.',
     '',
@@ -106,7 +106,7 @@ function startHere() {
     item('Tiempos de espera en la frontera', `${BASE}/es/`, 'The same list in Spanish.'),
     item('Methodology', `${BASE}/methodology/`, 'Sources, refresh schedule, median over mean, and the 30-day window.'),
     item('Metodología', `${BASE}/metodologia/`, 'Methodology in Spanish.'),
-    item('About Border Pulse', `${BASE}/about/`, ABOUT_META.en.description),
+    item('About BorderPulse', `${BASE}/about/`, ABOUT_META.en.description),
   ];
 }
 

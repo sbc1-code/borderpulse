@@ -1,5 +1,6 @@
 import { fitDescription, fitTitle } from './searchSnippet.js';
 import { availableLaneWait } from './crossingAvailability.js';
+import { isSparseCell } from './aggregates.js';
 import { buildSlugMap } from './slugs.js';
 import { pickLightestHour } from './recommendations.js';
 import { nowInTz } from '../components/utils/crossingMeta.js';
@@ -162,4 +163,18 @@ export function cityBestHours(city, crossings = [], aggregatesBySlug = {}, date 
     return { slug, label, hour: best?.hour ?? null, median: best?.median ?? null };
   });
   return { day, rows };
+}
+
+// 30-day median standard-car wait for the city's current local weekday and
+// hour. Shown only as clearly labeled historical context when CBP omits a
+// current wait for a crossing in this snapshot.
+export function cityTypicalNow(city, aggregatesBySlug = {}, date = new Date()) {
+  const { day, hour } = nowInTz(city.tz, date);
+  const bySlug = {};
+  for (const [slug] of city.crossings) {
+    const byHour = aggregatesBySlug[slug]?.by_hour;
+    const slot = Array.isArray(byHour) ? byHour.find(row => row.day === day && row.hour === hour) : null;
+    if (slot && !isSparseCell(slot)) bySlug[slug] = { hour, median: slot.median };
+  }
+  return bySlug;
 }

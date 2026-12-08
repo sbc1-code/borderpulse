@@ -46,7 +46,9 @@ const COPY = {
     approach: 'These are U.S. road approaches, not the inspection queue from Mexico into the U.S.',
     provider: 'Camera access and availability are controlled by the provider.',
     stills: owner => `Bridge cameras: still images from the ${owner}`,
-    pageTitle: 'Published snapshot | Border Pulse',
+    allLanes: 'Other reported lanes',
+    openLanes: n => `${n} open`,
+    pageTitle: 'Published snapshot | BorderPulse',
   },
   es: {
     heading: 'Tiempos de espera en la frontera EE.UU.-México',
@@ -85,7 +87,9 @@ const COPY = {
     approach: 'Son accesos viales de EE.UU., no la fila de inspección de México hacia EE.UU.',
     provider: 'El acceso y la disponibilidad de la cámara los controla el proveedor.',
     stills: owner => `Cámaras del puente: imágenes fijas de ${owner}`,
-    pageTitle: 'Instantánea publicada | Border Pulse',
+    allLanes: 'Otros carriles reportados',
+    openLanes: n => `${n} ${n === 1 ? 'abierta' : 'abiertas'}`,
+    pageTitle: 'Instantánea publicada | BorderPulse',
   },
 };
 
@@ -122,6 +126,31 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
   const languageLine = twinSlug
     ? `${esc(t.twinLanguage)} ${link(`/${t.twinBase}/${twinSlug}/`, esc(t.twinLink), framed)}.${t.homeHref ? ` ${esc(t.homeLanguage)} ${link(t.homeHref, esc(t.homeLink), framed)}.` : ''}`
     : `${esc(t.language)} ${link(t.languageHref, esc(t.languageLink), framed)}`;
+  const extraLaneDefs = [
+    ['passenger_ready', 'Ready Lane', 'Ready Lane'],
+    ['passenger_sentri', 'SENTRI', 'SENTRI'],
+    ['pedestrian_standard', 'Pedestrian', 'Peatones'],
+    ['pedestrian_ready', 'Pedestrian Ready', 'Peatones Ready'],
+    ['commercial_standard', 'Commercial', 'Comercial'],
+    ['commercial_fast', 'FAST', 'FAST'],
+  ];
+  let otherLanesHtml = '';
+  if (single && crossings[0]) {
+    const c = crossings[0];
+    const items = extraLaneDefs
+      .map(([key, enLabel, esLabel]) => {
+        const w = availableLaneWait(c, key);
+        if (w == null) return null;
+        const laneData = c.lanes?.[key];
+        const open = typeof laneData?.lanes_open === 'number' ? ` (${t.openLanes(laneData.lanes_open)})` : '';
+        const clk = cbpClock(laneData?.update_time, lang);
+        return `<dt style="font-weight:600;margin-top:6px">${esc(lang === 'es' ? esLabel : enLabel)}</dt><dd style="margin:0 0 6px 0">${esc(`${w} min${open}${clk ? ` · ${clk}` : ''}`)}</dd>`;
+      })
+      .filter(Boolean);
+    if (items.length) {
+      otherLanesHtml = `<section><h2>${esc(t.allLanes)}</h2><dl>${items.join('')}</dl></section>`;
+    }
+  }
   const cameraSource = single && cameraSourceFor(crossings[0]?.port_number);
   const cameraLink = cameraSource
     ? `<p>${link(cameraSource.sourceUrl, esc(t.cameraLabel(cameraSource.owner)), framed, true)}. ${esc(cameraSource.kind === 'approach' ? t.approach : t.provider)}</p>` : '';
@@ -134,6 +163,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(stamp || fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)} ${link('https://bwt.cbp.gov/', esc(t.source), framed, true)} ${esc(t.beforeLeaving)}</p>
     ${areas}
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption)}</caption><thead><tr><th scope="col">${esc(t.crossing)}</th><th scope="col">${esc(t.wait)}</th><th scope="col">${esc(t.clock)}</th><th scope="col">${esc(t.hours)}</th></tr></thead><tbody>${rows}</tbody></table></div>
+    ${otherLanesHtml}
     ${stills}
     ${cameraLink}
     <p>${esc(t.consider)} ${link(t.methodHref, esc(t.method), framed)}</p>

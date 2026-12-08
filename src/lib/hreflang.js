@@ -15,7 +15,16 @@ export function homeHreflangs() {
 
 export function pageHreflangs(canonical, lang = 'en') {
   if (canonical === HOME_URL || canonical === HOME_ES_URL) return homeHreflangs();
-  for (const [en, es] of [['methodology', 'metodologia'], ['privacy', 'privacidad'], ['atlas', 'es/atlas'], ['widget', 'es/widget'], ['terms', 'terminos'], ['disclosures', 'avisos'], ['accessibility', 'accesibilidad']]) {
+  for (const [en, es] of [
+    ['methodology', 'metodologia'],
+    ['privacy', 'privacidad'],
+    ['feature-your-business', 'anunciate'],
+    ['atlas', 'es/atlas'],
+    ['widget', 'es/widget'],
+    ['terms', 'terminos'],
+    ['disclosures', 'avisos'],
+    ['accessibility', 'accesibilidad'],
+  ]) {
     const enUrl = `${BASE}/${en}/`;
     const esUrl = `${BASE}/${es}/`;
     if (canonical === enUrl || canonical === esUrl) {
@@ -26,6 +35,12 @@ export function pageHreflangs(canonical, lang = 'en') {
   if (crossing) {
     const enUrl = `${BASE}/crossing/${crossing[2]}/`;
     const esUrl = `${BASE}/cruce/${crossing[2]}/`;
+    return [{ lang: 'en', href: enUrl }, { lang: 'es', href: esUrl }, { lang: 'x-default', href: enUrl }];
+  }
+  const city = canonical.match(/^https:\/\/borderpulse\.com\/(city|ciudad)\/([^/]+)\/$/);
+  if (city) {
+    const enUrl = `${BASE}/city/${city[2]}/`;
+    const esUrl = `${BASE}/ciudad/${city[2]}/`;
     return [{ lang: 'en', href: enUrl }, { lang: 'es', href: esUrl }, { lang: 'x-default', href: enUrl }];
   }
   return [{ lang, href: canonical }, { lang: 'x-default', href: canonical }];

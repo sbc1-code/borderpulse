@@ -61,8 +61,11 @@ export async function checkAdSlotDiagnostics(browser, baseUrl) {
             await page.waitForFunction(() => window.adDiagnosticEvents.some(e => e.state === 'slot-visible'));
             // Mutations and repeated viewport transitions must not inflate the
             // lifetime's three structural diagnostics or reload the ad script.
+            // Also verify oversized third-party creatives cannot cause horizontal overflow.
             await page.evaluate((selector) => {
-              document.querySelector(selector).appendChild(document.createElement('span'));
+              const wide = document.createElement('div');
+              wide.style.cssText = 'width:992px;min-width:992px;height:1px';
+              document.querySelector(selector).appendChild(wide);
             }, containerSelector);
             await page.evaluate(() => window.scrollTo(0, 0));
             await slot.scrollIntoViewIfNeeded();

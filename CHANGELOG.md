@@ -9,6 +9,69 @@
 
 ### Tests
 - `scripts/test-city-reports.mjs` pins the link words for Nogales, Juárez and Mexicali, checks that every city's English h1 equals them and every Spanish h1 starts with them, and that `CrossingDetail.jsx` uses the helper for both links with no "report" anchor left.
+## 2026-12-07 - The name is BorderPulse, one word, everywhere
+
+### Changed
+- Before: the site called itself "Border Pulse" (two words) in page text, legal pages, guides, the media kit, the web app manifest, OG cards and most page titles, while the structured data from 2026-12-06 said "BorderPulse".
+- After: every place the site names itself reads "BorderPulse", in English and Spanish. The structured data keeps "Border Pulse" as `alternateName`, so the two-word search still matches.
+- Held until the measurement window closes (2026-12-28): the `<title>` suffix on crossing pages (`crossingSearchTitle`) and on guides (`BlogPost.jsx`, prerendered guides) still ends "| Border Pulse", because `scripts/test-frozen-search-snippets.mjs` pins those titles. Swap them when that test is deleted.
+- The blog index's no-JS list used an em dash between title and description; it now uses a colon.
+
+## 2026-12-04 - The advertise page shows current audience figures, a contact email and a one-page media kit (EN/ES)
+
+### Changed
+- The advertise page (/feature-your-business/, /anunciate/) replaces its one dated line (51.1K impressions through Nov 10) with a "Who sees it" block: 3,740 visitors and 6,760 page views in 30 days (Umami, to Dec 4), 114K Google search impressions in 28 days and 92% of search clicks from phones (Search Console, Nov 5 to Dec 2), and visitors by country (81% United States, 11% Mexico). The block names its sources and dates and says the totals are site-wide.
+- The page and the disclosures page (/disclosures/#sponsored, /avisos/#sponsored) no longer say a sponsor replaces the ad or that a page never shows both: since #257 a sponsored page can carry one network ad further down. The rule now reads: nothing paid above the wait times; a crossing page or guide shows one card and at most one network ad further down; a city page lists one card per category and no network ad. Legal pages dated Dec 4.
+- The media kit's month comes from the date the figures were read, so the monthly refresh of `src/lib/audience.js` moves it too.
+- "What you get" also names the city page, the exclusivity per category, and how cancelling works (from the terms). The rules add that sponsors never change wait times or the order of crossings, with a link to the disclosures.
+
+### Added
+- A contact line under the lead and a Questions section with hello@borderpulse.com, so a business can ask before paying. Taps are tracked as `sponsor-contact` (method=email|media-kit).
+- One-page media kit at /media-kit/ and /kit-de-medios/: audience figures, where the card shows (each sponsor city and its crossings), price, categories, an example card, what a listing includes, the rules and how to buy. Static HTML built by prerender, no app script, noindex, prints to one letter sheet. Figures and offer come from `src/lib/audience.js`, the same file the advertise page reads, and `scripts/test-media-kit.mjs` checks they match.
+
+## 2026-12-06 - SEO, product truth, and UX audit pass
+
+### Fixed
+- **Mobile ad overflow containment:** Live third-party native ad creatives up to 992px wide pushed mobile viewports past 390px and caused horizontal scrolling. `src/components/ads/AdsterraBanner.jsx` now enforces `overflow-x-clip`, `max-w-full`, and CSS `contain: layout inline-size`, and `src/index.css` sets `html, body { overflow-x: clip; max-width: 100%; }` (preserving `position: sticky`).
+- **Reciprocal `hreflang` on hydrated routes:** `src/lib/hreflang.js` lacked pairs for `/city/:slug/` <-> `/ciudad/:slug/` and `/feature-your-business/` <-> `/anunciate/`, so client hydration wiped prerendered alternates on those pages. Both pairs are now included in `pageHreflangs()`.
+- **Header `EN`/`ES` switcher on fixed-language pages:** `src/Layout.jsx` now matches the active `EN`/`ES` button to fixed-language routes (`/city/`, `/ciudad/`, legal/methodology/feature routes) and navigates directly to the paired route (including blog twins via the `<link rel="alternate">` hreflang tag) instead of leaving users on an unswitched page.
+- **Atlas Canada-US archive truth and ResizeObserver console error:** `src/pages/Atlas.jsx` now labels the Canada-US corridor as an archived static pilot sample from Nov 24, 2026 (07:40 UTC) with a prominent disclosure banner, adds the capture timestamp to US-bound pilot cards, replaces dev jargon ("Zero passive API cost") with "Map geometry: Natural Earth", wraps globe resize redraws in `requestAnimationFrame` to eliminate the `ResizeObserver loop` console error, and tightens mobile top-bar button spacing.
+- **Duplicate `<h1>` on hydrated blog posts:** `src/pages/BlogPost.jsx` now removes the offscreen prerendered `<article data-prerender="blog-post">` only after the lazy MDX body commits inside `<Suspense>`, keeping a single `<h1>` in hydrated pages while preserving the chunk-load fallback when scripts fail.
+- **Spanish guide CTA and Spanglish meta fallback:** `src/pages/BlogPost.jsx` now links Spanish guides' "Tiempos de espera actuales" CTA to `/es/`, and `src/pages/Dashboard.jsx` replaces the legacy `"mediante un job programado"` meta fallback with `SPANISH_HOME.description`.
+- **Dark-mode skeleton flash on light backgrounds:** `src/components/dashboard/SkeletonCard.jsx` now uses light-mode surfaces by default and dark surfaces only under `dark:`.
+
+### Changed
+- **Structured data scoping, PNG logos, and `og:locale`:** `index.html` now scopes sitewide JSON-LD to `Organization` (with PNG `icon-512.png` logo and `sameAs` links) and `WebSite` (`SearchAction`), removes dead `bwt.cbp.gov` preconnect and obsolete `<meta name="keywords">`. `scripts/prerender.mjs` emits localized `WebApplication` and `Dataset` JSON-LD only on `/` and `/es/`, updates `BlogPosting.publisher.logo` to PNG `icon-512.png`, and sets `og:locale` to `es_MX` on Spanish pages.
+- **Prerendered HTML coverage and multi-lane snapshots:** `scripts/prerender.mjs` restricts the 218-link hidden crawler nav to `/` and `/es/` only and adds visible semantic `#root` HTML to `/blog/`, `/methodology/`, `/metodologia/`, `/feature-your-business/`, `/anunciate/`, `/about/`, `/best-time/`, `/best-time/:slug/`, `/compare/:pair/`, and `/walk-or-drive/:slug/`. `scripts/lib/crossing-snapshot-html.mjs` adds a multi-lane `<dl>` readout (Ready Lane, SENTRI, Pedestrian, Commercial, FAST) to crossing snapshots while keeping the primary `<table>` row count unchanged.
+- **Sitemap `lastmod` accuracy and `/embed/` crawlability:** `scripts/build-sitemap.mjs` keys live crossing/city/home dates to `crossings.json` `fetched_at` and static/legal routes to git file modification dates instead of stamping every route with build time. `public/robots.txt` removes `Disallow: /embed/` and `vercel.json` serves `X-Robots-Tag: noindex, follow` on `/embed/(.*)` so crawlers can read the `noindex` directive.
+- **Commuter and guide UX upgrades:**
+  - `src/pages/Dashboard.jsx`: adds a 1-tap horizontal lane switcher (`Standard passenger`, `Ready Lane`, `SENTRI`, `Pedestrian`) directly in the default by-city view and shortens the search placeholder so it fits 390px viewports.
+  - `src/pages/Blog.jsx`: adds guide search and topic filter pills, and orders active-language guides first in the default "All" tab while keeping all 112 guides visible.
+  - `src/pages/BlogPost.jsx`: adds a 3-item same-language "Related guides" section scored by shared pillar and tags.
+  - `src/pages/CrossingDetail.jsx` and `src/components/crossing/AnswerCard.jsx`: adds a 1-tap `#cameras` jump link beside "Embed this wait" when cameras exist, links the paused-southbound footnote to the relevant southbound guide, and replaces the invisible circle placeholder on non-selectable `Pedestrian Ready` rows with a subtle muted dot.
+  - `src/lib/cityReports.js` and `src/pages/CityGuide.jsx`: adds posted hours and clearly labeled 30-day typical wait context (marked not live) when CBP omits a current wait on a city card.
+- No frozen search snippet titles, descriptions, or headings (frozen until Dec 28) were altered. No ad slot placement config (`src/lib/adSlots.js`) or `.mdx` blog content files were modified.
+
+### Tests
+- `scripts/test-ad-slot-diagnostics.mjs` and `scripts/check-ad-slot-diagnostics.mjs`: verify CSS overflow containment and inject a 992px-wide synthetic creative at 390px mobile to guard against horizontal scroll regression.
+- `scripts/test-hreflang.mjs` and `scripts/check-hreflang.mjs`: cover `/city/` <-> `/ciudad/`, `/feature-your-business/` <-> `/anunciate/`, `/widget/` <-> `/es/widget/`, and legal pairs in both static and SPA checks.
+- `scripts/check-document-language.mjs`: verifies fixed-language route purity and direct twin navigation across all fixed EN/ES pairs, `/city/juarez/` <-> `/ciudad/juarez/`, and blog twins.
+- `scripts/check-faq-scope.mjs`: enforces scoped `WebApplication`/`Dataset` JSON-LD on `/` and `/es/` only, plus `og:locale` verification across 452 built HTML files (1,227 JSON-LD blocks).
+- `scripts/check-chunk-fallback.mjs`: adds a hydrated single-`<h1>` check confirming `article[data-prerender="blog-post"]` is removed on healthy loads while chunk fallback remains intact on failure.
+- `scripts/check-growth-interactions.mjs`: verifies Spanish guide CTAs navigate to `/es/`.
+- Full verification passed: all 14 unit/metadata suites (74/74 metadata tests), `test:audit` (0 advisories), `test:bundle` (all 9 budgets under cap; shell 82.7/84 KB, home 122.6/125 KB, crossing 135.4/139 KB, city 107.7/108 KB, guide 122.8/125 KB, CSS 16.9/18 KB), and `test:routes` (806 desktop/mobile browser navigations).
+
+## 2026-12-05 - Laredo bridge cameras guide (EN/ES)
+
+### Added
+- Before: searches for Laredo's bridge cameras landed on the Laredo Bridge I and Bridge II crossing pages at positions 11 to 15. Search Console, Nov 7 to Dec 5: 40 Laredo camera queries, 1,924 impressions and 4 clicks ("laredo bridge cameras" 329 at 11.9, "bridge cameras laredo" 192, "laredo bridges cameras" 170, "laredo bridge cam" 142, "laredo international bridge cameras" 133, "laredo international bridge 2 cameras" 128). Umami, last 30 days: about 100 visits across all Laredo pages.
+- After: a guide pair, "Laredo bridge cameras: latest images from all 4 bridges" (`/blog/laredo-bridge-cameras/`) and "Cámaras de los puentes de Laredo y Nuevo Laredo" (`/blog/camaras-puentes-laredo/`), shows the City of Laredo's still images for Bridge I, Bridge II, Colombia Solidarity and the World Trade Bridge on one page, each pair with a refresh button and a link to that bridge's CBP wait in the page's language. CBP's posted hours and Bridge II's Ready Lane notice come from the CBP feed. Three FAQ answers (cameras, 24-hour bridges, cameras are not minutes) feed FAQPage structured data. It points to the State Department advisory for Tamaulipas without a level, because the advisory page sat behind a bot check on Dec 5.
+- `src/components/blog/BridgeStills.jsx`: one bridge's official stills inside a guide, reusing `camerasFor`. It renders nothing for a port without a stills source.
+- The general camera guides (EN/ES) link the new guide from their Laredo section.
+- `BridgeStills` loads on demand (`React.lazy`) from `MdxComponents.jsx`, so the camera table stays out of every other guide's bundle. Together with the 2026-12-06 audit pass the guide page measured 125.9 KB against its 125 KB budget; this keeps it under.
+
+### Changed
+- The Laredo still captions said "View into the U.S." and "View toward Mexico". The City of Laredo's camera page labels each pair "Laredo side" and "Mexico side" (rechecked Dec 5), which is where the camera stands, not which way it faces. Captions and alt text now use the city's labels ("Lado de Laredo", "Lado de México" in Spanish), on crossing pages too. No title, description, heading or ad slot changed.
 
 ## 2026-12-05 - Crossing pages: Spanish names in same-city answers and a southbound line answer
 

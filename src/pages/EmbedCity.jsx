@@ -162,7 +162,7 @@ export default function EmbedCity() {
         <div className="flex items-center gap-1.5 min-w-0">
           <BorderPulseLogo size={16} />
           <span className={`text-[10px] font-medium ${subtext} truncate`}>
-            {es ? 'Datos por Border Pulse' : 'Powered by Border Pulse'}
+            {es ? 'Datos por BorderPulse' : 'Powered by BorderPulse'}
           </span>
         </div>
         <span className={`text-[10px] ${subtext} shrink-0`}>borderpulse.com →</span>

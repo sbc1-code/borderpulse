@@ -35,7 +35,7 @@ const WIDGET_COPY = {
     showsTitle: 'What it shows',
     shows: [
       'The northbound standard passenger wait that CBP reports, in minutes.',
-      'The time CBP gave for that report, and when Border Pulse last fetched it.',
+      'The time CBP gave for that report, and when BorderPulse last fetched it.',
       'A stale snapshot is labeled as stale, not shown as a current wait.',
       'The city widget lists every crossing into that city and marks the shortest while the data is fresh.',
     ],
@@ -43,8 +43,8 @@ const WIDGET_COPY = {
     rules: [
       'Free to use on any site, commercial or not.',
       'The widget has no ads.',
-      'Keep the "by Border Pulse" link visible under the widget.',
-      'Waits come from U.S. Customs and Border Protection. Border Pulse does not edit them.',
+      'Keep the "by BorderPulse" link visible under the widget.',
+      'Waits come from U.S. Customs and Border Protection. BorderPulse does not edit them.',
       'The widget counts page views with the same cookieless analytics borderpulse.com uses.',
     ],
     whereTitle: 'Where to paste it',
@@ -82,7 +82,7 @@ const WIDGET_COPY = {
     showsTitle: 'Qué muestra',
     shows: [
       'La espera hacia EE.UU. en el carril de auto estándar que reporta CBP, en minutos.',
-      'La hora que CBP dio para ese reporte y cuándo Border Pulse lo consultó por última vez.',
+      'La hora que CBP dio para ese reporte y cuándo BorderPulse lo consultó por última vez.',
       'Una consulta desactualizada se marca como tal, no como espera actual.',
       'El widget de ciudad muestra todos los cruces de esa ciudad y marca el de menor espera mientras los datos están al día.',
     ],
@@ -90,8 +90,8 @@ const WIDGET_COPY = {
     rules: [
       'Gratis en cualquier sitio, comercial o no.',
       'El widget no tiene anuncios.',
-      'Deja visible el enlace "por Border Pulse" debajo del widget.',
-      'Las esperas vienen de la Oficina de Aduanas y Protección Fronteriza de EE.UU. (CBP). Border Pulse no las modifica.',
+      'Deja visible el enlace "por BorderPulse" debajo del widget.',
+      'Las esperas vienen de la Oficina de Aduanas y Protección Fronteriza de EE.UU. (CBP). BorderPulse no las modifica.',
       'El widget cuenta visitas con la misma analítica sin cookies que usa borderpulse.com.',
     ],
     whereTitle: 'Dónde pegarlo',

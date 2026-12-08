@@ -1,6 +1,6 @@
 import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams, useLocation, useSearchParams, useNavigate, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, RefreshCw, ChevronRight, Code, Car, User, Truck, ExternalLink, MapPin, Star } from 'lucide-react';
+import { ArrowLeft, Camera, RefreshCw, ChevronRight, Code, Car, User, Truck, ExternalLink, MapPin, Star } from 'lucide-react';
 import { normalizeLane, withLane, laneLabel } from '@/lib/laneContext';
 import AnswerCard from '@/components/crossing/AnswerCard';
 import LaneRow from '@/components/dashboard/LaneRow';
@@ -491,10 +491,18 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
                 </button>
               )}
               secondary={(
-                <button type="button" onClick={() => setEmbedOpen(true)} className={ACTION_TEXT}>
-                  <Code aria-hidden="true" className="h-4 w-4" />
-                  {es ? 'Insertar en tu sitio' : 'Embed this wait'}
-                </button>
+                <>
+                  {cameraSourceFor(crossing.port_number) && (
+                    <a href="#cameras" className={ACTION_TEXT}>
+                      <Camera aria-hidden="true" className="h-4 w-4" />
+                      {es ? 'Cámaras' : 'Cameras'}
+                    </a>
+                  )}
+                  <button type="button" onClick={() => setEmbedOpen(true)} className={ACTION_TEXT}>
+                    <Code aria-hidden="true" className="h-4 w-4" />
+                    {es ? 'Insertar en tu sitio' : 'Embed this wait'}
+                  </button>
+                </>
               )}
             />
             {mapOpen && (
@@ -828,8 +836,14 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             </Suspense>
             <p className="mt-4 text-xs leading-5 text-slate-600 dark:text-slate-300">
               {es
-                ? `Los tiempos de espera hacia EE.UU. en ${crossing.name} se obtienen de U.S. Customs and Border Protection con regularidad. Las estimaciones hacia México están pausadas.`
-                : `Northbound wait times at ${crossing.name} are pulled from U.S. Customs and Border Protection on a regular schedule. Southbound estimates are currently paused.`}
+                ? `Los tiempos de espera hacia EE.UU. en ${crossing.name} se obtienen de U.S. Customs and Border Protection con regularidad. `
+                : `Northbound wait times at ${crossing.name} are pulled from U.S. Customs and Border Protection on a regular schedule. `}
+              <Link
+                to={`/blog/${SOUTHBOUND_GUIDE[String(port)]?.[es ? 'es' : 'en'] || (es ? 'fila-para-salir-a-mexico' : 'southbound-wait-times-into-mexico')}/`}
+                className="underline"
+              >
+                {es ? 'Las estimaciones hacia México están pausadas.' : 'Southbound estimates are currently paused.'}
+              </Link>
             </p>
             <footer className="mt-2 border-t border-slate-200 pt-3 text-xs text-slate-600 dark:border-slate-700 dark:text-slate-300">
               {es ? 'Fuente: ' : 'Source: '}

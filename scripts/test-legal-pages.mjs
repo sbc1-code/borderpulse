@@ -21,7 +21,7 @@ test('every legal page has English and Spanish twins with the same sections', ()
     assert.equal(new Set(ids.en).size, ids.en.length, `${key} section ids are unique`);
     for (const lang of ['en', 'es']) {
       const c = page[lang];
-      assert.ok(c.title.endsWith('| Border Pulse'), `${key} ${lang} title`);
+      assert.ok(c.title.endsWith('| BorderPulse'), `${key} ${lang} title`);
       assert.ok(c.description.length >= 70 && c.description.length <= 200, `${key} ${lang} description length ${c.description.length}`);
       for (const s of c.sections) assert.ok(s.heading && s.paragraphs.length > 0, `${key} ${lang} ${s.id}`);
       page.en.sections.forEach((s, i) => assert.equal(c.sections[i].paragraphs.length, s.paragraphs.length, `${key} ${lang} ${s.id} paragraph count`));
