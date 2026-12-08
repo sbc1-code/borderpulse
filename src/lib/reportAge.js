@@ -4,7 +4,7 @@
 // fetched page therefore cannot say exactly when a report was made. It can
 // say when a report is certainly not recent: if the port's own clock reads
 // 8:38 pm and the report says 3:00 pm, the report is at least 5 h 38 min old,
-// however recently Border Pulse fetched it.
+// however recently BorderPulse fetched it.
 //
 // This never prints a date and never shortens CBP's text. It only returns a
 // minimum age, and flags a report as "older" when that minimum is 3 hours or

@@ -226,7 +226,7 @@ export default function LaneFlip() {
       return;
     }
     try {
-      await shareFn({ title: displayName || 'Border Pulse', text, url });
+      await shareFn({ title: displayName || 'BorderPulse', text, url });
       setShareStatus('');
     } catch (error) {
       if (error?.name !== 'AbortError') await copyShare(text);

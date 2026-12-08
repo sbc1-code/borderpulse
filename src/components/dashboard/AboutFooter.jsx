@@ -12,7 +12,7 @@ export default function AboutFooter({ language, count, direction = 'northbound' 
     <section className="mt-8 mb-4 text-xs text-slate-600 dark:text-slate-400 max-w-3xl mx-auto space-y-4 px-2">
       <div className="rounded-lg border border-slate-200 dark:border-gray-800 bg-white/60 dark:bg-gray-900/40 p-4">
         <h2 className="text-sm font-semibold text-slate-900 dark:text-white mb-2">
-          {language === 'en' ? 'How Border Pulse works' : 'Cómo funciona Border Pulse'}
+          {language === 'en' ? 'How BorderPulse works' : 'Cómo funciona BorderPulse'}
         </h2>
         <div className="space-y-2 leading-relaxed">
           {language === 'en' ? (
@@ -31,7 +31,7 @@ export default function AboutFooter({ language, count, direction = 'northbound' 
           <p>
             {language === 'en' ? (isSouthbound ? 'Method: ' : 'Source: ') : (isSouthbound ? 'Método: ' : 'Fuente: ')}
             <span className="font-medium text-slate-900 dark:text-white">
-              {isSouthbound ? 'Border Pulse estimate' : 'U.S. Customs and Border Protection'}
+              {isSouthbound ? 'BorderPulse estimate' : 'U.S. Customs and Border Protection'}
             </span>
             {' · '}
             <a
@@ -67,8 +67,8 @@ export default function AboutFooter({ language, count, direction = 'northbound' 
             </div>
             <p>
               {language === 'en'
-                ? 'CBP does not publish southbound wait times. Border Pulse has paused its paid estimates and currently shows official northbound data only.'
-                : 'CBP no publica tiempos hacia México. Border Pulse pausó sus estimaciones de pago y actualmente muestra solo datos oficiales hacia EE.UU.'}
+                ? 'CBP does not publish southbound wait times. BorderPulse has paused its paid estimates and currently shows official northbound data only.'
+                : 'CBP no publica tiempos hacia México. BorderPulse pausó sus estimaciones de pago y actualmente muestra solo datos oficiales hacia EE.UU.'}
             </p>
           </div>
           <div>

@@ -32,9 +32,9 @@ const STRINGS = {
     choose: 'Choose one',
     note: 'Anything else the clinic should know? (optional)',
     noteHint: 'No diagnoses or medical records, please. The treatment type is enough for a first reply.',
-    consent: 'I agree that Border Pulse may share this request with a clinic in Ciudad Juárez that offers this treatment so it can reply to me.',
+    consent: 'I agree that BorderPulse may share this request with a clinic in Ciudad Juárez that offers this treatment so it can reply to me.',
     submit: 'Write the email',
-    privacy: `Your email app opens with the request addressed to ${LEAD_INBOX}. Nothing is sent until you press Send there. Border Pulse does not provide medical care or vouch for any clinic.`,
+    privacy: `Your email app opens with the request addressed to ${LEAD_INBOX}. Nothing is sent until you press Send there. BorderPulse does not provide medical care or vouch for any clinic.`,
     privacyLink: 'Privacy',
     errors: {
       name: 'Add your name.',
@@ -68,9 +68,9 @@ const STRINGS = {
     choose: 'Elige una opción',
     note: '¿Algo más que deba saber la clínica? (opcional)',
     noteHint: 'Por favor no incluyas diagnósticos ni expedientes médicos. El tipo de tratamiento basta para una primera respuesta.',
-    consent: 'Acepto que Border Pulse comparta esta solicitud con una clínica de Ciudad Juárez que ofrezca este tratamiento para que me responda.',
+    consent: 'Acepto que BorderPulse comparta esta solicitud con una clínica de Ciudad Juárez que ofrezca este tratamiento para que me responda.',
     submit: 'Escribir el correo',
-    privacy: `Tu app de correo se abre con la solicitud dirigida a ${LEAD_INBOX}. No se envía nada hasta que presiones Enviar ahí. Border Pulse no brinda atención médica ni avala a ninguna clínica.`,
+    privacy: `Tu app de correo se abre con la solicitud dirigida a ${LEAD_INBOX}. No se envía nada hasta que presiones Enviar ahí. BorderPulse no brinda atención médica ni avala a ninguna clínica.`,
     privacyLink: 'Privacidad',
     errors: {
       name: 'Escribe tu nombre.',

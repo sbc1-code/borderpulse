@@ -1,6 +1,6 @@
 // Minimal MDX-to-HTML converter for prerender.
 //
-// Scope: just the subset of markdown + JSX actually used by Border Pulse blog
+// Scope: just the subset of markdown + JSX actually used by BorderPulse blog
 // posts (see src/content/blog/*.mdx as of 2026-05-16). Goal is to give search
 // crawlers a textual body for each blog post inside the prerendered HTML.
 //

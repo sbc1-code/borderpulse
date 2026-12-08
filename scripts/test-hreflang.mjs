@@ -36,10 +36,21 @@ test('the home page and /es/ are one reciprocal language pair', () => {
   assert.deepEqual(pageHreflangs(base + '/'), expected);
   assert.deepEqual(pageHreflangs(base + '/es/', 'es'), expected);
 });
-test('existing methodology, privacy, and atlas twins remain reciprocal', () => {
-  for (const [en, es] of [['methodology', 'metodologia'], ['privacy', 'privacidad'], ['atlas', 'es/atlas']]) {
-    assert.deepEqual(pageHreflangs(`${base}/${en}/`), pageHreflangs(`${base}/${es}/`, 'es'));
-    assert.equal(pageHreflangs(`${base}/${en}/`).length, 3);
+test('existing methodology, privacy, feature-your-business, widget, legal, city, and atlas twins remain reciprocal', () => {
+  for (const [en, es] of [
+    ['methodology', 'metodologia'],
+    ['privacy', 'privacidad'],
+    ['feature-your-business', 'anunciate'],
+    ['atlas', 'es/atlas'],
+    ['widget', 'es/widget'],
+    ['terms', 'terminos'],
+    ['disclosures', 'avisos'],
+    ['accessibility', 'accesibilidad'],
+    ['city/juarez', 'ciudad/juarez'],
+    ['city/tijuana', 'ciudad/tijuana'],
+  ]) {
+    assert.deepEqual(pageHreflangs(`${base}/${en}/`), pageHreflangs(`${base}/${es}/`, 'es'), `${en} <-> ${es}`);
+    assert.equal(pageHreflangs(`${base}/${en}/`).length, 3, `${en} has 3 alternates`);
   }
 });
 

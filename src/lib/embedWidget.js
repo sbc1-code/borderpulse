@@ -1,5 +1,5 @@
 // Shared rules for the free wait-time widget: where each widget lives, where its
-// "by Border Pulse" link points, and the copy-paste code a site owner gets.
+// "by BorderPulse" link points, and the copy-paste code a site owner gets.
 //
 // The snippet is an iframe plus one plain HTML link under it. A link inside the
 // iframe counts for borderpulse.com itself, not for the page that embeds it, so
@@ -12,12 +12,12 @@ export const WIDGET_GUIDE_PATH = { en: '/widget/', es: '/es/widget/' };
 // Shared by the guide page and its prerendered head.
 export const WIDGET_META = {
   en: {
-    title: 'Free border wait time widget for your website | Border Pulse',
+    title: 'Free border wait time widget for your website | BorderPulse',
     desc: 'Add official CBP border wait times to your site. Copy and paste one crossing or a whole border city, in English or Spanish. Free, no ads, no sign-up.',
     h1: 'Free border wait time widget',
   },
   es: {
-    title: 'Widget gratis de tiempos de espera | Border Pulse',
+    title: 'Widget gratis de tiempos de espera | BorderPulse',
     desc: 'Agrega los tiempos de espera oficiales de CBP a tu sitio. Copia y pega un cruce o una ciudad, en español o inglés. Gratis, sin anuncios y sin registro.',
     h1: 'Widget gratis de tiempos de espera',
   },
@@ -92,8 +92,8 @@ function escapeHtml(value) {
 
 export function attributionText(label, lang = 'en') {
   return normLang(lang) === 'es'
-    ? { anchor: `Tiempos de espera en ${label}`, tail: ' por Border Pulse' }
-    : { anchor: `${label} border wait times`, tail: ' by Border Pulse' };
+    ? { anchor: `Tiempos de espera en ${label}`, tail: ' por BorderPulse' }
+    : { anchor: `${label} border wait times`, tail: ' by BorderPulse' };
 }
 
 /**

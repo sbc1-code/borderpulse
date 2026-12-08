@@ -17,7 +17,7 @@ const STRINGS = {
     allPosts: 'All posts',
     by: 'By',
     updated: 'Updated',
-    footer: 'Border Pulse publishes data and links to official sources. Always verify program rules at',
+    footer: 'BorderPulse publishes data and links to official sources. Always verify program rules at',
     and: 'and',
     beforeTravel: 'before you travel.',
     alsoIn: 'Also available in',
@@ -31,14 +31,15 @@ const STRINGS = {
     madeByAi: 'Written by AI, or from AI-assisted templates, using CBP data and recorded sources, and published without individual human review.',
     howMade: 'How guides are made',
     medicalTitle: 'Travel information, not medical advice',
-    medicalBody: 'Border Pulse does not examine, rate or recommend any clinic, dentist, doctor or pharmacy, and the businesses named or listed here are independent. Check a provider’s license, talk with your own doctor before treatment, and check official rules for bringing medicine back.',
+    medicalBody: 'BorderPulse does not examine, rate or recommend any clinic, dentist, doctor or pharmacy, and the businesses named or listed here are independent. Check a provider’s license, talk with your own doctor before treatment, and check official rules for bringing medicine back.',
     terms: 'Terms of use',
+    related: 'Related guides',
   },
   es: {
     allPosts: 'Todos los posts',
     by: 'Por',
     updated: 'Actualizado',
-    footer: 'Border Pulse publica datos y enlaces a fuentes oficiales. Siempre verifica las reglas en',
+    footer: 'BorderPulse publica datos y enlaces a fuentes oficiales. Siempre verifica las reglas en',
     and: 'y',
     beforeTravel: 'antes de viajar.',
     alsoIn: 'Disponible en',
@@ -52,8 +53,9 @@ const STRINGS = {
     madeByAi: 'Escrito por IA, o con plantillas asistidas por IA, con datos de CBP y fuentes registradas, y publicado sin revisión humana individual.',
     howMade: 'Cómo se hacen las guías',
     medicalTitle: 'Información de viaje, no consejo médico',
-    medicalBody: 'Border Pulse no examina, califica ni recomienda ninguna clínica, dentista, médico o farmacia, y los negocios mencionados o anunciados aquí son independientes. Revisa la cédula del proveedor, habla con tu propio médico antes de un tratamiento y consulta las reglas oficiales para traer medicamentos.',
+    medicalBody: 'BorderPulse no examina, califica ni recomienda ninguna clínica, dentista, médico o farmacia, y los negocios mencionados o anunciados aquí son independientes. Revisa la cédula del proveedor, habla con tu propio médico antes de un tratamiento y consulta las reglas oficiales para traer medicamentos.',
     terms: 'Términos de uso',
+    related: 'Guías relacionadas',
   },
 };
 
@@ -72,6 +74,34 @@ function findTwin(post, allPosts) {
       p.frontmatter.translationKey === post.frontmatter.translationKey &&
       p.frontmatter.lang === otherLang,
   );
+}
+
+function findRelated(post, sameLangPosts, limit = 3) {
+  const tags = new Set((post.frontmatter.tags || []).map((tag) => String(tag).toLowerCase()));
+  const pillar = post.frontmatter.pillar;
+  return sameLangPosts
+    .filter((candidate) => candidate.slug !== post.slug)
+    .map((candidate) => {
+      const cTags = candidate.frontmatter.tags || [];
+      let score = candidate.frontmatter.pillar === pillar ? 3 : 0;
+      for (const tag of cTags) {
+        if (tags.has(String(tag).toLowerCase())) score += 2;
+      }
+      return { candidate, score };
+    })
+    .sort((a, b) => b.score - a.score || (b.candidate.frontmatter.date || '').localeCompare(a.candidate.frontmatter.date || ''))
+    .slice(0, limit)
+    .map((entry) => entry.candidate);
+}
+
+// Removes the offscreen prerendered fallback article only after the lazy MDX
+// body commits cleanly, so hydrated pages keep a single <h1> while chunk load
+// failures still fall back to the prerendered article.
+function ClearPrerenderArticle() {
+  useEffect(() => {
+    document.querySelector('article[data-prerender="blog-post"]')?.remove();
+  }, []);
+  return null;
 }
 
 export default function BlogPost() {
@@ -103,16 +133,20 @@ export default function BlogPost() {
   const author = getAuthor(fm.author);
   const Body = postBody(slug);
 
-  // Find translation twin
-  const allPosts = [...listPosts({ lang: 'en' }), ...listPosts({ lang: 'es' })];
+  // Find translation twin and related same-language guides
+  const enPosts = listPosts({ lang: 'en' });
+  const esPosts = listPosts({ lang: 'es' });
+  const allPosts = [...enPosts, ...esPosts];
+  const sameLangPosts = lang === 'es' ? esPosts : enPosts;
   const twin = findTwin(post, allPosts);
+  const related = findRelated(post, sameLangPosts, 3);
   const twinLangLabel = twin?.frontmatter.lang === 'es' ? 'Español' : 'English';
   const guideUrl = `https://borderpulse.com/blog/${slug}/`;
   const whatsappUrl = `${guideUrl}?utm_source=whatsapp&utm_medium=share&utm_campaign=guide`;
   const copyUrl = `${guideUrl}?utm_source=copy&utm_medium=share&utm_campaign=guide`;
   const shareText = lang === 'es'
-    ? `Lee esta guía de Border Pulse: ${fm.title}`
-    : `Read this Border Pulse guide: ${fm.title}`;
+    ? `Lee esta guía de BorderPulse: ${fm.title}`
+    : `Read this BorderPulse guide: ${fm.title}`;
   const copyGuideLink = async () => {
     try {
       await navigator.clipboard.writeText(copyUrl);
@@ -165,6 +199,7 @@ export default function BlogPost() {
             {/* The header above renders at once; the body is this guide's own chunk. */}
             <Suspense fallback={<p className="text-sm text-slate-500">{lang === 'es' ? 'Cargando la guía…' : 'Loading the guide…'}</p>}>
               {Body && <Body />}
+              <ClearPrerenderArticle />
             </Suspense>
           </MDXProvider>
         </LangContext.Provider>
@@ -182,7 +217,7 @@ export default function BlogPost() {
         <h2 className="text-base font-semibold text-slate-900 dark:text-white">{t.crossingSoon}</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.nextStep}</p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link to="/" onClick={() => track('blog-to-waits', { slug })} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800">
+          <Link to={lang === 'es' ? '/es/' : '/'} onClick={() => track('blog-to-waits', { slug })} className="inline-flex min-h-11 items-center gap-2 rounded-md bg-emerald-700 px-3 py-2 text-sm font-medium text-white hover:bg-emerald-800">
             {t.currentWaits}<ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
           <a href={`https://wa.me/?text=${encodeURIComponent(`${shareText}\n${whatsappUrl}`)}`} target="_blank" rel="noopener noreferrer" onClick={() => track('blog-share', { slug, method: 'whatsapp' })} className="inline-flex min-h-11 items-center gap-2 rounded-md border border-emerald-700 px-3 py-2 text-sm font-medium text-emerald-800 hover:bg-emerald-100 dark:text-emerald-300 dark:hover:bg-emerald-950/40">
@@ -195,6 +230,36 @@ export default function BlogPost() {
         {copyStatus && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300" role="status">{copyStatus}</p>}
       </section>
       {!fm.inArticleAd && <AdsterraBanner label={lang === 'es' ? 'Publicidad' : 'Advertisement'} language={lang} slot="guide-native" />}
+      {related.length > 0 && (
+        <section className="mt-8" aria-labelledby="related-guides">
+          <h2 id="related-guides" className="text-base font-semibold text-slate-900 dark:text-white">
+            {t.related}
+          </h2>
+          <ul className="mt-3 divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white dark:divide-gray-800 dark:border-gray-800 dark:bg-slate-900/60">
+            {related.map((item) => (
+              <li key={item.slug}>
+                <Link
+                  to={`/blog/${item.slug}/`}
+                  onClick={() => track('guide-open', { slug: item.slug, source: 'blog-related' })}
+                  className="block p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60"
+                >
+                  <span className="block text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
+                    {pillarLabel(item.frontmatter.pillar, lang)}
+                  </span>
+                  <span className="mt-0.5 block text-sm font-semibold text-slate-900 dark:text-white">
+                    {item.frontmatter.title}
+                  </span>
+                  {item.frontmatter.description && (
+                    <span className="mt-1 block text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
+                      {item.frontmatter.description}
+                    </span>
+                  )}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <footer className="mt-10 border-t border-slate-200 dark:border-gray-800 pt-4 text-xs text-slate-500">
         {t.footer}{' '}
         <a
