@@ -8,6 +8,24 @@
 - `src/components/blog/CrossingCameras.jsx`: a crossing's camera players inside a guide, from `camerasFor` in `src/lib/cameras.js`. Nothing loads until a view is tapped; each view has an open-on-source link and the block links the official camera page. It loads as its own chunk, so guides without cameras download nothing new. Registered in `MdxComponents` with `BottomAdSlot`.
 - Ads: none above the answer, the network ad after the cameras and wait links (`inArticleAd: true`, so no end-of-post native ad), and `BottomAdSlot` at the end, which stays empty until `src/lib/adSlots.js` names a Banner placement (DECISIONS.md 2026-12-01).
 - Checked December 7, 2026 in a browser: all four Bridge 2 views showed a picture on the city's page, and both Bridge I players loaded. Hours are CBP's posted hours (Bridge II 24 hours, Bridge I 7 AM to 11 PM). No existing title, description, heading, crossing page or camera source changed.
+## 2026-12-07 - Nogales border cameras guide (EN/ES)
+
+### Added
+- Before: Nogales camera searches landed on the DeConcini and Mariposa crossing pages, whose titles are frozen and can't be retitled for them. Search Console, Nov 8 to Dec 6: 18 Nogales camera queries, 1,093 impressions, 32 clicks ("nogales border crossing camera live today" 593 impressions at 7.3, "mariposa border crossing camera live" 99 at 4.1, "border cameras nogales" 83 at 6.8, "mariposa border crossing camera today" 71 at 3.7).
+- After: one guide per language answers where to watch first, with the Gobierno Municipal de Nogales webcams page as the main link (an external link, no embed), then what the city's page shows (checked Dec 7), what a camera does not tell you (no minutes; CBP posts waits for entering the U.S. only), the CBP waits for DeConcini, Mariposa and Morley Gate, the Nogales city report ("Nogales border wait times today" / "Garitas de Nogales hoy"), the DeConcini vs Mariposa guide, the State Department advisory for Sonora (no level quoted) and three quick answers that also go into FAQPage structured data.
+  - EN: `/blog/nogales-border-cameras/` "Nogales border cameras: DeConcini and Mariposa live views"
+  - ES: `/blog/camaras-garitas-nogales/` "Cámaras de las garitas de Nogales en vivo"
+- One ad, right after the answer (`inArticleAd: true`, so no end-of-post slot, since the guide placement renders once per page). No ad above the answer.
+- No existing page, title, description, heading, camera source or ad slot changed.
+## 2026-12-07 - Crossing pages: city report links use the words people search (EN/ES)
+
+### Changed
+- Before: Search Console (Nov 8 to Dec 6) showed 152 city-level queries with 6,721 impressions and 53 clicks, such as "nogales border wait times" (695 impressions at 7.1), "border wait times nogales" (329 at 7.3), "garita nogales waiting time" (224 at 8.9), "nogales border wait times today" (209 at 9.0), "calexico border wait times" (297 at 10) and "mexicali border wait times" (190 at 9.9). Google sent them to the home page (Nogales: 1,753 impressions at 8.0, 0.5% CTR) and to crossing pages. Of the city reports built for these searches, only `/city/tijuana/` had impressions (95). Crossing pages linked their city report as "Nogales report" (header) and "Nogales border report" (Plan around the wait); in Spanish, "Garitas de Nogales" and "Garitas de Nogales hoy".
+- After: both links read like the report's own h1: "Nogales border wait times today", "Mexicali border wait times today"; in Spanish "Garitas de Nogales hoy", "Puentes de Ciudad Juárez hoy". The words come from one helper, `cityReportName` in `src/lib/reportCities.js`, which `cityReportMeta` now also uses for the h1, so link and heading cannot drift. The crossing page still does not load the city report module.
+- No title, meta description, h1, canonical, hreflang, sitemap, FAQ or ad slot changed. Every city report's title, description and h1 is byte for byte the same in both languages.
+
+### Tests
+- `scripts/test-city-reports.mjs` pins the link words for Nogales, Juárez and Mexicali, checks that every city's English h1 equals them and every Spanish h1 starts with them, and that `CrossingDetail.jsx` uses the helper for both links with no "report" anchor left.
 ## 2026-12-07 - The name is BorderPulse, one word, everywhere
 
 ### Changed
