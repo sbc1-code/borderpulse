@@ -38,11 +38,16 @@ const ROUTE_BUDGETS = [
   { label: 'crossing page', route: 'CrossingDetail', maxGzipKb: 139 },
   // 107 -> 108 (2026-12-04): Spanish pages show CBP's report clock in Spanish (cbpClock.js) in
   // every crossing row, so it ships with the page: 106.9 to 107.1.
-  { label: 'city report', route: 'CityGuide', maxGzipKb: 108 },
+  // 108 -> 109 (2026-12-07): the city report reads the shared blog index, and each new guide adds
+  // its entry there (about 0.15 KB each). The Nogales and Eagle Pass camera guides (EN/ES) take it
+  // just past 108.0.
+  { label: 'city report', route: 'CityGuide', maxGzipKb: 109 },
   // 120 -> 125 and 111 -> 116 (2026-12-02): every published guide adds its index entry (title,
   // description, tags) to the shared blog index, about 0.15 KB each. The one-time mega build adds
   // 24 guides, measured at +3.3 KB on both pages (120.3 to 123.5, 110.7 to 114.0).
-  { label: 'guide', route: 'BlogPost', maxGzipKb: 125 },
+  // 125 -> 126 (2026-12-07): the new camera guides add their index entries and the guide page
+  // registers the on-demand camera block and end-of-guide ad spot: 124.5 to 125.2.
+  { label: 'guide', route: 'BlogPost', maxGzipKb: 126 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
   { label: 'best time', route: 'BestTime', maxGzipKb: 107 },
 ];

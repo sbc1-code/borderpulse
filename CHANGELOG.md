@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-07 - Eagle Pass Bridge 2 camera guide (EN/ES)
+
+### Added
+- Before: Eagle Pass camera searches landed on `/crossing/eagle-pass-bridge-ii/`, whose title is frozen. Search Console, Nov 8 to Dec 6: 30 camera queries, about 1,450 impressions and 8 clicks ("eagle pass bridge cameras" 435 impressions at 6.7, "international bridge 2 eagle pass live cam" 115 at 8.0, "eagle pass international bridge cameras" 113 at 6.5, "bridge 2 cameras" 98 at 6.3). The crossing page had 4,980 impressions at 0.9% CTR, position 7.7.
+- After: one guide per language answers the camera search directly. `/blog/eagle-pass-bridge-cameras/` ("Eagle Pass Bridge 2 cameras: live views of International Bridge 2") and `/blog/camaras-puente-2-eagle-pass-piedras-negras/` ("Cámaras del Puente 2 de Eagle Pass y Piedras Negras en vivo"), paired by `translationKey`. Each opens with the four City of Eagle Pass views of International Bridge 2, then the CBP wait links for Bridge II and Bridge I, then what the cameras show and don't (traffic, not minutes; no lane labels; each view prints its own clock), who runs them, the city's own Bridge I camera page (linked, not shown), and the State Department advisory for Coahuila with no level. Three FAQ answers go into FAQPage structured data and appear word for word in the body.
+- `src/components/blog/CrossingCameras.jsx`: a crossing's camera players inside a guide, from `camerasFor` in `src/lib/cameras.js`. Nothing loads until a view is tapped; each view has an open-on-source link and the block links the official camera page. It loads as its own chunk, so guides without cameras download nothing new. Registered in `MdxComponents` with `BottomAdSlot`.
+- Ads: none above the answer, the network ad after the cameras and wait links (`inArticleAd: true`, so no end-of-post native ad), and `BottomAdSlot` at the end, which stays empty until `src/lib/adSlots.js` names a Banner placement (DECISIONS.md 2026-12-01).
+- Checked December 7, 2026 in a browser: all four Bridge 2 views showed a picture on the city's page, and both Bridge I players loaded. Hours are CBP's posted hours (Bridge II 24 hours, Bridge I 7 AM to 11 PM). No existing title, description, heading, crossing page or camera source changed.
 ## 2026-12-07 - Nogales border cameras guide (EN/ES)
 
 ### Added
