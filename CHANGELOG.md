@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-07 - Crossing pages: city report links use the words people search (EN/ES)
+
+### Changed
+- Before: Search Console (Nov 8 to Dec 6) showed 152 city-level queries with 6,721 impressions and 53 clicks, such as "nogales border wait times" (695 impressions at 7.1), "border wait times nogales" (329 at 7.3), "garita nogales waiting time" (224 at 8.9), "nogales border wait times today" (209 at 9.0), "calexico border wait times" (297 at 10) and "mexicali border wait times" (190 at 9.9). Google sent them to the home page (Nogales: 1,753 impressions at 8.0, 0.5% CTR) and to crossing pages. Of the city reports built for these searches, only `/city/tijuana/` had impressions (95). Crossing pages linked their city report as "Nogales report" (header) and "Nogales border report" (Plan around the wait); in Spanish, "Garitas de Nogales" and "Garitas de Nogales hoy".
+- After: both links read like the report's own h1: "Nogales border wait times today", "Mexicali border wait times today"; in Spanish "Garitas de Nogales hoy", "Puentes de Ciudad Juárez hoy". The words come from one helper, `cityReportName` in `src/lib/reportCities.js`, which `cityReportMeta` now also uses for the h1, so link and heading cannot drift. The crossing page still does not load the city report module.
+- No title, meta description, h1, canonical, hreflang, sitemap, FAQ or ad slot changed. Every city report's title, description and h1 is byte for byte the same in both languages.
+
+### Tests
+- `scripts/test-city-reports.mjs` pins the link words for Nogales, Juárez and Mexicali, checks that every city's English h1 equals them and every Spanish h1 starts with them, and that `CrossingDetail.jsx` uses the helper for both links with no "report" anchor left.
 ## 2026-12-07 - The name is BorderPulse, one word, everywhere
 
 ### Changed
