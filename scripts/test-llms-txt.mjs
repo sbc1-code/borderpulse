@@ -22,7 +22,7 @@ const links = (text) => [...text.matchAll(/\]\((https?:\/\/[^)\s]+)\)/g)].map((m
 
 function assertShape(text, name) {
   const lines = text.split('\n');
-  assert.equal(lines[0], '# Border Pulse', `${name} starts with the H1`);
+  assert.equal(lines[0], '# BorderPulse', `${name} starts with the H1`);
   assert.equal(lines.filter((l) => /^# /.test(l)).length, 1, `${name} has one H1`);
   assert.match(lines.slice(1).find((l) => l.trim()), /^> \S/, `${name} has the summary blockquote after the H1`);
   assert.ok(lines.some((l) => /^## /.test(l)), `${name} has H2 sections`);

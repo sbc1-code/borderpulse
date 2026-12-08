@@ -183,7 +183,7 @@ export async function checkSummaryLanes(owner, context, baseUrl) {
       statsFailed=true;await page.reload();
       await page.locator('aside').last().getByText(es?'Resumen no disponible. Recarga la página para reintentar.':'Summary unavailable. Reload the page to retry.',{exact:true}).waitFor();
       assert.equal(await page.getByTestId('border-crossing-card').count(),4,'a failed summary asset leaves the real crossing list usable');
-      assert.doesNotMatch(await page.locator('#root').innerText(),/Something went wrong|Border Pulse encountered an error/);
+      assert.doesNotMatch(await page.locator('#root').innerText(),/Something went wrong|BorderPulse encountered an error/);
       statsFailed=false;apiFailed=false;await page.reload();await open();await check(3,0,0);
       assert.deepEqual(errors,[]);
     } finally {await qa.close();}

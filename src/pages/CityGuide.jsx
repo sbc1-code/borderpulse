@@ -292,8 +292,8 @@ export default function CityGuide({ lang = 'en' }) {
         {city.listings && (
           <p className="text-xs text-slate-600 dark:text-slate-400">
             {es
-              ? 'Los negocios en esta página son anuncios patrocinados. Border Pulse no califica ni recomienda negocios. '
-              : 'Businesses on this page are sponsored listings. Border Pulse does not rate or recommend businesses. '}
+              ? 'Los negocios en esta página son anuncios patrocinados. BorderPulse no califica ni recomienda negocios. '
+              : 'Businesses on this page are sponsored listings. BorderPulse does not rate or recommend businesses. '}
             <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
           </p>
         )}

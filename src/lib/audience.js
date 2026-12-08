@@ -46,31 +46,31 @@ export const OFFER = {
   en: {
     get: [
       'A card labeled Sponsored on your city’s crossing pages, never above the wait times, and on your city’s page.',
-      'Buttons to your WhatsApp and your website. WhatsApp opens with a message saying the customer found you on Border Pulse.',
+      'Buttons to your WhatsApp and your website. WhatsApp opens with a message saying the customer found you on BorderPulse.',
       'One business per category per city. While your listing renews, no other business in your category gets your city’s spot.',
       'When your city has sponsors in other categories, they take turns on its crossing pages by day.',
-      'A monthly count of clicks on your card, and visits tagged from Border Pulse.',
+      'A monthly count of clicks on your card, and visits tagged from BorderPulse.',
     ],
     rules: [
       'Every listing is labeled Sponsored, and its links are marked as sponsored.',
       'Nothing paid sits above the wait times. On a crossing page your card is the only card, and the page carries at most one network ad, further down. Your city’s page lists one card per category and no network ad.',
       'Sponsors never change wait times or the order of crossings.',
-      'Your card shows facts you give us: name, city, the services you list, links. Border Pulse does not rate or recommend businesses.',
+      'Your card shows facts you give us: name, city, the services you list, links. BorderPulse does not rate or recommend businesses.',
     ],
   },
   es: {
     get: [
       'Una tarjeta marcada como Patrocinado en las páginas de los cruces de tu ciudad, nunca arriba de los tiempos de espera, y en la página de tu ciudad.',
-      'Botones a tu WhatsApp y a tu sitio. WhatsApp se abre con un mensaje que dice que el cliente te encontró en Border Pulse.',
+      'Botones a tu WhatsApp y a tu sitio. WhatsApp se abre con un mensaje que dice que el cliente te encontró en BorderPulse.',
       'Un negocio por categoría en cada ciudad. Mientras renueves, ningún otro negocio de tu categoría ocupa el espacio de tu ciudad.',
       'Si tu ciudad tiene patrocinadores de otras categorías, se turnan por día en sus páginas de cruces.',
-      'Un conteo mensual de clics en tu tarjeta y de visitas que llegan desde Border Pulse.',
+      'Un conteo mensual de clics en tu tarjeta y de visitas que llegan desde BorderPulse.',
     ],
     rules: [
       'Todo anuncio dice Patrocinado y sus enlaces están marcados como patrocinados.',
       'Ningún espacio pagado va arriba de los tiempos de espera. En la página de un cruce tu tarjeta es la única, y la página lleva como máximo un anuncio de una red publicitaria, más abajo. La página de tu ciudad muestra una tarjeta por categoría y ningún anuncio de red publicitaria.',
       'Los patrocinadores nunca cambian los tiempos de espera ni el orden de los cruces.',
-      'Tu tarjeta muestra los datos que nos das: nombre, ciudad, los servicios que anuncias y tus enlaces. Border Pulse no califica ni recomienda negocios.',
+      'Tu tarjeta muestra los datos que nos das: nombre, ciudad, los servicios que anuncias y tus enlaces. BorderPulse no califica ni recomienda negocios.',
     ],
   },
 };

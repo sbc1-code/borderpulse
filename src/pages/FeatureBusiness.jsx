@@ -8,11 +8,11 @@ import { AUDIENCE, MEDIA_KIT_PATHS, OFFER, SPONSOR_EMAIL } from '@/lib/audience'
 
 const COPY = {
   en: {
-    title: 'Feature your business | Border Pulse',
-    desc: 'A labeled spot on Border Pulse crossing pages for one business per category in each border city. $99 a month.',
+    title: 'Feature your business | BorderPulse',
+    desc: 'A labeled spot on BorderPulse crossing pages for one business per category in each border city. $99 a month.',
     back: 'All crossings',
     h1: 'Put your business in front of people crossing the border',
-    lead: 'Border Pulse shows official CBP wait times for the U.S.-Mexico border in English and Spanish. People check it right before they cross. A sponsored listing puts your business on your city’s crossing pages, right where people read the wait times.',
+    lead: 'BorderPulse shows official CBP wait times for the U.S.-Mexico border in English and Spanish. People check it right before they cross. A sponsored listing puts your business on your city’s crossing pages, right where people read the wait times.',
     ask: 'Questions before you buy? Email',
     kit: 'One-page media kit',
     getTitle: 'What you get',
@@ -40,11 +40,11 @@ const COPY = {
     questions: 'Want your city’s numbers, or a spot for a city or category that is not listed? Email',
   },
   es: {
-    title: 'Anuncia tu negocio | Border Pulse',
-    desc: 'Un espacio patrocinado en las páginas de cruces de Border Pulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
+    title: 'Anuncia tu negocio | BorderPulse',
+    desc: 'Un espacio patrocinado en las páginas de cruces de BorderPulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
     back: 'Todos los cruces',
     h1: 'Pon tu negocio frente a quienes cruzan la frontera',
-    lead: 'Border Pulse muestra los tiempos de espera oficiales de CBP en la frontera entre EE. UU. y México, en inglés y español. La gente lo revisa justo antes de cruzar. Un anuncio patrocinado pone tu negocio en las páginas de los cruces de tu ciudad, justo donde la gente lee los tiempos de espera.',
+    lead: 'BorderPulse muestra los tiempos de espera oficiales de CBP en la frontera entre EE. UU. y México, en inglés y español. La gente lo revisa justo antes de cruzar. Un anuncio patrocinado pone tu negocio en las páginas de los cruces de tu ciudad, justo donde la gente lee los tiempos de espera.',
     ask: '¿Dudas antes de comprar? Escribe a',
     kit: 'Kit de medios de una página',
     getTitle: 'Qué incluye',

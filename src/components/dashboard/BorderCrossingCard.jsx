@@ -164,7 +164,7 @@ export default function BorderCrossingCard({
   const portStatus = getPortStatus(crossing);
   const portStatusStyle = PORT_STATUS_STYLES[portStatus] || PORT_STATUS_STYLES.unknown;
   const sourceLabel = isSouthbound
-    ? (language === 'en' ? 'Border Pulse estimate' : 'Estimación de Border Pulse')
+    ? (language === 'en' ? 'BorderPulse estimate' : 'Estimación de BorderPulse')
     : (language === 'en' ? 'Official CBP' : 'CBP oficial');
   const waitMetaLabel = wait == null
     ? (language === 'en'

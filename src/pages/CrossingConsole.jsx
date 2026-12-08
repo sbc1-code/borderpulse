@@ -160,7 +160,7 @@ export default function CrossingConsole() {
     };
   }, []);
   useEffect(() => {
-    const title = `${copy.title} | Border Pulse`;
+    const title = `${copy.title} | BorderPulse`;
     updatePageMeta({
       title,
       description: copy.intro,

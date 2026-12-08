@@ -36,7 +36,7 @@ const COPY = {
               pedestrian, commercial).
             </p>
             <p>
-              Border Pulse re-fetches that feed on a schedule and stores each snapshot. We do not
+              BorderPulse re-fetches that feed on a schedule and stores each snapshot. We do not
               change the reported lane waits. Historical medians and comparisons are derived from stored reports; they are not new CBP measurements.
             </p>
           </>
@@ -48,7 +48,7 @@ const COPY = {
         body: (
           <>
             <p>
-              CBP does not publish southbound wait times. Border Pulse previously estimated them from
+              CBP does not publish southbound wait times. BorderPulse previously estimated them from
               Google Maps drive-time deltas, but that paid feed is disabled and the live product now
               presents official northbound CBP data only.
             </p>
@@ -205,7 +205,7 @@ const COPY = {
               SENTRI, Ready Lane, peatonal, comercial).
             </p>
             <p>
-              Border Pulse consulta ese feed con regularidad y guarda cada snapshot. No
+              BorderPulse consulta ese feed con regularidad y guarda cada snapshot. No
               modificamos las esperas reportadas por carril. Las medianas y comparaciones históricas se calculan con reportes guardados; no son mediciones nuevas de CBP.
             </p>
           </>
@@ -217,7 +217,7 @@ const COPY = {
         body: (
           <>
             <p>
-              CBP no publica tiempos de espera hacia México. Border Pulse antes los estimaba con
+              CBP no publica tiempos de espera hacia México. BorderPulse antes los estimaba con
               diferencias de tiempos de manejo de Google Maps, pero ese feed de pago está desactivado
               y el producto en vivo ahora presenta solo datos oficiales de CBP hacia EE.UU.
             </p>
@@ -357,11 +357,11 @@ export default function Methodology({ lang = 'en' }) {
 
   useEffect(() => {
     const title = lang === 'es'
-      ? 'Metodología | Border Pulse'
-      : 'Methodology | Border Pulse';
+      ? 'Metodología | BorderPulse'
+      : 'Methodology | BorderPulse';
     const description = lang === 'es'
-      ? 'Cómo Border Pulse convierte datos oficiales de CBP en los números que ves: fuentes, cadencia programada, mediana sobre promedio y ventana rotativa de 30 días.'
-      : 'How Border Pulse turns official CBP data into the numbers you see: sources, scheduled refreshes, median over mean, and a 30-day rolling window.';
+      ? 'Cómo BorderPulse convierte datos oficiales de CBP en los números que ves: fuentes, cadencia programada, mediana sobre promedio y ventana rotativa de 30 días.'
+      : 'How BorderPulse turns official CBP data into the numbers you see: sources, scheduled refreshes, median over mean, and a 30-day rolling window.';
     const canonical = lang === 'es'
       ? 'https://borderpulse.com/metodologia/'
       : 'https://borderpulse.com/methodology/';

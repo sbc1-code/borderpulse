@@ -91,7 +91,7 @@ function loadRouteManifest() {
     if (!canonicalMatch) throw new Error(`Redirect page has no canonical: ${filePath}`);
     const target = new URL(canonicalMatch[1]);
     if (target.origin !== productionOrigin) {
-      throw new Error(`Redirect leaves Border Pulse: ${pathForIndex(filePath)} -> ${target.href}`);
+      throw new Error(`Redirect leaves BorderPulse: ${pathForIndex(filePath)} -> ${target.href}`);
     }
     if (!canonicalPaths.has(target.pathname)) {
       throw new Error(`Redirect target is not canonical: ${pathForIndex(filePath)} -> ${target.pathname}`);
@@ -236,7 +236,7 @@ async function runProfile(browser, profile, manifest, expectedCrossingCount) {
       }
       const rendered = await inspectRenderedPage(page);
       if (!rendered.body.trim()) throw new Error('empty body');
-      if (rendered.body.includes('Something went wrong') || rendered.body.includes('Border Pulse encountered an error')) {
+      if (rendered.body.includes('Something went wrong') || rendered.body.includes('BorderPulse encountered an error')) {
         throw new Error('ErrorBoundary rendered');
       }
       if (rendered.canonical !== route.canonical) {
@@ -325,7 +325,7 @@ async function runProfile(browser, profile, manifest, expectedCrossingCount) {
         || body.includes('Something went wrong');
     }, null, { timeout: 5_000 });
     const rendered = await inspectRenderedPage(page);
-    if (rendered.body.includes('Something went wrong') || rendered.body.includes('Border Pulse encountered an error')) {
+    if (rendered.body.includes('Something went wrong') || rendered.body.includes('BorderPulse encountered an error')) {
       throw new Error('ErrorBoundary rendered');
     }
     if (!rendered.body.includes('This view uses waits saved in this browser only.') && !rendered.body.includes('Average wait by hour')) {

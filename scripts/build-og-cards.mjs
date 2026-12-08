@@ -67,7 +67,7 @@ function svgForCrossing(crossing, aggregate = null, lang = 'en') {
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="80" y="100" font-size="34" font-weight="700" fill="${FG}">
-      Border Pulse<tspan dx="10" fill="${ACCENT}">●</tspan>
+      BorderPulse<tspan dx="10" fill="${ACCENT}">●</tspan>
     </text>
 
     <text x="80" y="150" font-size="22" font-weight="700" fill="${ACCENT}" letter-spacing="2">
@@ -104,7 +104,7 @@ function svgForFeatureCard({ kicker, headline, sub, footer }) {
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="80" y="100" font-size="34" font-weight="700" fill="${FG}">
-      Border Pulse<tspan dx="10" fill="${ACCENT}">●</tspan>
+      BorderPulse<tspan dx="10" fill="${ACCENT}">●</tspan>
     </text>
 
     <text x="80" y="150" font-size="22" font-weight="700" fill="${ACCENT}" letter-spacing="2">
@@ -163,7 +163,7 @@ function svgForBestTime(crossing, aggregate) {
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="80" y="100" font-size="34" font-weight="700" fill="${FG}">
-      Border Pulse<tspan dx="10" fill="${ACCENT}">●</tspan>
+      BorderPulse<tspan dx="10" fill="${ACCENT}">●</tspan>
     </text>
 
     <text x="80" y="145" font-size="22" font-weight="700" fill="${ACCENT}" letter-spacing="2">
@@ -189,7 +189,7 @@ function svgForBestTime(crossing, aggregate) {
 }
 
 function svgForPost(post) {
-  const title = post.title || 'Border Pulse';
+  const title = post.title || 'BorderPulse';
   const lines = wrapText(title, 28).slice(0, 4);
   const lineHeight = 72;
   const titleStartY = 240;
@@ -212,7 +212,7 @@ function svgForPost(post) {
 
   <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
     <text x="80" y="100" font-size="34" font-weight="700" fill="${FG}">
-      Border Pulse<tspan dx="10" fill="${ACCENT}">●</tspan>
+      BorderPulse<tspan dx="10" fill="${ACCENT}">●</tspan>
     </text>
 
     <text x="80" y="170" font-size="22" font-weight="700" fill="${ACCENT}" letter-spacing="2">

@@ -22,7 +22,7 @@ function WaitsIcon({ className }) {
 const COPY = {
   en: {
     skip: 'Skip to content',
-    home: 'Border Pulse home',
+    home: 'BorderPulse home',
     main: 'Main navigation',
     tabs: 'Shortcuts',
     waits: 'Waits',
@@ -49,11 +49,11 @@ const COPY = {
     bestLong: 'Best time to cross',
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
     cityReports: 'City reports',
-    site: 'Border Pulse',
+    site: 'BorderPulse',
   },
   es: {
     skip: 'Ir al contenido',
-    home: 'Inicio de Border Pulse',
+    home: 'Inicio de BorderPulse',
     main: 'Navegación principal',
     tabs: 'Atajos',
     waits: 'La línea',
@@ -80,7 +80,7 @@ const COPY = {
     bestLong: 'Mejor hora para cruzar',
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
     cityReports: 'Reportes por ciudad',
-    site: 'Border Pulse',
+    site: 'BorderPulse',
   },
 };
 
@@ -278,7 +278,7 @@ export default function Layout({ children }) {
         <div className="mx-auto flex h-14 max-w-[1200px] items-center gap-1 px-2 sm:px-4">
           <Link to={spanishHome ? `/es/${location.search}` : '/'} aria-label={t.home} className="flex min-h-11 shrink-0 items-center gap-2 rounded-md pl-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
             <BorderPulseLogo size={28} />
-            <span className="hidden text-base font-bold tracking-tight text-slate-900 min-[360px]:inline dark:text-white">Border Pulse</span>
+            <span className="hidden text-base font-bold tracking-tight text-slate-900 min-[360px]:inline dark:text-white">BorderPulse</span>
           </Link>
 
           <nav aria-label={t.main} className="ml-3 hidden items-center gap-0.5 lg:flex">
@@ -378,7 +378,7 @@ export default function Layout({ children }) {
               </Link>
             ))}
           </p>
-          <p>© {new Date().getFullYear()} Border Pulse</p>
+          <p>© {new Date().getFullYear()} BorderPulse</p>
         </div>
       </footer>
 

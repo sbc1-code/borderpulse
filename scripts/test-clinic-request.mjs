@@ -59,7 +59,7 @@ test('email goes to the lead inbox with labels, page and consent line', () => {
   assert.match(en.body, /^Reply by: WhatsApp \+19155550123$/m);
   assert.match(en.body, /^When: This month$/m);
   assert.match(en.body, /^Note: Two implants$/m);
-  assert.match(en.body, /I agree that Border Pulse may share this request/);
+  assert.match(en.body, /I agree that BorderPulse may share this request/);
   assert.match(en.body, /Page: https:\/\/borderpulse\.com\/blog\/dentist-in-juarez-from-el-paso-new-mexico\/$/m);
 
   const es = buildRequestEmail(good, { lang: 'es', slug: 'dentista-en-juarez-desde-el-paso-nuevo-mexico' });
