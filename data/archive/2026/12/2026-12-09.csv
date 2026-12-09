@@ -1858,3 +1858,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-09T14:23:18.154Z,240401,240401,commercial_standard,no delay,5,1,At 7:00 am MST,12/9/2026 07:14:30,Open
 2026-12-09T14:23:18.154Z,260301,260301,passenger_standard,delay,20,2,At 7:00 am PST,12/9/2026 06:14:30,Open
 2026-12-09T14:23:18.154Z,260301,260301,pedestrian_standard,no delay,3,1,At 7:00 am PST,12/9/2026 06:14:30,Open
+2026-12-09T14:38:19.512Z,240201,240201,passenger_standard,delay,78,3,At 8:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240201,240201,passenger_ready,delay,76,6,At 8:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240201,240201,pedestrian_standard,no delay,6,4,At 8:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240201,240201,commercial_standard,no delay,5,2,At 8:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240201,240201,commercial_fast,no delay,4,2,At 8:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240202,240202,passenger_standard,Lanes Closed,,,,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240202,240202,passenger_ready,delay,65,1,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240202,240202,passenger_sentri,no delay,5,3,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240202,240202,pedestrian_standard,delay,25,12,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240204,240204,passenger_sentri,delay,35,3,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240104,240104,passenger_ready,delay,65,3,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240104,240104,passenger_sentri,delay,10,3,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240104,240104,pedestrian_standard,delay,30,4,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240104,240104,commercial_standard,delay,15,5,At 7:00 am MST,12/9/2026 07:29:31,Open
+2026-12-09T14:38:19.512Z,240104,240104,commercial_fast,no delay,5,3,At 7:00 am MST,12/9/2026 07:29:31,Open
