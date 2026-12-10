@@ -7,6 +7,39 @@ Status legend: `[ ]` open · `[~]` in flight · `[x]` shipped · `[-]` won't do
 
 ---
 
+## Operating baseline, 2026-11-30 (Claude, BorderPulse operating owner)
+
+Measured Nov 29 Pacific, before any new work. Re-measure against this.
+
+| Metric | Value | Source |
+|---|---|---|
+| Search clicks / impressions (28d to Nov 28) | 1,460 / 99,300 | Search Console, web |
+| Search CTR / avg position | 1.5% / 8.3 | Search Console |
+| Daily clicks trend | ~25/day early Nov to ~110/day by Nov 28 | Search Console chart |
+| Visitors / views (30d) | 3,360 / 6,160 (+48% / +81% vs prior 30d) | Umami |
+| Bounce / visit duration (30d) | 43% / 52s | Umami |
+| Sponsor actions (30d) | 2 sponsor-click, 1 constandse-directions | Umami events |
+| Sponsor revenue | $0. Only live Stripe charge since Sept is a $5 owner test | Stripe live charges |
+| Ad revenue | Adsterra balance $1.21, account-wide (not BP-only) | Adsterra |
+| Collector | Every quarter-hour run succeeded in the last 15 listed; snapshot 42/42 crossings | GitHub Actions |
+| Production publish | Daily scheduled Vercel publish green Nov 26 to Nov 29 | GitHub Actions |
+| Runtime errors (7d) | 0 | Vercel |
+
+Top search pages (28d clicks): home 177 (0.9% CTR on 19.4K impressions),
+prescription guide 109 (1.2%), Nogales DeConcini 96, Nogales Mariposa 93,
+Progreso-Donna 84, Pharr-Anzalduas 69, Brownsville-Los Indios 69, Otay Mesa 58,
+San Ysidro 57, Tornillo 54.
+
+What this says:
+- Traffic is real and growing; revenue is effectively zero.
+- Search demand lands on Nogales and the Rio Grande Valley, while the only
+  live sponsor sits in Juárez. Open slots in Nogales and Nuevo Progreso match
+  where readers already are.
+- Biggest CTR lever is the homepage snippet (19.4K impressions, 0.9%); PR #215
+  covers the prescription guide.
+- `ad-slot-diagnostic` is 89% of all Umami events; it drowns decision events in
+  the events view.
+
 ## Product direction — 2026-09-28
 
 BorderPulse is an independently branded product built by DIGITO. Its own domain,
