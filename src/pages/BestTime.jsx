@@ -6,6 +6,7 @@ import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { bestTimeIndexMeta } from '@/lib/pageMeta';
+import { bestTimeTitle } from '@/lib/detailTitles';
 import { nearestCrossings } from '@/lib/geo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { nowInPortTz } from '@/components/utils/crossingMeta';
@@ -303,9 +304,7 @@ export default function BestTime() {
 
   useEffect(() => {
     if (!crossing) return;
-    const title = language === 'en'
-      ? `Best time to cross ${crossing.name} | BorderPulse`
-      : `Mejor hora para cruzar ${crossing.name} | BorderPulse`;
+    const title = bestTimeTitle(crossing.name, language === 'en' ? 'en' : 'es');
     const description = language === 'en'
       ? `Historical standard-passenger wait patterns at ${crossing.name}, hour by hour and weekday, from the last 30 days of CBP data. Not a forecast.`
       : `Patrones históricos de espera de auto estándar en ${crossing.name}, por hora y día, según 30 días de datos CBP. No es un pronóstico.`;

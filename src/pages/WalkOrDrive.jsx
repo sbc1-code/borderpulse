@@ -5,6 +5,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
+import { walkOrDriveTitle } from '@/lib/detailTitles';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { availableLaneWait } from '@/lib/crossingAvailability';
 import { fetchLabel, reportTimeLabel } from '@/lib/trustState';
@@ -123,9 +124,7 @@ export default function WalkOrDrive() {
 
   useEffect(() => {
     if (!crossing || !canonicalSlug) return;
-    const title = language === 'en'
-      ? `Walk or drive across ${crossing.name}? CBP wait comparison | BorderPulse`
-      : `¿Cruzar a pie o en auto en ${crossing.name}? Comparación de esperas de CBP | BorderPulse`;
+    const title = walkOrDriveTitle(crossing.name, language === 'en' ? 'en' : 'es');
     const desc = language === 'en'
       ? `Compare reported pedestrian and vehicle wait times at ${crossing.name} from CBP. See whether walking saves enough minutes to be worth parking.`
       : `Compara tiempos reportados a pie y en vehículo en ${crossing.name} con datos de CBP. Ve si caminar te ahorra suficiente tiempo para que valga estacionar.`;

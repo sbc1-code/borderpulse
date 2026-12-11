@@ -190,7 +190,7 @@ Ranked roughly by leverage. Pick what fits the available time.
 - [ ] **Read the live-cameras guide in Search Console** (shipped 2026-12-02, daily build). Compare camera-query impressions and clicks for Dec 3-30 against Nov 1-28 (Nogales, Eagle Pass and Bridge 2 camera queries: 953 impressions). The Eagle Pass camera page also links International Bridge I cameras and Piedras Negras traffic cameras; neither is verified or in `src/lib/cameras.js` yet.
 
 ### Search snippet follow-ups (added 2026-12-02)
-- Shorten the best-time (42), compare (15) and walk-or-drive (26) detail titles with `fitTitle`; most run 61-100 characters.
+- [x] Shorten the best-time, compare and walk-or-drive detail titles with `fitTitle` (2026-12-11, `src/lib/detailTitles.js`; all 101 prerendered pages now 60 characters or under).
 - After the measurement window closes on 2026-12-28: read the 15 frozen pages in Search Console, then apply the same limits to the crossing, cruce and blog templates.
 - Recheck "san ysidro" (pos 34) and "border wait times" (pos 22) about 4 weeks after the snippet PR merges, to see whether crossing pages took those searches from the homepage.
 
