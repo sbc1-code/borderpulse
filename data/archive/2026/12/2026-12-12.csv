@@ -1376,3 +1376,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-12T10:07:57.104Z,535504,535504,pedestrian_standard,no delay,0,1,At 4:00 am CST,12/12/2026 03:58:26,Open
 2026-12-12T10:07:57.104Z,230302,230302,passenger_standard,no delay,5,2,At 4:00 am CST,12/12/2026 03:58:26,Open
 2026-12-12T10:07:57.104Z,230302,230302,passenger_sentri,no delay,1,1,At 4:00 am CST,12/12/2026 03:58:26,Open
+2026-12-12T10:23:22.603Z,260101,260101,passenger_standard,no delay,1,1,At 3:00 am PST,12/12/2026 02:13:30,Open
+2026-12-12T10:23:22.603Z,260101,260101,pedestrian_standard,no delay,1,2,At 3:00 am PST,12/12/2026 02:13:30,Open
+2026-12-12T10:23:22.603Z,240202,240202,passenger_standard,delay,10,1,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240202,240202,passenger_ready,no delay,8,2,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240202,240202,passenger_sentri,no delay,1,1,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240202,240202,pedestrian_standard,no delay,3,1,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240202,240202,pedestrian_ready,no delay,1,2,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240104,240104,passenger_ready,no delay,5,2,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240104,240104,passenger_sentri,no delay,5,1,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240104,240104,pedestrian_standard,no delay,5,2,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,240301,240301,passenger_standard,no delay,0,1,At 6:00 am CST,12/12/2026 04:13:30,Open
+2026-12-12T10:23:22.603Z,240301,240301,pedestrian_standard,no delay,0,1,At 6:00 am CST,12/12/2026 04:13:30,Open
+2026-12-12T10:23:22.603Z,260801,260801,passenger_standard,delay,15,4,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,260801,260801,passenger_sentri,no delay,5,1,At 3:00 am MST,12/12/2026 03:13:30,Open
+2026-12-12T10:23:22.603Z,260801,260801,pedestrian_standard,delay,10,4,At 3:00 am MST,12/12/2026 03:13:30,Open
