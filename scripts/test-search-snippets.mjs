@@ -15,6 +15,9 @@ import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
 import { WIDGET_META } from '../src/lib/embedWidget.js';
 import { detailDescription, detailTitle, indexDescription, indexTitle } from '../src/lib/laneFlipCopy.js';
 import { LEGAL_PAGES } from '../src/lib/legalPages.js';
+import { bestTimeTitle, compareTitle, walkOrDriveTitle } from '../src/lib/detailTitles.js';
+import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
+import { buildSlugMap } from '../src/lib/slugs.js';
 
 const len = (text) => [...text].length;
 const fits = (label, { title, desc }) => {
@@ -66,6 +69,22 @@ test('widget guide and Lane Flip Watch fit', () => {
   const { crossings } = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
   for (const c of crossings) {
     for (const lang of ['en', 'es']) fits(`lane flip ${c.name} ${lang}`, { title: detailTitle(c.name, lang), desc: detailDescription(c.name, lang) });
+  }
+});
+
+test('best-time, compare and walk-or-drive titles fit (2026-12-11)', () => {
+  const { crossings } = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
+  const { portToSlug } = buildSlugMap(crossings);
+  const bySlug = Object.fromEntries(crossings.map(c => [portToSlug[c.port_number], c]));
+  const short = (label, title) => assert.ok(len(title) <= TITLE_MAX, `${label} title is ${len(title)}: ${title}`);
+  for (const lang of ['en', 'es']) {
+    for (const c of crossings) {
+      short(`best time ${c.name} ${lang}`, bestTimeTitle(c.name, lang));
+      short(`walk or drive ${c.name} ${lang}`, walkOrDriveTitle(c.name, lang));
+    }
+    for (const [a, b] of COMPARE_PAIRS) {
+      if (bySlug[a] && bySlug[b]) short(`compare ${a} ${b} ${lang}`, compareTitle(bySlug[a].name, bySlug[b].name, lang));
+    }
   }
 });
 

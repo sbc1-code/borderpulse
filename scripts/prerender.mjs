@@ -14,6 +14,7 @@ import { blogFaqJsonLd } from '../src/lib/blogFaq.js';
 import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
+import { bestTimeTitle, compareTitle, walkOrDriveTitle } from '../src/lib/detailTitles.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
@@ -306,7 +307,7 @@ function rewriteIndex(indexHtml, head) {
 function renderBestTimeHead(crossing, slug, aggregate) {
   const bestHour = aggregate?.overall_best_hour;
   const bestMedian = aggregate?.overall_best_median;
-  const title = `Best Time to Cross ${crossing.name}: Hour-by-Hour CBP Data (2026) | BorderPulse`;
+  const title = bestTimeTitle(crossing.name);
   const desc = bestHour != null && bestMedian != null
     ? `Historical lightest hour across the weekly pattern at ${crossing.name}: ${bestHour % 12 || 12} ${bestHour >= 12 ? 'PM' : 'AM'} (median ${bestMedian} min). From 30 days of standard-passenger CBP data; not a forecast.`
     : `Historical standard-passenger wait patterns at ${crossing.name} from 30 days of CBP data, by hour and weekday. Not a forecast.`;
@@ -1163,7 +1164,7 @@ async function main() {
     const cB = slugToCrossing[bSlug];
     if (!cA || !cB) continue;
     const pair = `${aSlug}-vs-${bSlug}`;
-    const title = `${cA.name} vs ${cB.name}: Reported Northbound Waits | BorderPulse`;
+    const title = compareTitle(cA.name, cB.name);
     const desc = `CBP-reported northbound standard-passenger waits, historical lightest hour, and 30-day patterns at ${cA.name} and ${cB.name} side by side. These figures do not include total trip time.`;
     const canonical = `${BASE}/compare/${pair}/`;
     const ogImage = `${BASE}/og-card.png`;
@@ -1203,7 +1204,7 @@ async function main() {
   for (const c of crossings.filter(hasPedestrianLane)) {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
-    const title = `Walk or Drive Across ${c.name}? CBP Wait Comparison | BorderPulse`;
+    const title = walkOrDriveTitle(c.name);
     const desc = `Compare reported pedestrian and vehicle wait times at ${c.name} from CBP. See whether walking saves enough minutes to be worth parking.`;
     const canonical = `${BASE}/walk-or-drive/${slug}/`;
     const ogImage = `${BASE}/og/${slug}.png`;

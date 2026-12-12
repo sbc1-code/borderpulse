@@ -11,6 +11,7 @@ import { FRESHNESS, formatAge } from '@/lib/trustState';
 import { walkDriveFreshness } from '@/lib/walkDriveFreshness';
 import { nowInTz } from '@/components/utils/crossingMeta';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
+import { compareTitle } from '@/lib/detailTitles';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { isSparseCell } from '@/lib/aggregates';
 import { track } from '@/lib/analytics';
@@ -190,9 +191,7 @@ export default function Compare() {
 
   useEffect(() => {
     if (!crossingA || !crossingB) return;
-    const title = language === 'en'
-      ? `${crossingA.name} vs ${crossingB.name}: reported waits | BorderPulse`
-      : `${crossingA.name} vs ${crossingB.name}: esperas reportadas | BorderPulse`;
+    const title = compareTitle(crossingA.name, crossingB.name, language === 'en' ? 'en' : 'es');
     const desc = language === 'en'
       ? `CBP-reported northbound standard-passenger waits, historical lightest hour, and 30-day patterns at ${crossingA.name} and ${crossingB.name} side by side.`
       : `Esperas reportadas por CBP para autos en carril estándar hacia EE. UU., hora histórica más ligera y patrones de 30 días en ${crossingA.name} y ${crossingB.name}.`;

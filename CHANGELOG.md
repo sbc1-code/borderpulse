@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-11 - Shorter best-time, compare and walk-or-drive titles
+
+### Fixed
+- Before: the 42 best-time, 15 compare and 27 walk-or-drive detail pages had prerendered titles of 61 to 100 characters (for example "Best Time to Cross El Paso - Bridge of the Americas (BOTA): Hour-by-Hour CBP Data (2026) | BorderPulse"), so Google cut them off. The tab titles set by the React pages differed from the prerendered ones.
+- After: `src/lib/detailTitles.js` builds all three with `fitTitle`, used by both `scripts/prerender.mjs` and the pages. All 101 prerendered detail pages are 60 characters or under; the brand suffix drops before the meaning does. `scripts/test-search-snippets.mjs` checks every crossing and compare pair in EN and ES. Crossing, cruce and guide titles are untouched until the 2026-12-28 measurement closes.
 ## 2026-12-07 - Southbound guides: one network ad per page
 
 ### Fixed

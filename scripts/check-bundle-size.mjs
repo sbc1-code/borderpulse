@@ -49,7 +49,10 @@ const ROUTE_BUDGETS = [
   // registers the on-demand camera block and end-of-guide ad spot: 124.5 to 125.2.
   { label: 'guide', route: 'BlogPost', maxGzipKb: 126 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
-  { label: 'best time', route: 'BestTime', maxGzipKb: 107 },
+  // 107 -> 108 (2026-12-11): the best-time page builds its title with fitTitle (detailTitles.js and
+  // searchSnippet.js) so the tab title matches the prerendered one and fits in 60 characters:
+  // 107.0 to 107.4.
+  { label: 'best time', route: 'BestTime', maxGzipKb: 108 },
 ];
 // Each guide's text is its own chunk on top of the guide page. A guide that
 // imports a chart or a component library would show up here.
