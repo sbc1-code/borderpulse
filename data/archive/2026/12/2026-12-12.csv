@@ -1676,3 +1676,10 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-12T13:38:09.690Z,250401,250401,passenger_sentri,delay,15,10,At 6:00 am PST,12/12/2026 05:33:51,Open
 2026-12-12T13:38:09.690Z,250401,250401,pedestrian_standard,delay,25,21,At 6:00 am PST,12/12/2026 05:33:51,Open
 2026-12-12T13:38:09.690Z,250401,250401,pedestrian_ready,no delay,5,1,At 6:00 am PST,12/12/2026 05:33:51,Open
+2026-12-12T13:53:21.234Z,250501,250501,passenger_standard,delay,60,2,At 6:00 am PST,12/12/2026 05:43:52,Closed
+2026-12-12T13:53:21.234Z,250501,250501,passenger_ready,N/A,,,,12/12/2026 05:43:52,Closed
+2026-12-12T13:53:21.234Z,250501,250501,passenger_sentri,N/A,,,,12/12/2026 05:43:52,Closed
+2026-12-12T13:53:21.234Z,250501,250501,pedestrian_standard,delay,20,2,At 6:00 am PST,12/12/2026 05:43:52,Closed
+2026-12-12T13:53:21.234Z,250501,250501,pedestrian_ready,N/A,,,,12/12/2026 05:43:52,Closed
+2026-12-12T13:53:21.234Z,250501,250501,commercial_standard,Lanes Closed,,,,12/12/2026 05:43:52,Closed
+2026-12-12T13:53:21.234Z,250501,250501,commercial_fast,N/A,,,,12/12/2026 05:43:52,Closed
