@@ -2330,3 +2330,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-12T19:38:21.315Z,250601,250601,commercial_fast,delay,20,1,At 11:00 am PST,12/12/2026 11:34:18,Open
 2026-12-12T19:38:21.315Z,230901,230901,passenger_standard,delay,45,2,At 1:00 pm CST,12/12/2026 13:34:18,Open
 2026-12-12T19:38:21.315Z,230901,230901,pedestrian_standard,delay,15,6,At 1:00 pm CST,12/12/2026 13:34:18,Open
+2026-12-12T19:52:58.201Z,230401,230401,passenger_sentri,delay,45,4,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230401,230401,pedestrian_standard,delay,45,2,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230401,230401,pedestrian_ready,delay,40,2,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230402,230402,passenger_standard,delay,65,7,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230402,230402,passenger_ready,delay,60,7,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230403,230403,passenger_standard,delay,60,2,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230403,230403,passenger_ready,delay,55,1,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230403,230403,passenger_sentri,no delay,0,1,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230403,230403,commercial_standard,no delay,5,3,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230403,230403,commercial_fast,delay,10,2,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230404,230404,commercial_standard,delay,45,13,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,230404,230404,commercial_fast,delay,25,3,At 1:00 pm CST,12/12/2026 13:44:18,Open
+2026-12-12T19:52:58.201Z,240801,240801,passenger_standard,delay,65,1,At 1:00 pm MST,12/12/2026 12:44:18,Open
+2026-12-12T19:52:58.201Z,240801,240801,passenger_ready,delay,60,2,At 1:00 pm MST,12/12/2026 12:44:18,Open
+2026-12-12T19:52:58.201Z,240801,240801,pedestrian_standard,delay,10,1,At 1:00 pm MST,12/12/2026 12:44:18,Open
