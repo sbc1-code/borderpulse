@@ -906,3 +906,10 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-13T06:08:14.571Z,240801,240801,pedestrian_ready,N/A,,,,12/12/2026 23:05:05,Closed
 2026-12-13T06:08:14.571Z,240801,240801,commercial_standard,Lanes Closed,,,,12/12/2026 23:05:05,Closed
 2026-12-13T06:08:14.571Z,240801,240801,commercial_fast,Lanes Closed,,,,12/12/2026 23:05:05,Closed
+2026-12-13T06:23:17.224Z,230302,230302,passenger_standard,delay,50,2,At Midnight CST,12/13/2026 00:15:05,Open
+2026-12-13T06:23:17.224Z,230302,230302,passenger_ready,Lanes Closed,,,,12/13/2026 00:15:05,Open
+2026-12-13T06:23:17.224Z,230302,230302,passenger_sentri,no delay,1,1,At Midnight CST,12/13/2026 00:15:05,Open
+2026-12-13T06:23:17.224Z,230302,230302,pedestrian_standard,N/A,,,,12/13/2026 00:15:05,Open
+2026-12-13T06:23:17.224Z,230302,230302,pedestrian_ready,N/A,,,,12/13/2026 00:15:05,Open
+2026-12-13T06:23:17.224Z,230302,230302,commercial_standard,Lanes Closed,,,,12/13/2026 00:15:05,Open
+2026-12-13T06:23:17.224Z,230302,230302,commercial_fast,Lanes Closed,,,,12/13/2026 00:15:05,Open
