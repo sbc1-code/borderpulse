@@ -928,3 +928,10 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-13T06:38:22.701Z,240202,240202,pedestrian_standard,delay,15,1,At 11:00 pm MST,12/12/2026 23:35:05,Open
 2026-12-13T06:38:22.701Z,240202,240202,pedestrian_ready,delay,15,1,At 11:00 pm MST,12/12/2026 23:35:05,Open
 2026-12-13T06:38:22.701Z,240204,240204,passenger_sentri,no delay,0,1,At 11:00 pm MST,12/12/2026 23:35:05,Open
+2026-12-13T06:53:00.595Z,240301,240301,passenger_standard,no delay,0,1,At 1:00 am CST,12/13/2026 00:45:06,Open
+2026-12-13T06:53:00.595Z,240301,240301,passenger_ready,N/A,,,,12/13/2026 00:45:06,Open
+2026-12-13T06:53:00.595Z,240301,240301,passenger_sentri,N/A,,,,12/13/2026 00:45:06,Open
+2026-12-13T06:53:00.595Z,240301,240301,pedestrian_standard,no delay,0,1,At 1:00 am CST,12/13/2026 00:45:06,Open
+2026-12-13T06:53:00.595Z,240301,240301,pedestrian_ready,Lanes Closed,,,,12/13/2026 00:45:06,Open
+2026-12-13T06:53:00.595Z,240301,240301,commercial_standard,Lanes Closed,,,,12/13/2026 00:45:06,Open
+2026-12-13T06:53:00.595Z,240301,240301,commercial_fast,N/A,,,,12/13/2026 00:45:06,Open
