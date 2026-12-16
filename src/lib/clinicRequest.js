@@ -2,10 +2,8 @@
 // imports, so node --test can load this file directly.
 //
 // How a request travels today: the form builds an email to LEAD_INBOX and opens
-// the visitor's own email app (mailto). Nothing leaves the browser until the
-// visitor presses Send there, so the site still has no server that stores
-// personal data. If a form endpoint is added later, it can post the same
-// payload that buildRequestEmail() formats.
+// the visitor's own email app (mailto). The mail app receives the draft.
+// The visitor decides whether to send it to the BorderPulse inbox.
 
 export const LEAD_INBOX = 'hello@borderpulse.com';
 export const NOTE_MAX = 500;
@@ -73,9 +71,8 @@ export function buildRequestEmail(fields, { lang = 'en', slug = '' } = {}) {
     ? `WhatsApp ${cleanPhone(fields.whatsapp)}`
     : (es ? 'Correo (este mismo correo)' : 'Email (this address)');
   const note = String(fields.note || '').trim().slice(0, NOTE_MAX);
-  const subject = es
-    ? `Solicitud a clínica en Juárez: ${treatment}`
-    : `Juárez clinic request: ${treatment}`;
+  // Subjects can appear in notification previews and inbox lists.
+  const subject = es ? 'Solicitud desde BorderPulse' : 'Request from BorderPulse';
   const lines = es
     ? [
         'Solicitud desde BorderPulse',

@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-16 - Clinic request privacy
+
+### Changed
+- Removed clinic form events from analytics in both languages. The email subject is generic, and the visitor can review the treatment and contact details in the draft body. Updated the English and Spanish notices to distinguish page views from form answers.
+
 ## 2026-12-16 - Wait comparisons and bridge cameras in the city directory
 
 ### Changed
