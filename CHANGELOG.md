@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-16 - Pause Adsterra after browser redirects
+
+### Fixed
+- Paused Adsterra network ads across the site after reproducing off-site navigation in desktop and mobile browsers. Direct sponsor listings remain available. The service worker refreshes its cached site files, and English and Spanish advertising disclosures reflect the pause.
+
 ## 2026-12-16 - Main menu: Cameras in, Lane flips and Atlas moved to the menu and footer (EN/ES)
 
 ### Changed

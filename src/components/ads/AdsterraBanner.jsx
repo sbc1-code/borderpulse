@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { observeAdSlot } from '@/lib/adSlotDiagnostics';
 import { networkAdsAllowed } from '@/lib/adRegion';
 import { saleOptOut } from '@/lib/adChoice';
+import { ADSTERRA_ENABLED } from '@/lib/adSlots';
 
 /**
  * AdsterraBanner — lazy-injects the Adsterra Native Banner script.
@@ -43,7 +44,7 @@ export default function AdsterraBanner({
   const containerRef = useRef(null);
   const scriptRef = useRef(null);
   const diagnosticsRef = useRef(new Set());
-  const [allowed] = useState(() => networkAdsAllowed() && !saleOptOut());
+  const [allowed] = useState(() => ADSTERRA_ENABLED && networkAdsAllowed() && !saleOptOut());
   const [reserve, setReserve] = useState(true);
 
   useEffect(() => {
