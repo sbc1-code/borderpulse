@@ -4,7 +4,7 @@
 
 ### Added
 - While an Adsterra placement is active, supporting browsers can report an unexpected scripted exit to another site. The warning excludes page paths, destinations, cookies and free text. The privacy notice describes the check in English and Spanish.
-- A scheduled GitHub Actions check looks for the fixed warning in production logs every 15 minutes. One generic issue is assigned to the owner. It closes after 55 minutes without a fresh signal. This uses normal GitHub notifications and leaves ad delivery unchanged.
+- A scheduled GitHub Actions check reads the latest warning time from BorderPulse every 15 minutes using a short-lived workflow identity. Vercel Runtime Cache holds only that timestamp for 55 minutes. One generic issue is assigned to the owner. It closes on the first check after the warning expires. This uses normal GitHub notifications and leaves ad delivery unchanged.
 
 ## 2026-12-16 - Restore the updated Adsterra Native Banner
 

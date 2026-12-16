@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { watchAdNavigation } from '../src/lib/adNavigation.js';
-import handler from '../api/ad-navigation.js';
-import { readWarnings, latestWarning, reconcile, TITLE } from './check-ad-navigation.mjs';
+import { handleNavigation } from '../api/ad-navigation.js';
+import { readWarnings, reconcile, TITLE } from './check-ad-navigation.mjs';
 
 function fixture() {
   const reports = [];
@@ -54,43 +54,55 @@ test('one bodyless warning for an automatic offsite exit, even during early scri
   }
 });
 
-test('production endpoint only logs a constant and rejects unrelated requests', t => {
-  const logged = t.mock.method(console, 'warn', () => {});
+test('accept a bodyless signal and share only its time with the designated workflow', async () => {
+  const store = new Map();
+  const cache = {
+    async set(key, value, { ttl }) { store.set(key, { value, ttl }); },
+    async get(key) { return store.get(key)?.value; },
+  };
+  async function verify(token, { purpose }) {
+    assert.equal(token, 'mock');
+    assert.equal(purpose, 'ad-navigation');
+  }
   const headers = {
     host: 'borderpulse.com', origin: 'https://borderpulse.com', 'sec-fetch-site': 'same-origin',
     'content-length': '0', 'x-borderpulse-event': 'ad-navigation-v1',
   };
   function send(changes = {}, overrides = {}) {
     const res = {
-      setHeader() {}, status(code) { this.code = code; return this; }, end() { return this.code; },
+      setHeader(key, value) { assert.equal(value, 'private, no-store'); },
+      status(code) { this.code = code; return this; },
+      end() { return this.code; },
+      json(data) { return Response.json(data, { status: this.code }); },
     };
-    return handler({ method: 'POST', url: '/api/ad-navigation', headers: { ...headers, ...changes }, ...overrides }, res);
+    return handleNavigation({ method: 'POST', url: '/api/ad-navigation', headers: { ...headers, ...changes }, ...overrides }, res, cache, verify);
   }
-  assert.equal(send({}, { method: 'GET' }), 400);
-  assert.equal(send({}, { url: '/api/ad-navigation?data=x' }), 400);
+  assert.equal(await send({}, { method: 'GET' }), 401);
+  assert.equal(await send({authorization:'Bearer other'}, { method: 'GET' }), 403);
+  assert.equal(await send({}, { url: '/api/ad-navigation?data=x' }), 400);
   for (const h of [{ host: 'preview.example' }, { origin: 'https://other.invalid' },
     { 'sec-fetch-site': 'cross-site' }, { 'x-borderpulse-event': 'other' }, { 'content-length': '2' },
-    { 'transfer-encoding': 'chunked' }]) assert.equal(send(h), 400);
-  assert.equal(send(), 204);
-  assert.deepEqual(logged.mock.calls.map(call => call.arguments), [['BP_AD_NAVIGATION_V1']]);
-});
-
-test('only recent accepted production signals count, and broken input fails privately', async () => {
-  const now = Date.now();
-  const good = { requestPath: '/api/ad-navigation', requestMethod: 'POST', statusCode: 204,
-    timestamp: new Date(now).toISOString(), environment: 'production', logs: [{ message: 'BP_AD_NAVIGATION_V1' }] };
-  assert.equal(await readWarnings('fixture', async (url, options) => {
-    assert.equal(url.origin, 'https://vercel.com');
-    assert.equal(url.searchParams.get('environment'), 'production');
-    assert.equal(url.searchParams.get('search'), 'BP_AD_NAVIGATION_V1');
+    { 'transfer-encoding': 'chunked' }]) assert.equal(await send(h), 400);
+  assert.equal(store.size, 0);
+  const poll = async (url, options) => {
+    assert.equal(url, 'https://borderpulse.com/api/ad-navigation');
     assert.equal(options.redirect, 'error');
-    return Response.json({ rows: [good] });
-  }, now), now);
-  for (const change of [{ requestPath: '/api/alerts' }, { requestMethod: 'GET' },
-    { statusCode: 400 }, { environment: 'preview' }, { logs: [{ message: 'unrelated' }] },
-    { timestamp: now - 56 * 60_000 }]) assert.equal(latestWarning([{ ...good, ...change }], now), 0);
-  assert.throws(() => latestWarning('private details'), /^Error: Unexpected log format\.$/);
-  await assert.rejects(readWarnings('fixture', async () => new Response('private', {status: 403})), /HTTP 403/);
+    return send({authorization: options.headers.Authorization,
+      'x-borderpulse-probe': options.headers['X-BorderPulse-Probe']}, {method: 'GET'});
+  };
+  assert.equal(await readWarnings('mock', poll), 0);
+  assert.equal(await send(), 204);
+  assert.equal(store.size, 1);
+  const [warning] = store.values();
+  assert.equal(warning.ttl, 3300);
+  assert.ok(Number.isFinite(warning.value));
+  assert.equal(await readWarnings('mock', poll, true), warning.value);
+  assert.equal(store.size, 2, 'probe uses a separate cache key');
+  warning.value -= 56 * 60000;
+  assert.equal(await readWarnings('mock', poll), 0);
+  await assert.rejects(readWarnings('mock', async () => new Response('private', { status: 403 })), /HTTP 403/);
+  await assert.rejects(readWarnings('mock', async () => Response.json({})), /Invalid warning status/);
+  await assert.rejects(readWarnings('mock', async () => Response.json({}), true), /cache check failed/);
 });
 
 test('owner gets a single generic issue, then the alert re-arms after a quiet window', async () => {
