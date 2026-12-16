@@ -77,10 +77,10 @@ const check = (label, actual, expected) => {
   else fails.push(`${label}: post says ${expected}, data says ${Math.round(actual)}`);
 };
 
-// Daytime average and highest report, Oct 15 to Dec 15
+// Daytime average and highest report, Oct 15 to Dec 14
 const AVG = { '250401': [104, 240], '250601': [91, 280], '250302': [80, 240], '250501': [67, 300], '240201': [66, 120], '240202': [62, 100], '535501': [61, 240], '250201': [42, 210] };
 for (const [port, [avg, max]] of Object.entries(AVG)) {
-  const rows = std(port).filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-15'));
+  const rows = std(port).filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-14'));
   check(`${PORTS[port][0]} daytime avg`, mean(rows.map((x) => x.m)), avg);
   check(`${PORTS[port][0]} highest`, Math.max(...rows.map((x) => x.m)), max);
 }
@@ -112,7 +112,7 @@ for (const [port, [tg, last]] of Object.entries(WE)) {
   check(`${PORTS[port][0]} Dec 12-13`, mean(d.filter((x) => inRange(x, '2026-12-12', '2026-12-13')).map((x) => x.m)), last);
 }
 
-// Best and worst hours, Oct 15 to Dec 15, 5 AM to 10 PM
+// Best and worst hours, Oct 15 to Dec 14, 5 AM to 10 PM
 const byHour = (rows) => {
   const g = {};
   for (const x of rows) (g[x.hour] ??= []).push(x.m);
@@ -128,7 +128,7 @@ const HOURS = {
   '240202': [5, 21, 15, 79, 22, 35],
 };
 for (const [port, [wb, wbm, ww, wwm, db, dbm]] of Object.entries(HOURS)) {
-  const rows = std(port).filter((x) => x.hour >= 5 && x.hour <= 22 && inRange(x, '2026-10-15', '2026-12-15'));
+  const rows = std(port).filter((x) => x.hour >= 5 && x.hour <= 22 && inRange(x, '2026-10-15', '2026-12-14'));
   const we = byHour(rows.filter((x) => WEEKEND.has(x.dow)));
   const wd = byHour(rows.filter((x) => !WEEKEND.has(x.dow)));
   const lo = (a) => a.reduce((p, q) => (q[1] < p[1] ? q : p));
@@ -140,15 +140,15 @@ for (const [port, [wb, wbm, ww, wwm, db, dbm]] of Object.entries(HOURS)) {
 }
 
 // SENTRI saving (standard minus SENTRI, same hour), and walking vs driving
-const SENTRI = { '250401': 85, '250601': 71, '250302': 68, '240202': 59 };
+const SENTRI = { '250401': 84, '250601': 71, '250302': 68, '240202': 59 };
 for (const [port, saved] of Object.entries(SENTRI)) {
   const s = new Map(hourly[port].passenger_sentri.map((x) => [x.ms, x.m]));
-  const diffs = std(port).filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-15') && s.has(x.ms)).map((x) => x.m - s.get(x.ms));
+  const diffs = std(port).filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-14') && s.has(x.ms)).map((x) => x.m - s.get(x.ms));
   check(`${PORTS[port][0]} SENTRI saving`, mean(diffs), saved);
 }
 const WALK = { '250401': 33, '240201': 6 };
 for (const [port, walk] of Object.entries(WALK)) {
-  check(`${PORTS[port][0]} pedestrian avg`, mean(hourly[port].pedestrian_standard.filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-15')).map((x) => x.m)), walk);
+  check(`${PORTS[port][0]} pedestrian avg`, mean(hourly[port].pedestrian_standard.filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-14')).map((x) => x.m)), walk);
 }
 
 if (fails.length) {

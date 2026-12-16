@@ -87,8 +87,8 @@ export default function AboutFooter({ language, count, direction = 'northbound' 
             </div>
             <p>
               {language === 'en'
-                ? 'The site works without an account. Page-view analytics are handled by Umami (anonymous, cookieless). Preferences are saved to localStorage.'
-                : 'El sitio funciona sin cuenta. La analítica de vistas la maneja Umami (anónima, sin cookies). Las preferencias se guardan en localStorage.'}
+                ? 'The site works without an account. Page-view analytics are handled by Umami (anonymous, cookieless). Preferences are saved to localStorage. Adsterra ads help support BorderPulse.'
+                : 'El sitio funciona sin cuenta. La analítica de vistas la maneja Umami (anónima, sin cookies). Las preferencias se guardan en localStorage. Los anuncios de Adsterra ayudan a mantener BorderPulse.'}
             </p>
           </div>
         </div>
