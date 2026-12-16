@@ -16,6 +16,8 @@ import { snapshotStamp } from '../src/lib/postedHours.js';
 import { getPortTimezone } from '../src/components/utils/crossingMeta.js';
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
+import { bridgeCameraGuide } from '../src/lib/cityShortcuts.js';
+import { waitComparison } from '../src/lib/crossingDirectory.js';
 import { bestTimeDescription, bestTimeTitle } from '../src/lib/bestTimeMeta.js';
 import { compareTitle, walkOrDriveTitle, compareDescription, walkOrDriveDescription } from '../src/lib/detailTitles.js';
 import { planningLinks } from '../src/lib/planningLinks.js';
@@ -443,9 +445,13 @@ ${postLinks ? `  <h2>BorderPulse Blog</h2>\n  <ul>\n${postLinks}\n  </ul>` : ''}
 // replaced by an iframe, but the navigation should still work in the parent.
 function homeNavigation(lang, hasPosts) {
   const es = lang === 'es';
-  const cities = REPORT_CITIES.map(city => [
-    `/${es ? 'ciudad' : 'city'}/${city.id}/`, cityReportMeta(city, lang).h1,
-  ]);
+  const cities = REPORT_CITIES.map(city => {
+    const names = waitComparison(city.id, lang);
+    const title = cityReportMeta(city, lang).h1;
+    return [`/${es ? 'ciudad' : 'city'}/${city.id}/`, names ? `${title} (${names})` : title];
+  });
+  const cameras = hasPosts ? REPORT_CITIES.map(city => bridgeCameraGuide(city.id, lang))
+    .filter(Boolean).map(guide => [guide.href, guide.label]) : [];
   const tools = [
     ['/best-time/', es ? 'Mejor hora para cruzar' : 'Best time to cross'],
     ['/lane-flip/', es ? 'Comparar carriles' : 'Compare lanes'],
@@ -460,6 +466,7 @@ function homeNavigation(lang, hasPosts) {
     `<li><a style="display:inline-block;padding:10px 0" href="${esc(href)}">${esc(label)}</a></li>`).join('');
   return `<nav data-prerender="home-navigation" aria-label="${es ? 'Explorar BorderPulse' : 'Explore BorderPulse'}" style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">
     <h2>${es ? 'Esperas por ciudad' : 'Wait times by city'}</h2><ul>${list(cities)}</ul>
+    ${cameras.length ? `<h2>${es ? 'Cámaras de puentes' : 'Bridge cameras'}</h2><ul>${list(cameras)}</ul>` : ''}
     <h2>${es ? 'Herramientas e información' : 'Tools and information'}</h2><ul>${list(tools)}</ul>
   </nav>`;
 }

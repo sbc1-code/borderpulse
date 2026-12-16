@@ -3,6 +3,14 @@
 // belongs to no city report is listed under its state.
 import { REPORT_CITIES } from './reportCities.js';
 
+// Only the homepage needs these short labels for its city report links.
+export function waitComparison(id, lang) {
+  const es = lang === 'es';
+  if (id === 'tijuana') return es ? 'Otay y San Ysidro' : 'Otay Mesa and San Ysidro';
+  if (id === 'nogales') return es ? 'DeConcini, Mariposa y Morley' : 'DeConcini, Mariposa and Morley';
+  return null;
+}
+
 export const STATE_ORDER = ['CA', 'AZ', 'NM', 'TX'];
 export const STATE_NAMES = {
   CA: { en: 'California', es: 'California' },
