@@ -28,8 +28,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: '24'
-      - name: Install the same pinned CLI used for production
-        run: npm install --global vercel@61.1.0 --ignore-scripts --no-audit --no-fund
       - name: Read recent production warnings privately
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
@@ -37,9 +35,12 @@ jobs:
           set -euo pipefail
           umask 077
           test -n "$VERCEL_TOKEN"
-          vercel logs --scope team_nUpE7oimh9LSdodnuGLxZhgr --project prj_ftFsRRgb2QcOKUmhG3If4rWRWI8e \
-            --environment production --since 55m --limit 100 --level warning --status-code 204 \
-            --query BP_AD_NAVIGATION_V1 --json --token "$VERCEL_TOKEN" > "$RUNNER_TEMP/bp-ad-watch.jsonl"
+          node --input-type=module <<'JS'
+          import { writeFileSync } from 'node:fs';
+          import { readWarnings } from './scripts/check-ad-navigation.mjs';
+          const latest = await readWarnings(process.env.VERCEL_TOKEN);
+          writeFileSync(process.env.RUNNER_TEMP + '/bp-ad-watch', JSON.stringify(latest));
+          JS
       - name: Group alerts and assign the repository owner
         # The overlapping window gives transient issue API failures another
         # chance on the next poll. Keep log access errors visible separately.
@@ -49,4 +50,4 @@ jobs:
           retries: 3
           script: |
             const { check } = await import('${{ github.workspace }}/scripts/check-ad-navigation.mjs');
-            await check({ github, context, file: process.env.RUNNER_TEMP + '/bp-ad-watch.jsonl' });
+            await check({ github, context, file: process.env.RUNNER_TEMP + '/bp-ad-watch' });

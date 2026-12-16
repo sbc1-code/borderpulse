@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import { watchAdNavigation } from '../src/lib/adNavigation.js';
 import handler from '../api/ad-navigation.js';
-import { latestWarning, reconcile, TITLE } from './check-ad-navigation.mjs';
+import { readWarnings, latestWarning, reconcile, TITLE } from './check-ad-navigation.mjs';
 
 function fixture() {
   const reports = [];
@@ -75,16 +75,22 @@ test('production endpoint only logs a constant and rejects unrelated requests', 
   assert.deepEqual(logged.mock.calls.map(call => call.arguments), [['BP_AD_NAVIGATION_V1']]);
 });
 
-test('only recent accepted production signals count, and broken input fails privately', () => {
+test('only recent accepted production signals count, and broken input fails privately', async () => {
   const now = Date.now();
-  const good = { requestPath: '/api/ad-navigation', requestMethod: 'POST', responseStatusCode: 204,
-    timestamp: now, environment: 'production', message: 'BP_AD_NAVIGATION_V1' };
-  assert.equal(latestWarning(JSON.stringify(good), now), now);
-  assert.equal(latestWarning(JSON.stringify({ ...good, message: '', logs: [{ message: good.message }] }), now), now);
+  const good = { requestPath: '/api/ad-navigation', requestMethod: 'POST', statusCode: 204,
+    timestamp: new Date(now).toISOString(), environment: 'production', logs: [{ message: 'BP_AD_NAVIGATION_V1' }] };
+  assert.equal(await readWarnings('fixture', async (url, options) => {
+    assert.equal(url.origin, 'https://vercel.com');
+    assert.equal(url.searchParams.get('environment'), 'production');
+    assert.equal(url.searchParams.get('search'), 'BP_AD_NAVIGATION_V1');
+    assert.equal(options.redirect, 'error');
+    return Response.json({ rows: [good] });
+  }, now), now);
   for (const change of [{ requestPath: '/api/alerts' }, { requestMethod: 'GET' },
-    { responseStatusCode: 400 }, { environment: 'preview' }, { message: 'unrelated' },
-    { timestamp: now - 56 * 60_000 }]) assert.equal(latestWarning(JSON.stringify({ ...good, ...change }), now), 0);
-  assert.throws(() => latestWarning('private details'), /^Error: Unexpected log format, check the Vercel CLI\.$/);
+    { statusCode: 400 }, { environment: 'preview' }, { logs: [{ message: 'unrelated' }] },
+    { timestamp: now - 56 * 60_000 }]) assert.equal(latestWarning([{ ...good, ...change }], now), 0);
+  assert.throws(() => latestWarning('private details'), /^Error: Unexpected log format\.$/);
+  await assert.rejects(readWarnings('fixture', async () => new Response('private', {status: 403})), /HTTP 403/);
 });
 
 test('owner gets a single generic issue, then the alert re-arms after a quiet window', async () => {
