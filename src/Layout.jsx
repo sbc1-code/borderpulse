@@ -38,6 +38,7 @@ const COPY = {
     search: 'Search crossings and cities',
     widget: 'Free widget',
     about: 'About',
+    contact: 'Contact',
     methodology: 'Methodology',
     privacy: 'Privacy',
     terms: 'Terms',
@@ -50,6 +51,7 @@ const COPY = {
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
     cityReports: 'City reports',
     site: 'BorderPulse',
+    operator: 'Run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA',
   },
   es: {
     skip: 'Ir al contenido',
@@ -69,6 +71,7 @@ const COPY = {
     search: 'Buscar cruces y ciudades',
     widget: 'Widget gratis',
     about: 'Acerca de',
+    contact: 'Contacto',
     methodology: 'Metodología',
     privacy: 'Privacidad',
     terms: 'Términos',
@@ -81,6 +84,7 @@ const COPY = {
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
     cityReports: 'Reportes por ciudad',
     site: 'BorderPulse',
+    operator: 'Opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
   },
 };
 
@@ -358,6 +362,7 @@ export default function Layout({ children }) {
               { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
               { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
               { name: t.about, href: '/about/' },
+              { name: t.contact, href: '/about/#contact' },
             ].map((item) => (
               <Link key={item.href} to={item.href} className="inline-flex min-h-9 items-center px-1.5 underline-offset-2 hover:text-slate-900 hover:underline dark:hover:text-white">
                 {item.name}
@@ -378,7 +383,7 @@ export default function Layout({ children }) {
               </Link>
             ))}
           </p>
-          <p>© {new Date().getFullYear()} BorderPulse</p>
+          <p>© {new Date().getFullYear()} BorderPulse · {t.operator}</p>
         </div>
       </footer>
 

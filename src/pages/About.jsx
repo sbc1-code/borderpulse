@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { ABOUT_META } from '@/lib/pageMeta';
 import { usePersistentLanguage } from '@/lib/useLanguage';
+import { aboutContent } from '@/lib/aboutContent';
 
 function StatCard({ value, label, sub }) {
   return (
@@ -19,6 +20,7 @@ function StatCard({ value, label, sub }) {
 export default function About() {
   const language = usePersistentLanguage();
   const [stats, setStats] = useState(null);
+  const content = aboutContent(language);
 
   useEffect(() => {
     let cancelled = false;
@@ -83,15 +85,24 @@ export default function About() {
       </div>
 
       <header className="mb-6">
-        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          {language === 'en' ? 'About BorderPulse' : 'Acerca de BorderPulse'}
-        </h1>
-        <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-          {language === 'en'
-            ? 'An independent, bilingual project that presents available northbound U.S.-Mexico crossing reports from official CBP data.'
-            : 'Un proyecto independiente y bilingüe que presenta los reportes disponibles de cruces hacia EE.UU. con datos oficiales de CBP.'}
-        </p>
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">{content.h1}</h1>
+        <p className="text-base text-slate-700 dark:text-slate-300 mt-2 leading-relaxed">{content.intro}</p>
       </header>
+
+      {/* What it is, who runs it, how it is paid for, contact: the same text the prerender writes. */}
+      {content.sections.map((section) => (
+        <section key={section.id} id={section.id} className="mb-6 scroll-mt-20">
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-2">{section.heading}</h2>
+          <div className="space-y-3 text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+            {section.paragraphs.map((text) => <p key={text.slice(0, 40)}>{text}</p>)}
+          </div>
+        </section>
+      ))}
+      <nav aria-label={language === 'en' ? 'More about BorderPulse' : 'Más sobre BorderPulse'} className="mb-8 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+        {content.links.map((link) => (
+          <Link key={link.href} to={link.href} className="inline-flex min-h-9 items-center font-medium text-emerald-800 underline underline-offset-2 dark:text-emerald-300">{link.label}</Link>
+        ))}
+      </nav>
 
       {/* Public stats */}
       <section className="mb-8">
