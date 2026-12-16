@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { observeAdSlot } from '@/lib/adSlotDiagnostics';
 import { watchAdNavigation } from '@/lib/adNavigation';
 import { networkAdsAllowed } from '@/lib/adRegion';
-import { saleOptOut } from '@/lib/adChoice';
+import { AD_OPT_OUT_KEY, saleOptOut } from '@/lib/adChoice';
 import { ADSTERRA_ENABLED } from '@/lib/adSlots';
 
 /**
@@ -49,6 +49,10 @@ export default function AdsterraBanner({
 
   useEffect(() => {
     if (!hostRef.current) return undefined;
+    const respectChoice = event => {
+      if (event.key === AD_OPT_OUT_KEY && event.newValue === '1') window.location.reload();
+    };
+    window.addEventListener('storage', respectChoice);
     const shouldInject = !scriptRef.current;
     if (shouldInject && banner) {
       // Adsterra's banner script reads the global atOptions when it runs and
@@ -83,6 +87,7 @@ export default function AdsterraBanner({
     // ad request. A failed script remains visually silent and is not retried.
     if (shouldInject) (banner ? containerRef.current : hostRef.current).appendChild(scriptRef.current);
     return () => {
+      window.removeEventListener('storage', respectChoice);
       stopWatching();
       script.removeEventListener('error', stopWatching);
       script.removeEventListener('error', release);

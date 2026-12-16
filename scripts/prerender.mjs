@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
 import { mdxBodyToHtml } from './lib/mdx-to-html.mjs';
+import { clinicPages } from '../src/lib/clinicPages.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import EditorialArticle from '../src/components/blog/EditorialArticle.js';
@@ -446,6 +447,7 @@ function homeNavigation(lang, hasPosts) {
     ...(hasPosts ? [['/blog/', es ? 'Guías para cruzar' : 'Border crossing guides']] : []),
     ['/about/', es ? 'Acerca de BorderPulse' : 'About BorderPulse'],
     [es ? '/privacidad/' : '/privacy/', es ? 'Privacidad' : 'Privacy'],
+    [es ? '/privacidad/#health-data' : '/privacy/#health-data', es ? 'Privacidad de datos de salud' : 'Consumer health data privacy'],
     [es ? '/accesibilidad/' : '/accessibility/', es ? 'Accesibilidad' : 'Accessibility'],
   ];
   const list = items => items.map(([href, label]) =>
@@ -690,7 +692,17 @@ async function main() {
       const head = renderBlogPostHead(p, author, posts);
       const headHtml = rewriteIndex(originalIndex, head);
       const articleHtml = renderBlogPostBody(p, author);
-      const html = injectBlogBody(headHtml, articleHtml);
+      let html = injectBlogBody(headHtml, articleHtml);
+      if (clinicPages.has(p.slug)) {
+        // A separate document with only first-party scripts. Keep inline
+        // structured data. No tracking script, ad frames or outbound referrer.
+        html = html.replace(/<script\b[^>]*src="https:\/\/cloud\.umami\.is\/script\.js"[^>]*><\/script>/g, '')
+          .replace('<head>', `<head>
+    <meta name="clinic-page" content="1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'; connect-src 'self'; img-src 'self' data:; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">`);
+        if (!html.includes('name="clinic-page"') || html.includes('cloud.umami.is')) throw new Error(`Clinic isolation failed for ${p.slug}`);
+      }
       const outDir = path.resolve(distDir, 'blog', p.slug);
       fs.mkdirSync(outDir, { recursive: true });
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);

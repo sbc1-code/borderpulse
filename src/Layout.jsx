@@ -384,6 +384,7 @@ export default function Layout({ children }) {
             <span className="mr-1 font-semibold text-slate-800 dark:text-slate-100">{t.legal}:</span>
             {[
               { name: t.privacy, href: es ? '/privacidad/' : '/privacy/' },
+              ...(onHome ? [{ name: es ? 'Privacidad de datos de salud' : 'Consumer health data privacy', href: es ? '/privacidad/#health-data' : '/privacy/#health-data' }] : []),
               { name: t.terms, href: es ? '/terminos/' : '/terms/' },
               { name: t.disclosures, href: es ? '/avisos/' : '/disclosures/' },
               { name: t.accessibility, href: es ? '/accesibilidad/' : '/accessibility/' },

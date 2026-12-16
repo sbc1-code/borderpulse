@@ -79,6 +79,13 @@ test('privacy additions have twins, and the old no-opt-out sentence is gone', ()
   assert.ok(read('src/pages/Privacy.jsx').includes("section.id === 'do-not-sell' && <AdOptOut"));
 });
 
+test('page analytics exclude URL queries and fragments and respect Do Not Track', () => {
+  const tag = read('index.html').match(/<script[^>]+cloud\.umami\.is[^>]+>/)?.[0];
+  for (const name of ['exclude-search', 'exclude-hash', 'do-not-track']) {
+    assert.ok(tag?.includes(`data-${name}="true"`), name);
+  }
+});
+
 test('the opt-out switch and Global Privacy Control keep the ad scripts off', () => {
   const store = new Map();
   globalThis.localStorage = {
@@ -98,6 +105,14 @@ test('the opt-out switch and Global Privacy Control keep the ad scripts off', ()
     setAdOptOut(false);
     assert.equal(store.has(AD_OPT_OUT_KEY), false);
     assert.equal(saleOptOut({ nav: {} }), false);
+    globalThis.localStorage.setItem = () => { throw new Error('blocked'); };
+    assert.equal(setAdOptOut(true), false);
+    assert.equal(adOptOutReason({ nav: {} }), 'unavailable');
+    assert.equal(saleOptOut({ nav: {} }), true);
+    assert.equal(setAdOptOut(false), true);
+    globalThis.localStorage.getItem = () => { throw new Error('blocked'); };
+    assert.equal(saleOptOut({ nav: {} }), true);
+    assert.equal(adOptOutReason({ nav: { globalPrivacyControl: true } }), 'gpc');
   } finally {
     delete globalThis.localStorage;
   }

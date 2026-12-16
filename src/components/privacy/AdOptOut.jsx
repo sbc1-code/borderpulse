@@ -10,18 +10,36 @@ export default function AdOptOut({ lang = 'en' }) {
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    setReason(adOptOutReason());
+    const sync = () => setReason(adOptOutReason());
+    sync();
     setReady(true);
+    window.addEventListener('storage', sync);
+    return () => window.removeEventListener('storage', sync);
   }, []);
 
   const optedOut = reason !== null;
   const toggle = () => {
     const next = !optedOut;
-    setAdOptOut(next);
+    const saved = setAdOptOut(next);
     setReason(adOptOutReason());
+    // A script from a prior page can outlive an SPA route change.
+    if (saved && next) window.location.reload();
   };
 
   if (!ready) return null;
+
+  if (reason === 'unavailable') {
+    return (
+      <div role="status" className="text-sm">
+        <p>{es
+          ? 'No pudimos verificar tu preferencia. Se bloquean nuevos anuncios de red en esta página. Para guardar tu elección, habilita el almacenamiento o usa Global Privacy Control.'
+          : 'We could not verify your preference. New network ads are blocked on this page. To save your choice, enable browser storage or use Global Privacy Control.'}</p>
+        <button type="button" className="min-h-11 underline" onClick={() => {
+          if (setAdOptOut(true)) window.location.reload();
+        }}>{es ? 'Reintentar la exclusión' : 'Retry opt-out'}</button>
+      </div>
+    );
+  }
 
   if (reason === 'gpc') {
     return (

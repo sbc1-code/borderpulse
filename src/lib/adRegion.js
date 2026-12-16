@@ -30,7 +30,14 @@ export function browserTimeZone() {
   }
 }
 
-// False where the ad script is held back. Unknown time zone: ads load, as before.
-export function networkAdsAllowed(timeZone = browserTimeZone()) {
-  return !isConsentRegionTimeZone(timeZone);
+// The clock is an exclusion signal, not proof of the user's location.
+// Drop missing, malformed and fixed-offset values rather than guessing.
+export function networkAdsAllowed(zone = browserTimeZone()) {
+  if (typeof zone !== 'string' || !zone.includes('/') || zone.startsWith('Etc/')) return false;
+  try {
+    const canonical = new Intl.DateTimeFormat('en', { timeZone: zone }).resolvedOptions().timeZone;
+    return canonical.includes('/') && !isConsentRegionTimeZone(zone) && !isConsentRegionTimeZone(canonical);
+  } catch {
+    return false;
+  }
 }

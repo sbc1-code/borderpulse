@@ -1,3 +1,5 @@
+import { clinicPages } from './clinicPages.js';
+
 // Thin wrapper around the Umami Cloud script already loaded in index.html.
 // No new dependency, no cookies: Umami is cookieless by design. Every call is
 // a no-op when Umami is absent (ad blockers, offline, or during prerender),
@@ -95,6 +97,7 @@
 // query, so an accidental paste cannot land in analytics.
 export function track(event, data) {
   if (typeof window === 'undefined' || !event) return;
+  if (clinicPages.has(data?.slug)) return;
   try {
     const u = window.umami;
     if (!u) return;

@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import { lazyWithRetry as lazy } from '@/lib/lazyWithRetry';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { isClinicPath } from '@/lib/clinicPages';
 import ScrollToTop from '@/components/ScrollToTop';
 import Layout from '@/Layout';
 import ErrorBoundary from '@/components/ErrorBoundary';
@@ -40,7 +41,16 @@ function RouteFallback() {
   );
 }
 
+// Router transitions normally retain scripts from the previous page.
+// Cross the clinic boundary with a fresh document, including Back/Forward.
+const startedInClinic = isClinicPath(window.location.pathname);
+function ChangeDocument() {
+  React.useLayoutEffect(() => { window.location.reload(); }, []);
+  return null;
+}
+
 function LayoutRoutes() {
+  if (isClinicPath(useLocation().pathname) !== startedInClinic) return <ChangeDocument />;
   return (
     <Layout>
       <Suspense fallback={<RouteFallback />}>

@@ -40,6 +40,7 @@ function useIsNarrow(breakpoint = 640) {
 
 
 export default function DashboardListView({
+  nearby,
   state, lane, language, direction, corridor, region, search, crossingBase, portToSlug,
   filteredCrossings, sortedCrossings, favoritesSet, onToggleFavorite, onLaneChange,
   selectedPort, viewButtons, onPresentationChange, regionLabel, regionName,
@@ -83,16 +84,10 @@ export default function DashboardListView({
   // few and let the user opt into the rest.
   const isNarrow = useIsNarrow();
   const nearestPorts = useMemo(() => {
-    if (!isNarrow) return [];
-    let coords = null;
-    try {
-      const raw = localStorage.getItem('borderPulse_geoCoords');
-      if (raw) coords = JSON.parse(raw);
-    } catch { /* ignore malformed */ }
-    if (!coords || typeof coords.lat !== 'number') return [];
-    const self = { port_number: '__me__', lat: coords.lat, lng: coords.lng };
+    if (!isNarrow || !nearby) return [];
+    const self = { port_number: '__me__', ...nearby };
     return nearestCrossings(self, sortedCrossings, 3).map((n) => n.crossing.port_number);
-  }, [isNarrow, sortedCrossings]);
+  }, [isNarrow, nearby, sortedCrossings]);
 
   const cardCrossings = useMemo(() => {
     if (!isNarrow || showAllCards) return visibleCrossings;
