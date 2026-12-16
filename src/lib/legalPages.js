@@ -237,7 +237,7 @@ const disclosures = {
         id: 'advertising',
         heading: 'Network ads',
         paragraphs: [
-          'Pages with an ad slot show one ad from Adsterra, an ad network, labeled Advertisement. On a crossing page it sits after the wait and the action buttons, not above the wait. BorderPulse does not choose the individual ads the network shows.',
+          'Third-party network ads from Adsterra are currently paused across BorderPulse.',
           'The widget has no ads. The ad script is not loaded in EU, EEA, UK or Swiss time zones, after a "do not sell or share" opt-out, or when the browser sends a Global Privacy Control signal. The privacy notice explains what the ad network collects.',
         ],
       },
@@ -292,7 +292,7 @@ const disclosures = {
         id: 'advertising',
         heading: 'Publicidad de una red',
         paragraphs: [
-          'Las páginas con espacio publicitario muestran un anuncio de Adsterra, una red de publicidad, con la etiqueta Publicidad. En la página de un cruce va después de la línea y los botones, no arriba de la línea. BorderPulse no elige cada anuncio que muestra la red.',
+          'La publicidad de terceros de Adsterra está pausada en todo BorderPulse.',
           'El widget no tiene anuncios. El script publicitario no se carga en zonas horarias de la UE, el EEE, el Reino Unido o Suiza, después de elegir "no vender ni compartir", ni cuando el navegador envía una señal de Global Privacy Control. El aviso de privacidad explica qué recopila la red.',
         ],
       },

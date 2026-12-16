@@ -1,3 +1,6 @@
+// Pause Adsterra sitewide after reports of visitors being sent away from the site.
+export const ADSTERRA_ENABLED = false;
+
 // The second ad position: the end of the page, below everything a reader came for.
 //
 // Adsterra allows one Native Banner placement per website, and borderpulse.com's

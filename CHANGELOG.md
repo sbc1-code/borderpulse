@@ -12,6 +12,11 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Pause Adsterra after browser redirects
+
+### Fixed
+- Paused Adsterra network ads across the site after reproducing off-site navigation in desktop and mobile browsers. Direct sponsor listings remain available. The service worker refreshes its cached site files, and English and Spanish advertising disclosures reflect the pause.
+
 ## 2026-12-16 - Main menu: Cameras in, Lane flips and Atlas moved to the menu and footer (EN/ES)
 
 ### Changed
