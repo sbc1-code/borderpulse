@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-16 - Main menu: Cameras in, Lane flips and Atlas moved to the menu and footer (EN/ES)
+
+### Changed
+- Before: the desktop main menu read Waits, Cities, Guides, Best time, Lane flips, Atlas. Lane flips and Atlas had about 28 and 25 views in 30 days (Umami, Nov audit), while camera searches are measured demand (Search Console, Nov 7 to Dec 6: Laredo 1,924, Eagle Pass about 1,450 and Nogales 1,093 impressions for camera queries).
+- After: Waits, Cities, Guides, Cameras, Best time. "Cameras" / "Cámaras" opens the live-cameras guide in the page's language (`/blog/live-border-crossing-cameras/`, `/blog/camaras-en-vivo-garitas-y-puentes/`), and is marked current on those pages. Lane flips and Atlas stay in the phone menu and the footer (Atlas added to the footer). No URL, title or page content changed; the phone tab bar is unchanged.
+
+### Tests
+- `scripts/check-lane-flips.mjs` now finds Lane flips in the phone menu and, on desktop, in the footer. `test:routes` 790 navigations pass; `test:bundle` shell 83.0/84 KB.
+
 ## 2026-12-16 - Best-time pages: the weekday table is in the first HTML
 
 ### Changed

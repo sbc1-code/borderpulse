@@ -32,6 +32,7 @@ const COPY = {
     best: 'Best time',
     flips: 'Lane flips',
     atlas: 'Atlas',
+    cameras: 'Cameras',
     menu: 'Menu',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
@@ -65,6 +66,7 @@ const COPY = {
     best: 'Mejor hora',
     flips: 'Carril rápido',
     atlas: 'Atlas',
+    cameras: 'Cámaras',
     menu: 'Menú',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
@@ -87,6 +89,9 @@ const COPY = {
     operator: 'Opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
   },
 };
+
+// The live-cameras guide pair: every public camera by crossing, EN and ES.
+const CAMERA_GUIDE_PATHS = ['/blog/live-border-crossing-cameras/', '/blog/camaras-en-vivo-garitas-y-puentes/'];
 
 export default function Layout({ children }) {
   const location = useLocation();
@@ -228,6 +233,7 @@ export default function Layout({ children }) {
     : `${homePath}#my-crossing`;
   const onMyCrossing = Boolean(myCrossing) && new RegExp(`^/(crossing|cruce)/${myCrossing.slug}/?$`).test(location.pathname);
 
+  const camerasHref = es ? CAMERA_GUIDE_PATHS[1] : CAMERA_GUIDE_PATHS[0];
   const sections = [
     {
       key: 'waits',
@@ -238,11 +244,15 @@ export default function Layout({ children }) {
     },
     { key: 'cities', name: t.cities, href: cityHref, icon: Building2, current: /^\/(city|ciudad)\//.test(location.pathname) },
     { key: 'guides', name: t.guides, href: '/blog/', icon: BookOpen, current: location.pathname.startsWith('/blog') },
+    // Cameras replaced Lane flips and Atlas in the main menu on 2026-12-16: camera
+    // searches are measured demand (DECISIONS.md); those two pages had about 25
+    // to 28 views a month and stay one tap away in the menu and the footer.
+    { key: 'cameras', name: t.cameras, href: camerasHref, current: CAMERA_GUIDE_PATHS.some((p) => location.pathname.startsWith(p)) },
     { key: 'best', name: t.best, href: '/best-time/', current: location.pathname.startsWith('/best-time') },
-    { key: 'flips', name: t.flips, href: '/lane-flip/', current: location.pathname.startsWith('/lane-flip') },
-    { key: 'atlas', name: t.atlas, href: es ? '/es/atlas/' : '/atlas/', current: /^\/(es\/)?atlas(\/|$)/.test(location.pathname) },
   ];
   const secondary = [
+    { name: t.flips, href: '/lane-flip/', current: location.pathname.startsWith('/lane-flip') },
+    { name: t.atlas, href: es ? '/es/atlas/' : '/atlas/', current: /^\/(es\/)?atlas(\/|$)/.test(location.pathname) },
     { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
     { name: t.about, href: '/about/' },
     { name: t.methodology, href: es ? '/metodologia/' : '/methodology/' },
@@ -358,6 +368,7 @@ export default function Layout({ children }) {
             {[
               { name: t.bestLong, href: '/best-time/' },
               { name: t.flips, href: '/lane-flip/' },
+              { name: t.atlas, href: es ? '/es/atlas/' : '/atlas/' },
               { name: t.guides, href: '/blog/' },
               { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
               { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
