@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-16 - Holiday border waits 2026: data story from the wait archive (EN/ES)
+
+### Added
+- `/blog/holiday-border-waits-2026/` and `/blog/tiempos-de-espera-fiestas-2026/`: CBP-reported standard car-lane waits, Oct 15 to Dec 15, 2026, from `data/archive`. Normal daytime averages for 8 crossings, Thanksgiving (Nov 25 to 29) against the four weeks before, the long weekend's worst reports, December weekends against Thanksgiving weekend, lightest and heaviest hours, SENTRI and pedestrian gaps, and the method. Fixed window, not rolling, so the figures do not drift.
+- `scripts/verify-holiday-waits-2026.mjs` (`npm run verify:holiday-waits`): recomputes all 88 figures in both posts from `data/archive` and fails on any mismatch. Hours are port-local (DECISIONS.md 2026-07-03).
+- Why: the posts are the link target for newsroom and community outreach before Christmas. They credit CBP, label the numbers as reported (not timed) and point to the free widget.
+- Nogales DeConcini and Laredo are left out: the archive has gaps there in this window.
+
 ## 2026-12-16 - Best-time pages: the weekday table is in the first HTML
 
 ### Changed
