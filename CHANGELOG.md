@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-16 - Keep all published walk-or-drive links working
+
+### Fixed
+- Every build now checks each crossing, including San Luis II, and its older URL aliases. If the comparison is unavailable, the old link opens that same crossing's report. When an eligible pedestrian report returns, the next build restores the comparison.
+- Added tests for the full route catalog, one-step redirects, sitemap membership and changes in pedestrian availability. The comparison rules and the December 28 search experiment stay unchanged.
+
 ## 2026-12-16 - Preserve seven earlier walk-or-drive links
 
 ### Fixed
