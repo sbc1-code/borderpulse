@@ -1,6 +1,6 @@
 ---
-title: "Holiday border waits 2026: what Thanksgiving showed, and when to cross"
-description: "Eight weeks of CBP reports: Thanksgiving raised daytime waits up to 61%, December weekends are already close to that peak, and 5 AM is the lightest weekend hour."
+title: "Christmas 2026 border waits: when to cross"
+description: "Compare northbound waits at eight Mexico–US crossings before Christmas and New Year. See how San Ysidro, Otay Mesa and El Paso varied by hour in CBP reports."
 slug: holiday-border-waits-2026
 date: "2026-12-16"
 author: sebastian
@@ -28,11 +28,11 @@ officialSources:
     url: "https://www.cbp.gov/travel/trusted-traveler-programs/sentri"
 ---
 
-The weeks around Christmas and New Year are the heaviest of the year at the southern border. To see how heavy, we went through every wait CBP reported from October 15 to December 14, 2026, at the busiest car crossings. Three things stand out: Thanksgiving pushed daytime waits up as much as 61%, December weekends are already running close to that peak, and the lightest hour on a weekend is 5 AM almost everywhere.
+Planning to drive north for Christmas or New Year? At San Ysidro, the average weekend wait was **61 minutes at 5 AM** and **173 minutes at 4 PM**. At Otay Mesa, it was 57 minutes at 5 AM and 148 at 7 PM. These are averages from October 15 through December 14, 2026. Check the live wait before you leave.
 
 All figures are CBP's reported northbound wait for the standard car lane, averaged from 7 AM to 9 PM local time unless we say otherwise. They are what CBP published, not timed crossings.
 
-## A normal day before the holidays
+## Average waits at eight crossings
 
 | Crossing | Daytime average | Highest report |
 |---|---|---|
@@ -47,22 +47,22 @@ All figures are CBP's reported northbound wait for the standard car lane, averag
 
 Period: October 15 to December 14, 2026.
 
-## What Thanksgiving did
+## How much waits rose over Thanksgiving
 
-We compared Wednesday, November 25 through Sunday, November 29 with the same weekdays in the four weeks before (October 28 to November 22).
+We compared Wednesday, November 25 through Sunday, November 29 with the same weekdays in the four weeks before (October 28 to November 22). We calculated changes before rounding waits to whole minutes.
 
 | Crossing | Normal | Thanksgiving | Change |
 |---|---|---|---|
-| Andrade | 38 min | 61 min | +61% |
+| Andrade | 38 min | 61 min | +63% |
 | Tecate | 59 min | 89 min | +51% |
-| Calexico West | 71 min | 94 min | +32% |
+| Calexico West | 71 min | 94 min | +34% |
 | San Ysidro | 102 min | 122 min | +20% |
 | Brownsville B&M | 57 min | 64 min | +12% |
-| Bridge of the Americas | 63 min | 68 min | +8% |
-| Paso del Norte | 62 min | 66 min | +6% |
-| Otay Mesa | 92 min | 97 min | +5% |
+| Bridge of the Americas | 63 min | 68 min | +9% |
+| Paso del Norte | 62 min | 66 min | +5% |
+| Otay Mesa | 92 min | 97 min | +6% |
 
-The smaller crossings moved the most. Andrade and Tecate are where many travelers go to avoid San Ysidro and Otay, and over a holiday that plan stops working.
+Andrade had the largest percentage increase, **63%**. Tecate had the largest rise in minutes, from 59 to 89.
 
 The worst moments CBP reported over the long weekend:
 
@@ -73,11 +73,11 @@ The worst moments CBP reported over the long weekend:
 - **Otay Mesa:** 190 minutes, Sunday, 5 PM
 - **Brownsville B&M:** 180 minutes, Saturday, November 28, 6 PM
 
-Sunday afternoon and evening, when everyone heads home at once, is the pattern to avoid.
+Four of these six peaks fell on Sunday afternoon or evening.
 
-## December is already close to that
+## December 12–13 compared with Thanksgiving weekend
 
-Daytime weekend averages, Thanksgiving weekend (November 28 to 29) against last weekend (December 12 to 13):
+Daytime averages for the standard car lane at four crossings.
 
 | Crossing | Thanksgiving weekend | Dec 12 to 13 |
 |---|---|---|
@@ -86,7 +86,7 @@ Daytime weekend averages, Thanksgiving weekend (November 28 to 29) against last 
 | Calexico West | 133 min | 113 min |
 | Bridge of the Americas | 72 min | 78 min |
 
-Two weeks before Christmas, the Tijuana and Mexicali crossings were within a few minutes of their Thanksgiving weekend, and Bridge of the Americas was above it.
+San Ysidro averaged 7 minutes less than on November 28–29. Calexico West averaged 20 minutes less, while the Bridge of the Americas averaged 6 minutes more.
 
 ## When to cross
 
@@ -112,6 +112,6 @@ Walking was also far faster than driving. San Ysidro's standard pedestrian lane 
 
 ## How we computed these numbers
 
-BorderPulse keeps every wait report CBP publishes, in a public archive (`data/archive` in [our repo](https://github.com/sbc1-code/borderpulse)). For each crossing and lane we took one value per hour, the last report in that hour, carried forward at most three hours when CBP published nothing new. Hours and dates are in each port's local time. Averages are plain means of those hourly values. Nogales DeConcini and Laredo are left out because the archive has gaps there in this period.
+BorderPulse stores the CBP reports it collects, in a public archive (`data/archive` in [our repo](https://github.com/sbc1-code/borderpulse)). For each crossing and lane we took one value per hour, the last report in that hour, carried forward at most three hours when CBP published nothing new. Hours and dates are in each port's local time. Averages are plain means of those hourly values. Nogales DeConcini and Laredo are left out because the archive has gaps there in this period.
 
 The script that recomputes every figure on this page is `scripts/verify-holiday-waits-2026.mjs`. Newsrooms and community sites are welcome to use these numbers with a credit to BorderPulse, and the [free wait widget](/widget/) shows the live CBP wait on any site, with no ads and no sign-up.

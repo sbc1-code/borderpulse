@@ -88,10 +88,24 @@ for (const [port, [avg, max]] of Object.entries(AVG)) {
 // Thanksgiving Wed Nov 25 to Sun Nov 29 vs the same weekdays Oct 28 to Nov 22
 const WTS = new Set(['Wed', 'Thu', 'Fri', 'Sat', 'Sun']);
 const TG = { '250201': [38, 61], '250501': [59, 89], '250302': [71, 94], '250401': [102, 122], '535501': [57, 64], '240201': [63, 68], '240202': [62, 66], '250601': [92, 97] };
+const posts = ['holiday-border-waits-2026', 'tiempos-de-espera-fiestas-2026'].map(slug =>
+  fs.readFileSync(new URL(`../src/content/blog/${slug}.mdx`, import.meta.url), 'utf8'));
+const spanishNames = { '250302': 'Calexico Oeste', '240201': 'Puente de las Américas' };
 for (const [port, [base, tg]] of Object.entries(TG)) {
   const d = std(port).filter(day);
-  check(`${PORTS[port][0]} normal`, mean(d.filter((x) => inRange(x, '2026-10-28', '2026-11-22') && WTS.has(x.dow)).map((x) => x.m)), base);
-  check(`${PORTS[port][0]} thanksgiving`, mean(d.filter((x) => inRange(x, '2026-11-25', '2026-11-29')).map((x) => x.m)), tg);
+  const normal = mean(d.filter((x) => inRange(x, '2026-10-28', '2026-11-22') && WTS.has(x.dow)).map((x) => x.m));
+  const holiday = mean(d.filter((x) => inRange(x, '2026-11-25', '2026-11-29')).map((x) => x.m));
+  const name = PORTS[port][0];
+  check(`${name} normal`, normal, base);
+  check(`${name} thanksgiving`, holiday, tg);
+  // Compute changes from unrounded means, then check the actual copy in both languages.
+  const pct = Math.round(100 * (holiday / normal - 1));
+  for (const [i, post] of posts.entries()) {
+    const label = i === 1 ? spanishNames[port] ?? name : name;
+    const row = `| ${label} | ${base} min | ${tg} min | +${pct}% |`;
+    if (!post.includes(row)) fails.push(`${i ? 'ES' : 'EN'} missing ${row}`);
+    if (port === '250201' && !post.includes(`**${pct}%**`)) fails.push(`Andrade summary should say ${pct}%`);
+  }
 }
 
 // Thanksgiving weekend peaks (Nov 25 to Nov 30), with local day and hour
@@ -156,4 +170,4 @@ if (fails.length) {
   for (const f of fails) console.error(`  - ${f}`);
   process.exit(1);
 }
-console.log(`verify-holiday-waits-2026: all ${pass} figures match data/archive`);
+console.log(`verify-holiday-waits-2026: ${pass} archive checks passed, including review of both Thanksgiving tables and Andrade summaries`);
