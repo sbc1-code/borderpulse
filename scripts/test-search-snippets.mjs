@@ -128,4 +128,6 @@ test('blog titles keep the BorderPulse suffix only when it fits', async () => {
   assert.equal(blogPostTitle('Short guide'), 'Short guide | BorderPulse');
   const long = 'A very long guide title that already runs past the limit for results';
   assert.equal(blogPostTitle(long), long);
+  const page = fs.readFileSync(new URL('../src/pages/BlogPost.jsx', import.meta.url), 'utf8');
+  assert.match(page, /const title = \[\.\.\.`\$\{fm\.title\} \| BorderPulse`\]\.length <= 60 \? `\$\{fm\.title\} \| BorderPulse` : fm\.title;/, 'client title uses the same rule');
 });
