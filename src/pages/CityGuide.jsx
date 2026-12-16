@@ -3,6 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
+import { bridgeCameraGuide } from '@/lib/cityShortcuts';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trustState';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
@@ -74,6 +75,7 @@ export default function CityGuide({ lang = 'en' }) {
   if (!city) return <Navigate to="/" replace />;
 
   const meta = cityReportMeta(city, l);
+  const cameras = bridgeCameraGuide(city.id, l);
   const rows = cityReportRows(city, feed.crossings, l);
   const { state, age } = freshnessOf(feed.fetchedAt, now);
   const stale = state === FRESHNESS.STALE || state === FRESHNESS.UNKNOWN;
@@ -103,6 +105,11 @@ export default function CityGuide({ lang = 'en' }) {
       <header className="mb-6">
         <h1 className="text-2xl font-bold text-slate-950 dark:text-white sm:text-3xl">{meta.h1}</h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">{meta.intro}</p>
+        {cameras && (
+          <Link to={cameras.href} className="inline-flex min-h-11 items-center text-sm text-emerald-700 underline dark:text-emerald-400">
+            {cameras.label}
+          </Link>
+        )}
         {city.medicalGuide && (
           <p className="mt-2 text-sm">
             <Link to={`/blog/${city.medicalGuide[es ? 'es' : 'en']}/`} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">

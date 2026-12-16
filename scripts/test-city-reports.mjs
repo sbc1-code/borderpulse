@@ -10,6 +10,32 @@ import { buildSlugMap } from '../src/lib/slugs.js';
 import { cityReportHtml } from './lib/city-report-html.mjs';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { hasCameras } from '../src/lib/cameraPorts.js';
+import { bridgeCameraGuide, waitComparison } from '../src/lib/cityShortcuts.js';
+
+test('city shortcuts describe the right comparisons and link to the matching camera guides', () => {
+  for (const lang of ['en', 'es']) {
+    for (const [id, names] of [['tijuana', ['Otay', 'San Ysidro']], ['nogales', ['DeConcini', 'Mariposa', 'Morley']]]) {
+      const city = reportCityById(id);
+      const html = cityReportHtml(city, [], null, lang);
+      for (const name of names) {
+        assert.ok(waitComparison(id, lang).includes(name));
+        assert.ok(cityReportMeta(city, lang).intro.includes(name));
+        assert.ok(html.includes(name));
+      }
+      assert.equal(bridgeCameraGuide(id, lang), null);
+    }
+    for (const [id, name] of [['nuevo-laredo', 'Laredo'], ['piedras-negras', 'Eagle Pass']]) {
+      const guide = bridgeCameraGuide(id, lang);
+      assert.ok(guide.label.includes(name));
+      const slug = guide.href.split('/')[2];
+      const source = fs.readFileSync(new URL(`../src/content/blog/${slug}.mdx`, import.meta.url), 'utf8');
+      assert.ok(source.includes(`lang: ${lang}\n`) && source.includes(`slug: ${slug}\n`));
+      assert.ok(cityReportHtml(reportCityById(id), [], null, lang).includes(`href="${guide.href}"`));
+    }
+  }
+  assert.equal(bridgeCameraGuide(undefined, 'en'), null);
+  assert.equal(waitComparison('mexicali', 'es'), null);
+});
 
 const lane = (delay, open = 2, status = 'delay') => ({ status, delay_minutes: delay, lanes_open: open, update_time: 'At 11:00 am PST' });
 const crossing = (port, name, lanes, extra = {}) => ({ port_number: port, name, port_status: 'Open', hours: '24 hrs/day', lanes, ...extra });
@@ -17,6 +43,25 @@ const tijuana = () => [
   crossing('250401', 'San Ysidro', { passenger_standard: lane(130, 5), passenger_sentri: lane(30, 15), pedestrian_standard: lane(20, 22) }),
   crossing('250601', 'Otay Mesa', { passenger_standard: lane(90, 6), passenger_ready: lane(60, 4) }),
 ];
+
+test('both built homepages visibly link the comparison reports and camera guides', () => {
+  if (!fs.existsSync('dist/index.html')) return;
+  for (const lang of ['en', 'es']) {
+    const es = lang === 'es';
+    const page = fs.readFileSync(es ? 'dist/es/index.html' : 'dist/index.html', 'utf8');
+    const nav = page.match(/<nav data-prerender="home-navigation"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
+    assert.ok(nav, lang);
+    for (const id of ['tijuana', 'nogales']) {
+      assert.ok(nav.includes(`href="/${es ? 'ciudad' : 'city'}/${id}/"`));
+      assert.ok(nav.includes(waitComparison(id, lang)));
+    }
+    for (const id of ['piedras-negras', 'nuevo-laredo']) {
+      const guide = bridgeCameraGuide(id, lang);
+      assert.ok(nav.includes(`href="${guide.href}">${guide.label}</a>`));
+      assert.ok(fs.existsSync(`dist${guide.href}index.html`));
+    }
+  }
+});
 
 test('every report city points at published crossing slugs, once', () => {
   const doc = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));

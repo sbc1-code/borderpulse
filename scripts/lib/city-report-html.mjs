@@ -2,6 +2,7 @@ import {
   cityBestHours, cityReportMeta, cityReportRows, shortestStandard, shortestSummary, formatHourLabel, reportDateLabel, weekdayPlural, REPORT_CITIES,
 } from '../../src/lib/cityReports.js';
 import { cbpClock } from '../../src/lib/cbpClock.js';
+import { bridgeCameraGuide } from '../../src/lib/cityShortcuts.js';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -43,6 +44,7 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
   const l = lang === 'es' ? 'es' : 'en';
   const t = COPY[l];
   const meta = cityReportMeta(city, l);
+  const guide = bridgeCameraGuide(city.id, l);
   const rows = cityReportRows(city, crossings, l);
   const cell = 'padding:10px;text-align:left;border-top:1px solid #e2e8f0';
   const body = rows.map(row => {
@@ -69,6 +71,7 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
   return `<main data-prerender="city-report" lang="${l}" style="max-width:900px;margin:0 auto;padding:24px;color:#0f172a;background:#fff;font-family:system-ui,sans-serif">
     <h1>${esc(meta.h1)}</h1>
     <p>${esc(meta.intro)}</p>
+    ${guide ? `<p><a href="${esc(guide.href)}">${esc(guide.label)}</a></p>` : ''}
     <p>${esc(t.fetched)} <time datetime="${esc(fetchedAt)}">${esc(dated || fetchedAt || t.unavailable)}</time>. ${esc(t.disclaimer)}</p>
     ${summary ? `<p><strong>${esc(summary)}</strong></p>` : ''}
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption(city.name))}</caption><thead><tr><th scope="col" style="${cell}">${esc(t.crossing)}</th><th scope="col" style="${cell}">${esc(t.lane)}</th><th scope="col" style="${cell}">${esc(t.wait)}</th><th scope="col" style="${cell}">${esc(t.open)}</th><th scope="col" style="${cell}">${esc(t.clock)}</th></tr></thead><tbody>${body}</tbody></table></div>

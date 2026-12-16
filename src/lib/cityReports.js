@@ -41,6 +41,7 @@ function joinLabels(labels, lang) {
 // from the numbers it describes.
 export function cityReportMeta(city, lang = 'en') {
   const labels = city.crossings.map(([, label]) => label);
+  const compare = city.id === 'tijuana' || city.id === 'nogales';
   // Name the crossings when the list is short enough to show whole.
   const named = joinLabels(labels, lang);
   const where = named.length <= 60 ? named : lang === 'es' ? `${labels.length} ${city.term}` : `${labels.length} crossings`;
@@ -68,7 +69,8 @@ export function cityReportMeta(city, lang = 'en') {
         `Espera reportada por CBP para entrar a EE. UU. desde ${city.name}: ${where}. Autos, Ready Lane, SENTRI y a pie, por carril.`,
         `Espera de CBP para entrar a EE. UU. desde ${city.name}, ${labels.length === 1 ? '1 cruce' : `${labels.length} ${city.term}`}: autos, Ready Lane, SENTRI y a pie, por carril.`,
       ]),
-      intro: `Lo que CBP reporta para entrar a Estados Unidos desde ${city.name}, por carril. Revisa la hora de cada reporte antes de salir.`,
+      intro: compare ? `Compara las filas de ${shortWhere} por tipo de carril. Revisa la hora de cada reporte de CBP.`
+        : `Lo que CBP reporta para entrar a Estados Unidos desde ${city.name}, por carril. Revisa la hora de cada reporte antes de salir.`,
     };
   }
   return {
@@ -79,7 +81,8 @@ export function cityReportMeta(city, lang = 'en') {
       `CBP-reported waits to enter the U.S. from ${city.name}: ${where}. Cars, Ready Lane, SENTRI and on foot, by lane.`,
       `CBP-reported waits to enter the U.S. from ${city.name}, ${labels.length === 1 ? '1 crossing' : `${labels.length} crossings`}: cars, Ready Lane, SENTRI and on foot, by lane.`,
     ]),
-    intro: `What CBP reports for entering the U.S. from ${city.name}, by lane. Check each report time before you leave.`,
+    intro: compare ? `Compare border wait times at ${where} by lane. Check the time of each CBP report.`
+      : `What CBP reports for entering the U.S. from ${city.name}, by lane. Check each report time before you leave.`,
   };
 }
 

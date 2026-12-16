@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-16 - Wait comparisons and bridge cameras in the city directory
+
+### Changed
+- The English and Spanish homepages name the Tijuana and Nogales crossings travelers can compare. Both city reports explain how to compare waits by lane.
+- The homepage and city reports link directly to the four Laredo bridges' camera images and Eagle Pass Bridge 2 views in the reader's language. The individual crossing links and guide titles stay the same.
+
 ## 2026-12-16 - Preserve guide tables in the initial HTML
 
 ### Fixed
