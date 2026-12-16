@@ -50,6 +50,7 @@ const COPY = {
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
     cityReports: 'City reports',
     site: 'BorderPulse',
+    operator: 'Run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA',
   },
   es: {
     skip: 'Ir al contenido',
@@ -81,6 +82,7 @@ const COPY = {
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
     cityReports: 'Reportes por ciudad',
     site: 'BorderPulse',
+    operator: 'Opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
   },
 };
 
@@ -378,7 +380,7 @@ export default function Layout({ children }) {
               </Link>
             ))}
           </p>
-          <p>© {new Date().getFullYear()} BorderPulse</p>
+          <p>© {new Date().getFullYear()} BorderPulse · {t.operator}</p>
         </div>
       </footer>
 

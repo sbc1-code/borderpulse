@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · The legal pages and footer name DIGITO as operator, as plain text
+
+Owner, 2026-12-15 and 2026-12-16: BorderPulse is a DIGITO product and the DIGITO mailing address (5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, an iPostal1 box) is used wherever a business address is needed; "Yes" to the review's legal fixes. A privacy notice has to say who controls the data and where to reach them, so the privacy notice, terms, disclosures, accessibility page and footer name DIGITO and that address. This narrows the 2026-08-16 rule rather than reversing it: no DIGITO logo, catalog or link to digito.technology, only the operator line. No entity type (LLC or other) is stated until the owner confirms one.
+
 ## 2026-12-07 · The name is BorderPulse, one word
 
 Owner, 2026-12-07 (by voice): the name is one word, together; "Always has been." Site text, legal pages, guides and structured data use "BorderPulse"; structured data keeps "Border Pulse" as alternateName. Crossing and guide `<title>` suffixes switch after the 2026-12-28 measurement window, not before.

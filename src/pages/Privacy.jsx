@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Database, Megaphone } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { privacyParagraphs, privacyRightsSections } from '@/lib/privacyParagraphs';
+import { privacyParagraphs, privacyRightsSections, PRIVACY_UPDATED } from '@/lib/privacyParagraphs';
 import { googlePrivacyNotice } from '@/lib/googlePrivacyNotice';
 import AdOptOut from '@/components/privacy/AdOptOut';
 
@@ -109,7 +109,7 @@ export default function Privacy({ lang = 'en' }) {
       </div>
 
       <p className="mt-6 text-xs text-slate-500 dark:text-slate-400">
-        {es ? 'Actualizado: 1 de diciembre de 2026.' : 'Updated: December 1, 2026.'}
+        {PRIVACY_UPDATED[es ? 'es' : 'en']}
       </p>
     </div>
   );
