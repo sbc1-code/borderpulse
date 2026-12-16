@@ -41,7 +41,7 @@ export const ABOUT_CONTENT = {
         id: 'funding',
         heading: 'How it is paid for',
         paragraphs: [
-          'BorderPulse is supported by sponsored listings from local businesses. Each sponsor card is labeled and sits below the wait times. Sponsorship does not affect waits, forecasts or the order of crossings.',
+          'BorderPulse is supported by ads and by sponsored listings from local businesses. Ads and sponsor cards never sit above the wait times, every one is labeled, and neither changes a wait, a forecast or the order of crossings.',
         ],
       },
       {
@@ -91,7 +91,7 @@ export const ABOUT_CONTENT = {
         id: 'funding',
         heading: 'Cómo se paga',
         paragraphs: [
-          'BorderPulse se sostiene con anuncios patrocinados de negocios locales. Cada anuncio patrocinado está identificado y aparece debajo de los tiempos de espera. El patrocinio no afecta las esperas, los pronósticos ni el orden de los cruces.',
+          'BorderPulse se sostiene con publicidad y con anuncios patrocinados de negocios locales. La publicidad y las tarjetas de patrocinadores nunca van arriba de los tiempos de espera, todas están marcadas y ninguna cambia una espera, un pronóstico ni el orden de los cruces.',
         ],
       },
       {

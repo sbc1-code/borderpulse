@@ -74,8 +74,8 @@ test('privacy additions have twins, and the old no-opt-out sentence is gone', ()
   }
   en.forEach((s, i) => assert.equal(es[i].paragraphs.length, s.paragraphs.length, s.id));
   assert.doesNotMatch(privacyParagraphs('en').adsterraChoices, /does not include an ad opt-out/);
-  assert.match(privacyParagraphs('en').adsterraChoices, /Global Privacy Control/);
-  assert.match(privacyParagraphs('es').adsterraChoices, /Global Privacy Control/);
+  assert.match(privacyParagraphs('en').adsterra, /Global Privacy Control/);
+  assert.match(privacyParagraphs('es').adsterra, /Global Privacy Control/);
   assert.ok(read('src/pages/Privacy.jsx').includes("section.id === 'do-not-sell' && <AdOptOut"));
 });
 

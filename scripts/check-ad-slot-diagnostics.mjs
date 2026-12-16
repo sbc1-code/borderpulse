@@ -4,6 +4,7 @@ import path from 'node:path';
 import { ADSTERRA_ENABLED } from '../src/lib/adSlots.js';
 
 const containerSelector = '[id="container-180a8c300ca7dd92be799ce6c11cd06a"]';
+const nativeScript = 'https://bauval.org/21/180a8c300ca7dd92be799ce6c11cd06a';
 const mockCreative = `
 (() => {
   const slot = document.querySelector(${JSON.stringify(containerSelector)});
@@ -15,7 +16,7 @@ const mockCreative = `
 })();
 `;
 
-async function checkPausedAds(browser, baseUrl) {
+async function checkSuppressedAds(browser, baseUrl, reason) {
   const paths = [
     '/', '/es/', '/crossing/san-ysidro/', '/cruce/san-ysidro/',
     '/blog/live-border-crossing-cameras/', '/blog/camaras-en-vivo-garitas-y-puentes/',
@@ -24,23 +25,28 @@ async function checkPausedAds(browser, baseUrl) {
   for (const mobile of [false, true]) {
     const context = await browser.newContext({
       viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
-      isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block', timezoneId: 'America/Los_Angeles',
+      isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block',
+      timezoneId: reason === 'region' ? 'Europe/Madrid' : 'America/Los_Angeles',
     });
     const forbiddenRequests = [];
     let popupCount = 0;
     try {
+      await context.addInitScript((signal) => {
+        if (signal === 'opt-out') localStorage.setItem('borderPulse_adOptOut', '1');
+        if (signal === 'gpc') Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
+      }, reason);
       await context.route('**/*', route => {
         const request = route.request();
         const url = new URL(request.url());
         if (url.origin === baseUrl.origin) return route.continue();
-        if (request.isNavigationRequest() || /profitableratecpmnetwork\.com|highperformanceformat\.com|googlesyndication\.com/.test(url.hostname)) {
+        if (request.isNavigationRequest() || /bauval\.org|profitableratecpmnetwork\.com|highperformanceformat\.com|googlesyndication\.com/.test(url.hostname)) {
           forbiddenRequests.push(url.href);
         }
         return route.abort('blockedbyclient');
       });
       const page = await context.newPage();
       page.on('popup', () => { popupCount += 1; });
-      for (const routePath of paths) {
+      for (const routePath of (reason === 'pause' ? paths : ['/'])) {
         const url = new URL(routePath, baseUrl).href;
         await page.goto(url);
         const heading = page.locator('#root h1').first();
@@ -55,19 +61,22 @@ async function checkPausedAds(browser, baseUrl) {
       await context.close();
     }
   }
-  console.log('[ad-slots] PASS: no network ads, popups or off-site navigation across 16 desktop/mobile page loads');
+  console.log(`[ad-slots] PASS: no network ads, popups or off-site navigation on desktop/mobile (${reason})`);
 }
 
 // All non-local traffic is intercepted. The provider script is either aborted
 // or replaced with inert local text, never fetched; no live ads or clicks.
 export async function checkAdSlotDiagnostics(browser, baseUrl) {
-  if (!ADSTERRA_ENABLED) return checkPausedAds(browser, baseUrl);
+  if (!ADSTERRA_ENABLED) return checkSuppressedAds(browser, baseUrl, 'pause');
+  for (const reason of ['opt-out', 'gpc', 'region']) {
+    await checkSuppressedAds(browser, baseUrl, reason);
+  }
   for (const mobile of [false, true]) {
     for (const language of ['en', 'es']) {
       for (const outcome of ['ready', 'error']) {
         const context = await browser.newContext({
           viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
-          isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block',
+          isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block', timezoneId: 'America/Los_Angeles',
         });
         let adRequests = 0;
         const pageErrors = [];
@@ -81,7 +90,7 @@ export async function checkAdSlotDiagnostics(browser, baseUrl) {
           }, language);
           await context.route('**/*', async (route) => {
             const url = new URL(route.request().url());
-            if (url.hostname === 'pl29156330.profitableratecpmnetwork.com') {
+            if (url.href === nativeScript) {
               adRequests += 1;
               if (outcome === 'ready') await route.fulfill({ contentType: 'text/javascript', body: mockCreative });
               else await route.abort('blockedbyclient');
@@ -99,7 +108,12 @@ export async function checkAdSlotDiagnostics(browser, baseUrl) {
           });
           assert.equal(await disclosure.getAttribute('href'), language === 'en'
             ? '/privacy/#advertising' : '/privacidad/#advertising');
-          assert.equal(await page.locator(`${containerSelector} + script`).count(), 1);
+          const script = page.locator(`${containerSelector} + script`);
+          assert.equal(await script.count(), 1);
+          assert.equal(await script.getAttribute('src'), nativeScript);
+          assert.equal(await script.getAttribute('fetchpriority'), 'high');
+          assert.equal(await script.getAttribute('data-cfasync'), 'false');
+          assert.equal(await script.evaluate(el => el.async), true);
           if (outcome === 'ready') {
             await page.getByTestId('mock-ad-slot').waitFor();
             await slot.scrollIntoViewIfNeeded();
