@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-16 - Protect clinic forms and browser privacy choices
+
+### Changed
+- Six Juárez guides open in separate documents without network ads or Umami. The homepages link to the health data section of each privacy notice.
+- Near me keeps a rounded location in dashboard memory and removes the previous saved coordinates when storage is available. The selected region can still be saved.
+- The ad script stays off when the browser cannot read the saved choice or identify a regional time zone. A failed opt-out displays a retry option. An opt-out reloads the document to stop already loaded scripts.
+- Umami is configured to honor Do Not Track and omit query strings and fragments. Both privacy notices explain location, alert events and form handling.
+
 ## 2026-12-16 - Clinic request privacy
 
 ### Changed

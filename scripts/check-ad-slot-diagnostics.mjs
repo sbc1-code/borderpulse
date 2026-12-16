@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ADSTERRA_ENABLED } from '../src/lib/adSlots.js';
+import { clinicPages } from '../src/lib/clinicPages.js';
 
 const containerSelector = '[id="container-180a8c300ca7dd92be799ce6c11cd06a"]';
 const nativeScript = 'https://bauval.org/21/180a8c300ca7dd92be799ce6c11cd06a';
@@ -26,13 +27,16 @@ async function checkSuppressedAds(browser, baseUrl, reason) {
     const context = await browser.newContext({
       viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
       isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block',
-      timezoneId: reason === 'region' ? 'Europe/Madrid' : 'America/Los_Angeles',
+      timezoneId: reason === 'region' ? 'Europe/Madrid' : reason === 'unknown' ? 'UTC' : 'America/Los_Angeles',
     });
     const forbiddenRequests = [];
     let popupCount = 0;
     try {
       await context.addInitScript((signal) => {
         if (signal === 'opt-out') localStorage.setItem('borderPulse_adOptOut', '1');
+        if (signal === 'blocked') Object.defineProperty(window, 'localStorage', {
+          configurable: true, get() { throw new DOMException('Blocked storage', 'SecurityError'); },
+        });
         if (signal === 'gpc') Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
       }, reason);
       await context.route('**/*', route => {
@@ -64,11 +68,45 @@ async function checkSuppressedAds(browser, baseUrl, reason) {
   console.log(`[ad-slots] PASS: no network ads, popups or off-site navigation on desktop/mobile (${reason})`);
 }
 
+// Ordinary app navigation keeps scripts alive. Verify the clinic boundary
+// with a harmless marker instead of ever loading a live provider.
+async function checkClinicDocuments(browser, baseUrl) {
+  const ctx = await browser.newContext({ serviceWorkers: 'block', timezoneId: 'America/Los_Angeles' });
+  const unexpected = [];
+  try {
+    await ctx.route('**/*', route => {
+      const url = new URL(route.request().url());
+      if (url.origin === baseUrl.origin) return route.continue();
+      if (clinicPages.has(new URL(route.request().frame().url()).pathname.split('/')[2])) unexpected.push(url.hostname);
+      if (url.hostname === 'cloud.umami.is' || url.href === nativeScript) {
+        return route.fulfill({ contentType: 'text/javascript', body: 'window.providerLoaded = true' });
+      }
+      return route.abort('blockedbyclient');
+    });
+    const page = await ctx.newPage();
+    page.setDefaultTimeout(10000);
+    for (const [home, slug] of [['/', 'medical-trip-to-juarez-from-el-paso'], ['/es/', 'viaje-medico-a-juarez-desde-el-paso']]) {
+      await page.goto(new URL(home, baseUrl).href);
+      await page.waitForFunction(() => window.providerLoaded);
+      await page.locator(`#root a[href="/blog/${slug}/"]`).first().click();
+      await page.locator('#cr-name').waitFor();
+      assert.equal(await page.evaluate(() => Boolean(window.providerLoaded)), false);
+      assert.equal(await page.locator('[data-ad-slot="network"]').count(), 0);
+      await page.locator(`#root article section a[href="${home}"]`).first().click();
+      await page.waitForFunction(() => window.providerLoaded);
+    }
+    assert.deepEqual(unexpected, []);
+  } finally {
+    await ctx.close();
+  }
+}
+
 // All non-local traffic is intercepted. The provider script is either aborted
 // or replaced with inert local text, never fetched; no live ads or clicks.
 export async function checkAdSlotDiagnostics(browser, baseUrl) {
+  await checkClinicDocuments(browser, baseUrl);
   if (!ADSTERRA_ENABLED) return checkSuppressedAds(browser, baseUrl, 'pause');
-  for (const reason of ['opt-out', 'gpc', 'region']) {
+  for (const reason of ['opt-out', 'gpc', 'region', 'unknown', 'blocked']) {
     await checkSuppressedAds(browser, baseUrl, reason);
   }
   for (const mobile of [false, true]) {

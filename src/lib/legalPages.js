@@ -261,7 +261,7 @@ const disclosures = {
         id: 'clinic-requests',
         heading: 'Clinic requests',
         paragraphs: [
-          'The clinic request form on the Ciudad Juárez medical guides sends your request to BorderPulse by email, and, with your consent, BorderPulse may pass it to a clinic that offers the treatment. That clinic may be a BorderPulse sponsor. BorderPulse does not recommend or vouch for the clinic.',
+          'The Ciudad Juárez clinic form opens a draft in your email app. You choose whether to send it to BorderPulse. With your consent we may pass the request to a clinic that offers the treatment. That clinic may be a BorderPulse sponsor. BorderPulse does not recommend or vouch for the clinic.',
         ],
       },
       {
@@ -316,7 +316,7 @@ const disclosures = {
         id: 'clinic-requests',
         heading: 'Solicitudes a clínicas',
         paragraphs: [
-          'El formulario de solicitud a clínicas de las guías médicas de Ciudad Juárez envía tu solicitud a BorderPulse por correo y, con tu consentimiento, BorderPulse puede pasarla a una clínica que ofrezca el tratamiento. Esa clínica puede ser patrocinadora de BorderPulse. BorderPulse no recomienda ni respalda a la clínica.',
+          'El formulario para clínicas de Ciudad Juárez abre un borrador en tu app de correo. Tú decides si lo envías a BorderPulse. Con tu consentimiento podemos pasar la solicitud a una clínica que ofrezca el tratamiento. Esa clínica puede ser patrocinadora de BorderPulse. BorderPulse no recomienda ni respalda a la clínica.',
         ],
       },
       {

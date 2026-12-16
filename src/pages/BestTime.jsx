@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Clock, Sparkles } from 'lucide-react';
+import { ArrowLeft, Clock, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
@@ -444,7 +444,7 @@ export default function BestTime() {
             {language === 'en'
               ? `See current wait time at ${crossing.name}`
               : `Ver tiempo de espera actual en ${crossing.name}`}
-            <ArrowRight className="w-4 h-4 ml-1" />
+            <ArrowLeft className="w-4 h-4 ml-1 rotate-180" />
           </Link>
         </div>
       </section>
@@ -563,7 +563,7 @@ export default function BestTime() {
                   className="flex items-center justify-between gap-3 rounded-lg border border-slate-200 dark:border-gray-700 bg-white dark:bg-gray-900/40 px-3 py-2 hover:bg-slate-50 dark:hover:bg-gray-800 transition-colors"
                 >
                   <div className="text-sm font-medium text-slate-900 dark:text-slate-100">{c.name}</div>
-                  <ArrowRight className="w-4 h-4 text-slate-400" />
+                  <ArrowLeft className="w-4 h-4 text-slate-400 rotate-180" />
                 </Link>
               );
             })}

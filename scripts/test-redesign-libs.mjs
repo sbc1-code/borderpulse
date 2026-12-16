@@ -14,16 +14,16 @@ import { routeModulesFor } from './lib/route-preload-tags.mjs';
 const feed = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
 const lane = (delay_minutes, update_time, extra = {}) => ({ status: delay_minutes === 0 ? 'no delay' : 'delay', delay_minutes, lanes_open: 2, update_time, ...extra });
 
-test('the ad script is held back in EU, EEA, UK and Swiss time zones only', () => {
+test('ad script is held back in European and unknown time zones', () => {
   for (const tz of ['Europe/Madrid', 'Europe/London', 'Europe/Zurich', 'Europe/Dublin', 'Europe/Oslo', 'Atlantic/Canary', 'Atlantic/Reykjavik', 'Asia/Nicosia', 'America/Martinique']) {
     assert.equal(isConsentRegionTimeZone(tz), true, tz);
     assert.equal(networkAdsAllowed(tz), false, tz);
   }
-  for (const tz of ['America/Tijuana', 'America/Los_Angeles', 'America/Ciudad_Juarez', 'America/Chicago', 'America/Mexico_City', 'America/Phoenix', 'UTC', 'Asia/Tokyo', 'America/Toronto']) {
+  for (const tz of ['America/Tijuana', 'America/Los_Angeles', 'America/Ciudad_Juarez', 'America/Chicago', 'America/Mexico_City', 'America/Phoenix', 'Asia/Tokyo', 'America/Toronto']) {
     assert.equal(isConsentRegionTimeZone(tz), false, tz);
     assert.equal(networkAdsAllowed(tz), true, tz);
   }
-  for (const value of ['', null, undefined, 42]) assert.equal(networkAdsAllowed(value), true, 'an unknown zone keeps today\'s behavior');
+  for (const value of ['', null, 42, 'UTC', 'Etc/GMT+5', 'Bad/Zone']) assert.equal(networkAdsAllowed(value), false);
 });
 
 test('the second ad position stays empty until a placement is named on purpose', async () => {
