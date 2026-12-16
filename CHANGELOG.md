@@ -12,6 +12,12 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Notify the owner of possible automatic ad redirects
+
+### Added
+- While an Adsterra placement is active, supporting browsers can report an unexpected scripted exit to another site. The warning excludes page paths, destinations, cookies and free text. The privacy notice describes the check in English and Spanish.
+- A scheduled GitHub Actions check looks for the fixed warning in production logs every 15 minutes. One generic issue is assigned to the owner. It closes after 55 minutes without a fresh signal. This uses normal GitHub notifications and leaves ad delivery unchanged.
+
 ## 2026-12-16 - Restore the updated Adsterra Native Banner
 
 ### Changed

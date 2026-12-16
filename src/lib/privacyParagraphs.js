@@ -28,6 +28,10 @@ const paragraphs = {
     "es": "Cuando se carga el script, tu navegador se conecta directamente con Adsterra. Su aviso de privacidad indica que puede procesar datos técnicos como la dirección IP, información del navegador y dispositivo, detalles de anuncios y datos de uso. Adsterra también describe el uso de cookies y otras tecnologías; las tecnologías concretas pueden variar según el anuncio o la campaña.",
     "en": "When the script loads, your browser connects directly to Adsterra. Its privacy notice says it may process technical data such as IP address, browser and device information, ad details, and usage data. Adsterra also describes its use of cookies and other technologies; the specific technologies may vary by ad or campaign."
   },
+  "adNavigation": {
+    "es": "Si el navegador detecta que una página con publicidad intenta enviarte automáticamente a otro sitio, puede avisar a BorderPulse. El aviso no incluye la página de origen, la dirección de destino ni cookies. El servicio de alojamiento procesa la solicitud como parte de sus registros técnicos.",
+    "en": "If a page with an ad tries to send you to another site automatically, your browser may send BorderPulse a warning. The warning omits the page path, destination address and cookies. Our hosting provider processes the request as part of its technical logs."
+  },
   "adsterraChoices": {
     "es": "Puedes apagar el script publicitario en este navegador en la sección No vender ni compartir mis datos, más abajo. La configuración del navegador o un bloqueador también puede impedir que el anuncio se cargue; consulta las políticas de Adsterra para gestionar sus cookies y prácticas de datos.",
     "en": "You can turn the ad script off on this browser in the Do not sell or share my info section below. Browser settings or an ad blocker can also prevent the ad from loading; see Adsterra’s policies for information about its cookies and data practices."

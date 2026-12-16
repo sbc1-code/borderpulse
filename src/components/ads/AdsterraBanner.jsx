@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { observeAdSlot } from '@/lib/adSlotDiagnostics';
+import { watchAdNavigation } from '@/lib/adNavigation';
 import { networkAdsAllowed } from '@/lib/adRegion';
 import { saleOptOut } from '@/lib/adChoice';
 import { ADSTERRA_ENABLED } from '@/lib/adSlots';
@@ -71,6 +72,9 @@ export default function AdsterraBanner({
     const cleanup = observeAdSlot(scriptRef.current, containerRef.current, diagnosticsRef.current, slot);
     const script = scriptRef.current;
     const container = containerRef.current;
+    // Install before the tag can run, including redirects during its initial load.
+    const stopWatching = watchAdNavigation();
+    script.addEventListener('error', stopWatching);
     const release = () => setReserve(false);
     const releaseIfEmpty = () => { if (!container?.firstElementChild) release(); };
     script.addEventListener('error', release);
@@ -79,6 +83,8 @@ export default function AdsterraBanner({
     // ad request. A failed script remains visually silent and is not retried.
     if (shouldInject) (banner ? containerRef.current : hostRef.current).appendChild(scriptRef.current);
     return () => {
+      stopWatching();
+      script.removeEventListener('error', stopWatching);
       script.removeEventListener('error', release);
       clearTimeout(timer);
       cleanup();

@@ -9,7 +9,7 @@
     "test:share": "node --test scripts/test-crossing-share.mjs scripts/test-share-links.mjs",
     "test:embed": "node --test scripts/test-embed-widget.mjs",
     "test:metadata": "node --test scripts/test-search-snippets.mjs scripts/test-faq-scope.mjs scripts/test-hreflang.mjs scripts/test-crossing-snapshot.mjs scripts/test-city-reports.mjs scripts/test-laredo-cameras.mjs scripts/test-legal-pages.mjs scripts/test-about-page.mjs scripts/test-best-time-html.mjs scripts/test-llms-txt.mjs scripts/test-media-kit.mjs",
-    "test:ads": "node --test scripts/test-ad-slot-diagnostics.mjs && node scripts/check-google-ads.mjs",
+    "test:ads": "node --test scripts/test-ad-slot-diagnostics.mjs scripts/test-ad-navigation.mjs && node scripts/check-google-ads.mjs",
     "test:publish": "node --test scripts/test-indexnow.mjs scripts/test-production-health.mjs scripts/test-publish-data.mjs scripts/test-public-crossings.mjs scripts/test-cbp-duplicate-rows.mjs scripts/test-wait-archive.mjs",
     "publish:validate": "node scripts/validate-publish-data.mjs",
     "test:hours": "node --test scripts/test-operating-hours.mjs scripts/test-posted-hours.mjs",
