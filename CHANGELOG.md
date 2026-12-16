@@ -8,6 +8,11 @@
 - Why: the posts are the link target for newsroom and community outreach before Christmas. They credit CBP, label the numbers as reported (not timed) and point to the free widget.
 - Nogales DeConcini and Laredo are left out: the archive has gaps there in this window.
 
+## 2026-12-16 - Preserve seven earlier walk-or-drive links
+
+### Fixed
+- Seven former comparison links open the matching crossing report when pedestrian data drops out of the build. Del Rio, Eagle Pass I, Pharr, Anzalduas, Rio Grande City, Donna and Roma retain their normal comparison pages whenever eligible. The fallback pages stay out of the sitemap and make no claims about pedestrian service.
+
 ## 2026-12-16 - Search links for planning a crossing
 
 ### Changed
