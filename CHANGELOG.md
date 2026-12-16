@@ -12,11 +12,21 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Search links for planning a crossing
+
+### Changed
+- Both homepages include city reports, guides and planning tools in the initial HTML. The links remain available below the wait report with JavaScript disabled.
+- Best-time pages link to the relevant city, supported walk-or-drive page and existing comparison pairs. Comparisons and walk-or-drive pages link back to hourly patterns and label the CBP snapshot time.
+- Best-time, comparison and walk-or-drive descriptions use the same English and Spanish wording in the app and the page generator. Best-time pages discard the previous crossing's history while loading a new crossing.
+
+### Tests
+- The build checks that ordinary links from the homepage reach every sitemap page. Mobile browser checks follow the planning links without JavaScript. The December 28 experiment, including the existing crossing and guide templates, stays in place.
+
 ## 2026-12-16 - Notify the owner of possible automatic ad redirects
 
 ### Added
 - While an Adsterra placement is active, supporting browsers can report an unexpected scripted exit to another site. The warning excludes page paths, destinations, cookies and free text. The privacy notice describes the check in English and Spanish.
-- A scheduled GitHub Actions check looks for the fixed warning in production logs every 15 minutes. One generic issue is assigned to the owner. It closes after 55 minutes without a fresh signal. This uses normal GitHub notifications and leaves ad delivery unchanged.
+- A scheduled GitHub Actions check reads the latest warning time from BorderPulse every 15 minutes using a short-lived workflow identity. Vercel Runtime Cache holds only that timestamp for 55 minutes. One generic issue is assigned to the owner. It closes on the first check after the warning expires. This uses normal GitHub notifications and leaves ad delivery unchanged.
 
 ## 2026-12-16 - Restore the updated Adsterra Native Banner
 

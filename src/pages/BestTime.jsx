@@ -6,7 +6,8 @@ import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { buildSlugMap } from '@/lib/slugs';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { bestTimeIndexMeta } from '@/lib/pageMeta';
-import { bestTimeTitle } from '@/lib/detailTitles';
+import { bestTimeDescription, bestTimeTitle } from '@/lib/bestTimeMeta';
+import { planningLinks } from '@/lib/planningLinks';
 import { nearestCrossings } from '@/lib/geo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { nowInPortTz } from '@/components/utils/crossingMeta';
@@ -274,7 +275,7 @@ export default function BestTime() {
   const lane = normalizeLane(searchParams.get('lane'));
   const language = usePersistentLanguage();
   const [crossings, setCrossings] = useState([]);
-  const [aggregate, setAggregate] = useState(null);
+  const [history, setHistory] = useState(null);
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -292,33 +293,35 @@ export default function BestTime() {
     return { crossing: c, portToSlug, canonicalSlug: c ? portToSlug[c.port_number] : slug };
   }, [crossings, slug]);
 
+  // Never show the previous port's result while the next request is pending.
+  const aggregate = history && history.slug === canonicalSlug ? history.data : null;
+
   useEffect(() => {
     if (!canonicalSlug || !crossing) return;
     let cancelled = false;
     fetch(`/data/aggregates/${canonicalSlug}.json`)
       .then((r) => (r.ok ? r.json() : null))
-      .then((data) => { if (!cancelled) setAggregate(data); })
-      .catch(() => { if (!cancelled) setAggregate(null); });
+      .then((data) => { if (!cancelled) setHistory({ slug: canonicalSlug, data }); })
+      .catch(() => { if (!cancelled) setHistory(null); });
     return () => { cancelled = true; };
   }, [canonicalSlug, crossing]);
 
   useEffect(() => {
     if (!crossing) return;
     const title = bestTimeTitle(crossing.name, language === 'en' ? 'en' : 'es');
-    const description = language === 'en'
-      ? `Historical standard-passenger wait patterns at ${crossing.name}, hour by hour and weekday, from the last 30 days of CBP data. Not a forecast.`
-      : `Patrones históricos de espera de auto estándar en ${crossing.name}, por hora y día, según 30 días de datos CBP. No es un pronóstico.`;
+    const description = bestTimeDescription(crossing.name, aggregate, language);
     const url = `https://borderpulse.com/best-time/${canonicalSlug}/`;
     updatePageMeta({
       title,
       description,
       ogTitle: title,
       ogDescription: description,
+      ogImage: `https://borderpulse.com/og/best-time/${canonicalSlug}.png`,
       ogUrl: url,
       canonical: url,
     });
     return () => resetPageMeta();
-  }, [crossing, language, canonicalSlug]);
+  }, [crossing, aggregate, language, canonicalSlug]);
 
   // Buckets are port-local; evaluate "today"/"now" in the port's timezone.
   const { day: today, hour: currentHour } = crossing ? nowInPortTz(crossing) : { day: new Date().getDay(), hour: new Date().getHours() };
@@ -351,6 +354,12 @@ export default function BestTime() {
     if (!crossing || !crossings.length) return [];
     return nearestCrossings(crossing, crossings, 3);
   }, [crossing, crossings]);
+
+  const tools = useMemo(() => {
+    if (!crossing) return [];
+    const bySlug = Object.fromEntries(crossings.map(c => [portToSlug[c.port_number], c]));
+    return planningLinks(crossing, canonicalSlug, bySlug, language);
+  }, [crossing, canonicalSlug, crossings, portToSlug, language]);
 
   if (loaded && !crossing) {
     return <Navigate to="/" replace />;
@@ -519,6 +528,23 @@ export default function BestTime() {
           </table>
         </div>
       </section>
+
+      {tools.length > 0 && (
+        <nav aria-label={language === 'es' ? 'Opciones para cruzar' : 'Crossing options'} className="mb-6">
+          <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+            {language === 'es' ? 'Opciones para cruzar' : 'Crossing options'}
+          </h2>
+          <ul>
+            {tools.map(({ path, label }) => (
+              <li key={path}>
+                <Link to={path} className="inline-flex min-h-11 items-center text-sm font-medium text-emerald-700 underline dark:text-emerald-300">
+                  {label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {/* Nearby crossings */}
       {nearby.length > 0 && (

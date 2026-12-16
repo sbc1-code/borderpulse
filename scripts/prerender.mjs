@@ -11,10 +11,14 @@ import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
 import { placesJsonLd } from '../src/lib/destinationGuides.js';
 import { blogFaqJsonLd } from '../src/lib/blogFaq.js';
-import { snapshotHtml, snapshotDocument, injectSnapshot } from './lib/crossing-snapshot-html.mjs';
+import { snapshotHtml, snapshotDocument, injectSnapshot, refreshableSnapshot } from './lib/crossing-snapshot-html.mjs';
+import { snapshotStamp } from '../src/lib/postedHours.js';
+import { getPortTimezone } from '../src/components/utils/crossingMeta.js';
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
-import { bestTimeTitle, compareTitle, walkOrDriveTitle } from '../src/lib/detailTitles.js';
+import { bestTimeDescription, bestTimeTitle } from '../src/lib/bestTimeMeta.js';
+import { compareTitle, walkOrDriveTitle, compareDescription, walkOrDriveDescription } from '../src/lib/detailTitles.js';
+import { planningLinks } from '../src/lib/planningLinks.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
 import { aboutContent } from '../src/lib/aboutContent.js';
@@ -308,12 +312,8 @@ function rewriteIndex(indexHtml, head) {
 }
 
 function renderBestTimeHead(crossing, slug, aggregate) {
-  const bestHour = aggregate?.overall_best_hour;
-  const bestMedian = aggregate?.overall_best_median;
   const title = bestTimeTitle(crossing.name);
-  const desc = bestHour != null && bestMedian != null
-    ? `Historical lightest hour across the weekly pattern at ${crossing.name}: ${bestHour % 12 || 12} ${bestHour >= 12 ? 'PM' : 'AM'} (median ${bestMedian} min). From 30 days of standard-passenger CBP data; not a forecast.`
-    : `Historical standard-passenger wait patterns at ${crossing.name} from 30 days of CBP data, by hour and weekday. Not a forecast.`;
+  const desc = bestTimeDescription(crossing.name, aggregate);
   const canonical = `${BASE}/best-time/${slug}/`;
   // Per-best-time OG cards live under /og/best-time/<slug>.png.
   // Falls back to per-crossing card if the new generator hasn't run yet.
@@ -412,28 +412,49 @@ function injectCrawlableLinks(html, crossings, portToSlug, posts) {
     .map((p) => `    <li><a href="/blog/${p.slug}/">${esc(p.title)}</a></li>`)
     .join('\n');
 
-  const cityLinks = REPORT_CITIES
-    .flatMap((city) => [
-      `    <li><a href="/city/${city.id}/">${esc(cityReportMeta(city, 'en').h1)}</a></li>`,
-      `    <li><a href="/ciudad/${city.id}/">${esc(cityReportMeta(city, 'es').h1)}</a></li>`,
-    ])
-    .join('\n');
-
   const block = `
 <nav aria-label="All border crossings" aria-hidden="true" inert style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
   <h2>All U.S. border crossings</h2>
   <ul>
 ${crossingLinks}
   </ul>
-  <h2>Border cities</h2>
-  <ul>
-${cityLinks}
-  </ul>
 ${postLinks ? `  <h2>BorderPulse Blog</h2>\n  <ul>\n${postLinks}\n  </ul>` : ''}
 </nav>
 `;
 
   return html.replace(/<\/body>/i, `${block}\n  </body>`);
+}
+
+// Keep these links outside the baked report. With JS off, that report is
+// replaced by an iframe, but the navigation should still work in the parent.
+function homeNavigation(lang, hasPosts) {
+  const es = lang === 'es';
+  const cities = REPORT_CITIES.map(city => [
+    `/${es ? 'ciudad' : 'city'}/${city.id}/`, cityReportMeta(city, lang).h1,
+  ]);
+  const tools = [
+    ['/best-time/', es ? 'Mejor hora para cruzar' : 'Best time to cross'],
+    ['/lane-flip/', es ? 'Comparar carriles' : 'Compare lanes'],
+    [es ? '/es/atlas/' : '/atlas/', es ? 'Atlas de cruces' : 'Crossing atlas'],
+    [es ? '/es/widget/' : '/widget/', es ? 'Widget de esperas' : 'Wait time widget'],
+    ...(hasPosts ? [['/blog/', es ? 'Guías para cruzar' : 'Border crossing guides']] : []),
+    ['/about/', es ? 'Acerca de BorderPulse' : 'About BorderPulse'],
+    [es ? '/privacidad/' : '/privacy/', es ? 'Privacidad' : 'Privacy'],
+    [es ? '/accesibilidad/' : '/accessibility/', es ? 'Accesibilidad' : 'Accessibility'],
+  ];
+  const list = items => items.map(([href, label]) =>
+    `<li><a style="display:inline-block;padding:10px 0" href="${esc(href)}">${esc(label)}</a></li>`).join('');
+  return `<nav data-prerender="home-navigation" aria-label="${es ? 'Explorar BorderPulse' : 'Explore BorderPulse'}" style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif">
+    <h2>${es ? 'Esperas por ciudad' : 'Wait times by city'}</h2><ul>${list(cities)}</ul>
+    <h2>${es ? 'Herramientas e información' : 'Tools and information'}</h2><ul>${list(tools)}</ul>
+  </nav>`;
+}
+
+function waitSnapshotNote(fetchedAt, crossing) {
+  const stamp = snapshotStamp(fetchedAt, 'en', getPortTimezone(crossing));
+  return stamp
+    ? `<p>CBP snapshot checked <time datetime="${esc(fetchedAt)}">${esc(stamp)}</time>. Waits may have changed since then.</p>`
+    : '<p>CBP snapshot time unavailable. Waits may have changed.</p>';
 }
 
 // Build an offscreen <article> snapshot of a blog post for crawler discovery.
@@ -558,8 +579,10 @@ async function main() {
     .map((obj) => `  <script type="application/ld+json" data-route-canonical="${BASE}/">${JSON.stringify(obj).replace(/<\/script/gi, '<\\/script')}</script>`)
     .join('\n');
   const enHomeIndex = indexWithLinks.replace(/<\/head>/i, `${enHomeJsonLd}\n  </head>`);
-  const homeSnapshot = snapshotHtml(crossings, portToSlug, doc.fetched_at);
-  fs.writeFileSync(indexPath, injectSnapshot(enHomeIndex, homeSnapshot, { refresh: true, lang: 'en' }));
+  const homeBody = lang => refreshableSnapshot(
+    snapshotHtml(crossings, portToSlug, doc.fetched_at, false, { lang }), lang,
+  ) + homeNavigation(lang, posts.length > 0);
+  fs.writeFileSync(indexPath, injectSnapshot(enHomeIndex, homeBody('en')));
 
   const esCanonical = `${BASE}/es/`;
   const esHead = {
@@ -572,8 +595,7 @@ async function main() {
   };
   const esHtml = injectSnapshot(
     rewriteIndex(indexWithLinks, esHead),
-    snapshotHtml(crossings, portToSlug, doc.fetched_at, false, { lang: 'es' }),
-    { refresh: true, lang: 'es' },
+    homeBody('es'),
   );
   const esDir = path.resolve(distDir, 'es');
   fs.mkdirSync(esDir, { recursive: true });
@@ -1120,19 +1142,25 @@ async function main() {
     fs.writeFileSync(path.resolve(outDir, 'index.html'), indexHtml);
   }
 
+  const slugToCrossing = {};
+  for (const c of crossings) {
+    const s = portToSlug[c.port_number];
+    if (s) slugToCrossing[s] = c;
+  }
   let bestTimePageCount = 0;
   for (const c of crossings) {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
     const aggregate = readAgg(slug);
     const head = renderBestTimeHead(c, slug, aggregate);
-    const bestH = fmtHour(aggregate?.overall_best_hour);
+    const links = planningLinks(c, slug, slugToCrossing)
+      .map(({ path, label }) => `<li><a href="${esc(path)}">${esc(label)}</a></li>`).join('');
     const body = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
     <p><a href="/">All crossings</a> · <a href="/best-time/">Best time index</a> · <a href="/crossing/${esc(slug)}/">Current ${esc(c.name)} wait</a></p>
     <h1>Best time to cross ${esc(c.name)}</h1>
     <p>${esc(head.desc)}</p>
-    ${bestH && aggregate?.overall_best_median != null ? `<p>30-day historical lightest hour (standard passenger cars): <strong>${esc(bestH)}</strong> (median ${esc(aggregate.overall_best_median)} min).</p>` : ''}
     ${bestTimeTableHtml(c, aggregate)}
+    ${links ? `<nav aria-label="Crossing options"><h2>Crossing options</h2><ul>${links}</ul></nav>` : ''}
   </main>`;
     const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
     const outDir = path.resolve(distDir, 'best-time', slug);
@@ -1145,11 +1173,6 @@ async function main() {
   // Hand-picked high-traffic same-region pairs the user actually searches
   // for ("X vs Y which is faster"). Add more pairs here as the
   // routing patterns change.
-  const slugToCrossing = {};
-  for (const c of crossings) {
-    const s = portToSlug[c.port_number];
-    if (s) slugToCrossing[s] = c;
-  }
   let comparePageCount = 0;
   for (const [aSlug, bSlug] of COMPARE_PAIRS) {
     const cA = slugToCrossing[aSlug];
@@ -1157,7 +1180,7 @@ async function main() {
     if (!cA || !cB) continue;
     const pair = `${aSlug}-vs-${bSlug}`;
     const title = compareTitle(cA.name, cB.name);
-    const desc = `CBP-reported northbound standard-passenger waits, historical lightest hour, and 30-day patterns at ${cA.name} and ${cB.name} side by side. These figures do not include total trip time.`;
+    const desc = compareDescription(cA.name, cB.name);
     const canonical = `${BASE}/compare/${pair}/`;
     const ogImage = `${BASE}/og-card.png`;
     const breadcrumb = {
@@ -1177,10 +1200,11 @@ async function main() {
     const compareBody = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
     <p><a href="/">All crossings</a> · <a href="/crossing/${esc(aSlug)}/">${esc(cA.name)}</a> · <a href="/crossing/${esc(bSlug)}/">${esc(cB.name)}</a></p>
     <h1>${esc(cA.name)} vs ${esc(cB.name)}</h1>
-    <p>${esc(desc)}</p>
+    <p>${esc(desc)} These figures do not include total trip time.</p>
+    ${waitSnapshotNote(doc.fetched_at, cA)}
     <ul>
-      <li><strong>${esc(cA.name)}</strong>: ${waitA != null ? `${waitA} min reported` : 'no current report'}${aggA?.overall_median != null ? ` · 30-day median ${aggA.overall_median} min` : ''}</li>
-      <li><strong>${esc(cB.name)}</strong>: ${waitB != null ? `${waitB} min reported` : 'no current report'}${aggB?.overall_median != null ? ` · 30-day median ${aggB.overall_median} min` : ''}</li>
+      <li><strong>${esc(cA.name)}</strong>: ${waitA != null ? `${waitA} min reported` : 'no report'}${aggA?.overall_median != null ? ` · 30-day median ${aggA.overall_median} min` : ''} · <a href="/best-time/${esc(aSlug)}/">Best time to cross ${esc(cA.name)}</a></li>
+      <li><strong>${esc(cB.name)}</strong>: ${waitB != null ? `${waitB} min reported` : 'no report'}${aggB?.overall_median != null ? ` · 30-day median ${aggB.overall_median} min` : ''} · <a href="/best-time/${esc(bSlug)}/">Best time to cross ${esc(cB.name)}</a></li>
     </ul>
   </main>`;
     const html = injectSnapshot(rewriteIndex(originalIndex, head), compareBody);
@@ -1197,7 +1221,7 @@ async function main() {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
     const title = walkOrDriveTitle(c.name);
-    const desc = `Compare reported pedestrian and vehicle wait times at ${c.name} from CBP. See whether walking saves enough minutes to be worth parking.`;
+    const desc = walkOrDriveDescription(c.name);
     const canonical = `${BASE}/walk-or-drive/${slug}/`;
     const ogImage = `${BASE}/og/${slug}.png`;
     const breadcrumb = {
@@ -1216,10 +1240,12 @@ async function main() {
     <p><a href="/">All crossings</a> · <a href="/crossing/${esc(slug)}/">${esc(c.name)} report</a></p>
     <h1>Walk or drive across ${esc(c.name)}?</h1>
     <p>${esc(desc)}</p>
+    ${waitSnapshotNote(doc.fetched_at, c)}
     <ul>
-      <li>Standard vehicle lane: ${veh != null ? `${veh} min` : 'no current report'}</li>
-      <li>Standard pedestrian lane: ${ped != null ? `${ped} min` : 'no current report'}</li>
+      <li>Standard vehicle lane: ${veh != null ? `${veh} min` : 'no report'}</li>
+      <li>Standard pedestrian lane: ${ped != null ? `${ped} min` : 'no report'}</li>
     </ul>
+    <p><a href="/best-time/${esc(slug)}/">Best time to cross ${esc(c.name)}</a></p>
   </main>`;
     const html = injectSnapshot(rewriteIndex(originalIndex, head), walkBody);
     const outDir = path.resolve(distDir, 'walk-or-drive', slug);

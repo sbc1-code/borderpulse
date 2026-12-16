@@ -21,6 +21,9 @@ export async function checkNoJsReports(browser, baseUrl) {
   const page = await context.newPage();
   try {
     await page.goto(new URL('/', baseUrl).href);
+    const menu = page.locator('nav[data-prerender="home-navigation"]');
+    assert.ok(await menu.getByRole('link', { name: 'Best time to cross', exact: true }).isVisible());
+    assert.ok(await menu.locator('a[href="/blog/"]').isVisible());
     const frame = page.frameLocator('iframe[title="Published snapshot of reported border waits"]');
     const report = frame.locator('[data-prerender="crossing-snapshot"]');
     await report.getByRole('heading', { name: 'US–Mexico border wait times', exact: true }).waitFor();
@@ -36,11 +39,19 @@ export async function checkNoJsReports(browser, baseUrl) {
     assert.ok(await crossing.getByRole('link', { name: 'View official camera sources: Fideicomiso de Puentes Fronterizos de Chihuahua', exact: true }).isVisible());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no-JS crossing must fit mobile viewport');
     await page.goto(new URL('/es/', baseUrl).href);
+    assert.ok(await menu.locator('a[href="/ciudad/juarez/"]').isVisible());
+    assert.ok(await menu.locator('a[href="/es/atlas/"]').isVisible());
     const spanishFrame = await page.locator('iframe[src="/snapshot/es/"]').count() > 0;
     const spanish = spanishFrame ? page.frameLocator('iframe[src="/snapshot/es/"]') : page;
     await spanish.getByRole('heading', { name: 'Tiempos de espera en la frontera EE.UU.-México', exact: true }).waitFor();
     await spanish.getByText(/instantánea publicada, no un feed en vivo/).waitFor();
     assert.equal(await spanish.locator('tbody tr').count(), 42);
+    await menu.locator('a[href="/best-time/"]').click();
+    await page.locator('a[href="/best-time/otay-mesa/"]').click();
+    await page.locator('a[href="/compare/san-ysidro-vs-otay-mesa/"]').click();
+    await page.locator('main time[datetime]').waitFor();
+    assert.ok(await page.locator('a[href="/best-time/san-ysidro/"]').isVisible());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no-JS comparison must fit mobile viewport');
   } finally { await context.close(); }
   console.log('[nojs-reports] PASS: mobile homepage → crossing → official camera path, visible reports, original timestamps and viewport fit without app JavaScript');
 }

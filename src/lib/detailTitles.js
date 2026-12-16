@@ -1,24 +1,22 @@
 import { fitTitle } from './searchSnippet.js';
 
-// Titles for the best-time, compare and walk-or-drive detail pages. Shared by
+// Titles for the comparison and walk-or-drive detail pages. Shared by
 // the prerender (what search engines read) and the React pages (what the tab
 // shows) so the two never drift. Candidates run longest meaning first;
 // fitTitle keeps the first that fits in 60 characters, brand suffix included
 // when there is room.
 const shortName = (name) => String(name).split(' - ').pop();
 
-export function bestTimeTitle(name, language = 'en') {
+export function compareDescription(a, b, language = 'en') {
   return language === 'es'
-    ? fitTitle([
-      `Mejor hora para cruzar ${name}: hora por hora`,
-      `Mejor hora para cruzar ${name}`,
-      `Mejor hora para cruzar ${shortName(name)}`,
-    ])
-    : fitTitle([
-      `Best time to cross ${name}: hour by hour`,
-      `Best time to cross ${name}`,
-      `Best time to cross ${shortName(name)}`,
-    ]);
+    ? `Compara ${a} y ${b}. Esperas de CBP en la fila normal de autos y medianas de 30 días.`
+    : `Compare CBP waits at ${a} and ${b}. See standard car lane reports and 30-day medians.`;
+}
+
+export function walkOrDriveDescription(name, language = 'en') {
+  return language === 'es'
+    ? `Compara las esperas de CBP a pie y en auto en ${name}. Incluye el tiempo para estacionarte y caminar.`
+    : `Compare CBP pedestrian and vehicle waits at ${name}. Factor in parking and walking time to decide how to cross.`;
 }
 
 export function compareTitle(nameA, nameB, language = 'en') {

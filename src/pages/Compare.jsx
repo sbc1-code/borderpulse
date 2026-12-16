@@ -11,7 +11,7 @@ import { FRESHNESS, formatAge } from '@/lib/trustState';
 import { walkDriveFreshness } from '@/lib/walkDriveFreshness';
 import { nowInTz } from '@/components/utils/crossingMeta';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
-import { compareTitle } from '@/lib/detailTitles';
+import { compareDescription, compareTitle } from '@/lib/detailTitles';
 import { usePersistentLanguage } from '@/lib/useLanguage';
 import { isSparseCell } from '@/lib/aggregates';
 import { track } from '@/lib/analytics';
@@ -116,6 +116,9 @@ function CrossingPanel({ crossing, slug, aggregate, language }) {
           >
             {language === 'en' ? 'Open full page' : 'Abrir página completa'} <ArrowRight className="w-3.5 h-3.5" />
           </Link>
+          <Link to={`/best-time/${slug}/`} className="flex min-h-11 items-center text-sm font-medium text-emerald-700 underline dark:text-emerald-300">
+            {language === 'en' ? `Best time to cross ${crossing.name}` : `Mejor hora para cruzar ${crossing.name}`}
+          </Link>
         </div>
       </CardContent>
     </Card>
@@ -192,9 +195,7 @@ export default function Compare() {
   useEffect(() => {
     if (!crossingA || !crossingB) return;
     const title = compareTitle(crossingA.name, crossingB.name, language === 'en' ? 'en' : 'es');
-    const desc = language === 'en'
-      ? `CBP-reported northbound standard-passenger waits, historical lightest hour, and 30-day patterns at ${crossingA.name} and ${crossingB.name} side by side.`
-      : `Esperas reportadas por CBP para autos en carril estándar hacia EE. UU., hora histórica más ligera y patrones de 30 días en ${crossingA.name} y ${crossingB.name}.`;
+    const desc = compareDescription(crossingA.name, crossingB.name, language);
     const url = `https://borderpulse.com/compare/${aSlug}-vs-${bSlug}/`;
     updatePageMeta({ title, description: desc, ogTitle: title, ogDescription: desc, ogUrl: url, canonical: url });
     return () => resetPageMeta();
