@@ -13,10 +13,9 @@ import { ADSTERRA_ENABLED } from '@/lib/adSlots';
  * writes the ad. If the script is blocked (ad-blocker, network), the ad
  * simply doesn't render — nothing else breaks.
  *
- * Space is reserved while the ad loads so the page below it does not jump:
- * the unit is a 2x2 grid of tiles under a 680px viewport (about 430px tall)
- * and one row above that (about 260px). The reservation is dropped if the
- * script fails or leaves the container empty.
+ * Reserve space while the ad loads to reduce layout shifts. Tiles can stack
+ * vertically on phones. Release the space if the script fails or leaves
+ * the container empty.
  *
  * The script is not requested at all in EU, EEA, UK and Swiss time zones
  * (src/lib/adRegion.js): there is no consent banner for it there. It is also
@@ -26,7 +25,7 @@ import { ADSTERRA_ENABLED } from '@/lib/adSlots';
 const EMPTY_AFTER_MS = 6000;
 // borderpulse.com Adsterra site 5724428, Native Banner placement 29055831.
 const DEFAULT_CONTAINER = 'container-180a8c300ca7dd92be799ce6c11cd06a';
-const DEFAULT_SCRIPT = 'https://pl29156330.profitableratecpmnetwork.com/180a8c300ca7dd92be799ce6c11cd06a/invoke.js';
+const DEFAULT_SCRIPT = 'https://bauval.org/21/180a8c300ca7dd92be799ce6c11cd06a';
 
 export default function AdsterraBanner({
   containerId = DEFAULT_CONTAINER,
@@ -64,6 +63,7 @@ export default function AdsterraBanner({
     if (shouldInject) {
       const s = document.createElement('script');
       s.async = true;
+      if (!banner) s.setAttribute('fetchpriority', 'high');
       s.setAttribute('data-cfasync', 'false');
       s.src = scriptSrc;
       scriptRef.current = s;

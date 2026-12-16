@@ -12,6 +12,15 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Restore the updated Adsterra Native Banner
+
+### Changed
+- Replaced the old banner script with the current code for the same placement. Retained the sitewide pause switch, direct sponsors and privacy controls. Updated the English and Spanish disclosures and refreshed the app cache.
+
+### Tests
+- The updated banner rendered on the home page, San Ysidro crossing and Spanish camera guide in isolated desktop Chrome and Pixel 7 emulation. No redirects or popups were attempted during these six checks. Future ads can vary.
+- Browser tests use a local fixture for the current tag and check that saved opt-outs, Global Privacy Control and excluded regions prevent ad requests.
+
 ## 2026-12-16 - Pause Adsterra after browser redirects
 
 ### Fixed
