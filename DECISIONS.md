@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · Cameras take the main-menu spot of Lane flips and Atlas
+
+Owner, 2026-12-16: go ahead with the review's fixes. Menu space goes to what people search for: camera queries show measured demand, Lane flips and Atlas drew about 25 to 28 views a month. Both pages stay one tap away in the phone menu and in the footer; nothing is removed.
+
 ## 2026-12-07 · The name is BorderPulse, one word
 
 Owner, 2026-12-07 (by voice): the name is one word, together; "Always has been." Site text, legal pages, guides and structured data use "BorderPulse"; structured data keeps "Border Pulse" as alternateName. Crossing and guide `<title>` suffixes switch after the 2026-12-28 measurement window, not before.
