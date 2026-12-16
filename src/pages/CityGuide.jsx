@@ -8,12 +8,14 @@ import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trustState';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import TripGuideLinks from '@/components/TripGuideLinks';
-import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
   REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, cityTypicalNow, formatHourLabel, reportCityById, reportDateLabel,
   shortestStandard, shortestSummary, weekdayPlural,
 } from '@/lib/cityReports';
+
+// Keep ad preference checks out of the initial wait report download.
+const AdsterraBanner = React.lazy(() => import('@/components/ads/AdsterraBanner').catch(() => ({ default: () => null })));
 
 // One page per border city. The answer comes first: what CBP reports right now
 // for every crossing from that city, by lane. Sponsor cities then list local
@@ -250,7 +252,11 @@ export default function CityGuide({ lang = 'en' }) {
         </section>
 
         {!feed.loading && (<>
-        {liveSponsors.length === 0 && <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} slot="city-native" />}
+        {liveSponsors.length === 0 && (
+          <React.Suspense fallback={null}>
+            <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} slot="city-native" />
+          </React.Suspense>
+        )}
 
         {city.listings && (
           <section aria-labelledby="local-businesses" className="space-y-3">

@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { clinicPages, isClinicPath } from '../src/lib/clinicPages.js';
+import { track } from '../src/lib/analytics.js';
 import {
   LEAD_INBOX, MIN_FILL_MS, NOTE_MAX, TREATMENTS, TIMINGS,
   validateRequest, buildRequestEmail, mailtoUrl, cleanPhone,
@@ -70,6 +72,20 @@ test('email goes to the lead inbox with labels, page and consent line', () => {
   assert.match(es.body, /^Nota: \(ninguna\)$/m);
 });
 
+test('links to clinic forms omit the guide event even on the referring page', () => {
+  const events = [];
+  const previous = globalThis.window;
+  try {
+    globalThis.window = { umami: { track: (event, data) => events.push(data.slug) } };
+    for (const slug of clinicPages) track('guide-open', { slug });
+    track('guide-open', { slug: 'laredo-bridge-cameras' });
+    assert.deepEqual(events, ['laredo-bridge-cameras']);
+  } finally {
+    if (previous === undefined) delete globalThis.window;
+    else globalThis.window = previous;
+  }
+});
+
 test('clinic forms do not report focus, draft creation or copying to analytics', () => {
   const src = fs.readFileSync(path.join(root, 'src/components/blog/ClinicRequest.jsx'), 'utf8');
   assert.doesNotMatch(src, /lib\/analytics|\bumami\b|\btrack\s*\(|clinic-request-(start|submit|copy)/i);
@@ -96,6 +112,23 @@ const GUIDES = {
   'pharmacy-in-juarez-from-el-paso': 'pharmacy',
   'farmacia-en-juarez-desde-el-paso': 'pharmacy',
 };
+
+test('the isolated document list matches every guide that contains the form', () => {
+  const dir = path.join(root, 'src/content/blog');
+  const guides = fs.readdirSync(dir).filter(file => file.endsWith('.mdx') &&
+    /<ClinicRequest\b/.test(fs.readFileSync(path.join(dir, file), 'utf8'))).map(file => file.slice(0, -4));
+  assert.deepEqual(new Set(guides), clinicPages);
+  assert.equal(isClinicPath('/blog/'), false);
+  for (const slug of guides) {
+    assert.ok(isClinicPath(`/blog/${slug}`) && isClinicPath(`/blog/${slug}/`));
+    const file = path.join(root, 'dist/blog', slug, 'index.html');
+    if (!fs.existsSync(file)) continue;
+    const page = fs.readFileSync(file, 'utf8');
+    assert.match(page, /name="clinic-page"/);
+    assert.match(page, /script-src 'self'; connect-src 'self'/);
+    assert.doesNotMatch(page, /<script[^>]+src="https?:/i);
+  }
+});
 
 test('Juárez medical guides place the form once, after the opening answer', () => {
   for (const [slug, topic] of Object.entries(GUIDES)) {

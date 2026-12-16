@@ -11,6 +11,7 @@ import { track } from '@/lib/analytics';
 import { blogHreflangs } from '@/lib/hreflang';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { isMedicalGuide } from '@/lib/medicalGuide';
+import { clinicPages } from '@/lib/clinicPages';
 
 const STRINGS = {
   en: {
@@ -229,7 +230,7 @@ export default function BlogPost() {
         </div>
         {copyStatus && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300" role="status">{copyStatus}</p>}
       </section>
-      {!fm.inArticleAd && <AdsterraBanner label={lang === 'es' ? 'Publicidad' : 'Advertisement'} language={lang} slot="guide-native" />}
+      {!fm.inArticleAd && !clinicPages.has(slug) && <AdsterraBanner label={lang === 'es' ? 'Publicidad' : 'Advertisement'} language={lang} slot="guide-native" />}
       {related.length > 0 && (
         <section className="mt-8" aria-labelledby="related-guides">
           <h2 id="related-guides" className="text-base font-semibold text-slate-900 dark:text-white">

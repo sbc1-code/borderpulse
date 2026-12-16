@@ -8,9 +8,8 @@
 // browser, which some U.S. state laws treat as a sale or share. Sponsor cards,
 // cookieless analytics and everything else on the page are unaffected.
 // No server, cookie or new service is involved.
-import { readStorage, writeStorage } from './browserStorage.js';
-
 export const AD_OPT_OUT_KEY = 'borderPulse_adOptOut';
+let saveFailed = false;
 
 export function globalPrivacyControl(nav = globalThis.navigator) {
   try { return nav?.globalPrivacyControl === true; }
@@ -18,12 +17,14 @@ export function globalPrivacyControl(nav = globalThis.navigator) {
 }
 
 export function storedAdOptOut() {
-  return readStorage(AD_OPT_OUT_KEY) === '1';
+  try { return globalThis.localStorage.getItem(AD_OPT_OUT_KEY) === '1'; }
+  catch { return null; }
 }
 
-// 'gpc' | 'button' | null. GPC wins when both are set, since the button cannot undo it.
+// Do not assume consent when the saved choice cannot be read.
 export function adOptOutReason({ nav = globalThis.navigator, stored = storedAdOptOut() } = {}) {
   if (globalPrivacyControl(nav)) return 'gpc';
+  if (stored === null || saveFailed) return 'unavailable';
   if (stored) return 'button';
   return null;
 }
@@ -33,7 +34,10 @@ export function saleOptOut(options) {
 }
 
 export function setAdOptOut(optOut) {
-  if (optOut) return writeStorage(AD_OPT_OUT_KEY, '1');
-  try { globalThis.localStorage.removeItem(AD_OPT_OUT_KEY); return true; }
-  catch { return false; }
+  try {
+    if (optOut) globalThis.localStorage.setItem(AD_OPT_OUT_KEY, '1');
+    else globalThis.localStorage.removeItem(AD_OPT_OUT_KEY);
+    saveFailed = storedAdOptOut() !== optOut;
+  } catch { saveFailed = true; }
+  return !saveFailed;
 }

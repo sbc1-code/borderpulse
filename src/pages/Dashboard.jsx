@@ -114,6 +114,7 @@ export default function Dashboard() {
   useEffect(() => { if (shareOpen) setShareUsed(true); }, [shareOpen]);
   const [showGeoPrompt, setShowGeoPrompt] = useState(false);
   const [geoLocating, setGeoLocating] = useState(false);
+  const [nearby, setNearby] = useState(null);
   const [favorites, setFavorites] = useState(readFavorites);
   const [favoriteError, setFavoriteError] = useState(false);
   const [cityTerms, setCityTerms] = useState(null);
@@ -177,6 +178,7 @@ export default function Dashboard() {
   // explicit click (one-tap consent), not silently.
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    try { localStorage.removeItem('borderPulse_geoCoords'); } catch { /* blocked storage */ }
     const denied = readStorage('borderPulse_geoConsent') === 'denied';
     const defaultRegion = readStorage('borderPulse_defaultRegion');
     const savedRegion = readStorage('borderPulse_region');
@@ -199,14 +201,8 @@ export default function Dashboard() {
     navigator.geolocation.getCurrentPosition(
       (pos) => {
         const { latitude, longitude } = pos.coords;
-        // Keep a coarse fix so the collapsed mobile list can show "nearest".
-        // Rounded to ~1km, stays in localStorage, never transmitted.
-        try {
-          localStorage.setItem(
-            'borderPulse_geoCoords',
-            JSON.stringify({ lat: Math.round(latitude * 100) / 100, lng: Math.round(longitude * 100) / 100 })
-          );
-        } catch { /* storage may be unavailable */ }
+        // Only the open dashboard uses this coarse fix for nearby results.
+        setNearby({ lat: Math.round(latitude * 100) / 100, lng: Math.round(longitude * 100) / 100 });
         const nearest = findNearestCrossing(state.crossings, latitude, longitude);
         if (nearest && nearest.state) {
           writeStorage('borderPulse_defaultRegion', nearest.state);
@@ -741,6 +737,7 @@ export default function Dashboard() {
           {presentation === 'list' && (
             <Suspense fallback={<p role="status" className="min-h-screen py-8 text-sm text-slate-500">{language === 'es' ? 'Cargando lista…' : 'Loading list…'}</p>}>
               <DashboardListView
+                nearby={nearby}
                 state={state}
                 lane={lane}
                 language={language}

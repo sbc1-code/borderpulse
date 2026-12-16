@@ -138,6 +138,12 @@ export default function ClinicRequest({ topic = 'medical' }) {
     }
   };
 
+  // An offline fallback can be the cached homepage. Only render fields in
+  // the protected production document generated for clinic guides.
+  if (import.meta.env.PROD && !document.querySelector('meta[name="clinic-page"]')) {
+    return <p role="status">{es ? 'Vuelve a cargar la guía con conexión para abrir el formulario.' : 'Reload the guide online to open the form.'}</p>;
+  }
+
   return (
     <section
       className="not-prose my-6 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5"
