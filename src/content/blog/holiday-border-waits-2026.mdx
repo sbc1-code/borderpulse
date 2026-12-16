@@ -1,0 +1,117 @@
+---
+title: "Christmas 2026 border waits: when to cross"
+description: "Compare northbound waits at eight Mexico–US crossings before Christmas and New Year. See how San Ysidro, Otay Mesa and El Paso varied by hour in CBP reports."
+slug: holiday-border-waits-2026
+date: "2026-12-16"
+author: sebastian
+pillar: data-analysis
+lang: en
+tags:
+  - holidays
+  - san-ysidro
+  - el-paso
+  - best-time-to-cross
+  - sentri
+translationKey: holiday-border-waits-2026
+hero: /og/blog/holiday-border-waits-2026.png
+relatedCrossings:
+  - "250401"
+  - "250601"
+  - "250302"
+  - "250501"
+  - "240201"
+  - "240202"
+officialSources:
+  - label: "CBP Border Wait Times (live CBP data)"
+    url: "https://bwt.cbp.gov/"
+  - label: "CBP SENTRI program"
+    url: "https://www.cbp.gov/travel/trusted-traveler-programs/sentri"
+---
+
+Planning to drive north for Christmas or New Year? At San Ysidro, the average weekend wait was **61 minutes at 5 AM** and **173 minutes at 4 PM**. At Otay Mesa, it was 57 minutes at 5 AM and 148 at 7 PM. These are averages from October 15 through December 14, 2026. Check the live wait before you leave.
+
+All figures are CBP's reported northbound wait for the standard car lane, averaged from 7 AM to 9 PM local time unless we say otherwise. They are what CBP published, not timed crossings.
+
+## Average waits at eight crossings
+
+| Crossing | Daytime average | Highest report |
+|---|---|---|
+| San Ysidro | 104 min | 240 min |
+| Otay Mesa | 91 min | 280 min |
+| Calexico West | 80 min | 240 min |
+| Tecate | 67 min | 300 min |
+| Bridge of the Americas (El Paso) | 66 min | 120 min |
+| Paso del Norte (El Paso) | 62 min | 100 min |
+| Brownsville B&M | 61 min | 240 min |
+| Andrade | 42 min | 210 min |
+
+Period: October 15 to December 14, 2026.
+
+## How much waits rose over Thanksgiving
+
+We compared Wednesday, November 25 through Sunday, November 29 with the same weekdays in the four weeks before (October 28 to November 22). We calculated changes before rounding waits to whole minutes.
+
+| Crossing | Normal | Thanksgiving | Change |
+|---|---|---|---|
+| Andrade | 38 min | 61 min | +63% |
+| Tecate | 59 min | 89 min | +51% |
+| Calexico West | 71 min | 94 min | +34% |
+| San Ysidro | 102 min | 122 min | +20% |
+| Brownsville B&M | 57 min | 64 min | +12% |
+| Bridge of the Americas | 63 min | 68 min | +9% |
+| Paso del Norte | 62 min | 66 min | +5% |
+| Otay Mesa | 92 min | 97 min | +6% |
+
+Andrade had the largest percentage increase, **63%**. Tecate had the largest rise in minutes, from 59 to 89.
+
+The worst moments CBP reported over the long weekend:
+
+- **Tecate:** 300 minutes, Sunday, November 29, 8 PM
+- **Calexico West:** 240 minutes, Sunday, 4 PM
+- **San Ysidro:** 220 minutes, Sunday, 1 PM
+- **Andrade:** 210 minutes, Thanksgiving night, 9 PM
+- **Otay Mesa:** 190 minutes, Sunday, 5 PM
+- **Brownsville B&M:** 180 minutes, Saturday, November 28, 6 PM
+
+Four of these six peaks fell on Sunday afternoon or evening.
+
+## December 12–13 compared with Thanksgiving weekend
+
+Daytime averages for the standard car lane at four crossings.
+
+| Crossing | Thanksgiving weekend | Dec 12 to 13 |
+|---|---|---|
+| San Ysidro | 161 min | 154 min |
+| Tecate | 125 min | 117 min |
+| Calexico West | 133 min | 113 min |
+| Bridge of the Americas | 72 min | 78 min |
+
+San Ysidro averaged 7 minutes less than on November 28–29. Calexico West averaged 20 minutes less, while the Bridge of the Americas averaged 6 minutes more.
+
+## When to cross
+
+From October 15 to December 14, hours between 5 AM and 10 PM:
+
+- **Weekends: go at 5 AM.** It was the lightest hour at every crossing below: San Ysidro 61 minutes, Otay Mesa 57, Bridge of the Americas 22, Calexico West 21, Paso del Norte 21.
+- **Weekends: avoid late afternoon.** San Ysidro averaged 173 minutes at 4 PM, Otay Mesa 148 at 7 PM, Calexico West 128 at 7 PM, Bridge of the Americas 84 at 5 PM.
+- **Weekdays: go late.** 10 PM was the lightest weekday hour: San Ysidro 51 minutes, Calexico West 53, Bridge of the Americas 44, Otay Mesa 43, Paso del Norte 35.
+
+<BestTimeChart slug="san-ysidro" title="San Ysidro: median northbound wait, last 30 days" />
+
+Compare current waits for [San Ysidro and Otay Mesa in Tijuana](/city/tijuana/), [the Calexico crossings in Mexicali](/city/mexicali/) or [the Juárez–El Paso bridges](/city/juarez/). For a later trip, check [waits by hour at each crossing](/best-time/).
+
+## SENTRI and walking
+
+When both lanes reported in the same hour, SENTRI was shorter than the standard lane by an average of **84 minutes at San Ysidro**, 71 at Otay Mesa, 68 at Calexico West and 59 at Paso del Norte.
+
+Walking was also far faster than driving. San Ysidro's standard pedestrian lane averaged 33 minutes against 104 by car. At Bridge of the Americas it was 6 minutes on foot against 66 by car.
+
+<OfficialSource agency="U.S. Customs and Border Protection" url="https://www.cbp.gov/travel/trusted-traveler-programs/sentri">
+  SENTRI is a Trusted Traveler Program. Membership requires an application, background check, and in-person interview. CBP publishes program eligibility, fees, renewal rules, and enrollment centers.
+</OfficialSource>
+
+## How we computed these numbers
+
+BorderPulse stores the CBP reports it collects, in a public archive (`data/archive` in [our repo](https://github.com/sbc1-code/borderpulse)). For each crossing and lane we took one value per hour, the last report in that hour, carried forward at most three hours when CBP published nothing new. Hours and dates are in each port's local time. Averages are plain means of those hourly values. Nogales DeConcini and Laredo are left out because the archive has gaps there in this period.
+
+The script that recomputes every figure on this page is `scripts/verify-holiday-waits-2026.mjs`. Newsrooms and community sites are welcome to use these numbers with a credit to BorderPulse, and the [free wait widget](/widget/) shows the live CBP wait on any site, with no ads and no sign-up.

@@ -12,6 +12,19 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Preserve guide tables in the initial HTML
+
+### Fixed
+- The initial HTML now pairs each value with its column heading in English and Spanish guide tables. The browser previously received a paragraph of text and pipes before JavaScript ran.
+
+## 2026-12-16 - Holiday border waits 2026: data story from the wait archive (EN/ES)
+
+### Added
+- `/blog/holiday-border-waits-2026/` and `/blog/tiempos-de-espera-fiestas-2026/`: CBP-reported standard car-lane waits, Oct 15 to Dec 14, 2026, from `data/archive`. Normal daytime averages for 8 crossings, Thanksgiving (Nov 25 to 29) against the four weeks before, the long weekend's worst reports, December weekends against Thanksgiving weekend, lightest and heaviest hours, SENTRI and pedestrian gaps, and the method. Fixed window, not rolling, so the figures do not drift. The window ends Dec 14, the last day closed in every port time zone when the posts were written.
+- `scripts/verify-holiday-waits-2026.mjs` (`npm run verify:holiday-waits`): recomputes all 88 figures in both posts from `data/archive` and fails on any mismatch. Hours are port-local (DECISIONS.md 2026-07-03).
+- The guides use unrounded averages to calculate percentage changes. The verifier checks each Thanksgiving table row and the Andrade summary in both languages. The guides link to current waits in Tijuana, Mexicali and Juárez.
+- Nogales DeConcini and Laredo are left out: the archive has gaps there in this window.
+
 ## 2026-12-16 - Keep all published walk-or-drive links working
 
 ### Fixed

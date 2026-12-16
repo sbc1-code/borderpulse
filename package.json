@@ -53,7 +53,8 @@
     "editorial:bundle": "node scripts/editorial-bundle.mjs",
     "test:editorial": "node --test scripts/test-editorial-bundle.mjs scripts/test-editorial-literal-text.mjs scripts/test-editorial-submission.mjs",
     "test:editorial-resolver": "node --test scripts/test-editorial-submission.mjs",
-    "postinstall": "node scripts/guard-picomatch.mjs"
+    "postinstall": "node scripts/guard-picomatch.mjs",
+    "verify:holiday-waits": "node scripts/verify-holiday-waits-2026.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^4.1.2",
