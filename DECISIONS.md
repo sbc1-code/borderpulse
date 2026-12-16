@@ -4,6 +4,10 @@
 
 Owner, 2026-12-16: "why would I wait until December 28th? Let's just keep it rolling." Title, description and body changes on the 15 bridge pages and the prescription guides ship now instead of after the measurement window. The Search Console read of the Nov 30 title change will be blended with these changes; read it as one combined before/after.
 
+## 2026-12-16 · Preserve historical comparison links across data changes
+
+All 42 crossing IDs had an eligible walk-or-drive route in at least one of 94 production builds reviewed on December 16. San Luis II disappeared on the next data refresh after the seven-link fix. Use the crossing catalog and its aliases for link recovery on every build, with no second port list. Only eligible comparisons belong in the sitemap. An old URL does not establish pedestrian service.
+
 ## 2026-12-16 · Cameras take the main-menu spot of Lane flips and Atlas
 
 Owner, 2026-12-16: go ahead with the review's fixes. Menu space goes to what people search for: camera queries show measured demand, Lane flips and Atlas drew about 25 to 28 views a month. Both pages stay one tap away in the phone menu and in the footer; nothing is removed.

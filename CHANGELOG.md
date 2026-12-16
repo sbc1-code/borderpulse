@@ -12,6 +12,12 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Keep all published walk-or-drive links working
+
+### Fixed
+- Every build now checks each crossing, including San Luis II, and its older URL aliases. If the comparison is unavailable, the old link opens that same crossing's report. When an eligible pedestrian report returns, the next build restores the comparison.
+- Added tests for the full route catalog, one-step redirects, sitemap membership and changes in pedestrian availability. The comparison rules and the December 28 search experiment stay unchanged.
+
 ## 2026-12-16 - Preserve seven earlier walk-or-drive links
 
 ### Fixed

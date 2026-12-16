@@ -82,6 +82,8 @@ cross-border experience; it is a product hypothesis, not a claim of demand.
 - [x] Preserve document language through metadata cleanup, data/aggregate
   updates and navigation. Content-specific EN/ES routes keep their own language;
   implementation checks and exact publication evidence belong to the scoped PR.
+- [x] Keep past walk-or-drive URLs and aliases working when reports disappear.
+  The next eligible build restores the comparison. San Luis II is covered.
 - [ ] Prioritize stable pedestrian-capability curation for walk-or-drive route
   inventory. Sitemap and prerender currently share a predicate based on lane
   objects in each snapshot, so the inventory fluctuates as reports change.

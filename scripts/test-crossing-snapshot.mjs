@@ -11,6 +11,9 @@ import { PORT_SEARCH_TERMS } from '../src/lib/sisterCitySearch.js';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { getCrossingCoords } from '../src/lib/geo.js';
 import { mapAppLinks } from '../src/lib/mapLinks.js';
+import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
+import { buildSlugMap, SLUG_ALIASES } from '../src/lib/slugs.js';
+import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 
 const crossing = { port_number: '240202', name: 'El Paso - Paso Del Norte (PDN)',
   hours: '24 hrs/day', port_status: 'Open', lanes: { passenger_standard: { status: 'No Delay', lanes_open: 1, delay_minutes: 0, update_time: 'At 6:00 pm MDT' } } };
@@ -145,11 +148,42 @@ test('built homepage and every crossing page contain their own useful visible sn
   assert.doesNotMatch(fs.readFileSync('dist/privacy/index.html', 'utf8'), /data-prerender="crossing-snapshot"/);
 });
 
-test('recorded pedestrian-report disappearance preserves the same sitemap and prerender canonicals', () => {
+test('every comparison URL in the crossing catalog has a direct canonical destination', () => {
+  if (!fs.existsSync('dist/index.html')) return;
+  const { crossings } = JSON.parse(fs.readFileSync('dist/data/crossings.json', 'utf8'));
+  const { portToSlug } = buildSlugMap(crossings);
+  const sitemap = fs.readFileSync('dist/sitemap.xml', 'utf8');
+  const check = (route, target) => {
+    const html = fs.readFileSync(path.join('dist', route, 'index.html'), 'utf8');
+    const redirect = route !== target;
+    assert.ok(html.includes(`rel="canonical" href="https://borderpulse.com${target}"`), route);
+    assert.equal(sitemap.includes(`<loc>https://borderpulse.com${route}</loc>`), !redirect, route);
+    assert.ok(sitemap.includes(`<loc>https://borderpulse.com${target}</loc>`), target);
+    assert.equal(html.includes('http-equiv="refresh"'), redirect, route);
+    assert.equal(html.includes('noindex'), redirect, route);
+    if (redirect) assert.ok(html.includes(`content="0; url=${target}"`), route);
+  };
+  for (const crossing of crossings) {
+    const slug = portToSlug[crossing.port_number];
+    const route = `/walk-or-drive/${slug}/`;
+    const target = hasPedestrianLane(crossing) ? route : `/crossing/${slug}/`;
+    check(route, target);
+    for (const [alias, port] of Object.entries(SLUG_ALIASES)) {
+      if (port === crossing.port_number) check(`/walk-or-drive/${alias}/`, target);
+    }
+  }
+  for (const [a, b] of COMPARE_PAIRS) {
+    const route = `/compare/${a}-vs-${b}/`;
+    check(route, route);
+  }
+  check('/compare/el-paso-paso-del-norte-pdn-vs-el-paso-ysleta/', '/compare/el-paso-paso-del-norte-pdn-vs-ysleta/');
+});
+
+test('verified routes persist and other comparisons recover when pedestrian reports return', () => {
   const root = fileURLToPath(new URL('../', import.meta.url));
   const temporary = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-capability-build-'));
   const snapshots = JSON.parse(fs.readFileSync(new URL('./fixtures/walk-drive-capability.json', import.meta.url)));
-  const expected = [
+  const permanent = [
     'https://borderpulse.com/walk-or-drive/progreso-progreso-international-bridge/',
     'https://borderpulse.com/walk-or-drive/santa-teresa-santa-teresa-port-of-entry/',
   ];
@@ -164,20 +198,36 @@ test('recorded pedestrian-report disappearance preserves the same sitemap and pr
     fs.writeFileSync(path.join(temporary, 'package.json'), '{"type":"module"}');
     fs.mkdirSync(path.join(temporary, 'public/data'), { recursive: true });
     const unavailable = { ...snapshots[1], crossings: snapshots[1].crossings.map(c => ({ ...c, port_status: 'Closed', lanes: {} })) };
-    for (const snapshot of [...snapshots, unavailable]) {
+    const active = { status: 'No Delay', delay_minutes: 0, lanes_open: 1 };
+    for (const [snapshot, lane] of [[snapshots[0], active], [snapshots[1], { status: 'N/A' }], [unavailable, null], [snapshots[0], active]]) {
       fs.rmSync(path.join(temporary, 'dist'), { recursive: true, force: true });
       fs.mkdirSync(path.join(temporary, 'dist'));
       fs.copyFileSync(path.join(root, 'index.html'), path.join(temporary, 'dist/index.html'));
       // Donna is a different port; these two source-backed exceptions must not
       // create a pedestrian route there merely because its name says Progreso.
       const data = { ...snapshot, crossings: [...snapshot.crossings,
-        { port_number: '230902', name: 'Progreso - Donna International Bridge', lanes: {} }] };
+        { port_number: '230902', name: 'Progreso - Donna International Bridge', lanes: {} },
+        { port_number: '260802', name: 'San Luis - San Luis II', lanes: { pedestrian_standard: lane } },
+        { port_number: '231001', name: 'Roma', lanes: { pedestrian_standard: lane } }] };
       fs.writeFileSync(path.join(temporary, 'public/data/crossings.json'), JSON.stringify(data));
       for (const script of ['scripts/build-sitemap.mjs', 'scripts/prerender.mjs']) {
         execFileSync(process.execPath, [script], { cwd: temporary, stdio: 'pipe' });
       }
       const sitemap = [...fs.readFileSync(path.join(temporary, 'public/sitemap.xml'), 'utf8')
         .matchAll(/<loc>([^<]+\/walk-or-drive\/[^<]+)<\/loc>/g)].map(m => m[1]).sort();
+      const expected = [...permanent];
+      for (const slug of ['san-luis-san-luis-ii', 'roma']) {
+        if (lane === active) expected.push(`https://borderpulse.com/walk-or-drive/${slug}/`);
+        const target = `/${lane === active ? 'walk-or-drive' : 'crossing'}/${slug}/`;
+        const html = fs.readFileSync(path.join(temporary, 'dist/walk-or-drive', slug, 'index.html'), 'utf8');
+        assert.equal(html.includes('http-equiv="refresh"'), lane !== active, slug);
+        assert.ok(html.includes(`rel="canonical" href="https://borderpulse.com${target}"`), slug);
+        if (slug === 'roma') {
+          const alias = fs.readFileSync(path.join(temporary, 'dist/walk-or-drive/roma-texas/index.html'), 'utf8');
+          assert.ok(alias.includes(`content="0; url=${target}"`), 'legacy alias goes directly to the available page');
+        }
+      }
+      expected.sort();
       assert.deepEqual(sitemap, expected, snapshot.sourceCommit);
       const donna = fs.readFileSync(path.join(temporary, 'dist/walk-or-drive/progreso-donna-international-bridge/index.html'), 'utf8');
       assert.match(donna, /name="robots" content="noindex, follow"/);
