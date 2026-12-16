@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-16 - Search links for planning a crossing
+
+### Changed
+- Both homepages include city reports, guides and planning tools in the initial HTML. The links remain available below the wait report with JavaScript disabled.
+- Best-time pages link to the relevant city, supported walk-or-drive page and existing comparison pairs. Comparisons and walk-or-drive pages link back to hourly patterns and label the CBP snapshot time.
+- Best-time, comparison and walk-or-drive descriptions use the same English and Spanish wording in the app and the page generator. Best-time pages discard the previous crossing's history while loading a new crossing.
+
+### Tests
+- The build checks that ordinary links from the homepage reach every sitemap page. Mobile browser checks follow the planning links without JavaScript. The December 28 experiment, including the existing crossing and guide templates, stays in place.
+
 ## 2026-12-16 - Notify the owner of possible automatic ad redirects
 
 ### Added
