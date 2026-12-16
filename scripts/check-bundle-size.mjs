@@ -48,7 +48,9 @@ const ROUTE_BUDGETS = [
   // 125 -> 126 (2026-12-07): the new camera guides add their index entries and the guide page
   // registers the on-demand camera block and end-of-guide ad spot: 124.5 to 125.2.
   { label: 'guide', route: 'BlogPost', maxGzipKb: 126 },
-  { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
+  // 116 -> 117 (2026-12-16): the holiday border waits data story (EN/ES) adds two index entries:
+  // 115.6 to 116.1. Same per-guide growth as the 2026-12-02 and 2026-12-07 raises above.
+  { label: 'guide index', route: 'Blog', maxGzipKb: 117 },
   // 107 -> 108 (2026-12-11): the best-time page builds its title with fitTitle (detailTitles.js and
   // searchSnippet.js) so the tab title matches the prerendered one and fits in 60 characters:
   // 107.0 to 107.4.
