@@ -3,6 +3,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { weekdayRows, bestTimeTableHtml, hourLabel } from './lib/best-time-html.mjs';
+import { planningLinks } from '../src/lib/planningLinks.js';
+
+test('crossing options only use supported routes and preserve the comparison order', () => {
+  const port = { name: 'Otay Mesa', lanes: { pedestrian_standard: { status: 'N/A' } } };
+  const others = { 'san-ysidro': { name: 'San Ysidro' } };
+  const links = lang => planningLinks(port, 'otay-mesa', others, lang);
+  assert.deepEqual(links('en').map(link => link.path), ['/city/tijuana/', '/compare/san-ysidro-vs-otay-mesa/']);
+  assert.equal(links('es')[0].path, '/ciudad/tijuana/');
+  assert.equal(links('es')[0].label, 'Garitas de Tijuana hoy');
+  assert.match(links('es')[1].label, /Otay Mesa y San Ysidro/);
+  port.lanes.pedestrian_standard.status = 'Delay';
+  assert.ok(links('en').some(link => link.path === '/walk-or-drive/otay-mesa/'));
+  assert.deepEqual(planningLinks({ name: 'Other' }, 'other', {}), []);
+});
 
 const open24 = { name: 'Test Port', hours: '24 hrs/day' };
 const cell = (day, hour, median, samples = 6) => ({ day, hour, median, samples, window_hours: 0, raw_samples: samples });

@@ -15,7 +15,8 @@ import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
 import { WIDGET_META } from '../src/lib/embedWidget.js';
 import { detailDescription, detailTitle, indexDescription, indexTitle } from '../src/lib/laneFlipCopy.js';
 import { LEGAL_PAGES } from '../src/lib/legalPages.js';
-import { bestTimeTitle, compareTitle, walkOrDriveTitle } from '../src/lib/detailTitles.js';
+import { bestTimeDescription, bestTimeTitle } from '../src/lib/bestTimeMeta.js';
+import { compareTitle, walkOrDriveTitle, compareDescription, walkOrDriveDescription } from '../src/lib/detailTitles.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { buildSlugMap } from '../src/lib/slugs.js';
 
@@ -55,6 +56,27 @@ test('the HTML shell carries the same home title and description', () => {
   assert.ok(shell.includes(`<meta name="description" content="${ENGLISH_HOME.description}" />`), 'index.html description');
 });
 
+test('all sitemap pages can be reached through ordinary links in the initial HTML', () => {
+  const dist = new URL('../dist/', import.meta.url);
+  if (!fs.existsSync(new URL('index.html', dist))) return;
+  const sitemap = fs.readFileSync(new URL('sitemap.xml', dist), 'utf8');
+  const paths = new Set([...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => new URL(m[1]).pathname));
+  assert.ok(paths.has('/'));
+  const reached = new Set(['/']);
+  // Set iteration also visits newly added paths. Ignore scripts and the
+  // legacy inert navigation and article copies outside the app.
+  for (const path of reached) {
+    const body = fs.readFileSync(new URL(`.${path}index.html`, dist), 'utf8')
+      .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '')
+      .replace(/<(nav|article)\b[^>]*\binert\b[^>]*>[\s\S]*?<\/\1>/gi, '');
+    for (const [, href] of body.matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["']/gi)) {
+      const next = new URL(href, `https://borderpulse.com${path}`);
+      if (next.origin === 'https://borderpulse.com' && paths.has(next.pathname)) reached.add(next.pathname);
+    }
+  }
+  assert.deepEqual([...paths].filter(path => !reached.has(path)), [], 'unreachable sitemap paths');
+});
+
 test('every city report fits in English and Spanish', () => {
   for (const city of REPORT_CITIES) {
     for (const lang of ['en', 'es']) fits(`${city.id} ${lang}`, cityReportMeta(city, lang));
@@ -72,19 +94,32 @@ test('widget guide and Lane Flip Watch fit', () => {
   }
 });
 
-test('best-time, compare and walk-or-drive titles fit (2026-12-11)', () => {
+test('best-time, compare and walk-or-drive titles and descriptions fit in both languages', () => {
   const { crossings } = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
   const { portToSlug } = buildSlugMap(crossings);
   const bySlug = Object.fromEntries(crossings.map(c => [portToSlug[c.port_number], c]));
-  const short = (label, title) => assert.ok(len(title) <= TITLE_MAX, `${label} title is ${len(title)}: ${title}`);
   for (const lang of ['en', 'es']) {
     for (const c of crossings) {
-      short(`best time ${c.name} ${lang}`, bestTimeTitle(c.name, lang));
-      short(`walk or drive ${c.name} ${lang}`, walkOrDriveTitle(c.name, lang));
+      for (const data of [null, { overall_best_hour: 12, overall_best_median: 120 }]) {
+        fits(`best time ${c.name} ${lang}`, { title: bestTimeTitle(c.name, lang), desc: bestTimeDescription(c.name, data, lang) });
+      }
+      fits(`walk or drive ${c.name} ${lang}`, { title: walkOrDriveTitle(c.name, lang), desc: walkOrDriveDescription(c.name, lang) });
     }
     for (const [a, b] of COMPARE_PAIRS) {
-      if (bySlug[a] && bySlug[b]) short(`compare ${a} ${b} ${lang}`, compareTitle(bySlug[a].name, bySlug[b].name, lang));
+      if (!bySlug[a] || !bySlug[b]) continue;
+      const args = [bySlug[a].name, bySlug[b].name, lang];
+      fits(`compare ${a} ${b} ${lang}`, { title: compareTitle(...args), desc: compareDescription(...args) });
     }
+  }
+});
+
+test('historical snippets preserve midnight and zero, and skip invalid readings', () => {
+  const preview = (hour, median, lang) => bestTimeDescription('Nogales', { overall_best_hour: hour, overall_best_median: median }, lang);
+  assert.match(preview(0, 0), /12 AM .*0 min/);
+  assert.match(preview(13, 15, 'es'), /a la 1 PM/);
+  assert.match(preview(12, 10, 'es'), /a las 12 PM/);
+  for (const [hour, median] of [[null, 1], [14, null], [25, 5], [5, -1]]) {
+    assert.equal(preview(hour, median), bestTimeDescription('Nogales', null));
   }
 });
 
