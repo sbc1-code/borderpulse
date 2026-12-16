@@ -40,7 +40,38 @@ export function privacyParagraphs(lang = 'en') {
 
 // Sections added Dec 1, 2026: who handles data, U.S. state rights, Europe,
 // retention, children, requests and changes. Describe what runs today.
+export const PRIVACY_UPDATED = {
+  en: 'Updated: December 16, 2026.',
+  es: 'Actualizado: 16 de diciembre de 2026.',
+};
+
 const rightsSections = [
+  {
+    id: 'operator',
+    heading: { en: 'Who runs BorderPulse', es: 'Quién opera BorderPulse' },
+    paragraphs: {
+      en: [
+        'BorderPulse is run by DIGITO, which decides how the information described on this page is used. Mailing address: DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. Email: hello@borderpulse.com.',
+      ],
+      es: [
+        'BorderPulse lo opera DIGITO, que es el responsable de decidir cómo se usa la información descrita en esta página. Domicilio para correspondencia: DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. Correo: hello@borderpulse.com.',
+      ],
+    },
+  },
+  {
+    id: 'health-data',
+    heading: { en: 'Health information in clinic requests', es: 'Información de salud en solicitudes a clínicas' },
+    paragraphs: {
+      en: [
+        'The treatment you name in a clinic request can be health information, and some U.S. states, such as Washington and Nevada, treat it as consumer health data. BorderPulse collects it only when you send a request, uses it only to answer that request, and passes it to a clinic only after you check the consent box on the form. The clinic is an independent business that answers under its own privacy notice, and it may be a BorderPulse sponsor. BorderPulse does not sell this information or use it for advertising.',
+        'You can withdraw your consent, or ask to see or delete your request, by emailing hello@borderpulse.com. Withdrawing stops BorderPulse from passing on your request; a clinic that already received it keeps its own copy under its own policies.',
+      ],
+      es: [
+        'El tratamiento que mencionas en una solicitud a una clínica puede ser información de salud, y algunos estados de EE. UU., como Washington y Nevada, la consideran datos de salud del consumidor. En México es un dato personal sensible. BorderPulse la recibe solo cuando envías una solicitud, la usa solo para atenderla y la pasa a una clínica solo después de que marcas la casilla de consentimiento del formulario. La clínica es un negocio independiente que responde bajo su propio aviso de privacidad, y puede ser patrocinador de BorderPulse. BorderPulse no vende esta información ni la usa para publicidad.',
+        'Puedes retirar tu consentimiento, o pedir ver o borrar tu solicitud, escribiendo a hello@borderpulse.com. Al retirarlo, BorderPulse deja de pasar tu solicitud; una clínica que ya la recibió guarda su propia copia según sus propias políticas.',
+      ],
+    },
+  },
   {
     id: 'service-providers',
     heading: { en: 'Services that handle data', es: 'Servicios que manejan datos' },

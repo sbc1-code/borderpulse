@@ -4,8 +4,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { LEGAL_PAGES, LEGAL_ROUTES, legalPage, LEGAL_LINK_LABELS } from '../src/lib/legalPages.js';
-import { privacyRightsSections, privacyParagraphs } from '../src/lib/privacyParagraphs.js';
+import { LEGAL_PAGES, LEGAL_ROUTES, legalPage, LEGAL_LINK_LABELS, OPERATOR } from '../src/lib/legalPages.js';
+import { privacyRightsSections, privacyParagraphs, PRIVACY_UPDATED } from '../src/lib/privacyParagraphs.js';
 import { adOptOutReason, saleOptOut, globalPrivacyControl, setAdOptOut, AD_OPT_OUT_KEY } from '../src/lib/adChoice.js';
 import { isMedicalGuide } from '../src/lib/medicalGuide.js';
 import { PREPARED_LEGAL_TEXT } from '../src/lib/preparedLegalText.js';
@@ -129,4 +129,26 @@ test('prepared text is not rendered anywhere yet', () => {
   const importers = files.filter((f) => !f.endsWith('preparedLegalText.js') && !f.endsWith('test-legal-pages.mjs') && read(f).includes('preparedLegalText'));
   assert.deepEqual(importers, []);
   for (const key of ['paidAccess', 'alertsConsent']) assert.equal(PREPARED_LEGAL_TEXT[key].status, 'draft');
+});
+
+test('the operator and its mailing address appear on every legal page, the privacy notice and the footer', () => {
+  const street = '5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117';
+  assert.ok(OPERATOR.address.startsWith(street) && OPERATOR.addressEs.startsWith(street));
+  for (const [key, page] of Object.entries(LEGAL_PAGES)) {
+    for (const lang of ['en', 'es']) {
+      const text = allText(page[lang]);
+      assert.ok(text.includes(OPERATOR.name) && text.includes(street), `${key} ${lang} names the operator and address`);
+    }
+  }
+  for (const lang of ['en', 'es']) {
+    const operator = privacyRightsSections(lang).find((s) => s.id === 'operator');
+    assert.ok(operator && allText(operator).includes(street), `privacy ${lang} operator section`);
+    assert.ok(privacyRightsSections(lang).some((s) => s.id === 'health-data'), `privacy ${lang} health data section`);
+  }
+  const layout = read('src/Layout.jsx');
+  assert.equal(layout.split(street).length - 1, 2, 'footer names the operator in both languages');
+  assert.doesNotMatch(layout, /digito\.technology/i, 'operator line, not a cross-promotion link (DECISIONS 2026-08-16)');
+  assert.doesNotMatch(allText(LEGAL_PAGES) + allText(privacyRightsSections('en')), /\bLLC\b|\bInc\.?\b|Corporation/, 'no entity type until the owner confirms one');
+  for (const file of ['src/pages/Privacy.jsx', 'scripts/prerender.mjs']) assert.match(read(file), /PRIVACY_UPDATED\[/, `${file} uses the shared privacy date`);
+  assert.match(PRIVACY_UPDATED.en, /^Updated: /);
 });

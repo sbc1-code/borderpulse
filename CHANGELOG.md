@@ -9,6 +9,45 @@
 ### Tests
 - `scripts/check-lane-flips.mjs` now finds Lane flips in the phone menu and, on desktop, in the footer. `test:routes` 790 navigations pass; `test:bundle` shell 83.0/84 KB.
 
+## 2026-12-16 - Best-time pages: the weekday table is in the first HTML
+
+### Changed
+- Before: the prerendered HTML of each `/best-time/<slug>/` page (42 pages) had about 56 words: the h1, the description and one lightest-hour line. The weekday detail only appeared after JavaScript ran.
+- After: each page's HTML also carries a table of the lightest and heaviest eligible hour for every weekday with data, the 30-day median over all standard-passenger reports, and a line saying these are past patterns, not a forecast. San Ysidro went from about 56 to 205 words. Eligibility is the React page's own (`eligibleHourEntries`: at least 5 reports in the cell, inside CBP's posted hours), so the two cannot disagree. A crossing with no eligible hour says so instead of showing a table.
+- No title, meta description, h1, canonical or ad slot changed. Crossing and cruce pages are left alone until the measurement window closes on 2026-12-28 (ROADMAP).
+
+### Tests
+- `scripts/test-best-time-html.mjs` (in `test:metadata`): sparse cells never become the lightest or heaviest hour, the row format, the no-data message, no em dashes. `test:routes` 790 navigations pass.
+
+## 2026-12-16 - About page says what the site is, who runs it, how it is paid for and how to reach it (EN/ES)
+
+### Changed
+- Before: the About page opened with one sentence, and its prerendered HTML (what a crawler or an ad reviewer reads first) was 1 sentence long. It named no operator and no way to make contact.
+- After: the page and its prerendered HTML share `src/lib/aboutContent.js`: what BorderPulse does, where the waits come from (CBP, shown as reported, estimates labeled, no official southbound waits), who runs it (DIGITO, no entity type), how it is paid for (labeled ads and sponsor cards, never above the waits), and a Contact section (hello@borderpulse.com and the DIGITO mailing address), plus links to methodology, disclosures, privacy, terms and the advertise page. The prerendered page went from about 30 to 340 words. The stats, data notes and quick links stay.
+- Footer: a "Contact" / "Contacto" link to `/about/#contact` in the site row.
+- Why now: Google AdSense approval is pending, and its review looks for clear site ownership, contact information and enough original content on the pages it reads.
+- No title, meta description, canonical or ad slot changed.
+
+### Tests
+- `scripts/test-about-page.mjs` (in `test:metadata`): EN/ES section and paragraph parity, the contact section names email, operator and address in both languages, no promises, em dashes or entity type, Spanish says "la línea", and the page, prerender and footer use the shared text. `test:bundle` shell 82.9/84 KB; `test:routes` 790 navigations pass.
+
+## 2026-12-16 - Legal pages name the operator and its mailing address; health data section in the privacy notice (EN/ES)
+
+### Changed
+- Before: the privacy notice, terms, disclosures and accessibility pages said "BorderPulse" with no operator and no postal address, which the EU/UK rules and Mexico's data law ask a privacy notice to give, and which commercial email needs.
+- After: each page names DIGITO as the operator with its mailing address (5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117), in English and Spanish. The privacy notice opens its added sections with "Who runs BorderPulse" / "Quién opera BorderPulse"; the terms say that "BorderPulse" means the site and DIGITO as its operator; the disclosures and the accessibility page give the address. The footer adds one line: "Run by DIGITO, ..." / "Opera DIGITO, ...". Plain text, no link to DIGITO's site (DECISIONS.md 2026-12-16). No entity type is stated.
+- Terms, disclosures and accessibility are dated December 16, 2026. The privacy date now comes from one constant (`PRIVACY_UPDATED` in `src/lib/privacyParagraphs.js`) used by both the page and the prerender, instead of two hand-typed copies.
+
+### Added
+- Privacy notice: "Health information in clinic requests" / "Información de salud en solicitudes a clínicas". The treatment named in a clinic request can be consumer health data under Washington and Nevada law (and is sensitive personal data in Mexico). It says what is collected, that it is passed to a clinic only after the consent box is checked, that the clinic may be a sponsor and answers under its own notice, that it is not sold or used for ads, and how to withdraw consent or have it deleted. The consent sentence already travels in each request email.
+
+### Unchanged
+- No title, meta description, h1, canonical, hreflang, sitemap entry or ad slot changed on any page, including the 15 bridge pages and the prescription guide frozen until 2026-12-28.
+
+### Tests
+- `scripts/test-legal-pages.mjs`: every legal page in both languages names the operator and address, the privacy notice has the operator and health data sections in both languages, the footer carries the line in both languages with no DIGITO link, no entity type appears, and the privacy page and prerender use the shared date.
+- All unit suites, `test:bundle` (shell 83.0/84 KB) and `test:routes` (790 browser navigations) pass.
+
 ## 2026-12-11 - Shorter best-time, compare and walk-or-drive titles
 
 ### Fixed
