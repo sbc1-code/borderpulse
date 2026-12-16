@@ -35,8 +35,9 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Only handle same-origin requests
-  if (url.origin !== location.origin) return;
+  // Only cache same-origin reads. Leave keepalive reports and other POSTs
+  // to the browser, even while the sending document is navigating away.
+  if (request.method !== 'GET' || url.origin !== location.origin) return;
 
   // The live endpoint already has a shared Vercel CDN cache. Do not add an
   // unbounded offline cache here: dataService owns the timestamped fallback.
