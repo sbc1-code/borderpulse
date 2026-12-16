@@ -4,12 +4,13 @@
 // posts (see src/content/blog/*.mdx as of 2026-05-16). Goal is to give search
 // crawlers a textual body for each blog post inside the prerendered HTML.
 //
-// Out of scope: code fences, tables, images, footnotes, raw HTML, MDX
+// Out of scope: code fences, images, footnotes, raw HTML, MDX
 // expressions ({...}). If a future post uses one of these, extend here.
 //
 // Handled:
 //   - ATX headings (#, ##, ### ...)
 //   - Paragraphs, blank-line-separated
+//   - Pipe tables with a header and a Markdown separator row
 //   - Ordered lists (1.), unordered lists (-, *)
 //   - Inline **bold**, *italic*, `code`, [text](url)
 //   - <BestTimeChart .../>  -> dropped (chart, no textual value)
@@ -92,6 +93,33 @@ function expandOfficialSource(body) {
   );
 }
 
+// The visible article uses remark-gfm. Mirror the pipe-delimited tables used
+// in guides here, keeping each value associated with its column heading.
+function tableCells(line) {
+  const row = line?.trim();
+  if (!row?.startsWith('|') || !row.endsWith('|') || row.length < 3) return null;
+  return row.slice(1, -1).split(/(?<!\\)\|/).map(cell => cell.trim().replaceAll('\\|', '|'));
+}
+
+function readTable(lines, start) {
+  const headers = tableCells(lines[start]);
+  if (!headers) return null;
+  const separator = tableCells(lines[start + 1]);
+  if (separator?.length !== headers.length || !separator.every(cell => /^:?-+:?$/.test(cell))) return null;
+
+  const head = headers.map(cell => `<th scope="col">${renderInline(cell)}</th>`).join('');
+  const rows = [];
+  let next = start + 2;
+  for (; next < lines.length; next++) {
+    const cells = tableCells(lines[next]);
+    if (!cells) break;
+    // Leave irregular tables as text rather than losing a value.
+    if (cells.length !== headers.length) return null;
+    rows.push(`<tr>${cells.map(cell => `<td>${renderInline(cell)}</td>`).join('')}</tr>`);
+  }
+  return { next, html: `<table><thead><tr>${head}</tr></thead><tbody>${rows.join('')}</tbody></table>` };
+}
+
 // Walk lines, group into blocks, emit HTML.
 function renderBlocks(body) {
   const lines = body.split(/\r?\n/);
@@ -116,6 +144,16 @@ function renderBlocks(body) {
       flushParagraph(paragraph);
       i++;
       continue;
+    }
+
+    if (trimmed.startsWith('|')) {
+      const table = readTable(lines, i);
+      if (table) {
+        flushParagraph(paragraph);
+        out.push(table.html);
+        i = table.next;
+        continue;
+      }
     }
 
     // Heading.

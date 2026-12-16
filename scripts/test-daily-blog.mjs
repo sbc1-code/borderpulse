@@ -12,6 +12,26 @@ import { compile } from '@mdx-js/mdx';
 import remarkFrontmatter from 'remark-frontmatter';
 import remarkMdxFrontmatter from './remark-mdx-frontmatter-local.mjs';
 import { mdxBodyToHtml } from './lib/mdx-to-html.mjs';
+
+test('guide snapshots keep table headers, values and safe inline links together', () => {
+  const html = mdxBodyToHtml([
+    'Antes', '| Cruce | **Espera** |', '|:---|---:|',
+    '| [B&M](/cruce/bm/) | 12 min |', '| <b> \\| Norte | [bad](data:text/html,x) |',
+    '## Después',
+  ].join('\r\n'));
+  assert.equal(html, '<p>Antes</p>\n<table><thead><tr><th scope="col">Cruce</th>' +
+    '<th scope="col"><strong>Espera</strong></th></tr></thead><tbody>' +
+    '<tr><td><a href="/cruce/bm/">B&amp;M</a></td><td>12 min</td></tr>' +
+    '<tr><td>&lt;b&gt; | Norte</td><td><a href="#">bad</a></td></tr>' +
+    '</tbody></table>\n<h2>Después</h2>');
+});
+
+test('pipes without a matching table structure remain readable text', () => {
+  for (const text of ['| El Paso | Juárez |', '| A | B |\n|---|', '| A | B |\n|---|---|\n| 1 | 2 | 3 |']) {
+    assert.equal(mdxBodyToHtml(text), `<p>${text.replaceAll('\n', ' ')}</p>`);
+  }
+});
+
 const now = Date.parse('2026-10-29T15:37:00.000Z');
 const sha = 'a'.repeat(40);
 function inputs() {
