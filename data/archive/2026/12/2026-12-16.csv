@@ -1305,3 +1305,22 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-16T07:08:20.324Z,250501,250501,pedestrian_ready,N/A,,,,12/15/2026 23:01:23,Closed
 2026-12-16T07:08:20.324Z,250501,250501,commercial_standard,Lanes Closed,,,,12/15/2026 23:01:23,Closed
 2026-12-16T07:08:20.324Z,250501,250501,commercial_fast,N/A,,,,12/15/2026 23:01:23,Closed
+2026-12-16T07:23:00.863Z,240104,240104,passenger_standard,Lanes Closed,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,240104,240104,passenger_ready,delay,40,1,At Midnight MST,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,240104,240104,passenger_sentri,no delay,1,2,At Midnight MST,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,240104,240104,pedestrian_standard,no delay,1,2,At Midnight MST,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,240104,240104,pedestrian_ready,N/A,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,240104,240104,commercial_standard,Lanes Closed,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,240104,240104,commercial_fast,Lanes Closed,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,230401,230401,passenger_sentri,no delay,0,1,At 3:00 am CST,12/16/2026 01:21:25,Open
+2026-12-16T07:23:00.863Z,230401,230401,pedestrian_standard,no delay,0,1,At 3:00 am CST,12/16/2026 01:21:25,Open
+2026-12-16T07:23:00.863Z,230401,230401,pedestrian_ready,no delay,0,1,At 3:00 am CST,12/16/2026 01:21:25,Open
+2026-12-16T07:23:00.863Z,230402,230402,passenger_standard,no delay,0,1,At 3:00 am CST,12/16/2026 01:21:25,Open
+2026-12-16T07:23:00.863Z,230402,230402,passenger_ready,no delay,0,2,At 3:00 am CST,12/16/2026 01:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,passenger_standard,no delay,5,3,At Midnight MST,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,passenger_ready,Lanes Closed,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,passenger_sentri,no delay,5,1,At Midnight MST,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,pedestrian_standard,no delay,5,3,At Midnight MST,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,pedestrian_ready,Lanes Closed,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,commercial_standard,N/A,,,,12/16/2026 00:21:25,Open
+2026-12-16T07:23:00.863Z,260801,260801,commercial_fast,N/A,,,,12/16/2026 00:21:25,Open
