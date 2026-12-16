@@ -19,7 +19,8 @@ import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
 import { aboutContent } from '../src/lib/aboutContent.js';
 import { bestTimeTableHtml } from './lib/best-time-html.mjs';
-import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
+import { blogPostTitle } from '../src/lib/searchSnippet.js';
+import { crossingSearchDescription, crossingSearchHeading, crossingSearchName, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { crossingFaq, crossingFaqJsonLd } from '../src/lib/crossingFaq.js';
 import { googlePrivacyNotice } from '../src/lib/googlePrivacyNotice.js';
@@ -123,7 +124,7 @@ function renderBlogIndexHead(posts) {
 }
 
 function renderBlogPostHead(post, author, allPosts) {
-  const title = `${post.title} | Border Pulse`;
+  const title = blogPostTitle(post.title);
   const desc = post.description;
   const canonical = `${BASE}/blog/${post.slug}/`;
   const ogImage = post.ogImage || `${BASE}/og/blog/${post.slug}.png`;
@@ -391,30 +392,15 @@ function renderRedirectPage(targetUrl) {
 `;
 }
 
-// Ports whose search snippets are held for a Search Console read (see
-// scripts/test-frozen-search-snippets.mjs). Their link text stays as it was
-// until that window closes, so the read measures only the title change.
-function measuredPorts() {
-  try {
-    const fixture = JSON.parse(fs.readFileSync(path.resolve(root, 'scripts/fixtures/frozen-search-snippets.json'), 'utf8'));
-    if (Date.now() > Date.parse(`${fixture.frozen_until}T00:00:00Z`) + 36 * 60 * 60 * 1000) return new Set();
-    return new Set(fixture.bridges.map((b) => String(b.input.port_number)));
-  } catch {
-    return new Set();
-  }
-}
-
 // Link text names the crossing the way its page heading does, so the links
 // pointing at a crossing page carry the words people search for it.
 function injectCrawlableLinks(html, crossings, portToSlug, posts) {
-  const held = measuredPorts();
   const crossingLinks = crossings
     .flatMap((c) => {
       const slug = portToSlug[c.port_number];
       if (!slug) return [];
-      const keep = held.has(String(c.port_number));
-      const en = keep ? `${c.name} wait times` : crossingSearchHeading(c, 'en');
-      const es = keep ? `Tiempos de espera en ${c.name}` : crossingSearchHeading(c, 'es');
+      const en = crossingSearchHeading(c, 'en');
+      const es = crossingSearchHeading(c, 'es');
       return [
         `    <li><a href="/crossing/${slug}/">${esc(en)}</a></li>`,
         `    <li><a href="/cruce/${slug}/">${esc(es)}</a></li>`,
@@ -617,7 +603,7 @@ async function main() {
       } catch {}
     }
     const head = renderCrossingHead(c, slug, aggregate, 'en', { fetchedAt: doc.fetched_at, pages });
-    const html = injectSnapshot(rewriteIndex(originalIndex, head), snapshotHtml([c], portToSlug, doc.fetched_at, true));
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), snapshotHtml([c], portToSlug, doc.fetched_at, true, { history: bestTimeTableHtml(c, aggregate) }));
     const outDir = path.resolve(distDir, 'crossing', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -626,7 +612,7 @@ async function main() {
     const esCrossingHead = renderCrossingHead(c, slug, aggregate, 'es', { fetchedAt: doc.fetched_at, pages });
     const esCrossingHtml = injectSnapshot(
       rewriteIndex(originalIndex, esCrossingHead),
-      snapshotHtml([c], portToSlug, doc.fetched_at, true, { lang: 'es' }),
+      snapshotHtml([c], portToSlug, doc.fetched_at, true, { lang: 'es', history: bestTimeTableHtml(c, aggregate, { lang: 'es', name: crossingSearchName(c, 'es') }) }),
       { lang: 'es' },
     );
     const esOutDir = path.resolve(distDir, 'cruce', slug);

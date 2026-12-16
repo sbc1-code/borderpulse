@@ -31,7 +31,8 @@ export async function checkNoJsReports(browser, baseUrl) {
     await report.getByRole('link', { name: 'Santa Fe · Paso del Norte', exact: true }).click();
     await page.getByRole('heading', { name: 'Santa Fe Bridge (Paso del Norte) El Paso wait times', exact: true }).waitFor();
     const crossing = page.locator('[data-prerender="crossing-snapshot"]');
-    assert.equal(await crossing.locator('tbody tr').count(), 1);
+    assert.equal(await crossing.locator('table').first().locator('tbody tr').count(), 1, 'one current-wait row');
+    await crossing.getByRole('heading', { name: 'Lightest and heaviest hour by day', exact: true }).waitFor();
     assert.ok(await crossing.getByRole('link', { name: 'View official camera sources: Fideicomiso de Puentes Fronterizos de Chihuahua', exact: true }).isVisible());
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'no-JS crossing must fit mobile viewport');
     await page.goto(new URL('/es/', baseUrl).href);

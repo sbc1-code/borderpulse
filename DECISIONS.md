@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · The Dec 28 search-snippet hold is lifted early
+
+Owner, 2026-12-16: "why would I wait until December 28th? Let's just keep it rolling." Title, description and body changes on the 15 bridge pages and the prescription guides ship now instead of after the measurement window. The Search Console read of the Nov 30 title change will be blended with these changes; read it as one combined before/after.
+
 ## 2026-12-16 · Cameras take the main-menu spot of Lane flips and Atlas
 
 Owner, 2026-12-16: go ahead with the review's fixes. Menu space goes to what people search for: camera queries show measured demand, Lane flips and Atlas drew about 25 to 28 views a month. Both pages stay one tap away in the phone menu and in the footer; nothing is removed.

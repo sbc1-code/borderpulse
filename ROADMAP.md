@@ -191,9 +191,9 @@ Ranked roughly by leverage. Pick what fits the available time.
 
 ### Search snippet follow-ups (added 2026-12-02)
 - [x] Shorten the best-time, compare and walk-or-drive detail titles with `fitTitle` (2026-12-11, `src/lib/detailTitles.js`; all 101 prerendered pages now 60 characters or under).
-- After the measurement window closes on 2026-12-28: read the 15 frozen pages in Search Console, then apply the same limits to the crossing, cruce and blog templates.
-- After 2026-12-28: give crossing and cruce pages the same treatment the best-time pages got on 2026-12-16 (the lightest/heaviest hour by day and the 30-day median in the prerendered HTML). Held so body changes do not blur the title measurement on the 15 frozen bridge pages.
-- After 2026-12-28: fix the Spanish crossing meta "cerca de las 1 AM" to "cerca de la 1 AM" (hour 1 takes "la"), and switch the "| Border Pulse" title suffix to "BorderPulse".
+- [x] Title limits on crossing, cruce and blog templates (2026-12-16, hold lifted early by the owner).
+- [x] Crossing and cruce pages carry the weekday lightest/heaviest table and 30-day median in the prerendered HTML (2026-12-16).
+- [x] Spanish "cerca de la 1 AM" and the "| BorderPulse" suffix (2026-12-16).
 - Recheck "san ysidro" (pos 34) and "border wait times" (pos 22) about 4 weeks after the snippet PR merges, to see whether crossing pages took those searches from the homepage.
 
 ### Active execution queue — 2026-08-06 audit
@@ -439,7 +439,7 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 Brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`. Shipped work: CHANGELOG 2026-12-01. Decisions: DECISIONS 2026-12-01.
 
 - [x] Shell (phone tab bar, desktop top bar, footer with city reports), answer-first crossing page, by-city home, My crossing, install card, WhatsApp share with the numbers, older-report label, one status scale, per-page download budgets.
-- [ ] Read the result on 2026-12-29: 28 days of Umami (`my-crossing-save`, `my-crossing-open`, `install-prompt-*`, `app-installed`, `crossing-share`, `embed-copy`, `guide-open`, pageviews per visit) against the baseline in the project doc (3,360 visitors and 6,160 views in the 30 days to Nov 30), and the Search Console window for the 15 bridge pages and the prescription guide that closes 2026-12-28. Titles, descriptions and h1 on those pages stay frozen until then; `scripts/test-frozen-search-snippets.mjs` turns itself off after that date and should be deleted or re-pinned.
+- [ ] Read the result on 2026-12-29: 28 days of Umami (`my-crossing-save`, `my-crossing-open`, `install-prompt-*`, `app-installed`, `crossing-share`, `embed-copy`, `guide-open`, pageviews per visit) against the baseline in the project doc (3,360 visitors and 6,160 views in the 30 days to Nov 30), and the Search Console window for the 15 bridge pages and the prescription guide that closes 2026-12-28. The hold was lifted early on 2026-12-16 and the freeze test removed, so read it as one combined before/after.
 - [ ] Second pass, own PR: city report as one table (lanes down, crossings across), guides index grouped by topic (it is one list of 102 posts, about 25,000 px on a phone), current waits for a medical guide's bridges at its top, and the Spanish leftovers the audit lists ("1 abiertas" on city reports, "esperas en vivo" in the Atlas description).
 - [ ] Back to a long guide loses the reader's place on a phone: leaving the Rio Grande City guide from 11,800 px down and pressing Back returned to about 2,900 px (measured 2026-12-01 at 390 px, plain link and section link alike). The guide body loads on demand, so the page is still short when the browser restores the position. Needs a saved position per history entry, restored after the body is drawn.
 - [x] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.

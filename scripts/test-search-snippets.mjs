@@ -1,9 +1,8 @@
 // Search result titles and descriptions stay short enough to show whole:
 // titles up to 60 characters with the brand suffix, descriptions up to 160.
 // Covers the home pages, about, best-time index, atlas, city reports, widget
-// guide, Lane Flip Watch and legal pages. Crossing pages and the prescription
-// guides are held by scripts/test-frozen-search-snippets.mjs until 2026-12-28;
-// blog posts take their title from each post's frontmatter.
+// guide, Lane Flip Watch, legal pages and crossing pages; blog posts take
+// their title from each post's frontmatter and keep the suffix only if it fits.
 // Run with: node --test scripts/test-search-snippets.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -97,7 +96,36 @@ test('legal pages fit', () => {
 test('Fort Hancock uses the bridge name searchers use (2026-12-04)', async () => {
   const { crossingSearchTitle, crossingSearchHeading } = await import('../src/lib/crossingSeo.js');
   const fortHancock = { port_number: 'l24501', name: 'Fort Hancock', port_name: 'Fort Hancock', crossing_name: 'Fort Hancock' };
-  assert.equal(crossingSearchTitle(fortHancock, 'en'), 'Fort Hancock-El Porvenir Bridge wait times today | Border Pulse');
-  assert.equal(crossingSearchTitle(fortHancock, 'es'), 'Tiempos de espera en el puente Fort Hancock-El Porvenir hoy | Border Pulse');
+  assert.equal(crossingSearchTitle(fortHancock, 'en'), 'Fort Hancock-El Porvenir Bridge wait times today');
+  assert.equal(crossingSearchTitle(fortHancock, 'es'), 'Tiempos de espera en el puente Fort Hancock-El Porvenir hoy');
   assert.equal(crossingSearchHeading(fortHancock, 'es'), 'Tiempos de espera en el puente Fort Hancock-El Porvenir');
+});
+
+test('every crossing title fits 60 characters in both languages, and Spanish says "la 1 AM"', async () => {
+  const { crossingSearchTitle, crossingSearchDescription, spanishHourPhrase } = await import('../src/lib/crossingSeo.js');
+  const { cameraSourceFor } = await import('../src/lib/cameras.js');
+  const doc = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
+  for (const c of doc.crossings) {
+    for (const lang of ['en', 'es']) {
+      const title = crossingSearchTitle(c, lang, cameraSourceFor(c.port_number)?.kind);
+      // Only a name too long for any version may pass 60, and then it stands bare, still saying today/hoy.
+      if ([...title].length > TITLE_MAX) assert.match(title, lang === 'es' ? / hoy$/ : / today$/, `${c.port_number} ${lang}: ${title}`);
+      assert.match(title, lang === 'es' ? / hoy\b/ : / today\b/);
+      assert.doesNotMatch(title, /Border Pulse/);
+    }
+  }
+  assert.equal(spanishHourPhrase(1), 'la 1 AM');
+  assert.equal(spanishHourPhrase(13), 'la 1 PM');
+  assert.equal(spanishHourPhrase(4), 'las 4 AM');
+  assert.equal(spanishHourPhrase(0), 'las 12 AM');
+  const d = crossingSearchDescription(doc.crossings[0], 'es', { bestHour: 1 });
+  assert.match(d, /cerca de la 1 AM/);
+  assert.doesNotMatch(d, /las 1 /);
+});
+
+test('blog titles keep the BorderPulse suffix only when it fits', async () => {
+  const { blogPostTitle } = await import('../src/lib/searchSnippet.js');
+  assert.equal(blogPostTitle('Short guide'), 'Short guide | BorderPulse');
+  const long = 'A very long guide title that already runs past the limit for results';
+  assert.equal(blogPostTitle(long), long);
 });

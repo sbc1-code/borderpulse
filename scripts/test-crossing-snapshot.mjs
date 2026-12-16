@@ -42,7 +42,8 @@ test('single-crossing snapshot has local name and an official camera path', () =
 test('top crossings use the names searchers use, with the Mexican twin city', () => {
   const otay = { port_number: '250601', name: 'Otay Mesa', hours: '24 hrs/day' };
   assert.match(crossingSearchTitle(otay, 'en', 'approach'), /^Otay Mesa \(Tijuana\) border wait times today & road cameras/);
-  assert.match(crossingSearchTitle(otay, 'es', 'approach'), /^Tiempos de espera en la garita de Otay \(Tijuana\) hoy y cámaras viales/);
+  // The Spanish camera words would push this title past 60 characters, so they drop and "hoy" stays.
+  assert.equal(crossingSearchTitle(otay, 'es', 'approach'), 'Tiempos de espera en la garita de Otay (Tijuana) hoy');
   const luke = { port_number: '260201', name: 'Lukeville', hours: '6 am-8 pm' };
   assert.equal(crossingSearchHeading(luke, 'en'), 'Lukeville (Sonoyta) border wait times');
   assert.match(crossingSearchDescription(luke, 'en', { bestHour: 7 }), /^Current Lukeville \(Sonoyta\) wait time from CBP, by lane, posted hours 6 am-8 pm\. .*around 7 AM\.$/);
@@ -107,8 +108,10 @@ test('local naming helps search without changing official identity or canonical 
   assert.ok(crossingSearchTerms({ port_number: '230401', name: 'Laredo - Bridge I' }, PORT_SEARCH_TERMS).includes('nuevo laredo'));
   assert.ok(crossingSearchTerms({ port_number: '260201', name: 'Lukeville' }, PORT_SEARCH_TERMS).includes('rocky point'));
   assert.ok(crossingSearchTerms({ port_number: '260201', name: 'Lukeville' }, PORT_SEARCH_TERMS).includes('puerto penasco'));
-  assert.match(crossingSearchTitle(crossing, 'en', true), /wait times today & cameras/);
-  assert.match(crossingSearchTitle(crossing, 'es', true), /hoy y cámaras/);
+  // Long names keep "today"/"hoy" and drop the camera words before passing 60 characters.
+  assert.match(crossingSearchTitle(crossing, 'en', true), /wait times today/);
+  assert.match(crossingSearchTitle(crossing, 'es', true), / hoy/);
+  assert.equal(crossingSearchTitle({ port_number: '250501', name: 'Tecate' }, 'en', true), 'Tecate border wait times today & cameras | BorderPulse');
 });
 test('mapAppLinks generates Google Maps, Apple Maps, and Waze URLs and respects withheld ports', () => {
   const links = mapAppLinks(32.5437, -117.0287, 'San Ysidro');

@@ -34,3 +34,12 @@ test('no eligible data says so instead of inventing a table', () => {
   assert.match(html, /Not enough CBP reports/);
   assert.match(bestTimeTableHtml(open24, null), /Not enough CBP reports/);
 });
+
+test('Spanish table for /cruce/ pages', () => {
+  const agg = { lookback_days: 30, sample_count: 40, overall_median: 50, by_hour: [cell(1, 3, 10), cell(1, 17, 120)] };
+  const html = bestTimeTableHtml(open24, agg, { lang: 'es', name: 'la garita de prueba' });
+  assert.match(html, /<th scope="row">Lunes<\/th><td>3 AM \(mediana 10 min\)<\/td><td>5 PM \(mediana 120 min\)<\/td>/);
+  assert.match(html, /no un pronóstico/);
+  assert.match(html, /espera mediana en la garita de prueba fue de 50 min/);
+  assert.doesNotMatch(html, /—|Monday|median /);
+});

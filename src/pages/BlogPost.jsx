@@ -9,6 +9,7 @@ import { LangContext } from '@/lib/LangContext';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
 import { blogHreflangs } from '@/lib/hreflang';
+import { blogPostTitle } from '@/lib/searchSnippet';
 import AdsterraBanner from '@/components/ads/AdsterraBanner';
 import { isMedicalGuide } from '@/lib/medicalGuide';
 
@@ -114,7 +115,7 @@ export default function BlogPost() {
   useEffect(() => {
     if (!post) return;
     const fm = post.frontmatter;
-    const title = `${fm.title} | Border Pulse`;
+    const title = blogPostTitle(fm.title);
     const desc = fm.description || fm.title;
     const url = `https://borderpulse.com/blog/${slug}/`;
     const imagePath = fm.ogImage || fm.hero;
