@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Plus } from 'lucide-react';
+import { ArrowLeft, Plus } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
 import { bridgeCameraGuide } from '@/lib/cityShortcuts';
@@ -151,7 +151,7 @@ export default function CityGuide({ lang = 'en' }) {
                   onClick={() => track('city-to-waits', { city: city.id, crossing: row.slug })}
                   className="flex min-h-11 items-center justify-between gap-2 text-sm font-semibold text-slate-900 hover:underline dark:text-white"
                 >
-                  <span>{row.label}</span><ArrowRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+                  <span>{row.label}</span><ArrowLeft aria-hidden="true" className="h-4 w-4 shrink-0 rotate-180" />
                 </Link>
                 {shortest === row.slug && (
                   <p className="mb-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">

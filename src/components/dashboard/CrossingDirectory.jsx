@@ -2,8 +2,8 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 import CrossingRow from '@/components/dashboard/CrossingRow';
-import { groupCrossings, STATE_NAMES } from '@/lib/crossingDirectory';
-import { bridgeCameraGuide, waitComparison } from '@/lib/cityShortcuts';
+import { groupCrossings, STATE_NAMES, waitComparison } from '@/lib/crossingDirectory';
+import { bridgeCameraGuide } from '@/lib/cityShortcuts';
 
 function CameraLink({ city, language }) {
   const guide = bridgeCameraGuide(city?.id, language);

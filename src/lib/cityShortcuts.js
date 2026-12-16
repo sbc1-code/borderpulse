@@ -1,12 +1,4 @@
-// Keep the same destinations in the initial HTML and interactive directory.
-// The city reports compare lanes, while the guides group camera views.
-export function waitComparison(id, lang) {
-  const es = lang === 'es';
-  if (id === 'tijuana') return es ? 'Otay y San Ysidro' : 'Otay Mesa and San Ysidro';
-  if (id === 'nogales') return es ? 'DeConcini, Mariposa y Morley' : 'DeConcini, Mariposa and Morley';
-  return null;
-}
-
+// Keep camera links consistent between the city pages and home directory.
 export function bridgeCameraGuide(id, lang) {
   const es = lang === 'es';
   if (id === 'nuevo-laredo') return {

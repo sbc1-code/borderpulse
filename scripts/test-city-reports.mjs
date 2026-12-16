@@ -10,7 +10,8 @@ import { buildSlugMap } from '../src/lib/slugs.js';
 import { cityReportHtml } from './lib/city-report-html.mjs';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { hasCameras } from '../src/lib/cameraPorts.js';
-import { bridgeCameraGuide, waitComparison } from '../src/lib/cityShortcuts.js';
+import { bridgeCameraGuide } from '../src/lib/cityShortcuts.js';
+import { waitComparison } from '../src/lib/crossingDirectory.js';
 
 test('city shortcuts describe the right comparisons and link to the matching camera guides', () => {
   for (const lang of ['en', 'es']) {

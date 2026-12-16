@@ -16,7 +16,8 @@ import { snapshotStamp } from '../src/lib/postedHours.js';
 import { getPortTimezone } from '../src/components/utils/crossingMeta.js';
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
-import { bridgeCameraGuide, waitComparison } from '../src/lib/cityShortcuts.js';
+import { bridgeCameraGuide } from '../src/lib/cityShortcuts.js';
+import { waitComparison } from '../src/lib/crossingDirectory.js';
 import { bestTimeDescription, bestTimeTitle } from '../src/lib/bestTimeMeta.js';
 import { compareTitle, walkOrDriveTitle, compareDescription, walkOrDriveDescription } from '../src/lib/detailTitles.js';
 import { planningLinks } from '../src/lib/planningLinks.js';
@@ -447,7 +448,7 @@ function homeNavigation(lang, hasPosts) {
   const cities = REPORT_CITIES.map(city => {
     const names = waitComparison(city.id, lang);
     const title = cityReportMeta(city, lang).h1;
-    return [`/${es ? 'ciudad' : 'city'}/${city.id}/`, names ? `${title}: ${names}` : title];
+    return [`/${es ? 'ciudad' : 'city'}/${city.id}/`, names ? `${title} (${names})` : title];
   });
   const cameras = hasPosts ? REPORT_CITIES.map(city => bridgeCameraGuide(city.id, lang))
     .filter(Boolean).map(guide => [guide.href, guide.label]) : [];
