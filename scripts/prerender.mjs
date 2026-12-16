@@ -368,7 +368,7 @@ function applyNoindex(html) {
   );
 }
 
-function renderRedirectPage(targetUrl) {
+function renderRedirectPage(targetUrl, reportLabel = null) {
   // Keep navigation same-origin so aliases are testable in preview and do not
   // make an unnecessary cross-origin round trip in production. Canonical SEO
   // signals stay absolute.
@@ -386,7 +386,7 @@ function renderRedirectPage(targetUrl) {
     <script>window.location.replace(${JSON.stringify(localTarget)} + window.location.search + window.location.hash);</script>
   </head>
   <body>
-    <p>Redirecting to <a href="${esc(targetUrl)}">${esc(targetUrl)}</a>.</p>
+    <p>Redirecting to <a href="${esc(reportLabel ? localTarget : targetUrl)}">${esc(reportLabel || targetUrl)}</a>.</p>
   </body>
 </html>
 `;
@@ -721,10 +721,21 @@ async function main() {
     ['compare/el-paso-paso-del-norte-pdn-vs-el-paso-ysleta', `${BASE}/compare/el-paso-paso-del-norte-pdn-vs-ysleta/`],
     ['walk-or-drive/eagle-pass-bridge-ii', `${BASE}/crossing/eagle-pass-bridge-ii/`],
   ];
-  for (const [legacyPath, target] of legacyRedirects) {
+  // These seven comparison URLs appeared in the December 16 sitemap
+  // (fc187d7ce) and returned 404 when the next feed lost pedestrian data.
+  // Only recover previously published paths. Keep the comparison's existing
+  // link label, leave missing reports out of the sitemap, and let a real
+  // comparison return whenever the shared eligibility check allows it.
+  const priorWalkPorts = new Set(['230201', '230301', '230502', '230503', '230701', '230902', '231001']);
+  for (const c of crossings) {
+    const slug = portToSlug[c.port_number];
+    if (!slug || !priorWalkPorts.has(c.port_number) || hasPedestrianLane(c)) continue;
+    legacyRedirects.push([`walk-or-drive/${slug}`, `${BASE}/crossing/${slug}/`, `${c.name} report`]);
+  }
+  for (const [legacyPath, target, reportLabel] of legacyRedirects) {
     const outDir = path.resolve(distDir, ...legacyPath.split('/'));
     fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(target));
+    fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(target, reportLabel));
     aliasPageCount++;
   }
 

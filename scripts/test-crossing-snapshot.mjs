@@ -179,6 +179,12 @@ test('recorded pedestrian-report disappearance preserves the same sitemap and pr
       const sitemap = [...fs.readFileSync(path.join(temporary, 'public/sitemap.xml'), 'utf8')
         .matchAll(/<loc>([^<]+\/walk-or-drive\/[^<]+)<\/loc>/g)].map(m => m[1]).sort();
       assert.deepEqual(sitemap, expected, snapshot.sourceCommit);
+      const donna = fs.readFileSync(path.join(temporary, 'dist/walk-or-drive/progreso-donna-international-bridge/index.html'), 'utf8');
+      assert.match(donna, /name="robots" content="noindex, follow"/);
+      assert.ok(donna.includes('http-equiv="refresh" content="0; url=/crossing/progreso-donna-international-bridge/"'));
+      assert.ok(donna.includes('rel="canonical" href="https://borderpulse.com/crossing/progreso-donna-international-bridge/"'));
+      assert.ok(donna.includes('href="/crossing/progreso-donna-international-bridge/">Progreso - Donna International Bridge report</a>'));
+      assert.ok(!fs.existsSync(path.join(temporary, 'dist/walk-or-drive/del-rio')), 'never point at an absent crossing');
       const generated = fs.readdirSync(path.join(temporary, 'dist/walk-or-drive')).flatMap(slug => {
         const html = fs.readFileSync(path.join(temporary, 'dist/walk-or-drive', slug, 'index.html'), 'utf8');
         if (/http-equiv="refresh"/.test(html)) return [];

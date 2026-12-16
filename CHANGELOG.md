@@ -12,6 +12,11 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Preserve seven earlier walk-or-drive links
+
+### Fixed
+- Seven former comparison links open the matching crossing report when pedestrian data drops out of the build. Del Rio, Eagle Pass I, Pharr, Anzalduas, Rio Grande City, Donna and Roma retain their normal comparison pages whenever eligible. The fallback pages stay out of the sitemap and make no claims about pedestrian service.
+
 ## 2026-12-16 - Search links for planning a crossing
 
 ### Changed
