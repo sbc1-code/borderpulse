@@ -2,7 +2,6 @@ import { useContext, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Copy, Mail } from 'lucide-react';
 import { LangContext } from '@/lib/LangContext';
-import { track } from '@/lib/analytics';
 import {
   LEAD_INBOX, NOTE_MAX, TREATMENTS, TIMINGS,
   validateRequest, buildRequestEmail, mailtoUrl,
@@ -10,9 +9,8 @@ import {
 
 // "Ask a Juárez clinic" request form for the medical guides. Place it after the
 // guide's main answer, never above it. Submitting opens the visitor's email app
-// with the request addressed to LEAD_INBOX; nothing is sent until they press
-// Send there. Analytics get enum values only (treatment, timing, reply), never
-// a name, number or note.
+// with a draft addressed to LEAD_INBOX. Keep form interactions and the
+// selected treatment out of analytics, even if the draft is abandoned.
 
 const STRINGS = {
   en: {
@@ -34,7 +32,7 @@ const STRINGS = {
     noteHint: 'No diagnoses or medical records, please. The treatment type is enough for a first reply.',
     consent: 'I agree that BorderPulse may share this request with a clinic in Ciudad Juárez that offers this treatment so it can reply to me.',
     submit: 'Write the email',
-    privacy: `Your email app opens with the request addressed to ${LEAD_INBOX}. Nothing is sent until you press Send there. BorderPulse does not provide medical care or vouch for any clinic.`,
+    privacy: `Your email app opens a draft addressed to ${LEAD_INBOX}. Review it before you send it. BorderPulse does not provide medical care or vouch for any clinic.`,
     privacyLink: 'Privacy',
     errors: {
       name: 'Add your name.',
@@ -70,7 +68,7 @@ const STRINGS = {
     noteHint: 'Por favor no incluyas diagnósticos ni expedientes médicos. El tipo de tratamiento basta para una primera respuesta.',
     consent: 'Acepto que BorderPulse comparta esta solicitud con una clínica de Ciudad Juárez que ofrezca este tratamiento para que me responda.',
     submit: 'Escribir el correo',
-    privacy: `Tu app de correo se abre con la solicitud dirigida a ${LEAD_INBOX}. No se envía nada hasta que presiones Enviar ahí. BorderPulse no brinda atención médica ni avala a ninguna clínica.`,
+    privacy: `Tu app de correo abre un borrador dirigido a ${LEAD_INBOX}. Revísalo antes de enviarlo. BorderPulse no brinda atención médica ni avala a ninguna clínica.`,
     privacyLink: 'Privacidad',
     errors: {
       name: 'Escribe tu nombre.',
@@ -108,7 +106,6 @@ export default function ClinicRequest({ topic = 'medical' }) {
   const start = () => {
     if (startedAt.current) return;
     startedAt.current = Date.now();
-    track('clinic-request-start', { slug });
   };
   const set = (key) => (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
@@ -128,7 +125,6 @@ export default function ClinicRequest({ topic = 'medical' }) {
     setErrors(result.errors);
     if (!result.ok) return;
     const email = buildRequestEmail(fields, { lang, slug });
-    track('clinic-request-submit', { slug, treatment: fields.treatment, timing: fields.timing, reply: fields.replyBy, method: 'mailto' });
     setSent(email);
     window.location.href = mailtoUrl(email);
   };
@@ -137,7 +133,6 @@ export default function ClinicRequest({ topic = 'medical' }) {
     try {
       await navigator.clipboard.writeText(`${sent.subject}\n\n${sent.body}`);
       setCopyStatus(t.copied);
-      track('clinic-request-copy', { slug });
     } catch {
       setCopyStatus(t.copyFailed);
     }

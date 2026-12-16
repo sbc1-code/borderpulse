@@ -283,10 +283,9 @@ Work top to bottom; restore product trust before expanding the URL inventory.
       2026-11-30 (used by the clinic request form). Add a lightweight
       business contact path on `/about` or `/methodology`.
 - [ ] **Clinic request endpoint** — requests go by `mailto:` today
-      (DECISIONS 2026-12-01). If `clinic-request-submit` counts run well
-      ahead of emails reaching the inbox, post the same payload to a
-      Vercel function or form service. Needs the owner's yes: new service,
-      personal data held server-side.
+      (DECISIONS 2026-12-01). Measure demand using received emails.
+      A server-side form would require owner approval and review of the
+      personal data involved.
 - [ ] **Embed analytics** — track which sites embed the widget. Needs
       a server (Cloudflare worker or similar). GitHub Pages doesn't
       expose access logs.

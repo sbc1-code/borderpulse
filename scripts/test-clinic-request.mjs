@@ -54,7 +54,8 @@ test('honeypot and too-fast submits are spam; missing fields still show first', 
 test('email goes to the lead inbox with labels, page and consent line', () => {
   const en = buildRequestEmail({ ...good, replyBy: 'whatsapp', whatsapp: '+1 915 555 0123', note: '  Two implants ' }, { lang: 'en', slug: 'dentist-in-juarez-from-el-paso-new-mexico' });
   assert.equal(en.to, LEAD_INBOX);
-  assert.equal(en.subject, 'Juárez clinic request: Implants, bridges or dentures');
+  assert.equal(en.subject, 'Request from BorderPulse');
+  assert.match(en.body, /^Treatment: Implants, bridges or dentures$/m);
   assert.match(en.body, /^Name: Ana Pérez$/m);
   assert.match(en.body, /^Reply by: WhatsApp \+19155550123$/m);
   assert.match(en.body, /^When: This month$/m);
@@ -63,9 +64,15 @@ test('email goes to the lead inbox with labels, page and consent line', () => {
   assert.match(en.body, /Page: https:\/\/borderpulse\.com\/blog\/dentist-in-juarez-from-el-paso-new-mexico\/$/m);
 
   const es = buildRequestEmail(good, { lang: 'es', slug: 'dentista-en-juarez-desde-el-paso-nuevo-mexico' });
-  assert.equal(es.subject, 'Solicitud a clínica en Juárez: Implantes, puentes o dentaduras');
+  assert.equal(es.subject, 'Solicitud desde BorderPulse');
+  assert.match(es.body, /^Tratamiento: Implantes, puentes o dentaduras$/m);
   assert.match(es.body, /^Responder por: Correo/m);
   assert.match(es.body, /^Nota: \(ninguna\)$/m);
+});
+
+test('clinic forms do not report focus, draft creation or copying to analytics', () => {
+  const src = fs.readFileSync(path.join(root, 'src/components/blog/ClinicRequest.jsx'), 'utf8');
+  assert.doesNotMatch(src, /lib\/analytics|\bumami\b|\btrack\s*\(|clinic-request-(start|submit|copy)/i);
 });
 
 test('mailto URL encodes subject and body', () => {
