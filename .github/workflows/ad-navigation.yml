@@ -8,6 +8,7 @@ on:
 permissions:
   contents: read
   issues: write
+  id-token: write
 
 concurrency:
   group: ad-navigation-watch
@@ -29,21 +30,19 @@ jobs:
         with:
           node-version: '24'
       - name: Read recent production warnings privately
-        env:
-          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
         run: |
           set -euo pipefail
           umask 077
-          test -n "$VERCEL_TOKEN"
           node --input-type=module <<'JS'
           import { writeFileSync } from 'node:fs';
-          import { readWarnings } from './scripts/check-ad-navigation.mjs';
-          const latest = await readWarnings(process.env.VERCEL_TOKEN);
+          import { readWarnings, runnerToken } from './scripts/check-ad-navigation.mjs';
+          const manual = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
+          const latest = await readWarnings(await runnerToken(), fetch, manual);
           writeFileSync(process.env.RUNNER_TEMP + '/bp-ad-watch', JSON.stringify(latest));
           JS
       - name: Group alerts and assign the repository owner
         # The overlapping window gives transient issue API failures another
-        # chance on the next poll. Keep log access errors visible separately.
+        # chance on the next poll. Keep polling errors visible separately.
         continue-on-error: true
         uses: actions/github-script@v9
         with:
