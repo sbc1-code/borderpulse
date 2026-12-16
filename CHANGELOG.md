@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-16 - About page says what the site is, who runs it, how it is paid for and how to reach it (EN/ES)
+
+### Changed
+- Before: the About page opened with one sentence, and its prerendered HTML (what a crawler or an ad reviewer reads first) was 1 sentence long. It named no operator and no way to make contact.
+- After: the page and its prerendered HTML share `src/lib/aboutContent.js`: what BorderPulse does, where the waits come from (CBP, shown as reported, estimates labeled, no official southbound waits), who runs it (DIGITO, no entity type), how it is paid for (labeled ads and sponsor cards, never above the waits), and a Contact section (hello@borderpulse.com and the DIGITO mailing address), plus links to methodology, disclosures, privacy, terms and the advertise page. The prerendered page went from about 30 to 340 words. The stats, data notes and quick links stay.
+- Footer: a "Contact" / "Contacto" link to `/about/#contact` in the site row.
+- Why now: Google AdSense approval is pending, and its review looks for clear site ownership, contact information and enough original content on the pages it reads.
+- No title, meta description, canonical or ad slot changed.
+
+### Tests
+- `scripts/test-about-page.mjs` (in `test:metadata`): EN/ES section and paragraph parity, the contact section names email, operator and address in both languages, no promises, em dashes or entity type, Spanish says "la línea", and the page, prerender and footer use the shared text. `test:bundle` shell 82.9/84 KB; `test:routes` 790 navigations pass.
+
 ## 2026-12-16 - Legal pages name the operator and its mailing address; health data section in the privacy notice (EN/ES)
 
 ### Changed
