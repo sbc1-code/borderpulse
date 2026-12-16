@@ -1,5 +1,4 @@
 // Activation requires Google site approval, published CMP messages and owner OK.
-// Keep this false in the preparation release. Existing Adsterra continues.
 export const GOOGLE_ADS_ENABLED = false;
 export const GOOGLE_PUBLISHER = 'ca-pub-7889422382615234';
 export const GOOGLE_SLOT = '2612112583';

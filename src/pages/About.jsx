@@ -170,8 +170,8 @@ export default function About() {
           </li>
           <li>
             {language === 'en'
-              ? <>Third-party ads from Adsterra help support BorderPulse. <Link to="/privacy/#advertising" className="underline">Privacy details</Link>.</>
-              : <>Los anuncios de Adsterra ayudan a mantener BorderPulse. <Link to="/privacidad/#advertising" className="underline">Detalles de privacidad</Link>.</>}
+              ? <>Local businesses support BorderPulse through sponsored listings. <Link to="/privacy/#advertising" className="underline">Privacy details</Link>.</>
+              : <>Los negocios locales apoyan a BorderPulse con anuncios patrocinados. <Link to="/privacidad/#advertising" className="underline">Detalles de privacidad</Link>.</>}
           </li>
           <li>
             {language === 'en'

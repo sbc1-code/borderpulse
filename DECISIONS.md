@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · Cameras take the main-menu spot of Lane flips and Atlas
+
+Owner, 2026-12-16: go ahead with the review's fixes. Menu space goes to what people search for: camera queries show measured demand, Lane flips and Atlas drew about 25 to 28 views a month. Both pages stay one tap away in the phone menu and in the footer; nothing is removed.
+
 ## 2026-12-16 · The legal pages and footer name DIGITO as operator, as plain text
 
 Owner, 2026-12-15 and 2026-12-16: BorderPulse is a DIGITO product and the DIGITO mailing address (5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, an iPostal1 box) is used wherever a business address is needed; "Yes" to the review's legal fixes. A privacy notice has to say who controls the data and where to reach them, so the privacy notice, terms, disclosures, accessibility page and footer name DIGITO and that address. This narrows the 2026-08-16 rule rather than reversing it: no DIGITO logo, catalog or link to digito.technology, only the operator line. No entity type (LLC or other) is stated until the owner confirms one.

@@ -190,10 +190,14 @@ export async function checkLaneFlips(browser, baseUrl, viewport) {
     assert.doesNotMatch(await page.locator('#root').innerText(), /Right now|usually|last 30 days/);
     assert.ok(await fits(page), 'detail overflows');
 
-    const navName = viewport.width < 1024 ? null : 'Main navigation';
-    if (viewport.width < 1024) await page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ }).click();
-    const nav = navName ? page.getByRole('navigation', { name: navName }) : page.locator('#mobile-navigation');
-    await nav.getByRole('link', { name: 'Lane flips' }).waitFor();
+    // Since 2026-12-16 Lane flips lives in the phone menu and the footer, not the desktop main menu.
+    if (viewport.width < 1024) {
+      await page.getByRole('button', { name: /^(Open menu|Abrir menú)$/ }).click();
+      await page.locator('#mobile-navigation').getByRole('link', { name: 'Lane flips' }).waitFor();
+      await page.getByRole('button', { name: /^(Close menu|Cerrar menú)$/ }).click();
+    } else {
+      await page.getByRole('contentinfo').getByRole('link', { name: 'Lane flips' }).waitFor();
+    }
 
     await page.getByRole('button', { name: 'ES, Cambiar a español' }).click();
     await page.getByRole('heading', { level: 1, name: 'Ready y SENTRI frente al carril general en Otay Mesa', exact: true }).waitFor();
@@ -209,7 +213,7 @@ export async function checkLaneFlips(browser, baseUrl, viewport) {
     }
     const spanishNav = viewport.width < 1024
       ? page.locator('#mobile-navigation')
-      : page.getByRole('navigation', { name: 'Navegación principal' });
+      : page.getByRole('contentinfo');
     await spanishNav.getByRole('link', { name: 'Carril rápido' }).waitFor();
 
     feed.fetched_at = new Date(Date.now() - 3 * 60 * 60 * 1000).toISOString();
