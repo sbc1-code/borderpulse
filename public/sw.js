@@ -1,4 +1,4 @@
-const CACHE_NAME = 'borderpulse-v5';
+const CACHE_NAME = 'borderpulse-v6';
 
 // App shell files to pre-cache on install
 const APP_SHELL = [

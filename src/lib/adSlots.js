@@ -1,5 +1,5 @@
-// Pause Adsterra sitewide after reports of visitors being sent away from the site.
-export const ADSTERRA_ENABLED = false;
+// Set to false to pause all Adsterra placements without affecting sponsors.
+export const ADSTERRA_ENABLED = true;
 
 // The second ad position: the end of the page, below everything a reader came for.
 //
