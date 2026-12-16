@@ -72,13 +72,8 @@
 //   sponsor-contact     a business opens the sales email or the media kit; method=email|media-kit,
 //                       source=advertise (the advertise page)
 //
-// Clinic requests (Juárez medical guides, src/components/blog/ClinicRequest.jsx):
-//   clinic-request-start   first focus in the form; slug only
-//   clinic-request-submit  valid form opened the email app; slug, treatment,
-//                          timing, reply=email|whatsapp, method=mailto. Counts
-//                          emails composed, not sent: leads are what reaches
-//                          hello@borderpulse.com
-//   clinic-request-copy    "copy the request" fallback used; slug only
+// Clinic request forms have no analytics events. Even a fixed list of
+// treatment choices can reveal sensitive information.
 //
 // Wait alerts (src/components/dashboard/WaitAlert.jsx, api/alerts.js):
 //   wait-alert-set        alert created; slug, lane, threshold, method=tab|push|email
