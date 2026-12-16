@@ -18,6 +18,7 @@ import { bestTimeTitle, compareTitle, walkOrDriveTitle } from '../src/lib/detail
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
 import { aboutContent } from '../src/lib/aboutContent.js';
+import { bestTimeTableHtml } from './lib/best-time-html.mjs';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { crossingFaq, crossingFaqJsonLd } from '../src/lib/crossingFaq.js';
@@ -1145,6 +1146,7 @@ async function main() {
     <h1>Best time to cross ${esc(c.name)}</h1>
     <p>${esc(head.desc)}</p>
     ${bestH && aggregate?.overall_best_median != null ? `<p>30-day historical lightest hour (standard passenger cars): <strong>${esc(bestH)}</strong> (median ${esc(aggregate.overall_best_median)} min).</p>` : ''}
+    ${bestTimeTableHtml(c, aggregate)}
   </main>`;
     const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
     const outDir = path.resolve(distDir, 'best-time', slug);

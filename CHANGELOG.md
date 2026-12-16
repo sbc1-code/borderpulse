@@ -1,5 +1,15 @@
 # CHANGELOG
 
+## 2026-12-16 - Best-time pages: the weekday table is in the first HTML
+
+### Changed
+- Before: the prerendered HTML of each `/best-time/<slug>/` page (42 pages) had about 56 words: the h1, the description and one lightest-hour line. The weekday detail only appeared after JavaScript ran.
+- After: each page's HTML also carries a table of the lightest and heaviest eligible hour for every weekday with data, the 30-day median over all standard-passenger reports, and a line saying these are past patterns, not a forecast. San Ysidro went from about 56 to 205 words. Eligibility is the React page's own (`eligibleHourEntries`: at least 5 reports in the cell, inside CBP's posted hours), so the two cannot disagree. A crossing with no eligible hour says so instead of showing a table.
+- No title, meta description, h1, canonical or ad slot changed. Crossing and cruce pages are left alone until the measurement window closes on 2026-12-28 (ROADMAP).
+
+### Tests
+- `scripts/test-best-time-html.mjs` (in `test:metadata`): sparse cells never become the lightest or heaviest hour, the row format, the no-data message, no em dashes. `test:routes` 790 navigations pass.
+
 ## 2026-12-16 - About page says what the site is, who runs it, how it is paid for and how to reach it (EN/ES)
 
 ### Changed

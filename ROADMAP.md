@@ -192,6 +192,8 @@ Ranked roughly by leverage. Pick what fits the available time.
 ### Search snippet follow-ups (added 2026-12-02)
 - [x] Shorten the best-time, compare and walk-or-drive detail titles with `fitTitle` (2026-12-11, `src/lib/detailTitles.js`; all 101 prerendered pages now 60 characters or under).
 - After the measurement window closes on 2026-12-28: read the 15 frozen pages in Search Console, then apply the same limits to the crossing, cruce and blog templates.
+- After 2026-12-28: give crossing and cruce pages the same treatment the best-time pages got on 2026-12-16 (the lightest/heaviest hour by day and the 30-day median in the prerendered HTML). Held so body changes do not blur the title measurement on the 15 frozen bridge pages.
+- After 2026-12-28: fix the Spanish crossing meta "cerca de las 1 AM" to "cerca de la 1 AM" (hour 1 takes "la"), and switch the "| Border Pulse" title suffix to "BorderPulse".
 - Recheck "san ysidro" (pos 34) and "border wait times" (pos 22) about 4 weeks after the snippet PR merges, to see whether crossing pages took those searches from the homepage.
 
 ### Active execution queue — 2026-08-06 audit
