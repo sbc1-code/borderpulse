@@ -1,5 +1,4 @@
-// Read the narrowly filtered, private Vercel results locally on the runner.
-// Never put any raw log line, URL, count or request metadata in GitHub.
+// The runner authenticates only to the dedicated BorderPulse endpoint.
 import { readFileSync } from 'node:fs';
 
 export const TITLE = '[ops] Check BorderPulse ad navigation';
@@ -9,21 +8,39 @@ const BODY = [
   'Repeated warnings are grouped here. The monitor closes this issue after a quiet window and opens a new one if the behavior returns.',
 ].join('\n\n');
 
-export function latestWarning(lines, now = Date.now()) {
-  let latest = 0;
-  for (const line of lines.split('\n')) {
-    if (!line.trim()) continue;
-    let entry;
-    try { entry = JSON.parse(line); }
-    catch { throw new Error('Unexpected log format, check the Vercel CLI.'); }
-    if (entry?.requestPath !== '/api/ad-navigation' || entry.requestMethod !== 'POST' ||
-        entry.responseStatusCode !== 204 || entry.environment !== 'production') continue;
-    if (entry.message?.trim() !== 'BP_AD_NAVIGATION_V1' &&
-        !entry.logs?.some(log => log.message?.trim() === 'BP_AD_NAVIGATION_V1')) continue;
-    if (!Number.isFinite(entry.timestamp)) throw new Error('Missing log timestamp.');
-    if (entry.timestamp >= now - 55 * 60_000) latest = Math.max(latest, entry.timestamp);
+const endpoint = 'https://borderpulse.com/api/ad-navigation';
+
+export async function readWarnings(token, fetchImpl = fetch, probe = false) {
+  async function read(check) {
+    const headers = { Authorization: `Bearer ${token}` };
+    if (check) headers['X-BorderPulse-Probe'] = check;
+    const res = await fetchImpl(endpoint, { headers, redirect: 'error', signal: AbortSignal.timeout(15000) });
+    if (!res.ok) throw new Error(`Warning check failed (HTTP ${res.status}).`);
+    try { return await res.json(); }
+    catch { throw new Error('Invalid warning response.'); }
   }
+  if (probe) {
+    const { marker } = await read('start');
+    if (!Number.isFinite(marker) || (await read('read')).marker !== marker) {
+      throw new Error('Temporary cache check failed.');
+    }
+    console.log('Private cache write and read passed.');
+  }
+  const { latest } = await read();
+  if (!Number.isFinite(latest) || latest < 0) throw new Error('Invalid warning status.');
   return latest;
+}
+
+export async function runnerToken() {
+  const { ACTIONS_ID_TOKEN_REQUEST_URL: url, ACTIONS_ID_TOKEN_REQUEST_TOKEN: bearer } = process.env;
+  if (!url || !bearer) throw new Error('Missing GitHub Actions identity.');
+  const res = await fetch(`${url}&audience=${encodeURIComponent(endpoint)}`, {
+    headers: { Authorization: `Bearer ${bearer}` }, redirect: 'error', signal: AbortSignal.timeout(10000),
+  });
+  if (!res.ok) throw new Error(`Identity request failed (HTTP ${res.status}).`);
+  const { value } = await res.json();
+  if (!value) throw new Error('Missing workflow token.');
+  return value;
 }
 
 export async function reconcile({ issues, owner, repo, latest }) {
@@ -47,7 +64,8 @@ export async function reconcile({ issues, owner, repo, latest }) {
 }
 
 export async function check({ github, context, file }) {
-  const latest = latestWarning(readFileSync(file, 'utf8'));
+  const latest = JSON.parse(readFileSync(file, 'utf8'));
+  if (!Number.isFinite(latest)) throw new Error('Invalid warning status.');
   const result = await reconcile({ issues: github.rest.issues, ...context.repo, latest });
   console.log('Ad navigation watch:', result);
 }
