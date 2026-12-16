@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { ADSTERRA_ENABLED } from '../src/lib/adSlots.js';
 
 const containerSelector = '[id="container-180a8c300ca7dd92be799ce6c11cd06a"]';
 const mockCreative = `
@@ -14,9 +15,53 @@ const mockCreative = `
 })();
 `;
 
+async function checkPausedAds(browser, baseUrl) {
+  const paths = [
+    '/', '/es/', '/crossing/san-ysidro/', '/cruce/san-ysidro/',
+    '/blog/live-border-crossing-cameras/', '/blog/camaras-en-vivo-garitas-y-puentes/',
+    '/city/tijuana/', '/best-time/san-ysidro/',
+  ];
+  for (const mobile of [false, true]) {
+    const context = await browser.newContext({
+      viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block', timezoneId: 'America/Los_Angeles',
+    });
+    const forbiddenRequests = [];
+    let popupCount = 0;
+    try {
+      await context.route('**/*', route => {
+        const request = route.request();
+        const url = new URL(request.url());
+        if (url.origin === baseUrl.origin) return route.continue();
+        if (request.isNavigationRequest() || /profitableratecpmnetwork\.com|highperformanceformat\.com|googlesyndication\.com/.test(url.hostname)) {
+          forbiddenRequests.push(url.href);
+        }
+        return route.abort('blockedbyclient');
+      });
+      const page = await context.newPage();
+      page.on('popup', () => { popupCount += 1; });
+      for (const routePath of paths) {
+        const url = new URL(routePath, baseUrl).href;
+        await page.goto(url);
+        const heading = page.locator('#root h1').first();
+        await heading.waitFor();
+        await heading.click();
+        assert.equal(page.url(), url);
+        assert.equal(await page.locator('[data-ad-slot="network"], .adsbygoogle').count(), 0, routePath);
+      }
+      assert.deepEqual(forbiddenRequests, []);
+      assert.equal(popupCount, 0);
+    } finally {
+      await context.close();
+    }
+  }
+  console.log('[ad-slots] PASS: no network ads, popups or off-site navigation across 16 desktop/mobile page loads');
+}
+
 // All non-local traffic is intercepted. The provider script is either aborted
 // or replaced with inert local text, never fetched; no live ads or clicks.
 export async function checkAdSlotDiagnostics(browser, baseUrl) {
+  if (!ADSTERRA_ENABLED) return checkPausedAds(browser, baseUrl);
   for (const mobile of [false, true]) {
     for (const language of ['en', 'es']) {
       for (const outcome of ['ready', 'error']) {
