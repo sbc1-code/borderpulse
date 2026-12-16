@@ -705,24 +705,39 @@ async function main() {
     }
   }
 
+  // All 42 report slugs have had a walk-or-drive page in production.
+  // Resolve both the current slug and its aliases from this build's reports.
+  // Only real comparisons are listed in the sitemap; don't chain redirects.
+  const walkDestinations = new Map();
+  for (const c of crossings) {
+    const slug = portToSlug[c.port_number];
+    if (!slug) continue;
+    const available = hasPedestrianLane(c);
+    walkDestinations.set(slug, {
+      available,
+      url: `${BASE}/${available ? 'walk-or-drive' : 'crossing'}/${slug}/`,
+      // The original Eagle Pass II redirect used the URL itself as its
+      // link text. Preserve that anchor during the search measurement.
+      reportLabel: available || slug === 'eagle-pass-bridge-ii' ? null : `${c.name} report`,
+    });
+  }
+
   for (const [alias, portNumber] of Object.entries(slugs.SLUG_ALIASES || {})) {
     const canonicalSlug = portToSlug[portNumber];
     if (!canonicalSlug || canonicalSlug === alias) continue;
-    const crossing = crossings.find((c) => c.port_number === portNumber);
+    const walk = walkDestinations.get(canonicalSlug);
     // /cruce/ gets the same aliases as /crossing/. Spanish guides linked
     // /cruce/el-paso-ysleta/, which was a hard 404.
     const aliasRoutes = [
       ['crossing', `${BASE}/crossing/${canonicalSlug}/`],
       ['cruce', `${BASE}/cruce/${canonicalSlug}/`],
       ['best-time', `${BASE}/best-time/${canonicalSlug}/`],
+      ['walk-or-drive', walk.url, walk.reportLabel],
     ];
-    if (hasPedestrianLane(crossing)) {
-      aliasRoutes.push(['walk-or-drive', `${BASE}/walk-or-drive/${canonicalSlug}/`]);
-    }
-    for (const [route, target] of aliasRoutes) {
+    for (const [route, target, reportLabel] of aliasRoutes) {
       const outDir = path.resolve(distDir, route, alias);
       fs.mkdirSync(outDir, { recursive: true });
-      fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(target));
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(target, reportLabel));
       aliasPageCount++;
     }
   }
@@ -733,23 +748,11 @@ async function main() {
     ['home', `${BASE}/`],
     ['Dashboard', `${BASE}/`],
     ['compare/el-paso-paso-del-norte-pdn-vs-el-paso-ysleta', `${BASE}/compare/el-paso-paso-del-norte-pdn-vs-ysleta/`],
-    ['walk-or-drive/eagle-pass-bridge-ii', `${BASE}/crossing/eagle-pass-bridge-ii/`],
   ];
-  // These seven comparison URLs appeared in the December 16 sitemap
-  // (fc187d7ce) and returned 404 when the next feed lost pedestrian data.
-  // Only recover previously published paths. Keep the comparison's existing
-  // link label, leave missing reports out of the sitemap, and let a real
-  // comparison return whenever the shared eligibility check allows it.
-  const priorWalkPorts = new Set(['230201', '230301', '230502', '230503', '230701', '230902', '231001']);
-  for (const c of crossings) {
-    const slug = portToSlug[c.port_number];
-    if (!slug || !priorWalkPorts.has(c.port_number) || hasPedestrianLane(c)) continue;
-    legacyRedirects.push([`walk-or-drive/${slug}`, `${BASE}/crossing/${slug}/`, `${c.name} report`]);
-  }
-  for (const [legacyPath, target, reportLabel] of legacyRedirects) {
+  for (const [legacyPath, target] of legacyRedirects) {
     const outDir = path.resolve(distDir, ...legacyPath.split('/'));
     fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(target, reportLabel));
+    fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(target));
     aliasPageCount++;
   }
 
@@ -1239,15 +1242,23 @@ async function main() {
     comparePageCount++;
   }
 
-  // /walk-or-drive/<slug> — generate every route the crossing detail UI can
-  // link to, including ports whose CBP lane is temporarily Update Pending.
+  // Preserve the old URL while a comparison is unavailable. A later build
+  // with an eligible lane replaces the fallback at exactly the same path.
   let walkOrDriveCount = 0;
-  for (const c of crossings.filter(hasPedestrianLane)) {
+  for (const c of crossings) {
     const slug = portToSlug[c.port_number];
     if (!slug) continue;
+    const walk = walkDestinations.get(slug);
+    const outDir = path.resolve(distDir, 'walk-or-drive', slug);
+    fs.mkdirSync(outDir, { recursive: true });
+    if (!walk.available) {
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), renderRedirectPage(walk.url, walk.reportLabel));
+      aliasPageCount++;
+      continue;
+    }
     const title = walkOrDriveTitle(c.name);
     const desc = walkOrDriveDescription(c.name);
-    const canonical = `${BASE}/walk-or-drive/${slug}/`;
+    const canonical = walk.url;
     const ogImage = `${BASE}/og/${slug}.png`;
     const breadcrumb = {
       '@context': 'https://schema.org',
@@ -1273,8 +1284,6 @@ async function main() {
     <p><a href="/best-time/${esc(slug)}/">Best time to cross ${esc(c.name)}</a></p>
   </main>`;
     const html = injectSnapshot(rewriteIndex(originalIndex, head), walkBody);
-    const outDir = path.resolve(distDir, 'walk-or-drive', slug);
-    fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
     walkOrDriveCount++;
   }
