@@ -38,6 +38,7 @@ const COPY = {
     search: 'Search crossings and cities',
     widget: 'Free widget',
     about: 'About',
+    contact: 'Contact',
     methodology: 'Methodology',
     privacy: 'Privacy',
     terms: 'Terms',
@@ -69,6 +70,7 @@ const COPY = {
     search: 'Buscar cruces y ciudades',
     widget: 'Widget gratis',
     about: 'Acerca de',
+    contact: 'Contacto',
     methodology: 'Metodología',
     privacy: 'Privacidad',
     terms: 'Términos',
@@ -358,6 +360,7 @@ export default function Layout({ children }) {
               { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
               { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
               { name: t.about, href: '/about/' },
+              { name: t.contact, href: '/about/#contact' },
             ].map((item) => (
               <Link key={item.href} to={item.href} className="inline-flex min-h-9 items-center px-1.5 underline-offset-2 hover:text-slate-900 hover:underline dark:hover:text-white">
                 {item.name}

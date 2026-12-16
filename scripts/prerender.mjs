@@ -17,6 +17,7 @@ import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
 import { bestTimeTitle, compareTitle, walkOrDriveTitle } from '../src/lib/detailTitles.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
+import { aboutContent } from '../src/lib/aboutContent.js';
 import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle } from '../src/lib/crossingSeo.js';
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { crossingFaq, crossingFaqJsonLd } from '../src/lib/crossingFaq.js';
@@ -973,7 +974,10 @@ async function main() {
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [],
     };
-    const aboutBody = `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/methodology/">Methodology</a> · <a href="/privacy/">Privacy</a></p><h1>About BorderPulse</h1><p>${esc(ABOUT_META.en.description)}</p></main>`;
+    const about = aboutContent('en');
+    const aboutSections = about.sections.map((s) => `<section id="${esc(s.id)}"><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`).join('');
+    const aboutLinks = about.links.map((l) => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join(' · ');
+    const aboutBody = `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a></p><h1>${esc(about.h1)}</h1><p>${esc(about.intro)}</p>${aboutSections}<p>${aboutLinks}</p></main>`;
     const aboutHtml = injectSnapshot(rewriteIndex(originalIndex, aboutHead), aboutBody);
     const outDir = path.resolve(distDir, 'about');
     fs.mkdirSync(outDir, { recursive: true });
