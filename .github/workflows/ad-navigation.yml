@@ -41,9 +41,12 @@ jobs:
             --environment production --since 55m --limit 100 --level warning --status-code 204 \
             --query BP_AD_NAVIGATION_V1 --json --token "$VERCEL_TOKEN" > "$RUNNER_TEMP/bp-ad-watch.jsonl"
       - name: Group alerts and assign the repository owner
+        # The overlapping window gives transient issue API failures another
+        # chance on the next poll. Keep log access errors visible separately.
+        continue-on-error: true
         uses: actions/github-script@v9
         with:
-          retries: 2
+          retries: 3
           script: |
             const { check } = await import('${{ github.workspace }}/scripts/check-ad-navigation.mjs');
             await check({ github, context, file: process.env.RUNNER_TEMP + '/bp-ad-watch.jsonl' });
