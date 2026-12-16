@@ -9,9 +9,20 @@
 
 export const LEGAL_CONTACT = 'hello@borderpulse.com';
 
+// Who runs the site, for the privacy notice (data controller; "responsable"
+// under Mexico's data law), the terms, the disclosures and the footer. Plain
+// text, no outbound link: this names the operator for legal reasons and is not
+// the cross-promotion that DECISIONS.md 2026-08-16 removed. No entity type is
+// stated until the owner confirms one.
+export const OPERATOR = {
+  name: 'DIGITO',
+  address: '5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA',
+  addressEs: '5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
+};
+
 export const LEGAL_UPDATED = {
-  en: 'Updated: December 4, 2026.',
-  es: 'Actualizado: 4 de diciembre de 2026.',
+  en: 'Updated: December 16, 2026.',
+  es: 'Actualizado: 16 de diciembre de 2026.',
 };
 
 const terms = {
@@ -20,7 +31,7 @@ const terms = {
     title: 'Terms of use | BorderPulse',
     description: 'The terms for using BorderPulse: wait times are CBP reports shown as received, forecasts are estimates, guides are information, not advice.',
     h1: 'Terms of use',
-    intro: 'These terms apply when you use borderpulse.com, its widgets and its public data files. By using the site you agree to them. If you do not agree, please do not use the site.',
+    intro: 'These terms apply when you use borderpulse.com, its widgets and its public data files. BorderPulse is run by DIGITO, and in these terms "BorderPulse" means the site and DIGITO as its operator. By using the site you agree to them. If you do not agree, please do not use the site.',
     sections: [
       {
         id: 'wait-times',
@@ -109,7 +120,7 @@ const terms = {
         heading: 'Changes and contact',
         paragraphs: [
           'When these terms change, the date at the bottom of this page changes. Using the site after a change means you accept the updated terms.',
-          'BorderPulse is an independent project. It is not affiliated with U.S. Customs and Border Protection or any government agency. Questions about these terms: hello@borderpulse.com.',
+          'BorderPulse is an independent project run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. It is not affiliated with U.S. Customs and Border Protection or any government agency. Questions about these terms: hello@borderpulse.com.',
         ],
       },
     ],
@@ -118,7 +129,7 @@ const terms = {
     title: 'Términos de uso | BorderPulse',
     description: 'Términos de BorderPulse: la línea viene de los reportes de CBP tal como llegan, los pronósticos son estimaciones y las guías son información, no asesoría.',
     h1: 'Términos de uso',
-    intro: 'Estos términos aplican cuando usas borderpulse.com, sus widgets y sus archivos de datos públicos. Al usar el sitio los aceptas. Si no estás de acuerdo, por favor no uses el sitio.',
+    intro: 'Estos términos aplican cuando usas borderpulse.com, sus widgets y sus archivos de datos públicos. BorderPulse lo opera DIGITO, y en estos términos "BorderPulse" significa el sitio y DIGITO como su operador. Al usar el sitio los aceptas. Si no estás de acuerdo, por favor no uses el sitio.',
     sections: [
       {
         id: 'wait-times',
@@ -207,7 +218,7 @@ const terms = {
         heading: 'Cambios y contacto',
         paragraphs: [
           'Cuando estos términos cambian, cambia la fecha al final de esta página. Usar el sitio después de un cambio significa que aceptas los términos actualizados.',
-          'BorderPulse es un proyecto independiente. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno. Dudas sobre estos términos: hello@borderpulse.com.',
+          'BorderPulse es un proyecto independiente que opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno. Dudas sobre estos términos: hello@borderpulse.com.',
         ],
       },
     ],
@@ -243,7 +254,7 @@ const disclosures = {
         heading: 'Money does not touch the wait data',
         paragraphs: [
           'Sponsors and advertisers do not change wait times, forecasts, best-time pages, rankings or the order in which crossings are listed. Wait times are CBP’s reports as received. Which crossing looks fastest depends only on those reports.',
-          'BorderPulse is not affiliated with U.S. Customs and Border Protection or any government agency.',
+          'BorderPulse is run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. It is not affiliated with U.S. Customs and Border Protection or any government agency.',
         ],
       },
       {
@@ -298,7 +309,7 @@ const disclosures = {
         heading: 'El dinero no toca los datos de la línea',
         paragraphs: [
           'Los patrocinadores y anunciantes no cambian los tiempos de espera, los pronósticos, las páginas de mejor hora, las clasificaciones ni el orden en que aparecen los cruces. La línea es el reporte de CBP tal como llega. Qué cruce se ve más rápido depende solo de esos reportes.',
-          'BorderPulse no está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno.',
+          'BorderPulse lo opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno.',
         ],
       },
       {
@@ -358,7 +369,7 @@ const accessibility = {
         id: 'report',
         heading: 'Report a barrier',
         paragraphs: [
-          'If something on the site is hard to use with your device or assistive technology, email hello@borderpulse.com. Tell us the page, what you were trying to do, and the device, browser and assistive technology you use. We can also send you the information you need another way.',
+          'If something on the site is hard to use with your device or assistive technology, email hello@borderpulse.com. Tell us the page, what you were trying to do, and the device, browser and assistive technology you use. We can also send you the information you need another way. Letters can go to DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA.',
         ],
       },
     ],
@@ -391,7 +402,7 @@ const accessibility = {
         id: 'report',
         heading: 'Reporta una barrera',
         paragraphs: [
-          'Si algo del sitio es difícil de usar con tu dispositivo o tecnología de apoyo, escribe a hello@borderpulse.com. Dinos la página, lo que intentabas hacer y el dispositivo, navegador y tecnología de apoyo que usas. También podemos enviarte la información que necesitas de otra forma.',
+          'Si algo del sitio es difícil de usar con tu dispositivo o tecnología de apoyo, escribe a hello@borderpulse.com. Dinos la página, lo que intentabas hacer y el dispositivo, navegador y tecnología de apoyo que usas. También podemos enviarte la información que necesitas de otra forma. Las cartas pueden enviarse a DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
         ],
       },
     ],

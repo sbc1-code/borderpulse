@@ -21,7 +21,7 @@ import { crossingSearchDescription, crossingSearchHeading, crossingSearchTitle }
 import { cameraSourceFor } from '../src/lib/cameras.js';
 import { crossingFaq, crossingFaqJsonLd } from '../src/lib/crossingFaq.js';
 import { googlePrivacyNotice } from '../src/lib/googlePrivacyNotice.js';
-import { privacyParagraphs, privacyRightsSections } from '../src/lib/privacyParagraphs.js';
+import { privacyParagraphs, privacyRightsSections, PRIVACY_UPDATED } from '../src/lib/privacyParagraphs.js';
 import { LEGAL_ROUTES, legalPage } from '../src/lib/legalPages.js';
 import { CONSOLE_PATH } from '../src/lib/crossingConsole.js';
 import { laneFlipEntries } from '../src/lib/laneFlips.js';
@@ -1025,7 +1025,7 @@ async function main() {
         ])}
         ${section('google-advertising', google.title, google.paragraphs, google.links)}
         ${privacyRightsSections(head.lang).map(s => section(s.id, s.heading, s.paragraphs, s.links)).join('\n        ')}
-        <p>${es ? 'Actualizado: 1 de diciembre de 2026.' : 'Updated: December 1, 2026.'}</p>
+        <p>${PRIVACY_UPDATED[es ? 'es' : 'en']}</p>
       </main>`;
       const html = injectSnapshot(rewriteIndex(originalIndex, head), body);
       fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
