@@ -12,6 +12,23 @@
 ### Tests
 - `scripts/test-about-page.mjs` (in `test:metadata`): EN/ES section and paragraph parity, the contact section names email, operator and address in both languages, no promises, em dashes or entity type, Spanish says "la línea", and the page, prerender and footer use the shared text. `test:bundle` shell 82.9/84 KB; `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Legal pages name the operator and its mailing address; health data section in the privacy notice (EN/ES)
+
+### Changed
+- Before: the privacy notice, terms, disclosures and accessibility pages said "BorderPulse" with no operator and no postal address, which the EU/UK rules and Mexico's data law ask a privacy notice to give, and which commercial email needs.
+- After: each page names DIGITO as the operator with its mailing address (5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117), in English and Spanish. The privacy notice opens its added sections with "Who runs BorderPulse" / "Quién opera BorderPulse"; the terms say that "BorderPulse" means the site and DIGITO as its operator; the disclosures and the accessibility page give the address. The footer adds one line: "Run by DIGITO, ..." / "Opera DIGITO, ...". Plain text, no link to DIGITO's site (DECISIONS.md 2026-12-16). No entity type is stated.
+- Terms, disclosures and accessibility are dated December 16, 2026. The privacy date now comes from one constant (`PRIVACY_UPDATED` in `src/lib/privacyParagraphs.js`) used by both the page and the prerender, instead of two hand-typed copies.
+
+### Added
+- Privacy notice: "Health information in clinic requests" / "Información de salud en solicitudes a clínicas". The treatment named in a clinic request can be consumer health data under Washington and Nevada law (and is sensitive personal data in Mexico). It says what is collected, that it is passed to a clinic only after the consent box is checked, that the clinic may be a sponsor and answers under its own notice, that it is not sold or used for ads, and how to withdraw consent or have it deleted. The consent sentence already travels in each request email.
+
+### Unchanged
+- No title, meta description, h1, canonical, hreflang, sitemap entry or ad slot changed on any page, including the 15 bridge pages and the prescription guide frozen until 2026-12-28.
+
+### Tests
+- `scripts/test-legal-pages.mjs`: every legal page in both languages names the operator and address, the privacy notice has the operator and health data sections in both languages, the footer carries the line in both languages with no DIGITO link, no entity type appears, and the privacy page and prerender use the shared date.
+- All unit suites, `test:bundle` (shell 83.0/84 KB) and `test:routes` (790 browser navigations) pass.
+
 ## 2026-12-11 - Shorter best-time, compare and walk-or-drive titles
 
 ### Fixed
