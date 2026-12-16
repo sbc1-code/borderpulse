@@ -1024,7 +1024,7 @@ async function main() {
         ${section('public-site', es ? 'El sitio público' : 'The public site', [notice.publicSite, notice.analytics])}
         ${section('clinic-requests', es ? 'Solicitudes a clínicas' : 'Clinic requests', [notice.clinicRequests])}
         ${section('wait-alerts', es ? 'Alertas de espera' : 'Wait alerts', [notice.waitAlerts])}
-        ${section('advertising', es ? 'Publicidad' : 'Advertising', [notice.adsterra, notice.adsterraData, notice.adsterraChoices], [
+        ${section('advertising', es ? 'Publicidad' : 'Advertising', [notice.adsterra, notice.adsterraData, notice.adNavigation, notice.adsterraChoices], [
           { href: 'https://adsterra.com/privacy-policy-managed/', label: es ? 'Aviso de privacidad de Adsterra' : 'Adsterra Privacy Policy' },
           { href: 'https://adsterra.com/cookies/', label: es ? 'Política de cookies de Adsterra' : 'Adsterra Cookies Policy' },
         ])}

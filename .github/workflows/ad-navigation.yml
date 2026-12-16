@@ -1,0 +1,49 @@
+name: BorderPulse ad redirect watch
+
+on:
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: ad-navigation-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    if: github.ref == 'refs/heads/main' && github.repository == 'sbc1-code/borderpulse'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+          sparse-checkout: scripts/check-ad-navigation.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install the same pinned CLI used for production
+        run: npm install --global vercel@61.1.0 --ignore-scripts --no-audit --no-fund
+      - name: Read recent production warnings privately
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$VERCEL_TOKEN"
+          vercel logs --scope team_nUpE7oimh9LSdodnuGLxZhgr --project prj_ftFsRRgb2QcOKUmhG3If4rWRWI8e \
+            --environment production --since 55m --limit 100 --level warning --status-code 204 \
+            --query BP_AD_NAVIGATION_V1 --json --token "$VERCEL_TOKEN" > "$RUNNER_TEMP/bp-ad-watch.jsonl"
+      - name: Group alerts and assign the repository owner
+        uses: actions/github-script@v9
+        with:
+          retries: 2
+          script: |
+            const { check } = await import('${{ github.workspace }}/scripts/check-ad-navigation.mjs');
+            await check({ github, context, file: process.env.RUNNER_TEMP + '/bp-ad-watch.jsonl' });

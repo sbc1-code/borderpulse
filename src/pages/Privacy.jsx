@@ -76,6 +76,7 @@ export default function Privacy({ lang = 'en' }) {
           <div className="mt-3 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
             <p>{notice.adsterra}</p>
             <p>{notice.adsterraData}</p>
+            <p>{notice.adNavigation}</p>
             <p className="flex flex-wrap gap-x-4 gap-y-1">
               <a className="text-emerald-700 underline dark:text-emerald-400" href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noreferrer">{es ? 'Aviso de privacidad de Adsterra' : 'Adsterra Privacy Policy'}</a>
               <a className="text-emerald-700 underline dark:text-emerald-400" href="https://adsterra.com/cookies/" target="_blank" rel="noreferrer">{es ? 'Política de cookies de Adsterra' : 'Adsterra Cookies Policy'}</a>
