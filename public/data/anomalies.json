@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-16T18:45:37.942Z",
-  "snapshot_at": "2026-12-17T00:38:34.456Z",
+  "generated_at": "2026-12-17T06:58:52.151Z",
+  "snapshot_at": "2026-12-17T06:53:09.197Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -145,16 +145,16 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Wednesday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 30 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 30 min.",
+      "detected_at": "2026-12-17T06:58:52.151Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Wednesday hour so far is 4 AM (median 0 min) — ~100% below the 30-day baseline of 30 min.",
+      "summary_es": "Ahora mismo la hora más ligera del miércoles en Nogales - Mariposa es 4 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 30 min.",
       "evidence": {
         "day_of_week": 3,
         "day_label": "Wed",
-        "best_hour": 0,
+        "best_hour": 4,
         "best_median": 0,
         "overall_median": 30,
-        "samples": 17
+        "samples": 16
       }
     },
     {
@@ -163,16 +163,16 @@
       "port_name": "Laredo - Colombia Solidarity",
       "state": "TX",
       "severity": 1,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Right now Laredo - Colombia Solidarity's lightest Wednesday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 5 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Laredo - Colombia Solidarity es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 5 min.",
+      "detected_at": "2026-12-17T06:58:52.151Z",
+      "summary_en": "Right now Laredo - Colombia Solidarity's lightest Thursday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 5 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Laredo - Colombia Solidarity es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 5 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
+        "day_of_week": 4,
+        "day_label": "Thu",
         "best_hour": 0,
         "best_median": 0,
         "overall_median": 5,
-        "samples": 16
+        "samples": 17
       }
     },
     {
@@ -216,13 +216,13 @@
       "port_name": "Hidalgo/Pharr - Hidalgo",
       "state": "TX",
       "severity": 0.96,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Right now Hidalgo/Pharr - Hidalgo's lightest Wednesday hour so far is 2 AM (median 2 min) — ~96% below the 30-day baseline of 50 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Hidalgo/Pharr - Hidalgo es 2 AM (mediana 2 min) — ~96% debajo de la base de 30 días de 50 min.",
+      "detected_at": "2026-12-17T06:58:52.151Z",
+      "summary_en": "Right now Hidalgo/Pharr - Hidalgo's lightest Thursday hour so far is 3 AM (median 2 min) — ~96% below the 30-day baseline of 50 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Hidalgo/Pharr - Hidalgo es 3 AM (mediana 2 min) — ~96% debajo de la base de 30 días de 50 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 2,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 3,
         "best_median": 2,
         "overall_median": 50,
         "samples": 12
@@ -252,16 +252,16 @@
       "port_name": "Brownsville - Gateway",
       "state": "TX",
       "severity": 0.8888888888888888,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Right now Brownsville - Gateway's lightest Wednesday hour so far is 12 AM (median 5 min) — ~89% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Brownsville - Gateway es 12 AM (mediana 5 min) — ~89% debajo de la base de 30 días de 45 min.",
+      "detected_at": "2026-12-17T06:58:52.151Z",
+      "summary_en": "Right now Brownsville - Gateway's lightest Thursday hour so far is 12 AM (median 5 min) — ~89% below the 30-day baseline of 45 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Brownsville - Gateway es 12 AM (mediana 5 min) — ~89% debajo de la base de 30 días de 45 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
+        "day_of_week": 4,
+        "day_label": "Thu",
         "best_hour": 0,
         "best_median": 5,
         "overall_median": 45,
-        "samples": 6
+        "samples": 29
       }
     },
     {
@@ -411,16 +411,16 @@
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
       "severity": 0.5,
-      "detected_at": "2026-12-16T18:45:37.942Z",
-      "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Wednesday hour so far is 4 AM (median 15 min) — ~50% below the 30-day baseline of 30 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Hidalgo/Pharr - Pharr es 4 AM (mediana 15 min) — ~50% debajo de la base de 30 días de 30 min.",
+      "detected_at": "2026-12-17T06:58:52.151Z",
+      "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Thursday hour so far is 2 PM (median 15 min) — ~50% below the 30-day baseline of 30 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Hidalgo/Pharr - Pharr es 2 PM (mediana 15 min) — ~50% debajo de la base de 30 días de 30 min.",
       "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 4,
+        "day_of_week": 4,
+        "day_label": "Thu",
+        "best_hour": 14,
         "best_median": 15,
         "overall_median": 30,
-        "samples": 13
+        "samples": 6
       }
     }
   ],
