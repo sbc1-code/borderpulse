@@ -14,6 +14,9 @@ export function compareDescription(a, b, language = 'en') {
 }
 
 export function walkOrDriveDescription(name, language = 'en') {
+  if (name === 'San Ysidro') return language === 'es'
+    ? 'Compara la fila peatonal y la de autos de Tijuana a San Diego. Ajusta los minutos de estacionamiento y caminata para decidir cómo cruzar por San Ysidro.'
+    : 'Compare San Ysidro pedestrian and car waits from Tijuana to San Diego. Adjust the time you need to park and walk, then compare your totals.';
   return language === 'es'
     ? `Compara las esperas de CBP a pie y en auto en ${name}. Incluye el tiempo para estacionarte y caminar.`
     : `Compare CBP pedestrian and vehicle waits at ${name}. Factor in parking and walking time to decide how to cross.`;
@@ -38,6 +41,9 @@ export function compareTitle(nameA, nameB, language = 'en') {
 }
 
 export function walkOrDriveTitle(name, language = 'en') {
+  if (name === 'San Ysidro') return fitTitle([language === 'es'
+    ? 'San Ysidro: fila peatonal y en auto'
+    : 'San Ysidro pedestrian wait time vs. driving']);
   return language === 'es'
     ? fitTitle([
       `¿A pie o en auto en ${name}? Esperas de CBP`,

@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · Keep links stable during the December search measurement
+
+The prescription guides show the SENTRI guides in related links. Use separate related card text for those two destinations to keep the referring pages unchanged during the test. Check generated HTML with identical CBP data, plus related cards rendered by the app. Keep the new weekend report separate from the rolling comparison. Its sample covers only 18 matched hours.
+
 ## 2026-12-16 · Preserve historical comparison links across data changes
 
 All 42 crossing IDs had an eligible walk-or-drive route in at least one of 94 production builds reviewed on December 16. San Luis II disappeared on the next data refresh after the seven-link fix. Use the crossing catalog and its aliases for link recovery on every build, with no second port list. Only eligible comparisons belong in the sitemap. An old URL does not establish pedestrian service.

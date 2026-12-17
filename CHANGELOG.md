@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-16 - SENTRI renewal, southbound routes and San Ysidro on foot
+
+- Both SENTRI guides put the TTP login, Renew button and missing membership help first. The two southbound guides match each Tijuana approach to its Caltrans row and separate southbound car estimates from camera views and return waits.
+- The San Ysidro walk-or-drive page starts with standard lanes. Readers can adjust extra walking time and choose whether to include pedestrian Ready Lane. The San Ysidro planning guides now link the working comparison.
+- Published a bilingual weekend guide and downloadable table with 18 paired CBP reports from seven dates. Run `node scripts/test-san-ysidro-weekends.mjs` to reproduce the check. The holiday guides link the findings.
+- The guide index reconstructs repeated filenames and standard image paths in the browser. The existing page size budgets and December 28 measurement stay in place.
+
 ## 2026-12-16 - Protect clinic forms and browser privacy choices
 
 ### Changed
