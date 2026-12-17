@@ -11,8 +11,9 @@ const SavedCrossingsBar = React.lazy(() => import('@/components/dashboard/SavedC
 const CrossingMapExplorer = React.lazy(() => import('@/components/dashboard/CrossingMapExplorer'));
 const AnalyticsView = React.lazy(() => import('@/components/dashboard/AnalyticsView'));
 import AboutFooter from '@/components/dashboard/AboutFooter';
-import DashboardAd from '@/components/ads/DashboardAd';
-import BottomAdSlot from '@/components/ads/BottomAdSlot';
+// A failed ad chunk must not keep visitors from seeing the wait report.
+const DashboardAd = React.lazy(() => import('@/components/ads/DashboardAd').catch(() => ({ default: () => null })));
+const BottomAdSlot = React.lazy(() => import('@/components/ads/BottomAdSlot').catch(() => ({ default: () => null })));
 import InstallPrompt from '@/components/dashboard/InstallPrompt';
 import SkeletonCard from '@/components/dashboard/SkeletonCard';
 import StaleDataBanner from '@/components/dashboard/StaleDataBanner';
@@ -398,7 +399,7 @@ export default function Dashboard() {
   const es = language === 'es';
   const sourceUrl = state.source?.url || 'https://bwt.cbp.gov/';
   const hero = presentation === 'city' && !search && savedCrossings.length > 0 ? savedCrossings[0] : null;
-  const adSlot = <DashboardAd label={language === 'en' ? 'Advertisement' : 'Publicidad'} language={language} />;
+  const adSlot = <Suspense fallback={null}><DashboardAd label={language === 'en' ? 'Advertisement' : 'Publicidad'} language={language} /></Suspense>;
   const viewButtons = [
     { id: 'city', en: 'By city', es: 'Por ciudad' },
     { id: 'list', en: 'List', es: 'Lista' },
@@ -788,7 +789,7 @@ export default function Dashboard() {
           {!hero && <InstallPrompt language={language} ready={favorites.length > 0} />}
           {presentation !== 'city' && adSlot}
           {/* By-city view carries its ad after the answer; the second position is the end of the page. */}
-          {presentation === 'city' && <BottomAdSlot language={language} />}
+          {presentation === 'city' && <Suspense fallback={null}><BottomAdSlot language={language} /></Suspense>}
 
           <AboutFooter
             language={language}

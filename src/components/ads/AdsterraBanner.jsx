@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { observeAdSlot } from '@/lib/adSlotDiagnostics';
-import { watchAdNavigation } from '@/lib/adNavigation';
+import { canGuardAds, protectAdNavigation } from '@/lib/adNavigation';
 import { networkAdsAllowed } from '@/lib/adRegion';
 import { AD_OPT_OUT_KEY, saleOptOut } from '@/lib/adChoice';
 import { ADSTERRA_ENABLED } from '@/lib/adSlots';
@@ -44,7 +44,7 @@ export default function AdsterraBanner({
   const containerRef = useRef(null);
   const scriptRef = useRef(null);
   const diagnosticsRef = useRef(new Set());
-  const [allowed] = useState(() => ADSTERRA_ENABLED && networkAdsAllowed() && !saleOptOut());
+  const [allowed] = useState(() => ADSTERRA_ENABLED && canGuardAds() && networkAdsAllowed() && !saleOptOut());
   const [reserve, setReserve] = useState(true);
 
   useEffect(() => {
@@ -77,8 +77,7 @@ export default function AdsterraBanner({
     const script = scriptRef.current;
     const container = containerRef.current;
     // Install before the tag can run, including redirects during its initial load.
-    const stopWatching = watchAdNavigation();
-    script.addEventListener('error', stopWatching);
+    protectAdNavigation();
     const release = () => setReserve(false);
     const releaseIfEmpty = () => { if (!container?.firstElementChild) release(); };
     script.addEventListener('error', release);
@@ -88,8 +87,6 @@ export default function AdsterraBanner({
     if (shouldInject) (banner ? containerRef.current : hostRef.current).appendChild(scriptRef.current);
     return () => {
       window.removeEventListener('storage', respectChoice);
-      stopWatching();
-      script.removeEventListener('error', stopWatching);
       script.removeEventListener('error', release);
       clearTimeout(timer);
       cleanup();

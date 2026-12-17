@@ -12,6 +12,12 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Block automatic off-site jumps after loading a network ad
+
+- Following warning #296, the page cancels browser-reported automatic off-site navigations when the browser permits it. Deliberate links still work. Unsupported browsers skip Adsterra. Direct sponsors are unchanged.
+- The guard survives route changes and repeat attempts. The first attempt can send one empty warning per document, even if canceled. An alert alone cannot establish the cause or confirm that a visitor left.
+- Desktop and mobile browser tests use an intercepted ad fixture to check immediate and repeated exits, normal clicks, privacy choices and unsupported browsers. The homepage loads its ad components separately to stay within its download budget.
+
 ## 2026-12-16 - SENTRI renewal, southbound routes and San Ysidro on foot
 
 - Both SENTRI guides put the TTP login, Renew button and missing membership help first. The two southbound guides match each Tijuana approach to its Caltrans row and separate southbound car estimates from camera views and return waits.

@@ -29,8 +29,8 @@ const paragraphs = {
     "en": "When the script loads, your browser connects directly to Adsterra. Its privacy notice says it may process technical data such as IP address, browser and device information, ad details, and usage data. Adsterra also describes its use of cookies and other technologies; the specific technologies may vary by ad or campaign."
   },
   "adNavigation": {
-    "es": "Si el navegador detecta que una página con publicidad intenta enviarte automáticamente a otro sitio, puede avisar a BorderPulse. El aviso no incluye la página de origen, la dirección de destino ni cookies. El servicio de alojamiento procesa la solicitud como parte de sus registros técnicos.",
-    "en": "If a page with an ad tries to send you to another site automatically, your browser may send BorderPulse a warning. The warning omits the page path, destination address and cookies. Our hosting provider processes the request as part of its technical logs."
+    "es": "Antes de cargar Adsterra, BorderPulse comprueba si el navegador permite detectar saltos automáticos a otros sitios. Si no es así, omite el anuncio. La página intenta cancelar esos saltos cuando el navegador lo permite y puede enviar un aviso sin la ruta de origen, la dirección de destino ni cookies. El servicio de alojamiento procesa la solicitud en sus registros técnicos.",
+    "en": "Before loading Adsterra, BorderPulse checks whether the browser can detect automatic jumps to other sites. If it cannot, the ad is skipped. The page tries to cancel those jumps when the browser allows it and may send a warning without the page path, destination address or cookies. Our hosting provider processes the request in its technical logs."
   },
   "adsterraChoices": {
     "es": "Puedes apagar el script publicitario en este navegador en la sección No vender ni compartir mis datos, más abajo. La configuración del navegador o un bloqueador también puede impedir que el anuncio se cargue; consulta las políticas de Adsterra para gestionar sus cookies y prácticas de datos.",
