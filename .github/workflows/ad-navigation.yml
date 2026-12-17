@@ -1,6 +1,12 @@
 name: BorderPulse ad redirect watch
 
 on:
+  # An external scheduler already starts this collector every 15 minutes.
+  # Check even when the collector fails or has no changes to commit.
+  workflow_run:
+    workflows: ["Fetch CBP wait times"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
@@ -16,12 +22,18 @@ concurrency:
 
 jobs:
   watch:
-    if: github.ref == 'refs/heads/main' && github.repository == 'sbc1-code/borderpulse'
+    if: >-
+      github.ref == 'refs/heads/main' && github.repository == 'sbc1-code/borderpulse' &&
+      (github.event_name != 'workflow_run' ||
+       (github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.path == '.github/workflows/fetch-cbp.yml'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         with:
+          # Never execute upstream artifacts or check out the triggering head.
+          ref: refs/heads/main
           fetch-depth: 1
           persist-credentials: false
           sparse-checkout: scripts/check-ad-navigation.mjs
@@ -37,13 +49,20 @@ jobs:
           import { writeFileSync } from 'node:fs';
           import { readWarnings, runnerToken } from './scripts/check-ad-navigation.mjs';
           const manual = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch';
-          const latest = await readWarnings(await runnerToken(), fetch, manual);
+          let latest;
+          for (let attempt = 1; attempt <= 3; attempt++) {
+            try {
+              latest = await readWarnings(await runnerToken(), fetch, manual);
+              break;
+            } catch (error) {
+              if (attempt === 3) throw error;
+              await new Promise(resolve => setTimeout(resolve, attempt * 3000));
+            }
+          }
           writeFileSync(process.env.RUNNER_TEMP + '/bp-ad-watch', JSON.stringify(latest));
           JS
       - name: Group alerts and assign the repository owner
-        # The overlapping window gives transient issue API failures another
-        # chance on the next poll. Keep polling errors visible separately.
-        continue-on-error: true
+        # A failed delivery must fail this run. The next poll can retry it.
         uses: actions/github-script@v9
         with:
           retries: 3

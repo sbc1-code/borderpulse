@@ -114,11 +114,13 @@ test('accept a bodyless signal and share only its time with the designated workf
   assert.equal(await send(), 204);
   assert.equal(store.size, 1);
   const [warning] = store.values();
-  assert.equal(warning.ttl, 3300);
+  assert.equal(warning.ttl, 86400);
   assert.ok(Number.isFinite(warning.value));
   assert.equal(await readWarnings('mock', poll, true), warning.value);
   assert.equal(store.size, 2, 'probe uses a separate cache key');
-  warning.value -= 56 * 60000;
+  warning.value -= 6 * 3600000;
+  assert.equal(await readWarnings('mock', poll), warning.value);
+  warning.value -= 18 * 3600000;
   assert.equal(await readWarnings('mock', poll), 0);
   await assert.rejects(readWarnings('mock', async () => new Response('private', { status: 403 })), /HTTP 403/);
   await assert.rejects(readWarnings('mock', async () => Response.json({})), /Invalid warning status/);
@@ -154,4 +156,42 @@ test('owner gets a single generic issue, then the alert re-arms after a quiet wi
   assert.equal(await run(ts), 'clear');
   assert.equal(await run(ts + 5000), 'owner assigned');
   assert.equal(created.length, 2);
+});
+
+test('delayed poll delivers once, retries failures and closes separately from retention', async () => {
+  const now = Date.now();
+  const hour = 3600000;
+  const latest = now - 6 * hour;
+  let incident, attempts = 0, reminders = 0;
+  const issues = {
+    async listForRepo() { return { data: incident ? [incident] : [] }; },
+    async create({ title }) {
+      if (++attempts === 1) throw new Error('temporary delivery failure');
+      incident = { title, state: 'open', created_at: new Date(now).toISOString(), number: 7, assignees: [] };
+      return { data: incident };
+    },
+    async addAssignees({ assignees }) {
+      incident.assignees = assignees.map(login => ({ login }));
+      return { data: incident };
+    },
+    async createComment({ body }) {
+      assert.doesNotMatch(body, /https?:|[0-9]/);
+      reminders++;
+      incident.updated_at = new Date(now + 4 * hour).toISOString();
+    },
+    async update({ state }) {
+      incident.state = state;
+      incident.closed_at = new Date(now + 5 * hour).toISOString();
+    },
+  };
+  const run = (time, value = latest) => reconcile({ issues, owner: 'owner', repo: 'repo', latest: value, now: time });
+  await assert.rejects(run(now), /temporary delivery/);
+  await assert.rejects(run(now), /assignment failed/);
+  assert.equal(await run(now), 'owner assigned');
+  assert.equal(await run(now + 900000), 'already open');
+  assert.equal(await run(now + 4 * hour, now + 2 * hour), 'owner reminded');
+  assert.equal(await run(now + 5 * hour, now + 2 * hour), 'quiet');
+  assert.equal(await run(now + 6 * hour, now + 2 * hour), 'clear');
+  assert.equal(attempts, 2);
+  assert.equal(reminders, 1);
 });
