@@ -47,6 +47,12 @@ test('issue bookkeeping retries and cannot turn a passing run red', async () => 
       const name = (step.match(/- name: (.+)/) || [])[1] || file;
       assert.match(step, /\n\s+with:\n\s+retries: 3\n/, `${file} "${name}" retries GitHub API errors`);
       const onlyOnFailure = /\n\s+if: failure\(\)\n/.test(step);
+      // For the standalone redirect monitor the issue IS the delivery.
+      // A failed notification must not be reported as a successful check.
+      if (file === 'ad-navigation.yml' && name === 'Group alerts and assign the repository owner') {
+        assert.doesNotMatch(step, /continue-on-error:\s*true/);
+        continue;
+      }
       if (!onlyOnFailure) assert.match(step, /\n\s+continue-on-error: true\n/, `${file} "${name}" cannot fail a passing run`);
     }
   }
