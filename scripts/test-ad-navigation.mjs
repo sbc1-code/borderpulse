@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { watchAdNavigation } from '../src/lib/adNavigation.js';
+import { canGuardAds, watchAdNavigation } from '../src/lib/adNavigation.js';
 import { handleNavigation } from '../api/ad-navigation.js';
 import { readWarnings, reconcile, TITLE } from './check-ad-navigation.mjs';
 
@@ -38,6 +38,26 @@ test('ad watch ignores normal exits, internal navigation, history, downloads and
   assert.doesNotThrow(() => watchAdNavigation({ ...view, top: {} })());
   go();
   assert.deepEqual(reports, []);
+});
+
+test('block repeat jumps even if reporting fails, and leave normal navigation alone', () => {
+  const { view, go } = fixture();
+  assert.equal(canGuardAds(view), false);
+  view.NavigateEvent = class { get userInitiated() { return false; } };
+  assert.equal(canGuardAds(view), true);
+  assert.equal(canGuardAds({ ...view, top: {} }), false);
+  let blocked = 0;
+  view.fetch = () => { throw new Error('offline'); };
+  watchAdNavigation(view);
+  const opts = { cancelable: true, preventDefault() { blocked++; } };
+  go(undefined, { ...opts, userInitiated: true });
+  go('/inside/', opts);
+  go('https://borderpulse.com/blog/', opts);
+  go(undefined, { ...opts, cancelable: false });
+  assert.equal(blocked, 0);
+  go(undefined, opts);
+  go(undefined, { ...opts, navigationType: 'push' });
+  assert.equal(blocked, 2);
 });
 
 test('one bodyless warning for an automatic offsite exit, even during early script loading', () => {

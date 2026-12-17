@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · Prevent automatic exits separately from alert delivery
+
+A network script can leave callbacks behind after the ad disappears. Install the navigation guard before loading the script and keep it for the document lifetime. Skip network ads if the browser lacks the required navigation signals. Reporting is best effort and must never be required for cancellation. Warning #296 did not identify a campaign. Keep the network pause switch available for incidents the guard cannot prevent.
+
 ## 2026-12-16 · Keep links stable during the December search measurement
 
 The prescription guides show the SENTRI guides in related links. Use separate related card text for those two destinations to keep the referring pages unchanged during the test. Check generated HTML with identical CBP data, plus related cards rendered by the app. Keep the new weekend report separate from the rolling comparison. Its sample covers only 18 matched hours.
