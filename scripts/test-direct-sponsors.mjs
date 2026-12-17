@@ -1,0 +1,32 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { sponsorForPort, sponsorForGuide, sponsorUrl } from '../src/lib/sponsors.js';
+
+const root = new URL('../', import.meta.url);
+test('the public app and guides contain no network banners, diagnostics or redirect monitor', () => {
+  const retired = /adsterra|bauval\.org|highperformanceformat\.com|profitableratecpmnetwork\.com|ad-slot-diagnostic|ad-navigation|InArticleAd|BottomAdSlot|DashboardAd|GoogleAdBanner|adsbygoogle/i;
+  for (const directory of ['src/', 'api/', '.github/workflows/']) {
+    const folder = new URL(directory, root);
+    for (const name of fs.readdirSync(folder, { recursive: true })) {
+      if (!/\.(jsx?|mdx|mjs|yml)$/.test(name)) continue;
+      // Google preparation remains disabled and unreachable from the application.
+      if (['lib/googleAds.js', 'components/ads/GoogleAdBanner.jsx'].includes(name)) continue;
+      const source = fs.readFileSync(new URL(name, folder), 'utf8');
+      assert.ok(!retired.test(source), directory + name);
+    }
+  }
+  for (const name of ['.github/workflows/ad-navigation.yml', 'api/ad-navigation.js']) {
+    assert.equal(fs.existsSync(new URL(name, root)), false);
+  }
+});
+
+test('a direct listing keeps referral attribution and empty inventory has no fallback', () => {
+  const day = '2026-12-17';
+  const sponsor = sponsorForPort('240202', day);
+  assert.equal(sponsor.id, 'constandse-dental');
+  assert.equal(sponsorForGuide('coming-back-from-juarez-to-el-paso', day), sponsor);
+  assert.equal(new URL(sponsorUrl(sponsor, 'crossing-el-paso-paso-del-norte-pdn')).searchParams.get('utm_medium'), 'sponsored');
+  assert.equal(sponsorForPort('no-port', day), null);
+  assert.equal(sponsorForGuide('no-guide', day), null);
+});

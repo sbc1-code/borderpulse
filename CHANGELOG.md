@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-17 - Direct sponsorships
+
+- Removed network banners from the dashboard, crossings, city reports, planning tools and bilingual guides. Unsold placements stay empty. Existing sponsors, labeled links, click counts and checkout remain in place.
+- Retired the banner diagnostics, the redirect warning endpoint and its issue workflow. Wait notifications and the CBP collector are independent. Refreshed the offline cache.
+- Updated the English and Spanish media kit, offer, privacy, terms, about and disclosure pages. Added release checks for direct placements and unwanted requests on desktop and mobile.
+
 ## 2026-12-16 - Cover delayed ad warning checks
 
 - The ad watch also runs after the main branch CBP collector finishes. Its existing schedule remains a backup. It reads trusted main code only, with the same short-lived workflow identity.

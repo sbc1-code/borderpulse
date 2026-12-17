@@ -703,6 +703,10 @@ these dated results do not imply zero exploitability or complete security.
   automation and advertising configuration remain as previously recorded.
   Preserve the original operator checkout's 18 unrelated changed paths.
 
+## Direct sponsorships — 2026-12-17
+
+The following advertising setup and recovery notes are historical. Current deployments use direct sponsor cards only. Verify the sponsor and no-network checks in `npm test`. A rollback to a pre-removal build can restore network scripts. Prefer a forward fix that preserves this removal.
+
 ## AdSense preparation — 2026-10-17 UTC
 
 BorderPulse and DIGITO are separate site entries under the existing publisher
@@ -895,7 +899,7 @@ Pages deployer. Both hosts build the same Vite app; only Vercel enables
    `vercel deploy --prebuilt`. It performs no remote Vercel build.
 4. Read the deployed `/data/publication.json` and compare it with the Actions
    summary and retained artifact. Verify live `/api/public/crossings`, current
-   dashboard timestamps, history, FX, EN/ES deep links and automatic Adsterra.
+   dashboard timestamps, history, FX, EN/ES deep links and direct sponsor cards.
    Existing preview authentication stays enabled.
 5. Observe two scheduled daily publications. The manifest must advance its
    history and FX timestamps; intervening collector commits must produce no

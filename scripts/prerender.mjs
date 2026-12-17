@@ -1052,7 +1052,7 @@ async function main() {
     const enHead = {
       lang: 'en',
       title: 'Privacy and advertising | BorderPulse',
-      desc: 'How BorderPulse uses browser preferences, analytics, and third-party advertising.',
+      desc: 'How BorderPulse uses browser preferences, analytics, and sponsored listings.',
       canonical: enCanonical,
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [],
@@ -1062,7 +1062,7 @@ async function main() {
       ...enHead,
       lang: 'es',
       title: 'Privacidad y publicidad | BorderPulse',
-      desc: 'Cómo BorderPulse usa preferencias del navegador, analítica y publicidad de terceros.',
+      desc: 'Cómo BorderPulse usa preferencias del navegador, analítica y anuncios patrocinados.',
       canonical: esCanonical,
     };
     for (const [route, head] of [['privacy', enHead], ['privacidad', esHead]]) {
@@ -1079,10 +1079,7 @@ async function main() {
         ${section('public-site', es ? 'El sitio público' : 'The public site', [notice.publicSite, notice.analytics])}
         ${section('clinic-requests', es ? 'Solicitudes a clínicas' : 'Clinic requests', [notice.clinicRequests])}
         ${section('wait-alerts', es ? 'Alertas de espera' : 'Wait alerts', [notice.waitAlerts])}
-        ${section('advertising', es ? 'Publicidad' : 'Advertising', [notice.adsterra, notice.adsterraData, notice.adNavigation, notice.adsterraChoices], [
-          { href: 'https://adsterra.com/privacy-policy-managed/', label: es ? 'Aviso de privacidad de Adsterra' : 'Adsterra Privacy Policy' },
-          { href: 'https://adsterra.com/cookies/', label: es ? 'Política de cookies de Adsterra' : 'Adsterra Cookies Policy' },
-        ])}
+        ${section('advertising', es ? 'Anuncios patrocinados' : 'Sponsored listings', [notice.sponsorships])}
         ${section('google-advertising', google.title, google.paragraphs, google.links)}
         ${privacyRightsSections(head.lang).map(s => section(s.id, s.heading, s.paragraphs, s.links)).join('\n        ')}
         <p>${PRIVACY_UPDATED[es ? 'es' : 'en']}</p>

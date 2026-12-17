@@ -11,7 +11,7 @@ import { availableLaneWait } from '@/lib/crossingAvailability';
 import { fetchLabel, reportTimeLabel } from '@/lib/trustState';
 import { walkDriveFreshness } from '@/lib/walkDriveFreshness';
 import { getPortStatus } from '@/components/utils/crossingMeta';
-import PageAdSlot from '@/components/ads/PageAdSlot';
+import PortSponsor from '@/components/sponsors/PortSponsor';
 
 // Travel outside the queue is an estimate, separate from CBP's wait.
 const DEFAULT_EXTRA_MIN = 20;
@@ -346,8 +346,7 @@ export default function WalkOrDrive() {
         </ul>
       </section>
 
-      {/* One commercial spot, below the answer: a port sponsor replaces the ad. */}
-      <PageAdSlot portNumber={crossing.port_number} placement={`walk-or-drive-${canonicalSlug}`} language={language} />
+      <PortSponsor portNumber={crossing.port_number} placement={`walk-or-drive-${canonicalSlug}`} language={language} />
 
       <div className="mb-6 flex flex-wrap gap-3 text-sm">
         <Link

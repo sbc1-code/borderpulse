@@ -16,8 +16,8 @@ export default function Privacy({ lang = 'en' }) {
     const title = es ? 'Privacidad | BorderPulse' : 'Privacy | BorderPulse';
     const canonical = `https://borderpulse.com/${es ? 'privacidad' : 'privacy'}/`;
     const description = es
-      ? 'Aviso sobre preferencias del navegador, analítica y publicidad de terceros en BorderPulse.'
-      : 'Notice about browser preferences, analytics, and third-party advertising on BorderPulse.';
+      ? 'Aviso sobre preferencias del navegador, analítica y anuncios patrocinados en BorderPulse.'
+      : 'Notice about browser preferences, analytics, and sponsored listings on BorderPulse.';
     updatePageMeta({ title, description, ogTitle: title, ogDescription: description, ogUrl: canonical, canonical, lang: es ? 'es' : 'en' });
     return () => resetPageMeta();
   }, [es]);
@@ -71,17 +71,10 @@ export default function Privacy({ lang = 'en' }) {
         <section id="advertising" className="scroll-mt-20 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
             <Megaphone className="h-4 w-4 text-emerald-600" />
-            {es ? 'Publicidad' : 'Advertising'}
+            {es ? 'Anuncios patrocinados' : 'Sponsored listings'}
           </h2>
           <div className="mt-3 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
-            <p>{notice.adsterra}</p>
-            <p>{notice.adsterraData}</p>
-            <p>{notice.adNavigation}</p>
-            <p className="flex flex-wrap gap-x-4 gap-y-1">
-              <a className="text-emerald-700 underline dark:text-emerald-400" href="https://adsterra.com/privacy-policy-managed/" target="_blank" rel="noreferrer">{es ? 'Aviso de privacidad de Adsterra' : 'Adsterra Privacy Policy'}</a>
-              <a className="text-emerald-700 underline dark:text-emerald-400" href="https://adsterra.com/cookies/" target="_blank" rel="noreferrer">{es ? 'Política de cookies de Adsterra' : 'Adsterra Cookies Policy'}</a>
-            </p>
-            <p>{notice.adsterraChoices}</p>
+            <p>{notice.sponsorships}</p>
           </div>
         </section>
         <section id="google-advertising" className="rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">

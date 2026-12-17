@@ -1,6 +1,4 @@
-// Each endpoint accepts its own GitHub Actions workflow on main. No shared
-// secret is stored anywhere: GitHub signs the token, the function checks it
-// against GitHub's published keys.
+// Only the wait-time collector on main can dispatch wait alerts.
 import crypto from 'node:crypto';
 
 export const GITHUB_ISSUER = 'https://token.actions.githubusercontent.com';
@@ -27,7 +25,7 @@ function decodePart(part) {
 }
 
 // Returns the verified claims, or throws.
-export async function verifyGithubToken(token, { fetchImpl = fetch, now = Date.now(), keys, purpose } = {}) {
+export async function verifyGithubToken(token, { fetchImpl = fetch, now = Date.now(), keys } = {}) {
   if (typeof token !== 'string') throw new Error('Missing token');
   const parts = token.split('.');
   if (parts.length !== 3) throw new Error('Malformed token');
@@ -44,14 +42,11 @@ export async function verifyGithubToken(token, { fetchImpl = fetch, now = Date.n
   const seconds = Math.floor(now / 1000);
   if (claims.iss !== GITHUB_ISSUER) throw new Error('Wrong issuer');
   const aud = Array.isArray(claims.aud) ? claims.aud : [claims.aud];
-  const adWatch = purpose === 'ad-navigation';
-  const audience = adWatch ? 'https://borderpulse.com/api/ad-navigation' : DISPATCH_AUDIENCE;
-  const workflow = adWatch ? 'sbc1-code/borderpulse/.github/workflows/ad-navigation.yml@' : EXPECTED.workflowPrefix;
-  if (!aud.includes(audience)) throw new Error('Wrong audience');
+  if (!aud.includes(DISPATCH_AUDIENCE)) throw new Error('Wrong audience');
   if (typeof claims.exp !== 'number' || claims.exp < seconds - 30) throw new Error('Expired');
   if (typeof claims.nbf === 'number' && claims.nbf > seconds + 30) throw new Error('Not yet valid');
   if (claims.repository !== EXPECTED.repository) throw new Error('Wrong repository');
   if (claims.ref !== EXPECTED.ref) throw new Error('Wrong ref');
-  if (typeof claims.workflow_ref !== 'string' || !claims.workflow_ref.startsWith(workflow)) throw new Error('Wrong workflow');
+  if (typeof claims.workflow_ref !== 'string' || !claims.workflow_ref.startsWith(EXPECTED.workflowPrefix)) throw new Error('Wrong workflow');
   return claims;
 }

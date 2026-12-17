@@ -1,13 +1,5 @@
-// "Do not sell or share": the visitor's choice to keep the network ad script
-// off this browser. Two signals count, and either one is enough:
-//   - the opt-out button on the privacy page, kept in local storage on this
-//     browser (`borderPulse_adOptOut` = '1');
-//   - a Global Privacy Control signal sent by the browser
-//     (navigator.globalPrivacyControl === true).
-// Loading the third-party ad script lets the ad network collect data from the
-// browser, which some U.S. state laws treat as a sale or share. Sponsor cards,
-// cookieless analytics and everything else on the page are unaffected.
-// No server, cookie or new service is involved.
+// Keep opt-outs saved before the move to direct sponsorships. Global Privacy
+// Control takes priority. Sponsor cards do not load third-party ad scripts.
 export const AD_OPT_OUT_KEY = 'borderPulse_adOptOut';
 let saveFailed = false;
 

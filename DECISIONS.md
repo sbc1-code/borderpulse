@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-17 · Direct sponsorships only
+
+The owner retired Adsterra after repeated possible automatic exits. A warning could include a blocked attempt and did not establish the responsible script. Do not refill unsold spots with another network. Keep listings labeled, below the answer and independent of the wait data. This supersedes previous network advertising plans.
+
 ## 2026-12-16 · Separate redirect alert retention from notification grouping
 
 Scheduled GitHub runs were four to six hours apart while the signal expired after 55 minutes. Also trigger on completion of the existing externally scheduled collector, without adding work to the data writer or giving it access to warning data. Retain only the latest timestamp in Runtime Cache for up to a day. This groups repeated attempts and tolerates delays. It cannot recover evicted signals or guarantee browser and email delivery. Verify the monitor via a manual run and inspect the next workflow_run on main.

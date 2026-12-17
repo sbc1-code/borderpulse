@@ -36,8 +36,6 @@ import { isSparseCell } from '@/lib/aggregates';
 import { availableLaneWait, hasPedestrianLane } from '@/lib/crossingAvailability';
 import { pickLightestHour } from '@/lib/recommendations';
 import { track } from '@/lib/analytics';
-import AdsterraBanner from '@/components/ads/AdsterraBanner';
-import BottomAdSlot from '@/components/ads/BottomAdSlot';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
 import { cityReportName, reportCityForSlug } from '@/lib/reportCities';
@@ -553,24 +551,12 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
             <InstallPrompt language={language} ready={saved} />
           </div>
 
-          {/* Wait alerts: under the actions, above the ad. Empty (alerts unavailable), the element takes no space. */}
+          {/* Wait alerts: under the actions. Empty (alerts unavailable), the element takes no space. */}
           <div id="wait-alerts" className="order-3 empty:hidden">
             <WaitAlert crossing={crossing} slug={canonicalSlug} language={language} lane={lane} displayName={crossingDisplayName(crossing, language)} />
           </div>
 
-          {/* One commercial spot after the answer: the network ad sits here,
-              a sponsor card takes its place in the side column instead, and
-              the network ad then moves to the end of the page (BottomAdSlot). */}
-          {!sponsor && (
-            <div className="order-4">
-              <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={language} slot="crossing-native" />
-            </div>
-          )}
-
-          {/* Live cameras come right after the one commercial spot, ahead of the
-              other crossings and the charts: before the 2026-12-01 redesign they sat
-              just under the answer, and the owner wants them kept in view
-              wherever a crossing has them. Empty (no cameras), the element takes no space. */}
+          {/* Cameras stay immediately below the answer and any direct sponsor. */}
           <div id="cameras" className="order-5 scroll-mt-20 empty:hidden">
             {cameraSourceFor(crossing.port_number) && <Suspense fallback={null}><CrossingCameras key={canonicalSlug} crossing={crossing} language={language} /></Suspense>}
           </div>
@@ -852,12 +838,6 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
               </a>
             </footer>
           </section>
-
-          {/* Second ad position, at the very end. With a sponsor it carries the
-              network ad; without one it is empty until src/lib/adSlots.js names a placement. */}
-          <div className="order-14 empty:hidden">
-            <BottomAdSlot language={language} sponsored={Boolean(sponsor)} />
-          </div>
         </div>
 
         <div className="contents lg:block lg:w-[340px] lg:shrink-0 lg:space-y-5">

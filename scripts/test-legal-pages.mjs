@@ -73,9 +73,12 @@ test('privacy additions have twins, and the old no-opt-out sentence is gone', ()
     assert.ok(en.some((s) => s.id === id), id);
   }
   en.forEach((s, i) => assert.equal(es[i].paragraphs.length, s.paragraphs.length, s.id));
-  assert.doesNotMatch(privacyParagraphs('en').adsterraChoices, /does not include an ad opt-out/);
-  assert.match(privacyParagraphs('en').adsterra, /Global Privacy Control/);
-  assert.match(privacyParagraphs('es').adsterra, /Global Privacy Control/);
+  assert.match(privacyParagraphs('en').sponsorships, /without loading ad network scripts/);
+  assert.match(privacyParagraphs('es').sponsorships, /sin cargar código de redes publicitarias/);
+  for (const lang of ['en', 'es']) {
+    assert.match(allText(privacyRightsSections(lang)), /Global Privacy Control/);
+    assert.doesNotMatch(allText(privacyParagraphs(lang)) + allText(privacyRightsSections(lang)), /adsterra/i);
+  }
   assert.ok(read('src/pages/Privacy.jsx').includes("section.id === 'do-not-sell' && <AdOptOut"));
 });
 
@@ -117,9 +120,7 @@ test('the opt-out switch and Global Privacy Control keep the ad scripts off', ()
     delete globalThis.localStorage;
   }
   assert.equal(globalPrivacyControl({ get globalPrivacyControl() { throw new Error('blocked'); } }), false);
-  for (const file of ['src/components/ads/AdsterraBanner.jsx', 'src/components/ads/GoogleAdBanner.jsx']) {
-    assert.match(read(file), /saleOptOut\(\)/, `${file} checks the opt-out`);
-  }
+  assert.match(read('src/components/ads/GoogleAdBanner.jsx'), /saleOptOut\(\)/);
 });
 
 test('medical guides are recognised by tag', () => {
