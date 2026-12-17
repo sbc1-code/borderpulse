@@ -86,6 +86,7 @@ p{margin:0}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 .stat{background:#f1f5f9;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
 .stat dd{order:-1;margin:0;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:359px){.stat dd{font-size:20px}}
 .stat dt{font-size:12px;color:#475569}
 .small{font-size:12px;color:#475569;margin-top:6px}
 .cols{display:grid;gap:14px}

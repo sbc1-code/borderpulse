@@ -125,7 +125,7 @@ export default function FeatureBusiness({ lang = 'en' }) {
             {a.stats.map(stat => (
               <div key={stat.label} className="flex flex-col rounded-lg bg-slate-50 p-3 dark:bg-gray-800/60">
                 <dt className="text-xs leading-5 text-slate-600 dark:text-slate-400">{stat.label}</dt>
-                <dd className="order-first text-2xl font-bold tabular-nums text-slate-950 dark:text-white">{stat.value}</dd>
+                <dd className="order-first text-xl min-[360px]:text-2xl font-bold tabular-nums text-slate-950 dark:text-white">{stat.value}</dd>
               </div>
             ))}
           </dl>

@@ -5,7 +5,7 @@
 // Every figure is copied from a report, with its date range. Never round up,
 // never project, never add a figure that a report does not show. When you
 // refresh them, change every number and every date in the same commit.
-//
+
 export const AUDIENCE_READ = '2026-12-17';
 
 // Umami, hostname = borderpulse.com, Nov 17 to Dec 16, 2026. Compare with
@@ -38,9 +38,9 @@ export const AUDIENCE = {
       { value: traffic.visitors, label: 'visitantes en 30 días' },
       { value: traffic.views, label: 'páginas vistas en 30 días' },
       { value: search.impressions, label: 'impresiones en búsquedas de Google en 28 días' },
-      { value: search.mobileShare, label: 'de los clics desde Google vinieron de un celular' },
+      { value: search.mobileShare, label: 'de los clics en Google se hicieron desde celulares' },
     ],
-    growth: `En comparación con los 30 días anteriores, el número de visitantes creció ${traffic.visitorGrowth} y las páginas vistas aumentaron ${traffic.viewGrowth}.`,
+    growth: `Hubo un ${traffic.visitorGrowth} más de visitantes y un ${traffic.viewGrowth} más de páginas vistas que en los 30 días anteriores.`,
     split: `BorderPulse recibió ${traffic.us} visitantes de Estados Unidos y ${traffic.mexico} de México.`,
     note: 'Umami midió el tráfico del sitio del 17 de noviembre al 16 de diciembre de 2026. Los datos de Google Search Console abarcan del 18 de noviembre al 15 de diciembre de 2026. El tráfico varía según el cruce.',
   },
