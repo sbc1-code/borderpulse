@@ -86,6 +86,7 @@ p{margin:0}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
 .stat{background:#f1f5f9;border-radius:8px;padding:10px 12px;display:flex;flex-direction:column}
 .stat dd{order:-1;margin:0;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+@media (max-width:359px){.stat dd{font-size:20px}}
 .stat dt{font-size:12px;color:#475569}
 .small{font-size:12px;color:#475569;margin-top:6px}
 .cols{display:grid;gap:14px}
@@ -176,7 +177,8 @@ ${head.hreflangs.map((h) => `<link rel="alternate" hreflang="${h.lang}" href="${
   <section class="card" aria-labelledby="audience">
     <h2 id="audience">${esc(a.title)}</h2>
     <dl class="stats">${a.stats.map((s) => `<div class="stat"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>
-    <p style="margin-top:8px">${esc(a.split)}</p>
+    <p style="margin-top:8px">${esc(a.growth)}</p>
+    <p>${esc(a.split)}</p>
     <p class="small">${esc(a.note)}</p>
   </section>
 
