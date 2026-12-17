@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T19:37:32.500Z",
-  "snapshot_at": "2026-12-17T19:22:55.800Z",
+  "generated_at": "2026-12-17T23:27:27.357Z",
+  "snapshot_at": "2026-12-17T23:23:29.696Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -233,16 +233,16 @@
       "port_slug": "el-paso-bridge-of-the-americas-bota",
       "port_name": "El Paso - Bridge of the Americas (BOTA)",
       "state": "TX",
-      "severity": 0.9090909090909091,
-      "detected_at": "2026-12-17T19:37:32.500Z",
-      "summary_en": "Right now El Paso - Bridge of the Americas (BOTA)'s lightest Thursday hour so far is 12 AM (median 6 min) — ~91% below the 30-day baseline of 66 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Bridge of the Americas (BOTA) es 12 AM (mediana 6 min) — ~91% debajo de la base de 30 días de 66 min.",
+      "severity": 0.9117647058823529,
+      "detected_at": "2026-12-17T23:27:27.357Z",
+      "summary_en": "Right now El Paso - Bridge of the Americas (BOTA)'s lightest Thursday hour so far is 12 AM (median 6 min) — ~91% below the 30-day baseline of 68 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Bridge of the Americas (BOTA) es 12 AM (mediana 6 min) — ~91% debajo de la base de 30 días de 68 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 0,
         "best_median": 6,
-        "overall_median": 66,
+        "overall_median": 68,
         "samples": 10
       }
     },
@@ -404,7 +404,9 @@
         "overall_median": 60,
         "samples": 18
       }
-    },
+    }
+  ],
+  "trailing_24h": [
     {
       "type": "lowest_today",
       "port_slug": "hidalgo-pharr-pharr",
@@ -423,6 +425,5 @@
         "samples": 6
       }
     }
-  ],
-  "trailing_24h": []
+  ]
 }

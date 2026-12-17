@@ -5,38 +5,44 @@
 // Every figure is copied from a report, with its date range. Never round up,
 // never project, never add a figure that a report does not show. When you
 // refresh them, change every number and every date in the same commit.
-//
-// Read 2026-12-04:
-// - Google Search Console, borderpulse.com domain property, last 28 days
-//   (Nov 5 to Dec 2, 2026): 1,680 clicks, 114K impressions, average position
-//   8.3. Device: mobile 1,543 clicks, desktop 127, tablet 7 (92% mobile).
-// - Umami, last 30 days to Dec 4, 2026: 3,740 visitors, 4,200 visits, 6,760
-//   page views. Visitors by country: United States 81%, Mexico 11%.
 
-export const AUDIENCE_READ = '2026-12-04';
+export const AUDIENCE_READ = '2026-12-17';
+
+// Umami, hostname = borderpulse.com, Nov 17 to Dec 16, 2026. Compare with
+// Oct 18 to Nov 16 (2,339 visitors, 4,119 views). Use the country report's
+// counts, since the overview percentages cover only the top countries.
+const traffic = {
+  visitors: '4,455', views: '9,689', visitorGrowth: '90%', viewGrowth: '135%',
+  us: '3,405', mexico: '456',
+};
+// Search Console, borderpulse.com domain, Web, Nov 18 to Dec 15, 2026.
+// 1,764 clicks across all devices (1,626 mobile, 128 desktop, 10 tablet).
+const search = { impressions: '134,309', mobileShare: '92%' };
 
 export const AUDIENCE = {
   en: {
-    title: 'Who sees it',
+    title: 'Sitewide audience',
     stats: [
-      { value: '3,740', label: 'visitors in the last 30 days' },
-      { value: '6,760', label: 'page views in the last 30 days' },
-      { value: '114K', label: 'Google search impressions in 28 days' },
-      { value: '92%', label: 'of search clicks come from phones' },
+      { value: traffic.visitors, label: 'visitors in 30 days' },
+      { value: traffic.views, label: 'page views in 30 days' },
+      { value: search.impressions, label: 'Google Search impressions in 28 days' },
+      { value: search.mobileShare, label: 'of Google Search clicks came from phones' },
     ],
-    split: 'Visitors by country: 81% United States, 11% Mexico.',
-    note: 'Site-wide totals, not one city. Search figures: Google Search Console, Nov 5 to Dec 2, 2026. Visitor figures: Umami analytics, 30 days to Dec 4, 2026.',
+    growth: `Compared with the previous 30 days, visitors rose ${traffic.visitorGrowth} and page views rose ${traffic.viewGrowth}.`,
+    split: `BorderPulse had ${traffic.us} visitors from the U.S. and ${traffic.mexico} from Mexico.`,
+    note: 'Umami measured site traffic from Nov 17 to Dec 16, 2026. Google Search Console covers Nov 18 to Dec 15, 2026. Traffic varies by crossing.',
   },
   es: {
-    title: 'Quién lo ve',
+    title: 'Audiencia de todo el sitio',
     stats: [
-      { value: '3,740', label: 'visitantes en los últimos 30 días' },
-      { value: '6,760', label: 'páginas vistas en los últimos 30 días' },
-      { value: '114 mil', label: 'impresiones en búsquedas de Google en 28 días' },
-      { value: '92%', label: 'de los clics desde Google vienen de un celular' },
+      { value: traffic.visitors, label: 'visitantes en 30 días' },
+      { value: traffic.views, label: 'páginas vistas en 30 días' },
+      { value: search.impressions, label: 'impresiones en búsquedas de Google en 28 días' },
+      { value: search.mobileShare, label: 'de los clics en Google se hicieron desde celulares' },
     ],
-    split: 'Visitantes por país: 81% Estados Unidos, 11% México.',
-    note: 'Totales de todo el sitio, no de una ciudad. Búsquedas: Google Search Console, del 5 de nov. al 2 de dic. de 2026. Visitantes: analítica de Umami, 30 días hasta el 4 de dic. de 2026.',
+    growth: `Hubo un ${traffic.visitorGrowth} más de visitantes y un ${traffic.viewGrowth} más de páginas vistas que en los 30 días anteriores.`,
+    split: `BorderPulse recibió ${traffic.us} visitantes de Estados Unidos y ${traffic.mexico} de México.`,
+    note: 'Umami midió el tráfico del sitio del 17 de noviembre al 16 de diciembre de 2026. Los datos de Google Search Console abarcan del 18 de noviembre al 15 de diciembre de 2026. El tráfico varía según el cruce.',
   },
 };
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { sponsorFor, sponsorUrl, whatsappUrl } from '../src/lib/sponsors.js';
-import { MEDIA_KIT_PATHS, SPONSOR_EMAIL } from '../src/lib/audience.js';
+import { AUDIENCE, MEDIA_KIT_PATHS, SPONSOR_EMAIL } from '../src/lib/audience.js';
 
 async function captureClicks(page) {
   await page.evaluate(() => {
@@ -23,6 +23,12 @@ export async function checkSponsorExample(page, baseUrl) {
     await page.goto(new URL(featurePath, baseUrl).href);
     const example = page.getByRole('region', { name: label });
     await example.waitFor();
+    const audience = AUDIENCE[lang];
+    const section = page.getByRole('region', { name: audience.title });
+    assert.deepEqual(await section.locator('dd').allTextContents(), audience.stats.map(stat => stat.value));
+    for (const line of [audience.growth, audience.split, audience.note]) {
+      assert.ok(await section.getByText(line, { exact: true }).isVisible(), `${featurePath} missing ${line}`);
+    }
     assert.equal(await example.getByText(sponsor.name, { exact: true }).count(), 0);
     assert.equal(await example.locator('a, [data-sponsor], [tabindex="0"]').count(), 0);
     assert.equal(await example.getByRole('button').count(), 2);
