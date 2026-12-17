@@ -5,7 +5,7 @@ export const TITLE = '[ops] Check BorderPulse ad navigation';
 const BODY = [
   'A browser reported a possible automatic redirect while a network ad was active.',
   'Please check the current Adsterra banner. This warning alone cannot identify the cause. Ads remain enabled.',
-  'Repeated warnings are grouped here. The monitor closes this issue after a quiet window and opens a new one if the behavior returns.',
+  'The browser may have blocked the jump. Repeated warnings are grouped. The monitor closes this issue after a quiet window.',
 ].join('\n\n');
 
 const endpoint = 'https://borderpulse.com/api/ad-navigation';
@@ -24,7 +24,9 @@ export async function readWarnings(token, fetchImpl = fetch, probe = false) {
     if (!Number.isFinite(marker) || (await read('read')).marker !== marker) {
       throw new Error('Temporary cache check failed.');
     }
-    console.log('Private cache write and read passed.');
+    console.log(Date.now() - marker >= 5 * 3600000
+      ? 'Private delayed six-hour marker passed. No real warning written.'
+      : 'Private cache write and read passed.');
   }
   const { latest } = await read();
   if (!Number.isFinite(latest) || latest < 0) throw new Error('Invalid warning status.');
@@ -43,7 +45,9 @@ export async function runnerToken() {
   return value;
 }
 
-export async function reconcile({ issues, owner, repo, latest }) {
+const quietMs = 55 * 60_000;
+
+export async function reconcile({ issues, owner, repo, latest, now = Date.now() }) {
   const { data } = await issues.listForRepo({
     owner, repo, state: 'all', creator: 'github-actions[bot]', sort: 'updated',
     direction: 'desc', per_page: 100,
@@ -51,7 +55,21 @@ export async function reconcile({ issues, owner, repo, latest }) {
   const matching = data.filter(issue => !issue.pull_request && issue.title === TITLE);
   const open = matching.find(issue => issue.state === 'open');
   if (open) {
-    if (!latest) {
+    // A stalled poll may leave the last incident open across a later one.
+    // Re-notify on the same thread before considering quiet closure.
+    if (latest > Date.parse(open.updated_at || open.created_at) + quietMs) {
+      await issues.createComment({ owner, repo, issue_number: open.number,
+        body: 'Another possible automatic exit was reported. Please recheck the network banner.' });
+      return 'owner reminded';
+    }
+    if (open.assignees && !open.assignees.some(user => user.login === owner)) {
+      const { data } = await issues.addAssignees({ owner, repo, issue_number: open.number, assignees: [owner] });
+      if (!data.assignees?.some(user => user.login === owner)) throw new Error('Owner assignment failed.');
+      return 'owner assigned';
+    }
+    // A late warning still gets its own notification before it ages out.
+    // Keep it visible for at least a quiet period after notification.
+    if (!latest || now - Math.max(latest, Date.parse(open.created_at)) >= quietMs) {
       await issues.update({ owner, repo, issue_number: open.number, state: 'closed' });
       return 'quiet';
     }

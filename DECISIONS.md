@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-16 · Separate redirect alert retention from notification grouping
+
+Scheduled GitHub runs were four to six hours apart while the signal expired after 55 minutes. Also trigger on completion of the existing externally scheduled collector, without adding work to the data writer or giving it access to warning data. Retain only the latest timestamp in Runtime Cache for up to a day. This groups repeated attempts and tolerates delays. It cannot recover evicted signals or guarantee browser and email delivery. Verify the monitor via a manual run and inspect the next workflow_run on main.
+
 ## 2026-12-16 · Prevent automatic exits separately from alert delivery
 
 A network script can leave callbacks behind after the ad disappears. Install the navigation guard before loading the script and keep it for the document lifetime. Skip network ads if the browser lacks the required navigation signals. Reporting is best effort and must never be required for cancellation. Warning #296 did not identify a campaign. Keep the network pause switch available for incidents the guard cannot prevent.
