@@ -4,7 +4,6 @@ import { Search, X } from 'lucide-react';
 import { listPosts, pillarLabel } from '@/lib/blog-runtime';
 import { resetPageMeta, updatePageMeta } from '@/lib/seo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
-import PageAdSlot from '@/components/ads/PageAdSlot';
 
 const PILLARS = ['crossing-guides', 'data-analysis', 'policy-programs', 'traveler-tips'];
 
@@ -204,8 +203,6 @@ export default function Blog() {
         </ul>
       )}
 
-      {/* One commercial spot, after the guide list. */}
-      <PageAdSlot placement="guides-index" language={language} />
     </div>
   );
 }

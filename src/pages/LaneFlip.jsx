@@ -9,7 +9,6 @@ import { usePersistentLanguage } from '@/lib/useLanguage';
 import { fetchLabel, reportTimeLabel } from '@/lib/trustState';
 import { walkDriveFreshness } from '@/lib/walkDriveFreshness';
 import { getPortTimezone, nowInTz } from '@/components/utils/crossingMeta';
-import PageAdSlot from '@/components/ads/PageAdSlot';
 import {
   currentFlips,
   describePair,
@@ -472,8 +471,6 @@ export default function LaneFlip() {
         </>
       )}
 
-      {/* One commercial spot, after the report. */}
-      <PageAdSlot placement="lane-flip" language={language} />
     </div>
   );
 }

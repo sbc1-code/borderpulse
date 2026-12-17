@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { isConsentRegionTimeZone, networkAdsAllowed } from '../src/lib/adRegion.js';
 import { crossingShareText } from '../src/lib/shareText.js';
 import { groupCrossings, STATE_ORDER } from '../src/lib/crossingDirectory.js';
 import { parseMyCrossing } from '../src/lib/myCrossing.js';
@@ -13,31 +12,6 @@ import { routeModulesFor } from './lib/route-preload-tags.mjs';
 
 const feed = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url), 'utf8'));
 const lane = (delay_minutes, update_time, extra = {}) => ({ status: delay_minutes === 0 ? 'no delay' : 'delay', delay_minutes, lanes_open: 2, update_time, ...extra });
-
-test('ad script is held back in European and unknown time zones', () => {
-  for (const tz of ['Europe/Madrid', 'Europe/London', 'Europe/Zurich', 'Europe/Dublin', 'Europe/Oslo', 'Atlantic/Canary', 'Atlantic/Reykjavik', 'Asia/Nicosia', 'America/Martinique']) {
-    assert.equal(isConsentRegionTimeZone(tz), true, tz);
-    assert.equal(networkAdsAllowed(tz), false, tz);
-  }
-  for (const tz of ['America/Tijuana', 'America/Los_Angeles', 'America/Ciudad_Juarez', 'America/Chicago', 'America/Mexico_City', 'America/Phoenix', 'Asia/Tokyo', 'America/Toronto']) {
-    assert.equal(isConsentRegionTimeZone(tz), false, tz);
-    assert.equal(networkAdsAllowed(tz), true, tz);
-  }
-  for (const value of ['', null, 42, 'UTC', 'Etc/GMT+5', 'Bad/Zone']) assert.equal(networkAdsAllowed(value), false);
-});
-
-test('the second ad position stays empty until a placement is named on purpose', async () => {
-  const { BOTTOM_AD } = await import('../src/lib/adSlots.js');
-  assert.equal(BOTTOM_AD, null, 'turning on a second ad is an owner decision: update this test in the same commit');
-  const slot = fs.readFileSync(new URL('../src/components/ads/BottomAdSlot.jsx', import.meta.url), 'utf8');
-  // Owner decision pending in PR 257: a sponsored page carries its one network
-  // ad (the Native Banner) here at the end instead of after the answer, so a
-  // page still has at most two commercial spots and the sponsor keeps spot one.
-  assert.match(slot, /if \(sponsored\) return <AdsterraBanner [^>]*slot=\{slot\}/, 'a sponsored page carries its one network ad at the end');
-  assert.match(slot, /if \(!BOTTOM_AD\) return null;/, 'no second request on an unsponsored page until a placement is named');
-  const detail = fs.readFileSync(new URL('../src/pages/CrossingDetail.jsx', import.meta.url), 'utf8');
-  assert.match(detail, /\{!sponsor && \([\s\S]{0,120}<AdsterraBanner[^>]*slot="crossing-native"/, 'never a network ad beside the sponsor in the first spot');
-});
 
 test('the share message carries the viewed lane, the other lanes and CBP\'s clock', () => {
   const crossing = {

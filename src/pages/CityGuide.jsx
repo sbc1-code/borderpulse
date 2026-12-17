@@ -14,15 +14,9 @@ import {
   shortestStandard, shortestSummary, weekdayPlural,
 } from '@/lib/cityReports';
 
-// Keep ad preference checks out of the initial wait report download.
-const AdsterraBanner = React.lazy(() => import('@/components/ads/AdsterraBanner').catch(() => ({ default: () => null })));
-
 // One page per border city. The answer comes first: what CBP reports right now
 // for every crossing from that city, by lane. Sponsor cities then list local
-// businesses by category (labeled, one per category). One commercial spot per
-// page: a city with a live sponsor shows that sponsor and no network ad; a
-// city with none (every report-only city, and a sponsor city whose spots are
-// all still open) carries the network ad below the report instead.
+// businesses by category, with one labeled listing per category.
 
 export function cityMeta(city, es) {
   const { title, desc } = cityReportMeta(city, es ? 'es' : 'en');
@@ -252,12 +246,6 @@ export default function CityGuide({ lang = 'en' }) {
         </section>
 
         {!feed.loading && (<>
-        {liveSponsors.length === 0 && (
-          <React.Suspense fallback={null}>
-            <AdsterraBanner label={es ? 'Publicidad' : 'Advertisement'} language={l} slot="city-native" />
-          </React.Suspense>
-        )}
-
         {city.listings && (
           <section aria-labelledby="local-businesses" className="space-y-3">
             <h2 id="local-businesses" className="pt-2 text-lg font-semibold text-slate-900 dark:text-white">

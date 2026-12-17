@@ -17,9 +17,9 @@ test('the service worker leaves live CBP responses to the CDN and client fallbac
   handlers.fetch({ request: { url: 'https://borderpulse.com/api/public/crossings', method: 'GET', mode: 'cors' },
     respondWith: () => { intercepted = true; } });
   assert.equal(intercepted, false, 'a stale offline response must not hide a live endpoint failure');
-  handlers.fetch({ request: { url: 'https://borderpulse.com/api/ad-navigation', method: 'POST' },
+  handlers.fetch({ request: { url: 'https://borderpulse.com/api/alerts', method: 'POST' },
     respondWith: () => { intercepted = true; } });
-  assert.equal(intercepted, false, 'the browser sends keepalive warnings directly');
+  assert.equal(intercepted, false, 'the browser sends subscription updates directly');
   assert.equal(cached, 0);
 });
 

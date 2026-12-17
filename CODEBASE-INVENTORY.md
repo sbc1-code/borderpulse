@@ -32,7 +32,7 @@ Don't suggest building these. They're done:
 - ✅ PWA (manifest, service worker, install prompt, offline)
 - ✅ SEO (sitemap, RSS, JSON-LD, OG cards, prerendered HTML, hreflang)
 - ✅ Analytics (Umami, cookieless)
-- ✅ Ad slot infrastructure (Adsterra, opt-in)
+- ✅ Labeled, locally rendered sponsor listings
 - ✅ Public JSON API (`/data/*.json`)
 - ✅ Scheduled data refresh (GitHub Actions, every 15 min)
 - 🟡 Anomaly detection + auto-draft (Mode A — scaffolded, manual trigger)
@@ -89,12 +89,12 @@ All routes live in `src/App.jsx`. Dashboard is eagerly imported; every other rou
 | `StatsOverview.jsx` | Region/tile counts, update time |
 | `AboutFooter.jsx` | Footer nav + copyright |
 
-### Ads — `src/components/ads/`
+### Direct sponsors in `src/components/sponsors/`
 
 | Component | Purpose |
 |---|---|
-| `AdConsentCard.jsx` | Opt-in ad prompt (sessionStorage scope) |
-| `AdsterraBanner.jsx` | Adsterra ad unit renderer |
+| `SponsoredCard.jsx` | Labeled listing, sponsor links and referral tracking |
+| `PortSponsor.jsx` | Shows the current crossing sponsor if one exists |
 
 ### Blog — `src/components/blog/`
 
@@ -182,7 +182,7 @@ All routes live in `src/App.jsx`. Dashboard is eagerly imported; every other rou
 | **SEO** | ✅ | `lib/seo.js`, `prerender.mjs`, `build-sitemap.mjs` | Sitemap, RSS, JSON-LD (WebApplication, Dataset, FAQPage, BreadcrumbList, Place), OG cards, canonical, hreflang |
 | **Browser notifications** | ✅ | `notifyService.js`, `public/sw.js` | Per-crossing threshold (above/below), NB or SB, cooldown via localStorage |
 | **Dark mode** | ✅ | `Layout.jsx`, `src/index.css` | `.dark` class on `<html>`, localStorage persist, full CSS-variable swap |
-| **Adsterra ads** | ✅ Opt-in | `AdConsentCard.jsx`, `AdsterraBanner.jsx` | Session-scoped consent |
+| **Direct sponsors** | ✅ Active | `SponsoredCard.jsx`, `sponsors.js` | One listing per category per city |
 | **Share/snapshot** | ✅ | `ShareModal.jsx`, `/status/:id` route | Emoji-based unique snapshot IDs |
 | **RSS feed** | ✅ | `build-rss.mjs` → `dist/rss.xml` | Blog posts |
 | **Public JSON API** | ✅ | `public/data/*` + `pages/Api.jsx` docs | 5+ documented endpoints |
@@ -299,7 +299,7 @@ postbuild →  prerender
 | localStorage | `borderPulse_notifyPrefs_v1` | `{"{port}": {kind, threshold, active}, "{port}:sb": {...}}` |
 | localStorage | `borderPulse_notifyFired_v1` | Per-rule cooldown timestamps |
 | localStorage | `borderPulse_installDismissed` | PWA dismiss timestamp (30-day cooldown) |
-| sessionStorage | `borderPulse_adConsent` | `ask` \| `enabled` \| `dismissed` |
+| localStorage | `borderPulse_adOptOut` | Saved privacy preference |
 
 ---
 

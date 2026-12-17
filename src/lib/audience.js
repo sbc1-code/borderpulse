@@ -53,7 +53,7 @@ export const OFFER = {
     ],
     rules: [
       'Every listing is labeled Sponsored, and its links are marked as sponsored.',
-      'Nothing paid sits above the wait times. On a crossing page your card is the only card, and the page carries at most one network ad, further down. Your city’s page lists one card per category and no network ad.',
+      'Each crossing page shows at most one sponsor card below the wait times. Your city’s page lists one business per category.',
       'Sponsors never change wait times or the order of crossings.',
       'Your card shows facts you give us: name, city, the services you list, links. BorderPulse does not rate or recommend businesses.',
     ],
@@ -68,7 +68,7 @@ export const OFFER = {
     ],
     rules: [
       'Todo anuncio dice Patrocinado y sus enlaces están marcados como patrocinados.',
-      'Ningún espacio pagado va arriba de los tiempos de espera. En la página de un cruce tu tarjeta es la única, y la página lleva como máximo un anuncio de una red publicitaria, más abajo. La página de tu ciudad muestra una tarjeta por categoría y ningún anuncio de red publicitaria.',
+      'Cada página de cruce muestra como máximo una tarjeta patrocinada debajo de los tiempos de espera. La página de tu ciudad muestra un negocio por categoría.',
       'Los patrocinadores nunca cambian los tiempos de espera ni el orden de los cruces.',
       'Tu tarjeta muestra los datos que nos das: nombre, ciudad, los servicios que anuncias y tus enlaces. BorderPulse no califica ni recomienda negocios.',
     ],

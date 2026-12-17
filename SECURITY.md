@@ -26,7 +26,6 @@ Out of scope:
   - U.S. Customs and Border Protection feeds
   - Google Maps Platform (Distance Matrix API)
   - Umami Cloud analytics
-  - Adsterra ad network
   - GitHub Pages hosting
   - Buttondown (newsletter delivery — receives subscriber email addresses
     submitted via the embed-subscribe form)
