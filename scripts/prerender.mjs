@@ -1279,13 +1279,14 @@ async function main() {
     const ped = availableLaneWait(c, 'pedestrian_standard');
     const walkBody = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a">
     <p><a href="/">All crossings</a> · <a href="/crossing/${esc(slug)}/">${esc(c.name)} report</a></p>
-    <h1>Walk or drive across ${esc(c.name)}?</h1>
+    <h1>${slug === 'san-ysidro' ? 'San Ysidro pedestrian wait time vs. driving' : `Walk or drive across ${esc(c.name)}?`}</h1>
     <p>${esc(desc)}</p>
     ${waitSnapshotNote(doc.fetched_at, c)}
     <ul>
       <li>Standard vehicle lane: ${veh != null ? `${veh} min` : 'no report'}</li>
       <li>Standard pedestrian lane: ${ped != null ? `${ped} min` : 'no report'}</li>
     </ul>
+    ${slug === 'san-ysidro' ? '<p>Northbound from Tijuana. CBP reports a single pedestrian wait per lane type here. This feed does not separate PedEast and PedWest. <a href="/blog/san-ysidro-weekend-walk-or-drive/">See 18 weekend comparisons at San Ysidro</a></p>' : ''}
     <p><a href="/best-time/${esc(slug)}/">Best time to cross ${esc(c.name)}</a></p>
   </main>`;
     const html = injectSnapshot(rewriteIndex(originalIndex, head), walkBody);

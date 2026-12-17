@@ -14,7 +14,7 @@ import matter from 'gray-matter';
 // here keeps both from importing every compiled guide into one chunk.
 const BLOG_INDEX_FIELDS = [
   'title', 'description', 'slug', 'date', 'updated', 'lang', 'pillar', 'author', 'translationKey',
-  'hero', 'ogImage', 'inArticleAd', 'draft', 'tags', 'relatedCrossings', 'source',
+  'hero', 'ogImage', 'relatedCard', 'inArticleAd', 'draft', 'tags',
 ];
 
 function blogIndexPlugin() {
@@ -35,7 +35,12 @@ function blogIndexPlugin() {
         // Only what the index and a guide's header read. Sources, receipts
         // and fingerprints stay in the guide's own chunk.
         const frontmatter = Object.fromEntries(BLOG_INDEX_FIELDS.filter((key) => data[key] !== undefined).map((key) => [key, data[key]]));
-        return { file: `/src/content/blog/${file}`, slug: data.slug || file.replace(/\.mdx$/, ''), frontmatter };
+        // build-blog-index verifies that each slug is its filename. Decode
+        // conventional paths in the client instead of sending 3 copies.
+        frontmatter.slug ||= file.replace(/\.mdx$/, '');
+        if (frontmatter.hero === `/og/blog/${frontmatter.slug}.png`) delete frontmatter.hero;
+        else frontmatter.hero ??= null;
+        return frontmatter;
       });
       return `export default ${JSON.stringify(posts)};`;
     },

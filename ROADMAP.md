@@ -192,6 +192,7 @@ Ranked roughly by leverage. Pick what fits the available time.
 - [ ] **Read the live-cameras guide in Search Console** (shipped 2026-12-02, daily build). Compare camera-query impressions and clicks for Dec 3-30 against Nov 1-28 (Nogales, Eagle Pass and Bridge 2 camera queries: 953 impressions). The Eagle Pass camera page also links International Bridge I cameras and Piedras Negras traffic cameras; neither is verified or in `src/lib/cameras.js` yet.
 
 ### Search snippet follow-ups (added 2026-12-02)
+- [x] December 16. Clarified the bilingual SENTRI and southbound guides, added San Ysidro pedestrian comparisons and linked a bilingual weekend report with its source table. Measure clicks on these URLs separately from the December 28 group.
 - [x] Shorten the best-time, compare and walk-or-drive detail titles with `fitTitle` (2026-12-11, `src/lib/detailTitles.js`; all 101 prerendered pages now 60 characters or under).
 - [x] Title limits on crossing, cruce and blog templates (2026-12-16, hold lifted early by the owner).
 - [x] Crossing and cruce pages carry the weekday lightest/heaviest table and 30-day median in the prerendered HTML (2026-12-16).
