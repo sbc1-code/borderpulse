@@ -4,7 +4,8 @@ import { verifyGithubToken } from '../scripts/lib/alerts/github-oidc.mjs';
 // Both operations run in this same regional function. The only incident
 // data is the time of the most recent warning, never supplied by the browser.
 const key = 'borderpulse-ad-navigation-v1';
-const ttl = 55 * 60;
+// Retention is separate from the issue's 55-minute quiet period.
+const ttl = 24 * 60 * 60;
 
 export default async function handler(req, res) {
   return handleNavigation(req, res, getCache(), verifyGithubToken);
@@ -24,17 +25,16 @@ export async function handleNavigation(req, res, cache, verify) {
     // requests without faking a visitor incident or changing a real alert.
     const probe = req.headers['x-borderpulse-probe'];
     if (probe === 'start') {
-      const marker = Date.now();
+      // Exercise the delayed-read path without touching a visitor signal.
+      const marker = Date.now() - 6 * 60 * 60 * 1000;
       await cache.set(key + '-probe', marker, { ttl: 90 });
       return res.status(200).json({ marker });
     }
-    if (probe === 'read') {
-      const marker = await cache.get(key + '-probe');
-      return res.status(200).json({ marker: marker ?? null });
-    }
-    const latest = await cache.get(key);
+    const testing = probe === 'read';
+    const latest = await cache.get(testing ? key + '-probe' : key);
     if (latest != null && !Number.isFinite(latest)) return res.status(503).end();
-    return res.status(200).json({ latest: latest > Date.now() - ttl * 1000 ? latest : 0 });
+    const value = latest > Date.now() - ttl * 1000 ? latest : 0;
+    return res.status(200).json(testing ? { marker: value } : { latest: value });
   }
   const { host, origin } = req.headers;
   if (req.method !== 'POST' || !['borderpulse.com', 'www.borderpulse.com'].includes(host) ||

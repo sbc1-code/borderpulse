@@ -12,6 +12,12 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-16 - Cover delayed ad warning checks
+
+- The ad watch also runs after the main branch CBP collector finishes. Its existing schedule remains a backup. It reads trusted main code only, with the same short-lived workflow identity.
+- Cache the latest anonymous warning time for up to 24 hours. Keep the 55-minute issue quiet period separate so delayed checks can still alert the owner. A later warning after a long gap can notify the same thread again.
+- Retry failed reads, repair missing owner assignments, and fail the workflow if GitHub delivery fails. Manual checks use a separate backdated marker. They do not create a visitor warning.
+
 ## 2026-12-16 - Block automatic off-site jumps after loading a network ad
 
 - Following warning #296, the page cancels browser-reported automatic off-site navigations when the browser permits it. Deliberate links still work. Unsupported browsers skip Adsterra. Direct sponsors are unchanged.
