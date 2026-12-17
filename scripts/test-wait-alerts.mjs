@@ -122,16 +122,6 @@ test('dispatch only accepts this repo collector on main', async () => {
   };
   const opts = { keys: [jwk], now };
   assert.equal((await verifyGithubToken(make({}), opts)).repository, 'sbc1-code/borderpulse');
-  const watch = { ...opts, purpose: 'ad-navigation' };
-  const adIdentity = {
-    aud: 'https://borderpulse.com/api/ad-navigation',
-    workflow_ref: 'sbc1-code/borderpulse/.github/workflows/ad-navigation.yml@refs/heads/main',
-  };
-  assert.equal((await verifyGithubToken(make(adIdentity), watch)).repository, 'sbc1-code/borderpulse');
-  await assert.rejects(verifyGithubToken(make(adIdentity), opts), /audience/);
-  await assert.rejects(verifyGithubToken(make({}), watch), /audience/);
-  await assert.rejects(verifyGithubToken(make({ aud: adIdentity.aud }), watch), /workflow/);
-  await assert.rejects(verifyGithubToken(make({ workflow_ref: adIdentity.workflow_ref }), opts), /workflow/);
   await assert.rejects(verifyGithubToken(make({ repository: 'someone/fork' }), opts), /repository/);
   await assert.rejects(verifyGithubToken(make({ ref: 'refs/heads/feature' }), opts), /ref/);
   await assert.rejects(verifyGithubToken(make({ workflow_ref: 'sbc1-code/borderpulse/.github/workflows/other.yml@refs/heads/main' }), opts), /workflow/);

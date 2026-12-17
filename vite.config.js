@@ -14,7 +14,7 @@ import matter from 'gray-matter';
 // here keeps both from importing every compiled guide into one chunk.
 const BLOG_INDEX_FIELDS = [
   'title', 'description', 'slug', 'date', 'updated', 'lang', 'pillar', 'author', 'translationKey',
-  'hero', 'ogImage', 'relatedCard', 'inArticleAd', 'draft', 'tags',
+  'hero', 'ogImage', 'relatedCard', 'draft', 'tags',
 ];
 
 function blogIndexPlugin() {

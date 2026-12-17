@@ -379,7 +379,11 @@ Snapshot of features live on borderpulse.com today.
   container visibility stages only, not billed impressions or revenue. Actual
   ad-network totals still require publisher reports.
 
-## Backlog: sponsored placements (added 2026-11-10)
+## Direct sponsorships
+
+- [x] 2026-12-17 Direct listings only. Retired the network banner and its redirect monitor. No fallback for unfilled slots.
+- [ ] Validate the $99 monthly offer using each crossing’s dated audience, sponsor clicks and actual replies. Separate examples from real referrals. Keep organic growth and the current search experiment intact.
+- [ ] Before new outreach, check prior contact and opt-outs, confirm the business mailbox is approved to receive mail, and use the business sender and a clear opt-out. Keep recipient data out of this repository.
 
 - Pharmacy sponsor for the medication guides (highest-traffic slot). Not being pitched yet; needs a trusted contact and a vetting pass first.
 - City guides as sponsor inventory: Tijuana, Los Algodones, Nuevo Progreso, Nogales. One featured business per category section.
@@ -401,7 +405,7 @@ Snapshot of features live on borderpulse.com today.
 ### Checks due
 
 - 2026-11-16, then weekly: sponsor card clicks, tagged visits and contact taps. Day one of tracking is 2026-11-11; earlier clicks include tests.
-- 2026-11-17: Adsterra impressions against the 2026-11-05 to 11-09 baseline (21 impressions, home slot only), `blog-to-waits` top-placement clicks against 7, medication guide bounce against 95%.
+- Track guide-to-wait clicks separately from direct sponsor referrals.
 - 2 to 4 weeks after 2026-11-10: click rate per crossing page in Search Console against 1.2%.
 
 ### Not started
@@ -419,7 +423,6 @@ Reference plan: `docs/ATLAS-AND-GOOGLE-MAPS-PLAN.md`
 - [x] **Crossing Atlas production integration:** Native accessible `/atlas/` and `/es/atlas/` React routes live in main navigation (`src/pages/Atlas.jsx`) combining live US–Mexico CBP lane waits, saved favorites sync, city directory links, two-direction Canada–US pilot, and opt-in `$10/mo`-capped Google Maps support with zero-cost globe fallback (shipped 2026-11-25).
 - [ ] **Own #1 on Laredo bridge cameras (branch 2026-12-03):** city stills on the four Laredo pages, search names for 16 more bridges. Measure 28 days after merge against the Dec 3 baseline in the PR.
 - [ ] **Content & SEO growth:** Continue upgrading high-impression bilingual guides with search-intent titles and `<CrossingWaitLinks />`, plus corridor/city guides targeting medical and commuter traffic.
-- [ ] **Monetization progression (Adsterra -> AdSense):** Keep Adsterra + direct sponsors active (1 commercial spot per page), track Search Console CTR and Umami slot visibility, and transition high-intent guides to Google AdSense once traffic and policy readiness justify higher-RPM placements.
 
 ## Destination guides (added 2026-11-30)
 
@@ -444,9 +447,7 @@ Brief, audit and baseline: project doc `redesign-brief-audit-2026-11-30`. Shippe
 - [ ] Read the result on 2026-12-29: 28 days of Umami (`my-crossing-save`, `my-crossing-open`, `install-prompt-*`, `app-installed`, `crossing-share`, `embed-copy`, `guide-open`, pageviews per visit) against the baseline in the project doc (3,360 visitors and 6,160 views in the 30 days to Nov 30), and the Search Console window for the 15 bridge pages and the prescription guide that closes 2026-12-28. Titles, descriptions and h1 on those pages stay frozen until then; `scripts/test-frozen-search-snippets.mjs` turns itself off after that date and should be deleted or re-pinned.
 - [ ] Second pass, own PR: city report as one table (lanes down, crossings across), guides index grouped by topic (it is one list of 102 posts, about 25,000 px on a phone), current waits for a medical guide's bridges at its top, and the Spanish leftovers the audit lists ("1 abiertas" on city reports, "esperas en vivo" in the Atlas description).
 - [ ] Back to a long guide loses the reader's place on a phone: leaving the Rio Grande City guide from 11,800 px down and pressing Back returned to about 2,900 px (measured 2026-12-01 at 390 px, plain link and section link alike). The guide body loads on demand, so the page is still short when the browser restores the position. Needs a saved position per history entry, restored after the body is drawn.
-- [x] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above the ad. The exact element is in the comment there.
-- [ ] Second ad position (end of the crossing page and of home) needs its own Adsterra placement in `src/lib/adSlots.js`, or the Google switch. Empty until then.
-- [ ] When AdSense is approved: `GOOGLE_ADS_ENABLED` covers home only by design (`googleAdsAllowed`, `scripts/check-google-ads.mjs`). Extending it to crossing pages is a deliberate change to that list and its check, not a flag flip.
+- [x] Wait alerts (PR #238) mounts its signup card inside `#wait-alerts` on the crossing page: under the actions, above any direct sponsor. The exact element is in the comment there.
 - [ ] Pedestrian Ready is shown on the answer card but cannot be chosen as the lane: `LOCAL_LANES` has four keys and every lane-aware link validates against it. Adding a fifth touches Best time, Compare, share text and the lane checks.
 - [ ] Fort Hancock is on Mountain time (CBP prints `MST` on its reports, port `l24501`) but `getPortTimezone` returns Central for it: it is missing from `MOUNTAIN_TZ_PORTS` in `src/components/utils/crossingMeta.js`. Predates this work. The older-report label is not affected (both clock readings must agree); the usual-day comparison and Best time for that port are an hour off. Fix in its own change and rebuild the aggregates.
 - [ ] No `/cities` hub: the Cities tab opens the saved crossing's city report, or Tijuana. A hub page would be a new URL and needs its own title and description.

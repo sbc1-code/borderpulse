@@ -84,15 +84,6 @@ import { clinicPages } from './clinicPages.js';
 //   wait-alert-confirmed  (server) email alert confirmed; method, lane, threshold
 //   wait-alert-sent       (server) one dispatch run; push and email counts
 //
-// Diagnostics (not audited ad-network statistics):
-//   ad-slot-diagnostic  slot=dashboard-native|crossing-native|crossing-bottom|
-//                       guide-native|city-native|page-native|bottom-banner
-//                       (fixed list in scripts/test-ad-slot-diagnostics.mjs);
-//                       state=script-ready|script-error|
-//                       container-populated|slot-visible. At most once per
-//                       state per mounted slot, including effect replays.
-//                       DOM/geometry only, not impressions or revenue.
-//
 // No free-text is ever sent: slugs and enum values only, never a raw search
 // query, so an accidental paste cannot land in analytics.
 export function track(event, data) {

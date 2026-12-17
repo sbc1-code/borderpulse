@@ -21,8 +21,8 @@ export const OPERATOR = {
 };
 
 export const LEGAL_UPDATED = {
-  en: 'Updated: December 16, 2026.',
-  es: 'Actualizado: 16 de diciembre de 2026.',
+  en: 'Updated: December 17, 2026.',
+  es: 'Actualizado: 17 de diciembre de 2026.',
 };
 
 const terms = {
@@ -68,9 +68,9 @@ const terms = {
       },
       {
         id: 'sponsors-and-ads',
-        heading: 'Sponsored listings, ads and links',
+        heading: 'Sponsored listings and links',
         paragraphs: [
-          'Sponsored listings are paid placements from local businesses and are labeled Sponsored. Ads from a network are labeled Advertisement. BorderPulse does not evaluate the businesses behind them, and a listing or ad is not a recommendation. See the disclosures page for how both work.',
+          'Local businesses pay for listings labeled Sponsored. BorderPulse does not evaluate or recommend those businesses. The disclosures page explains how listings work.',
           'The site links to and embeds other services, such as government sites, public cameras, maps and sponsor websites. BorderPulse does not control them and is not responsible for their content, availability or practices.',
         ],
       },
@@ -166,9 +166,9 @@ const terms = {
       },
       {
         id: 'sponsors-and-ads',
-        heading: 'Anuncios patrocinados, publicidad y enlaces',
+        heading: 'Anuncios patrocinados y enlaces',
         paragraphs: [
-          'Los anuncios patrocinados son espacios pagados por negocios locales y llevan la etiqueta Patrocinado. Los anuncios de una red llevan la etiqueta Publicidad. BorderPulse no evalúa a los negocios detrás de ellos, y un anuncio no es una recomendación. La página de avisos explica cómo funcionan ambos.',
+          'Los negocios locales pagan por anuncios con la etiqueta Patrocinado. BorderPulse no evalúa ni recomienda a esos negocios. La página de avisos explica cómo funcionan los anuncios.',
           'El sitio enlaza e inserta otros servicios, como sitios de gobierno, cámaras públicas, mapas y sitios de patrocinadores. BorderPulse no los controla y no es responsable de su contenido, disponibilidad ni prácticas.',
         ],
       },
@@ -229,23 +229,15 @@ const disclosures = {
   paths: { en: '/disclosures/', es: '/avisos/' },
   en: {
     title: 'Ads, sponsors and AI disclosure | BorderPulse',
-    description: 'How BorderPulse is paid for and how its guides are made: labeled ads and sponsored listings, sponsors kept apart from wait data, and AI-assisted writing.',
+    description: 'How local sponsorships work on BorderPulse, how wait times stay independent and how we use AI to write guides.',
     h1: 'How BorderPulse is paid for and made',
-    intro: 'BorderPulse is free to use. Ads and sponsored listings pay for it. This page explains how they are labeled, what they do not touch, and how the guides are written.',
+    intro: 'BorderPulse is free to use. Local businesses can sponsor a listing. This page explains how we label listings, keep wait data independent and write our guides.',
     sections: [
-      {
-        id: 'advertising',
-        heading: 'Network ads',
-        paragraphs: [
-          'Pages with an ad slot show one ad from Adsterra, an ad network, labeled Advertisement. On a crossing page it sits after the wait and the action buttons, not above the wait. BorderPulse does not choose the individual ads the network shows.',
-          'The widget has no ads. The ad script is not loaded in EU, EEA, UK or Swiss time zones, after a "do not sell or share" opt-out, or when the browser sends a Global Privacy Control signal. The privacy notice explains what the ad network collects.',
-        ],
-      },
       {
         id: 'sponsored',
         heading: 'Sponsored listings',
         paragraphs: [
-          'Local businesses can pay for a labeled card on their city’s pages. Every card says Sponsored and its links are marked as sponsored. On a page with a card, nothing paid sits above the wait times or a guide’s answer. A crossing page or guide shows one card and at most one network ad further down; a city page lists one card per category and no network ad.',
+          'Local businesses can pay for a card labeled Sponsored. Its links are marked as sponsored. A crossing page or guide shows at most one card below the wait times or the guide’s answer. City pages list up to one business per category. The widget has no ads.',
           'A card shows facts the business gives: its name, city, the services it lists and its links. BorderPulse does not rate, rank, recommend or vet sponsors, and has not evaluated their care or service.',
         ],
       },
@@ -253,7 +245,7 @@ const disclosures = {
         id: 'independence',
         heading: 'Money does not touch the wait data',
         paragraphs: [
-          'Sponsors and advertisers do not change wait times, forecasts, best-time pages, rankings or the order in which crossings are listed. Wait times are CBP’s reports as received. Which crossing looks fastest depends only on those reports.',
+          'Sponsors do not change wait times, forecasts, best-time pages, rankings or the order in which crossings are listed. Wait times are CBP’s reports as received. Which crossing looks fastest depends only on those reports.',
           'BorderPulse is run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. It is not affiliated with U.S. Customs and Border Protection or any government agency.',
         ],
       },
@@ -284,23 +276,15 @@ const disclosures = {
   },
   es: {
     title: 'Avisos sobre publicidad, patrocinios e IA | BorderPulse',
-    description: 'Cómo se paga y se hace BorderPulse: publicidad y patrocinios etiquetados, patrocinadores separados de los datos de la línea y redacción con ayuda de IA.',
+    description: 'Cómo funcionan los patrocinios locales en BorderPulse, cómo se mantienen independientes los datos de la línea y cómo usamos la IA al redactar las guías.',
     h1: 'Cómo se paga y se hace BorderPulse',
-    intro: 'BorderPulse es gratis. La publicidad y los anuncios patrocinados lo pagan. Esta página explica cómo se etiquetan, qué no tocan y cómo se escriben las guías.',
+    intro: 'BorderPulse es gratis. Los negocios locales pueden patrocinar un espacio. Aquí explicamos cómo identificamos los anuncios, mantenemos independientes los datos de la línea y redactamos las guías.',
     sections: [
-      {
-        id: 'advertising',
-        heading: 'Publicidad de una red',
-        paragraphs: [
-          'Las páginas con espacio publicitario muestran un anuncio de Adsterra, una red de publicidad, con la etiqueta Publicidad. En la página de un cruce va después de la línea y los botones, no arriba de la línea. BorderPulse no elige cada anuncio que muestra la red.',
-          'El widget no tiene anuncios. El script publicitario no se carga en zonas horarias de la UE, el EEE, el Reino Unido o Suiza, después de elegir "no vender ni compartir", ni cuando el navegador envía una señal de Global Privacy Control. El aviso de privacidad explica qué recopila la red.',
-        ],
-      },
       {
         id: 'sponsored',
         heading: 'Anuncios patrocinados',
         paragraphs: [
-          'Los negocios locales pueden pagar por una tarjeta etiquetada en las páginas de su ciudad. Cada tarjeta dice Patrocinado y sus enlaces están marcados como patrocinados. En una página con tarjeta, ningún espacio pagado va arriba de los tiempos de espera ni de la respuesta de una guía. La página de un cruce o una guía muestra una tarjeta y como máximo un anuncio de una red publicitaria, más abajo; la página de una ciudad muestra una tarjeta por categoría y ningún anuncio de red publicitaria.',
+          'Los negocios locales pueden pagar por una tarjeta con la etiqueta Patrocinado. Los enlaces se marcan como patrocinados. Cada cruce o guía muestra como máximo una tarjeta debajo de la línea o de la respuesta de la guía. Las páginas de ciudades muestran hasta un negocio por categoría. El widget no tiene anuncios.',
           'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. BorderPulse no califica, ordena, recomienda ni verifica a los patrocinadores, y no ha evaluado su atención ni su servicio.',
         ],
       },
@@ -308,7 +292,7 @@ const disclosures = {
         id: 'independence',
         heading: 'El dinero no toca los datos de la línea',
         paragraphs: [
-          'Los patrocinadores y anunciantes no cambian los tiempos de espera, los pronósticos, las páginas de mejor hora, las clasificaciones ni el orden en que aparecen los cruces. La línea es el reporte de CBP tal como llega. Qué cruce se ve más rápido depende solo de esos reportes.',
+          'Los patrocinadores no cambian los tiempos de espera, los pronósticos, las páginas de mejor hora, las clasificaciones ni el orden en que aparecen los cruces. La línea es el reporte de CBP tal como llega. Qué cruce se ve más rápido depende solo de esos reportes.',
           'BorderPulse lo opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno.',
         ],
       },
@@ -361,7 +345,7 @@ const accessibility = {
         heading: 'Known limits',
         paragraphs: [
           'The map and the charts are visual. Their main facts also appear as text on the same pages, but not every point on a chart has a text equivalent.',
-          'Camera players, ads and embedded maps come from other services, and BorderPulse does not control how accessible they are.',
+          'Camera players and embedded maps come from other services, and BorderPulse does not control how accessible they are.',
           'The site has not had a formal accessibility audit.',
         ],
       },
@@ -394,7 +378,7 @@ const accessibility = {
         heading: 'Límites conocidos',
         paragraphs: [
           'El mapa y las gráficas son visuales. Sus datos principales también aparecen como texto en las mismas páginas, pero no todos los puntos de una gráfica tienen equivalente en texto.',
-          'Los reproductores de cámaras, los anuncios y los mapas insertados vienen de otros servicios, y BorderPulse no controla qué tan accesibles son.',
+          'Los reproductores de cámaras y los mapas insertados vienen de otros servicios, y BorderPulse no controla qué tan accesibles son.',
           'El sitio no ha tenido una auditoría formal de accesibilidad.',
         ],
       },

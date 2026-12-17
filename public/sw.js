@@ -1,4 +1,4 @@
-const CACHE_NAME = 'borderpulse-v6';
+const CACHE_NAME = 'borderpulse-v7';
 
 // App shell files to pre-cache on install
 const APP_SHELL = [
@@ -35,8 +35,7 @@ self.addEventListener('fetch', (event) => {
   const { request } = event;
   const url = new URL(request.url);
 
-  // Only cache same-origin reads. Leave keepalive reports and other POSTs
-  // to the browser, even while the sending document is navigating away.
+  // Only cache same-origin reads.
   if (request.method !== 'GET' || url.origin !== location.origin) return;
 
   // The live endpoint already has a shared Vercel CDN cache. Do not add an

@@ -20,7 +20,7 @@ import { checkSentriRenewal } from './check-sentri-renewal.mjs';
 import { checkSantaTeresaActions } from './check-santa-teresa-actions.mjs';
 import { checkHiddenCrossings } from './check-hidden-crossings.mjs';
 import { checkReportTimes } from './check-report-times.mjs';
-import { checkAdSlotDiagnostics } from './check-ad-slot-diagnostics.mjs';
+import { checkDirectSponsors } from './check-direct-sponsors.mjs';
 import { checkSponsorExample } from './check-sponsor-example.mjs';
 import { assertNoGlobalFaq, checkBuiltFaqScope, checkFaqNavigation } from './check-faq-scope.mjs';
 import { checkBuiltHreflangs, checkHreflangNavigation } from './check-hreflang.mjs';
@@ -430,7 +430,7 @@ async function main() {
     const sponsorOnly = process.argv.includes('--sponsor-only');
     if (!sponsorOnly) {
       await checkNoJsReports(browser, baseUrl);
-      await checkAdSlotDiagnostics(browser, baseUrl);
+      await checkDirectSponsors(browser, baseUrl);
       if (process.argv.includes('--ads-only')) return;
     }
     const sponsorPage = await browser.newPage({ serviceWorkers: 'block' });
