@@ -129,7 +129,8 @@ export default function FeatureBusiness({ lang = 'en' }) {
               </div>
             ))}
           </dl>
-          <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">{a.split}</p>
+          <p className="mt-3 text-sm text-slate-700 dark:text-slate-300">{a.growth}</p>
+          <p className="mt-1 text-sm text-slate-700 dark:text-slate-300">{a.split}</p>
           <p className="mt-1 text-xs leading-5 text-slate-600 dark:text-slate-400">{a.note}</p>
         </section>
 

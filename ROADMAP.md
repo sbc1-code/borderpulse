@@ -393,7 +393,7 @@ Snapshot of features live on borderpulse.com today.
 - [x] Markdown tables in guides render as tables (remark-gfm, 2026-11-14).
 - Swap the first sponsor's link to its own domain once it has one (currently constandse-dental.vercel.app).
 - [x] Advertise page with dated audience figures and a contact email, plus a one-page media kit at /media-kit/ and /kit-de-medios/ (2026-12-04).
-- Refresh `src/lib/audience.js` monthly, first around 2026-12-31 (Search Console last 28 days, Umami last 30 days), so the figures never look stale to a buyer.
+- Refresh `src/lib/audience.js` monthly (last updated 2026-12-17). Use 28 days of Search Console data and 30 complete days of Umami traffic for borderpulse.com, compared with the previous 30 days.
 
 ### Shipped 2026-11-10
 

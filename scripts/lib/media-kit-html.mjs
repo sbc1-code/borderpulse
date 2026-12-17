@@ -176,7 +176,8 @@ ${head.hreflangs.map((h) => `<link rel="alternate" hreflang="${h.lang}" href="${
   <section class="card" aria-labelledby="audience">
     <h2 id="audience">${esc(a.title)}</h2>
     <dl class="stats">${a.stats.map((s) => `<div class="stat"><dt>${esc(s.label)}</dt><dd>${esc(s.value)}</dd></div>`).join('')}</dl>
-    <p style="margin-top:8px">${esc(a.split)}</p>
+    <p style="margin-top:8px">${esc(a.growth)}</p>
+    <p>${esc(a.split)}</p>
     <p class="small">${esc(a.note)}</p>
   </section>
 
