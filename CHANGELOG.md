@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-16 - Block automatic off-site jumps after loading a network ad
+
+- Following warning #296, the page cancels browser-reported automatic off-site navigations when the browser permits it. Deliberate links still work. Unsupported browsers skip Adsterra. Direct sponsors are unchanged.
+- The guard survives route changes and repeat attempts. The first attempt can send one empty warning per document, even if canceled. An alert alone cannot establish the cause or confirm that a visitor left.
+- Desktop and mobile browser tests use an intercepted ad fixture to check immediate and repeated exits, normal clicks, privacy choices and unsupported browsers. The homepage loads its ad components separately to stay within its download budget.
+
 ## 2026-12-16 - SENTRI renewal, southbound routes and San Ysidro on foot
 
 - Both SENTRI guides put the TTP login, Renew button and missing membership help first. The two southbound guides match each Tijuana approach to its Caltrans row and separate southbound car estimates from camera views and return waits.

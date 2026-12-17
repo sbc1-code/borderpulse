@@ -38,6 +38,7 @@ async function checkSuppressedAds(browser, baseUrl, reason) {
           configurable: true, get() { throw new DOMException('Blocked storage', 'SecurityError'); },
         });
         if (signal === 'gpc') Object.defineProperty(navigator, 'globalPrivacyControl', { value: true });
+        if (signal === 'unsupported') Object.defineProperty(window, 'NavigateEvent', { value: undefined });
       }, reason);
       await context.route('**/*', route => {
         const request = route.request();
@@ -101,14 +102,66 @@ async function checkClinicDocuments(browser, baseUrl) {
   }
 }
 
+// All ad code, destinations and warnings in this test stay in the test browser.
+export async function checkAutomaticExits(browser, baseUrl) {
+  for (const mobile of [false, true]) {
+    const ctx = await browser.newContext({
+      viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 },
+      isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block', timezoneId: 'America/Los_Angeles',
+    });
+    const exits = [];
+    const warnings = [];
+    try {
+      await ctx.route('**/*', route => {
+        const req = route.request();
+        const url = new URL(req.url());
+        if (url.href === nativeScript) return route.fulfill({
+          contentType: 'text/javascript',
+          body: "location.replace('https://example.invalid/first'); window.testAdRan = true;",
+        });
+        if (url.pathname === '/api/ad-navigation') {
+          warnings.push(req.postData());
+          return route.fulfill({ status: 204 });
+        }
+        if (url.origin === baseUrl.origin) return route.continue();
+        if (req.isNavigationRequest()) exits.push(url.pathname);
+        if (url.href === 'https://example.invalid/chosen') {
+          return route.fulfill({ contentType: 'text/html', body: '<h1>Test destination</h1>' });
+        }
+        return route.abort('blockedbyclient');
+      });
+      const page = await ctx.newPage();
+      page.setDefaultTimeout(12000);
+      const warned = page.waitForRequest(req => new URL(req.url()).pathname === '/api/ad-navigation');
+      await page.goto(baseUrl.href);
+      await warned;
+      await page.waitForFunction(() => window.testAdRan);
+      assert.deepEqual(exits, []);
+      await page.evaluate(() => {
+        location.assign('https://example.invalid/repeat');
+        const a = document.createElement('a');
+        a.href = 'https://example.invalid/chosen';
+        a.textContent = 'Open external test page';
+        document.body.prepend(a);
+      });
+      await page.getByText('Open external test page', { exact: true }).click();
+      await page.getByRole('heading', { name: 'Test destination' }).waitFor();
+      assert.deepEqual(warnings, [null]);
+      assert.deepEqual(exits, ['/chosen']);
+    } finally { await ctx.close(); }
+  }
+  console.log('[ad-slots] PASS: two scripted jumps blocked, one warning, deliberate link allowed on both sizes');
+}
+
 // All non-local traffic is intercepted. The provider script is either aborted
 // or replaced with inert local text, never fetched; no live ads or clicks.
 export async function checkAdSlotDiagnostics(browser, baseUrl) {
   await checkClinicDocuments(browser, baseUrl);
   if (!ADSTERRA_ENABLED) return checkSuppressedAds(browser, baseUrl, 'pause');
-  for (const reason of ['opt-out', 'gpc', 'region', 'unknown', 'blocked']) {
+  for (const reason of ['opt-out', 'gpc', 'region', 'unknown', 'blocked', 'unsupported']) {
     await checkSuppressedAds(browser, baseUrl, reason);
   }
+  await checkAutomaticExits(browser, baseUrl);
   for (const mobile of [false, true]) {
     for (const language of ['en', 'es']) {
       for (const outcome of ['ready', 'error']) {
