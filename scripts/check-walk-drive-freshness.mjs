@@ -6,8 +6,15 @@ import { cbpClock } from '../src/lib/cbpClock.js';
 export async function checkWalkDriveFreshness(context, baseUrl) {
   const snapshot = JSON.parse(fs.readFileSync(new URL('../public/data/crossings.json', import.meta.url)));
   const crossing = snapshot.crossings.find(row => row.port_number === '250201');
+  const sanYsidro = snapshot.crossings.find(row => row.port_number === '250401');
   crossing.port_status = 'Open';
   const lane = (delay_minutes, update_time) => ({ delay_minutes, status: 'delay', lanes_open: 1, update_time });
+  sanYsidro.port_status = 'Open';
+  sanYsidro.lanes = {
+    passenger_standard: lane(95, 'At 4:00 pm PST'),
+    pedestrian_standard: lane(45, 'At 4:00 pm PST'),
+    pedestrian_ready: lane(10, 'At 4:00 pm PST'),
+  };
   crossing.lanes = {
     passenger_standard: lane(90, 'At Midnight PDT'),
     passenger_ready: lane(15, 'At 1:00 am PST'),
@@ -70,6 +77,20 @@ export async function checkWalkDriveFreshness(context, baseUrl) {
       await page.reload();
       await page.getByTestId('walk-drive-unavailable').waitFor();
       assert.equal(await page.getByTestId('walk-drive-fetch-time').innerText(), lang === 'en' ? 'Fetch time unknown' : 'Hora de consulta desconocida');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+
+      // Parking time is local to San Ysidro. Ready Lane is opt-in.
+      await page.goto(new URL('/walk-or-drive/san-ysidro/', baseUrl).href);
+      await page.getByTestId('walk-drive-unavailable').waitFor();
+      const result = page.locator('section:has(#walking-extra) [aria-live="polite"]');
+      assert.doesNotMatch(await result.innerText(), / = /);
+      snapshot.fetched_at = new Date(now).toISOString();
+      await page.reload();
+      await page.getByText(/45 \+ 20 = 65 min/).waitFor();
+      await page.locator('#walking-extra').selectOption('75');
+      assert.match(await result.innerText(), /45 \+ 75 = 120 min/);
+      await page.locator('section:has(#walking-extra) input').check();
+      assert.match(await result.innerText(), /10 \+ 75 = 85 min/);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
     }
   } finally {

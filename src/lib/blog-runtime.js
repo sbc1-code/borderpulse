@@ -9,7 +9,10 @@ const loaders = import.meta.glob('/src/content/blog/*.mdx');
 const bodies = new Map();
 
 const posts = index
-  .filter((p) => p.frontmatter && !p.frontmatter.draft)
+  .filter(fm => !fm.draft)
+  .map(({ slug, hero = `/og/blog/${slug}.png`, ...fields }) => ({
+    slug, file: `/src/content/blog/${slug}.mdx`, frontmatter: { ...fields, slug, hero },
+  }))
   .sort((a, b) => (b.frontmatter.date || '').localeCompare(a.frontmatter.date || ''));
 
 // The guide body as a lazy component. Render it inside <Suspense>.

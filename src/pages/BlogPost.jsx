@@ -248,11 +248,11 @@ export default function BlogPost() {
                     {pillarLabel(item.frontmatter.pillar, lang)}
                   </span>
                   <span className="mt-0.5 block text-sm font-semibold text-slate-900 dark:text-white">
-                    {item.frontmatter.title}
+                    {item.frontmatter.relatedCard?.title ?? item.frontmatter.title}
                   </span>
                   {item.frontmatter.description && (
                     <span className="mt-1 block text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
-                      {item.frontmatter.description}
+                      {item.frontmatter.relatedCard?.description ?? item.frontmatter.description}
                     </span>
                   )}
                 </Link>

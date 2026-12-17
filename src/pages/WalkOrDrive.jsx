@@ -13,13 +13,8 @@ import { walkDriveFreshness } from '@/lib/walkDriveFreshness';
 import { getPortStatus } from '@/components/utils/crossingMeta';
 import PageAdSlot from '@/components/ads/PageAdSlot';
 
-// Time it typically takes to park, walk the bridge, and reach a rideshare /
-// transit / family pickup on the U.S. side. This isn't a guess — it's the
-// observed default at San Ysidro PedWest from anecdotal commuter data
-// (15-25 min). Other ports vary, but using one number keeps the math
-// honest and the user can mentally adjust. Surface it explicitly in the
-// recommendation so they know what's baked in.
-const FOOT_OVERHEAD_MIN = 20;
+// Travel outside the queue is an estimate, separate from CBP's wait.
+const DEFAULT_EXTRA_MIN = 20;
 
 // Threshold (minutes) below which we say "it's a wash" instead of
 // recommending a switch. Below this gap, parking inconvenience usually
@@ -81,6 +76,11 @@ export default function WalkOrDrive() {
     return { crossing: c, canonicalSlug: c ? portToSlug[c.port_number] : null };
   }, [state.crossings, slug]);
 
+  const sanYsidro = canonicalSlug === 'san-ysidro';
+  const [extra, setExtra] = useState(DEFAULT_EXTRA_MIN);
+  const [includeReady, setIncludeReady] = useState(false);
+  const extraMinutes = sanYsidro ? extra : DEFAULT_EXTRA_MIN;
+  const allowReady = !sanYsidro || includeReady;
   const veh = availableLaneWait(crossing, 'passenger_standard');
   const vehReady = availableLaneWait(crossing, 'passenger_ready');
   const vehSentri = availableLaneWait(crossing, 'passenger_sentri');
@@ -91,17 +91,17 @@ export default function WalkOrDrive() {
   const bestFootWait = useMemo(() => {
     const candidates = [];
     if (typeof ped === 'number') candidates.push({ via: 'standard', minutes: ped });
-    if (typeof pedReady === 'number') candidates.push({ via: 'ready', minutes: pedReady });
+    if (allowReady && typeof pedReady === 'number') candidates.push({ via: 'ready', minutes: pedReady });
     if (!candidates.length) return null;
     return candidates.reduce((acc, c) => (c.minutes < acc.minutes ? c : acc));
-  }, [ped, pedReady]);
+  }, [ped, pedReady, allowReady]);
 
-  // Recommendation: compare best vehicle option (standard for the lay default)
+  // Compare the standard car lane with the selected pedestrian options
   // against best foot option PLUS the foot overhead. Walking only wins if the
   // adjusted foot total still beats the vehicle by more than the threshold.
   const recommendation = useMemo(() => {
     if (!usableSnapshot || veh == null || bestFootWait == null) return null;
-    const footTotal = bestFootWait.minutes + FOOT_OVERHEAD_MIN;
+    const footTotal = bestFootWait.minutes + extraMinutes;
     const gap = veh - footTotal;
     if (gap >= RECOMMEND_GAP_MIN) {
       return {
@@ -120,7 +120,7 @@ export default function WalkOrDrive() {
       };
     }
     return { verdict: 'wash', gap, footTotal, via: bestFootWait.via };
-  }, [veh, bestFootWait, usableSnapshot]);
+  }, [veh, bestFootWait, usableSnapshot, extraMinutes]);
 
   useEffect(() => {
     if (!crossing || !canonicalSlug) return;
@@ -191,21 +191,52 @@ export default function WalkOrDrive() {
 
       <header className="mb-4">
         <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-          {language === 'en'
+          {sanYsidro
+            ? (language === 'en' ? 'San Ysidro pedestrian wait time vs. driving' : 'San Ysidro: fila peatonal y en auto')
+            : language === 'en'
             ? `Walk or drive across ${crossing.name}?`
             : `¿Cruzar a pie o en auto en ${crossing.name}?`}
         </h1>
         <p className="text-xs sm:text-sm text-slate-500 mt-1 inline-flex items-center gap-1.5">
           <Clock className="w-3.5 h-3.5" />
           {language === 'en'
-            ? `Reported wait times from CBP, plus ${FOOT_OVERHEAD_MIN} min added to the foot total to cover parking and walking the bridge. Northbound only.`
-            : `Tiempos reportados por CBP, más ${FOOT_OVERHEAD_MIN} min al total a pie para cubrir estacionar y cruzar el puente. Solo hacia EE.UU.`}
+            ? `Reported wait times from CBP, plus ${extraMinutes} min added to the foot total to cover parking and walking. Northbound only.`
+            : `Tiempos reportados por CBP, más ${extraMinutes} min al total a pie para cubrir estacionar y caminar. Solo hacia EE.UU.`}
         </p>
         <p className="mt-2 text-xs text-slate-500 dark:text-slate-400" data-testid="walk-drive-fetch-time">{retrievalLabel}</p>
         <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{language === 'en'
           ? 'Lane report times may differ. A recent fetch does not establish how recent each CBP report is.'
           : 'Las horas de reporte pueden variar por carril. Una consulta reciente no confirma la antigüedad de cada reporte de CBP.'}</p>
       </header>
+
+      {sanYsidro && (
+        <section className="mb-4 rounded-xl border border-slate-200 bg-white p-4 text-sm dark:border-gray-700 dark:bg-gray-900">
+          <label className="flex flex-wrap items-center justify-between gap-2 font-semibold" htmlFor="walking-extra">
+            {language === 'en' ? 'Extra time to park, walk and get a ride' : 'Tiempo extra para estacionarte, caminar y conseguir transporte'}
+            <select id="walking-extra" className="min-h-11 rounded-lg border bg-white px-3 dark:bg-gray-900"
+              value={extra} onChange={e => setExtra(Number(e.target.value))}>
+              {Array.from({ length: 25 }, (_, i) => <option key={i} value={i * 5}>{i * 5} min</option>)}
+            </select>
+          </label>
+          <label className="flex min-h-11 items-center gap-2">
+            <input type="checkbox" checked={includeReady} onChange={e => setIncludeReady(e.target.checked)} />
+            {language === 'en' ? 'Include pedestrian Ready Lane if eligible' : 'Incluir Ready Lane peatonal si puedo usarla'}
+          </label>
+          <p aria-live="polite" className="font-semibold text-emerald-800 dark:text-emerald-300">
+            {usableSnapshot && bestFootWait && veh != null
+              ? (language === 'en'
+                ? `On foot: ${bestFootWait.minutes} + ${extra} = ${bestFootWait.minutes + extra} min. By car: ${veh} min.`
+                : `A pie: ${bestFootWait.minutes} + ${extra} = ${bestFootWait.minutes + extra} min. En auto: ${veh} min.`)
+              : (language === 'en' ? 'No current comparison for these lanes.' : 'No hay una comparación actual para estos carriles.')}
+          </p>
+          <p className="mt-2">{language === 'en'
+            ? 'CBP reports a single pedestrian wait per lane type here. This feed does not separate PedEast and PedWest.'
+            : 'CBP reporta una espera peatonal por tipo de carril. Estos datos no separan PedEast y PedWest.'}</p>
+          <Link className="mt-2 inline-block underline" to={language === 'en' ? '/blog/san-ysidro-weekend-walk-or-drive/' : '/blog/san-ysidro-a-pie-o-en-auto-fin-de-semana/'}>
+            {language === 'en' ? 'See 18 weekend comparisons at San Ysidro' : 'Ver 18 comparaciones de fin de semana en San Ysidro'}
+          </Link>
+        </section>
+      )}
 
       {!usableSnapshot && <p className="mb-4 rounded-lg border border-slate-300 p-4 text-sm dark:border-gray-700" data-testid="walk-drive-unavailable">{language === 'en'
         ? 'Walk-or-drive recommendation unavailable: the snapshot is stale or its fetch time cannot be verified. These are retained reports; check CBP before leaving.'
@@ -235,13 +266,13 @@ export default function WalkOrDrive() {
                 const readyEn = r.via === 'ready' ? ' Ready Lane requires an RFID-enabled document.' : '';
                 const readyEs = r.via === 'ready' ? ' Ready Lane requiere un documento con RFID.' : '';
                 return language === 'en'
-                  ? `On these reports, walking is shorter. The ${laneEn} wait plus ${FOOT_OVERHEAD_MIN} min assumed for parking and the bridge totals ${r.footTotal} min, vs ${veh} min in the standard car lane. That is about ${r.savings} min less, if you can use that lane and your trip works on foot.${readyEn}`
-                  : `Con estos reportes, a pie es más corto. La espera ${laneEs} más ${FOOT_OVERHEAD_MIN} min supuestos para estacionar y cruzar el puente suma ${r.footTotal} min, contra ${veh} min en el carril estándar de auto. Son unos ${r.savings} min menos, si puedes usar ese carril y tu viaje funciona a pie.${readyEs}`;
+                  ? `On these reports, walking is shorter. The ${laneEn} wait plus ${extraMinutes} min assumed for parking and walking totals ${r.footTotal} min, vs ${veh} min in the standard car lane. That is about ${r.savings} min less, if you can use that lane and your trip works on foot.${readyEn}`
+                  : `Con estos reportes, a pie es más corto. La espera ${laneEs} más ${extraMinutes} min supuestos para estacionar y caminar suma ${r.footTotal} min, contra ${veh} min en el carril estándar de auto. Son unos ${r.savings} min menos, si puedes usar ese carril y tu viaje funciona a pie.${readyEs}`;
               }
               if (r.verdict === 'drive') {
                 return language === 'en'
-                  ? `On these reports, driving is shorter. ${veh} min in the standard car lane vs ${r.footTotal} min on foot, including ${FOOT_OVERHEAD_MIN} min assumed for parking and the bridge. That is about ${r.savings} min less.`
-                  : `Con estos reportes, en auto es más corto. ${veh} min en el carril estándar de auto contra ${r.footTotal} min a pie, incluyendo ${FOOT_OVERHEAD_MIN} min supuestos para estacionar y cruzar el puente. Son unos ${r.savings} min menos.`;
+                  ? `On these reports, driving is shorter. ${veh} min in the standard car lane vs ${r.footTotal} min on foot, including ${extraMinutes} min assumed for parking and walking. That is about ${r.savings} min less.`
+                  : `Con estos reportes, en auto es más corto. ${veh} min en el carril estándar de auto contra ${r.footTotal} min a pie, incluyendo ${extraMinutes} min supuestos para estacionar y caminar. Son unos ${r.savings} min menos.`;
               }
               return language === 'en'
                 ? `It's a wash. Vehicle wait is ${veh} min, foot total ${r.footTotal} min (within ±${RECOMMEND_GAP_MIN}). Pick whichever is more convenient for your destination on the U.S. side.`
@@ -269,8 +300,8 @@ export default function WalkOrDrive() {
           wait={ped}
           reportTime={crossing.lanes?.pedestrian_standard?.update_time}
           sub={language === 'en'
-            ? `Add ~${FOOT_OVERHEAD_MIN} min for parking + bridge`
-            : `Agrega ~${FOOT_OVERHEAD_MIN} min por estacionar + puente`}
+            ? `Add ~${extraMinutes} min for parking + walking`
+            : `Agrega ~${extraMinutes} min por estacionar + caminar`}
           lang={language}
           recommendedLabel={recommendation?.verdict === 'walk' && recommendation?.via === 'standard' ? (language === 'en' ? 'Recommended' : 'Recomendado') : null}
         />
@@ -280,8 +311,8 @@ export default function WalkOrDrive() {
           wait={pedReady}
           reportTime={crossing.lanes?.pedestrian_ready?.update_time}
           sub={language === 'en'
-            ? `Requires RFID document. Add ~${FOOT_OVERHEAD_MIN} min for parking + bridge`
-            : `Requiere documento con RFID. Agrega ~${FOOT_OVERHEAD_MIN} min por estacionar + puente`}
+            ? `Requires RFID document. Add ~${extraMinutes} min for parking + walking`
+            : `Requiere documento con RFID. Agrega ~${extraMinutes} min por estacionar + caminar`}
           lang={language}
           recommendedLabel={recommendation?.verdict === 'walk' && recommendation?.via === 'ready' ? (language === 'en' ? 'Recommended' : 'Recomendado') : null}
         />
@@ -294,13 +325,13 @@ export default function WalkOrDrive() {
         <ul className="text-sm text-slate-700 dark:text-slate-300 space-y-1.5 list-disc pl-5">
           <li>
             {language === 'en'
-              ? 'Parking cost on the Mexico side and time to find a spot. Plan on $5-10 USD/day at major ports.'
-              : 'Costo de estacionamiento del lado mexicano y tiempo para encontrar lugar. Calcula $5-10 USD/día en puertos grandes.'}
+              ? 'Parking fees in Mexico. Include time to find a spot in your walking estimate.'
+              : 'Costo de estacionamiento en México. Incluye el tiempo de buscar lugar en tu estimación a pie.'}
           </li>
           <li>
             {language === 'en'
-              ? 'Rideshare or transit cost on the U.S. side once you cross. At San Ysidro the trolley is $2.50 and rideshare to downtown SD is $15-25.'
-              : 'Costo de Uber o transporte del lado de EE.UU. al cruzar. En San Ysidro el trolley son $2.50 y Uber al centro de SD son $15-25.'}
+              ? 'Fares and pickup delays after you cross. Allow for the trip from the exit to your destination.'
+              : 'Costo del transporte y demoras después de cruzar. Considera el trayecto hasta tu destino.'}
           </li>
           <li>
             {language === 'en'
