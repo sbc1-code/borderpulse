@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T11:00:37.643Z",
-  "snapshot_at": "2026-12-18T10:53:57.776Z",
+  "generated_at": "2026-12-18T16:43:54.624Z",
+  "snapshot_at": "2026-12-18T16:37:57.636Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -215,16 +215,16 @@
       "port_slug": "el-paso-paso-del-norte-pdn",
       "port_name": "El Paso - Paso Del Norte (PDN)",
       "state": "TX",
-      "severity": 0.9682539682539683,
-      "detected_at": "2026-12-18T11:00:37.643Z",
-      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Friday hour so far is 2 AM (median 2 min) — ~97% below the 30-day baseline of 63 min.",
-      "summary_es": "Ahora mismo la hora más ligera del viernes en El Paso - Paso Del Norte (PDN) es 2 AM (mediana 2 min) — ~97% debajo de la base de 30 días de 63 min.",
+      "severity": 0.9666666666666667,
+      "detected_at": "2026-12-18T16:43:54.624Z",
+      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Friday hour so far is 2 AM (median 2 min) — ~97% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del viernes en El Paso - Paso Del Norte (PDN) es 2 AM (mediana 2 min) — ~97% debajo de la base de 30 días de 60 min.",
       "evidence": {
         "day_of_week": 5,
         "day_label": "Fri",
         "best_hour": 2,
         "best_median": 2,
-        "overall_median": 63,
+        "overall_median": 60,
         "samples": 19
       }
     },
@@ -393,7 +393,7 @@
       "port_name": "Calexico - East",
       "state": "CA",
       "severity": 0.5,
-      "detected_at": "2026-12-18T11:00:37.643Z",
+      "detected_at": "2026-12-18T16:43:54.624Z",
       "summary_en": "Right now Calexico - East's lightest Friday hour so far is 4 AM (median 30 min) — ~50% below the 30-day baseline of 60 min.",
       "summary_es": "Ahora mismo la hora más ligera del viernes en Calexico - East es 4 AM (mediana 30 min) — ~50% debajo de la base de 30 días de 60 min.",
       "evidence": {
@@ -402,7 +402,7 @@
         "best_hour": 4,
         "best_median": 30,
         "overall_median": 60,
-        "samples": 17
+        "samples": 19
       }
     },
     {
@@ -411,7 +411,7 @@
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
       "severity": 0.5,
-      "detected_at": "2026-12-18T11:00:37.643Z",
+      "detected_at": "2026-12-18T16:43:54.624Z",
       "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Friday hour so far is 4 AM (median 15 min) — ~50% below the 30-day baseline of 30 min.",
       "summary_es": "Ahora mismo la hora más ligera del viernes en Hidalgo/Pharr - Pharr es 4 AM (mediana 15 min) — ~50% debajo de la base de 30 días de 30 min.",
       "evidence": {
@@ -420,7 +420,7 @@
         "best_hour": 4,
         "best_median": 15,
         "overall_median": 30,
-        "samples": 10
+        "samples": 13
       }
     }
   ],
