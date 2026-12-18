@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T16:43:54.624Z",
-  "snapshot_at": "2026-12-18T16:37:57.636Z",
+  "generated_at": "2026-12-18T21:00:27.175Z",
+  "snapshot_at": "2026-12-18T20:53:22.851Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -85,23 +85,6 @@
         "overall_median": 90,
         "samples": 16,
         "ratio": 2.111111111111111
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "calexico-east",
-      "port_name": "Calexico - East",
-      "state": "CA",
-      "severity": 1,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Heads up: Calexico - East's Sunday peak hits 120 min around 10 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Calexico - East alcanza 120 min cerca de las 10 PM — ~200% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 22,
-        "peak_median": 120,
-        "overall_median": 60,
-        "samples": 15,
-        "ratio": 2
       }
     },
     {
@@ -215,16 +198,16 @@
       "port_slug": "el-paso-paso-del-norte-pdn",
       "port_name": "El Paso - Paso Del Norte (PDN)",
       "state": "TX",
-      "severity": 0.9666666666666667,
-      "detected_at": "2026-12-18T16:43:54.624Z",
-      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Friday hour so far is 2 AM (median 2 min) — ~97% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del viernes en El Paso - Paso Del Norte (PDN) es 2 AM (mediana 2 min) — ~97% debajo de la base de 30 días de 60 min.",
+      "severity": 0.9682539682539683,
+      "detected_at": "2026-12-18T21:00:27.175Z",
+      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Friday hour so far is 2 AM (median 2 min) — ~97% below the 30-day baseline of 63 min.",
+      "summary_es": "Ahora mismo la hora más ligera del viernes en El Paso - Paso Del Norte (PDN) es 2 AM (mediana 2 min) — ~97% debajo de la base de 30 días de 63 min.",
       "evidence": {
         "day_of_week": 5,
         "day_label": "Fri",
         "best_hour": 2,
         "best_median": 2,
-        "overall_median": 60,
+        "overall_median": 63,
         "samples": 19
       }
     },
@@ -319,6 +302,23 @@
     },
     {
       "type": "sunday_spike",
+      "port_slug": "calexico-east",
+      "port_name": "Calexico - East",
+      "state": "CA",
+      "severity": 0.8461538461538463,
+      "detected_at": "2026-12-18T21:00:27.175Z",
+      "summary_en": "Heads up: Calexico - East's Sunday peak hits 120 min around 10 PM — ~185% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Calexico - East alcanza 120 min cerca de las 10 PM — ~185% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 22,
+        "peak_median": 120,
+        "overall_median": 65,
+        "samples": 15,
+        "ratio": 1.8461538461538463
+      }
+    },
+    {
+      "type": "sunday_spike",
       "port_slug": "hidalgo-pharr-pharr",
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
@@ -371,6 +371,24 @@
     },
     {
       "type": "lowest_today",
+      "port_slug": "calexico-east",
+      "port_name": "Calexico - East",
+      "state": "CA",
+      "severity": 0.5384615384615384,
+      "detected_at": "2026-12-18T21:00:27.175Z",
+      "summary_en": "Right now Calexico - East's lightest Friday hour so far is 4 AM (median 30 min) — ~54% below the 30-day baseline of 65 min.",
+      "summary_es": "Ahora mismo la hora más ligera del viernes en Calexico - East es 4 AM (mediana 30 min) — ~54% debajo de la base de 30 días de 65 min.",
+      "evidence": {
+        "day_of_week": 5,
+        "day_label": "Fri",
+        "best_hour": 4,
+        "best_median": 30,
+        "overall_median": 65,
+        "samples": 19
+      }
+    },
+    {
+      "type": "lowest_today",
       "port_slug": "tecate",
       "port_name": "Tecate",
       "state": "CA",
@@ -385,24 +403,6 @@
         "best_median": 30,
         "overall_median": 60,
         "samples": 16
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "calexico-east",
-      "port_name": "Calexico - East",
-      "state": "CA",
-      "severity": 0.5,
-      "detected_at": "2026-12-18T16:43:54.624Z",
-      "summary_en": "Right now Calexico - East's lightest Friday hour so far is 4 AM (median 30 min) — ~50% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del viernes en Calexico - East es 4 AM (mediana 30 min) — ~50% debajo de la base de 30 días de 60 min.",
-      "evidence": {
-        "day_of_week": 5,
-        "day_label": "Fri",
-        "best_hour": 4,
-        "best_median": 30,
-        "overall_median": 60,
-        "samples": 19
       }
     },
     {
