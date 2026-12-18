@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-17T23:27:27.357Z",
-  "snapshot_at": "2026-12-17T23:23:29.696Z",
+  "generated_at": "2026-12-18T04:42:00.665Z",
+  "snapshot_at": "2026-12-18T04:38:31.850Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -58,33 +58,16 @@
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
-      "severity": 1.3571428571428572,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 165 min around 4 PM — ~236% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 165 min cerca de las 4 PM — ~236% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.2000000000000002,
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 165 min around 4 PM — ~220% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 165 min cerca de las 4 PM — ~220% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
         "peak_median": 165,
-        "overall_median": 70,
+        "overall_median": 75,
         "samples": 16,
-        "ratio": 2.357142857142857
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "nogales-deconcini",
-      "port_name": "Nogales - Deconcini",
-      "state": "AZ",
-      "severity": 1.2857142857142856,
-      "detected_at": "2026-12-16T07:55:43.367Z",
-      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 80 min around 8 PM — ~229% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 80 min cerca de las 8 PM — ~229% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 20,
-        "peak_median": 80,
-        "overall_median": 35,
-        "samples": 17,
-        "ratio": 2.2857142857142856
+        "ratio": 2.2
       }
     },
     {
@@ -92,16 +75,16 @@
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
-      "severity": 1.2352941176470589,
-      "detected_at": "2026-12-17T14:10:38.233Z",
-      "summary_en": "Heads up: San Ysidro's Sunday peak hits 190 min around 4 PM — ~224% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 190 min cerca de las 4 PM — ~224% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.1111111111111112,
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Heads up: San Ysidro's Sunday peak hits 190 min around 4 PM — ~211% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 190 min cerca de las 4 PM — ~211% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
         "peak_median": 190,
-        "overall_median": 85,
+        "overall_median": 90,
         "samples": 16,
-        "ratio": 2.235294117647059
+        "ratio": 2.111111111111111
       }
     },
     {
@@ -127,16 +110,33 @@
       "port_name": "Nogales - Deconcini",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-17T14:10:38.233Z",
-      "summary_en": "Right now Nogales - Deconcini's lightest Thursday hour so far is 1 AM (median 0 min) — ~100% below the 30-day baseline of 35 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en Nogales - Deconcini es 1 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 35 min.",
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Right now Nogales - Deconcini's lightest Thursday hour so far is 1 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Nogales - Deconcini es 1 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 1,
         "best_median": 0,
-        "overall_median": 35,
+        "overall_median": 40,
         "samples": 21
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "nogales-deconcini",
+      "port_name": "Nogales - Deconcini",
+      "state": "AZ",
+      "severity": 1,
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 80 min around 8 PM — ~200% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 80 min cerca de las 8 PM — ~200% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 20,
+        "peak_median": 80,
+        "overall_median": 40,
+        "samples": 17,
+        "ratio": 2
       }
     },
     {
@@ -197,16 +197,16 @@
       "port_slug": "el-paso-paso-del-norte-pdn",
       "port_name": "El Paso - Paso Del Norte (PDN)",
       "state": "TX",
-      "severity": 0.9833333333333333,
-      "detected_at": "2026-12-17T14:10:38.233Z",
-      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Thursday hour so far is 12 AM (median 1 min) — ~98% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Paso Del Norte (PDN) es 12 AM (mediana 1 min) — ~98% debajo de la base de 30 días de 60 min.",
+      "severity": 0.9841269841269842,
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Thursday hour so far is 12 AM (median 1 min) — ~98% below the 30-day baseline of 63 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Paso Del Norte (PDN) es 12 AM (mediana 1 min) — ~98% debajo de la base de 30 días de 63 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 0,
         "best_median": 1,
-        "overall_median": 60,
+        "overall_median": 63,
         "samples": 10
       }
     },
@@ -215,16 +215,16 @@
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
-      "severity": 0.9285714285714286,
-      "detected_at": "2026-12-17T14:10:38.233Z",
-      "summary_en": "Right now Otay Mesa's lightest Thursday hour so far is 1 AM (median 5 min) — ~93% below the 30-day baseline of 70 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en Otay Mesa es 1 AM (mediana 5 min) — ~93% debajo de la base de 30 días de 70 min.",
+      "severity": 0.9333333333333333,
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Right now Otay Mesa's lightest Thursday hour so far is 1 AM (median 5 min) — ~93% below the 30-day baseline of 75 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Otay Mesa es 1 AM (mediana 5 min) — ~93% debajo de la base de 30 días de 75 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 1,
         "best_median": 5,
-        "overall_median": 70,
+        "overall_median": 75,
         "samples": 10
       }
     },
@@ -357,16 +357,16 @@
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
-      "severity": 0.6470588235294117,
-      "detected_at": "2026-12-17T14:10:38.233Z",
-      "summary_en": "Right now San Ysidro's lightest Thursday hour so far is 1 AM (median 30 min) — ~65% below the 30-day baseline of 85 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en San Ysidro es 1 AM (mediana 30 min) — ~65% debajo de la base de 30 días de 85 min.",
+      "severity": 0.6666666666666667,
+      "detected_at": "2026-12-18T04:42:00.665Z",
+      "summary_en": "Right now San Ysidro's lightest Thursday hour so far is 1 AM (median 30 min) — ~67% below the 30-day baseline of 90 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en San Ysidro es 1 AM (mediana 30 min) — ~67% debajo de la base de 30 días de 90 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 1,
         "best_median": 30,
-        "overall_median": 85,
+        "overall_median": 90,
         "samples": 19
       }
     },
