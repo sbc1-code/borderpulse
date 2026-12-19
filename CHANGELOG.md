@@ -12,6 +12,12 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-19 - Harbor Dental Center, Tijuana dentist
+
+- Added Harbor Dental Center as the Tijuana dentist listing, free to start at the owner's request. Its branded card shows on the Tijuana city page, the San Ysidro and Otay Mesa crossing pages and the Tijuana medical trip guide, with WhatsApp and website buttons and the usual click counts.
+- Branded cards can now show a wide team photo above the name (`brand.banner`) and use the clinic's own font weight (`brand.weight`). The photo and Inter Tight (SIL OFL 1.1) are self-hosted under `public/sponsors/harbor-dental/` with the clinic's permission.
+- Retired the Tijuana dentist checkout link from `SLOT_CHECKOUT`, as with the Juárez dentist spot.
+
 ## 2026-12-19 - Home page title names CBP and today
 
 - The English home page title is now "US-Mexico Border Wait Times Today, from CBP | BorderPulse" (was "US-Mexico Border Wait Times by Crossing"). Search Console, Dec 4-18: "cbp border wait times" showed the home page 571 times at an average position of 5.7 with no clicks (404 times at 6.3, no clicks, Nov 20-Dec 3). The description, Spanish home and every other page are unchanged.

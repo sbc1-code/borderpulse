@@ -100,7 +100,7 @@ function BrandedSponsoredCard({ sponsor, placement, language }) {
   const services = sponsor.services?.[lang] || [];
   const offer = offerFor(sponsor);
   const wa = whatsappUrl(sponsor, language);
-  const display = b.font ? { fontFamily: `'${b.font}', ui-sans-serif, system-ui, sans-serif`, fontWeight: 800 } : undefined;
+  const display = b.font ? { fontFamily: `'${b.font}', ui-sans-serif, system-ui, sans-serif`, fontWeight: b.weight || 800 } : undefined;
   // Light: the clinic's white page with black ink. Dark: inverted, as a black card.
   const vars = {
     '--sp-ink': b.ink, '--sp-paper': b.paper, '--sp-accent': b.accent, '--sp-muted': b.muted || b.ink,
@@ -116,6 +116,17 @@ function BrandedSponsoredCard({ sponsor, placement, language }) {
       <p className="bg-[var(--sp-accent)] px-4 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-black sm:px-5">
         {es ? 'Patrocinado' : 'Sponsored'} · {category}
       </p>
+      {b.banner && (
+        <img
+          src={b.banner}
+          alt={b.bannerAlt?.[lang] || sponsor.name}
+          width="960"
+          height="400"
+          loading="lazy"
+          decoding="async"
+          className="block aspect-[12/5] w-full object-cover"
+        />
+      )}
       <div className="p-4 sm:p-5">
         <div className="flex items-center gap-3">
           {b.photo && (

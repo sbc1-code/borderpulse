@@ -232,7 +232,6 @@ export const SLOT_CHECKOUT = {
   'juarez-food': 'https://buy.stripe.com/fZudR8agbde18XQ22X9AA06',
   'juarez-auto': 'https://buy.stripe.com/cNi14m4VR5Lz8XQePJ9AA07',
   'juarez-beauty': 'https://buy.stripe.com/6oUaEW8830rf5LEdLF9AA08',
-  'tijuana-dental': 'https://buy.stripe.com/14AcN4dsn2zn0rk5f99AA09',
   'tijuana-pharmacy': 'https://buy.stripe.com/6oUcN44VRgqd8XQ3719AA0a',
   'tijuana-medical': 'https://buy.stripe.com/6oUdR8coj6PD8XQcHB9AA0b',
   'tijuana-food': 'https://buy.stripe.com/eVqaEWagb8XL7TMePJ9AA0c',
@@ -304,6 +303,44 @@ export const SPONSORS = [
       'coming-back-from-juarez-to-el-paso', 'regresar-de-juarez-a-el-paso',
     ],
     since: '2026-11-10',
+    until: null,
+  },
+  {
+    // Free listing to start (owner's call, Dec 19, 2026): a new clinic that asked to be
+    // featured and gave permission to use its name, photos and brand.
+    id: 'harbor-dental',
+    name: 'Harbor Dental Center',
+    city: 'tijuana',
+    category: 'dental',
+    // What the clinic's own site lists, in its order. Shown as "listed by the clinic".
+    services: {
+      en: ['Dental implants', 'All-on-X', 'Veneers', 'Crowns'],
+      es: ['Implantes dentales', 'All-on-X', 'Carillas', 'Coronas'],
+    },
+    url: 'https://www.harbordentalmx.com/',
+    // The card takes the clinic's own look (its site: warm sand paper, charcoal ink,
+    // slate-blue accent, Inter Tight 500, pill buttons). Team photo cropped from the
+    // clinic's own site; font self-hosted with its license.
+    brand: {
+      font: 'Inter Tight',
+      weight: 500,
+      ink: '#282b30',
+      paper: '#f4f1eb',
+      accent: '#869cae',
+      muted: '#4a4f57',
+      banner: '/sponsors/harbor-dental/team.webp',
+      bannerAlt: { en: 'The Harbor Dental Center team', es: 'El equipo de Harbor Dental Center' },
+      // The clinic's own headline, shown as the clinic's words.
+      headline: { en: 'A Safe Harbor for Your Smile.', es: 'Un puerto seguro para tu sonrisa.' },
+    },
+    whatsapp: '16197506521',
+    // Prefilled so the business sees where the patient came from.
+    whatsappText: {
+      en: 'Hi, I found your clinic on BorderPulse and would like to book an appointment.',
+      es: 'Hola, encontré su clínica en BorderPulse y quiero agendar una cita.',
+    },
+    guides: ['medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego'],
+    since: '2026-12-19',
     until: null,
   },
 ];
