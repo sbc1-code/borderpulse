@@ -4,7 +4,7 @@
 
 - Sponsor cards log `sponsor-view` once per page view when at least half the card is on screen, so each card can report a tap rate next to its website and WhatsApp taps. No Vercel function is involved; the event goes to Umami like the existing taps.
 - The Tijuana medical trip guides (EN and ES) now carry the Tijuana dentist card after the dentist and doctor section. The card was listed for those guides but the guides had no card slot.
-- The prescription medication guides, BorderPulse's busiest guide, rotate by whole day between the Juárez and Tijuana dentist cards, the same way a city's crossing pages rotate.
+- The prescription medication guides, BorderPulse's busiest guide, show both dentist cards every day: Tijuana's, then Juárez's, after the crossing links. `<FeaturedSponsor city="..." />` picks a city's card on a guide that covers several cities.
 - Sponsors can set an optional `cta` to replace the WhatsApp button label, for an offer the business itself confirms. Both current cards keep "Message on WhatsApp".
 
 ## 2026-12-19 - Harbor Dental Center, Tijuana dentist

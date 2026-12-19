@@ -343,7 +343,7 @@ export const SPONSORS = [
     },
     guides: [
       'medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego',
-      // Shared with the Juárez dentist; the guide rotates between them by day.
+      // Shared with the Juárez dentist: each card shows in its own city's spot.
       'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
     ],
     since: '2026-12-19',
@@ -384,12 +384,11 @@ export function sponsorForPort(portNumber, today = todayIso()) {
   return list[dayNumber(today) % list.length];
 }
 
-// A guide holds one spot too. When several sponsors list the same guide (a
-// guide that covers more than one city), they take whole days in turn.
-export function sponsorForGuide(slug, today = todayIso()) {
-  const list = activeSponsors(today).filter(s => s.guides?.includes(slug));
-  if (!list.length) return null;
-  return list[dayNumber(today) % list.length];
+// A guide that covers more than one city can hold one card per city
+// (<FeaturedSponsor city="tijuana" />), so each reader sees the clinic for the
+// crossing they use. Without a city, the guide's first listed sponsor shows.
+export function sponsorForGuide(slug, today = todayIso(), city = null) {
+  return activeSponsors(today).find(s => s.guides?.includes(slug) && (!city || s.city === city)) || null;
 }
 
 // Taken: a live sponsor holds it, or its checkout link is retired (sold, in review).

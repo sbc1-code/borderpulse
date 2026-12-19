@@ -31,9 +31,11 @@ test('a direct listing keeps referral attribution and empty inventory has no fal
   assert.equal(tijuana.id, 'harbor-dental');
   assert.equal(sponsorForGuide('medical-trip-to-tijuana-from-san-diego', '2026-12-19'), tijuana);
   assert.equal(sponsorForPort('250401', '2026-12-18'), null);
-  // A guide two sponsors share rotates by whole day between them.
-  const shared = ['2026-12-20', '2026-12-21'].map(d => sponsorForGuide('bringing-prescription-medication-back-from-mexico', d).id);
-  assert.deepEqual([...shared].sort(), ['constandse-dental', 'harbor-dental']);
+  // A guide that covers two cities shows each city's card in its own spot, every day.
+  for (const d of ['2026-12-20', '2026-12-21']) {
+    assert.equal(sponsorForGuide('bringing-prescription-medication-back-from-mexico', d, 'tijuana').id, 'harbor-dental');
+    assert.equal(sponsorForGuide('bringing-prescription-medication-back-from-mexico', d, 'juarez').id, 'constandse-dental');
+  }
   assert.equal(sponsorForGuide('dentist-in-juarez-from-el-paso-new-mexico', '2026-12-20').id, 'constandse-dental');
   assert.equal(sponsorForPort('no-port', day), null);
   assert.equal(sponsorForGuide('no-guide', day), null);
