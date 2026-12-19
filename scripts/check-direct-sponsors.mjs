@@ -1,12 +1,11 @@
 import assert from 'node:assert/strict';
 import { clinicPages } from '../src/lib/clinicPages.js';
-import { activeSponsors, sponsorForPort } from '../src/lib/sponsors.js';
+import { activeSponsors, sponsorForGuide, sponsorForPort } from '../src/lib/sponsors.js';
 
 function expectedListings(path) {
   const [, route, slug] = path.split('/');
   if (route === 'city' || route === 'ciudad') return activeSponsors().filter(s => s.city === slug);
-  // A guide shows each listed sponsor once (one per city on a multi-city guide).
-  if (route === 'blog') return activeSponsors().filter(s => s.guides?.includes(slug));
+  if (route === 'blog') return [sponsorForGuide(slug)].filter(Boolean);
   const port = { 'san-ysidro': '250401', 'el-paso-paso-del-norte-pdn': '240202' }[slug];
   return port ? [sponsorForPort(port)].filter(Boolean) : [];
 }

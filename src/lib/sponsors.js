@@ -341,11 +341,9 @@ export const SPONSORS = [
       en: 'Hi, I found your clinic on BorderPulse and would like to book an appointment.',
       es: 'Hola, encontré su clínica en BorderPulse y quiero agendar una cita.',
     },
-    guides: [
-      'medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego',
-      // Shared with the Juárez dentist: each card shows in its own city's spot.
-      'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
-    ],
+    // Never add a guide that already carries another dentist: one sponsor per
+    // category per page (the prescription guides belong to the Juárez dentist).
+    guides: ['medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego'],
     since: '2026-12-19',
     until: null,
   },
@@ -384,11 +382,8 @@ export function sponsorForPort(portNumber, today = todayIso()) {
   return list[dayNumber(today) % list.length];
 }
 
-// A guide that covers more than one city can hold one card per city
-// (<FeaturedSponsor city="tijuana" />), so each reader sees the clinic for the
-// crossing they use. Without a city, the guide's first listed sponsor shows.
-export function sponsorForGuide(slug, today = todayIso(), city = null) {
-  return activeSponsors(today).find(s => s.guides?.includes(slug) && (!city || s.city === city)) || null;
+export function sponsorForGuide(slug, today = todayIso()) {
+  return activeSponsors(today).find(s => s.guides?.includes(slug)) || null;
 }
 
 // Taken: a live sponsor holds it, or its checkout link is retired (sold, in review).
