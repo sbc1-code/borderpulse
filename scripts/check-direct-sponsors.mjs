@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict';
 import { clinicPages } from '../src/lib/clinicPages.js';
-import { activeSponsors, sponsorForGuide, sponsorForPort } from '../src/lib/sponsors.js';
+import { CITY_SPLIT_GUIDES, activeSponsors, sponsorForGuide, sponsorForPort, sponsorsByCityForGuide } from '../src/lib/sponsors.js';
 
 function expectedListings(path) {
   const [, route, slug] = path.split('/');
   if (route === 'city' || route === 'ciudad') return activeSponsors().filter(s => s.city === slug);
-  if (route === 'blog') return [sponsorForGuide(slug)].filter(Boolean);
+  if (route === 'blog') {
+    return CITY_SPLIT_GUIDES[slug] ? sponsorsByCityForGuide(slug) : [sponsorForGuide(slug)].filter(Boolean);
+  }
   const port = { 'san-ysidro': '250401', 'el-paso-paso-del-norte-pdn': '240202' }[slug];
   return port ? [sponsorForPort(port)].filter(Boolean) : [];
 }
@@ -18,7 +20,7 @@ export async function checkDirectSponsors(browser, baseUrl) {
     '/city/tijuana/', '/best-time/san-ysidro/', '/compare/san-ysidro-vs-otay-mesa/', '/atlas/',
     '/crossing/el-paso-paso-del-norte-pdn/', '/cruce/el-paso-paso-del-norte-pdn/',
     '/best-time/el-paso-paso-del-norte-pdn/', '/walk-or-drive/el-paso-paso-del-norte-pdn/', '/ciudad/juarez/',
-    '/blog/coming-back-from-juarez-to-el-paso/',
+    '/blog/coming-back-from-juarez-to-el-paso/', '/blog/bringing-prescription-medication-back-from-mexico/',
   ];
   for (const mobile of [false, true]) {
     const context = await browser.newContext({

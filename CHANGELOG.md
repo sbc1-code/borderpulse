@@ -12,6 +12,13 @@
 ### Tests
 - `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
 
+## 2026-12-19 - Sponsor card views, guide placement and button label
+
+- Sponsor cards log `sponsor-view` once per page view when at least half the card is on screen, so each card can report a tap rate next to its website and WhatsApp taps. No Vercel function is involved; the event goes to Umami like the existing taps.
+- The Tijuana medical trip guides (EN and ES) now carry the Tijuana dentist card after the dentist and doctor section. The card was listed for those guides but the guides had no card slot.
+- The prescription medication guides, read by people crossing at Tijuana and at Juárez, show one compact sponsored block with each dentist under its own city label ("Crossing to Tijuana · from San Diego", "Crossing to Ciudad Juárez · from El Paso"), side by side on wide screens, in each clinic's colors, with one disclosure. `CITY_SPLIT_GUIDES` lists such guides; a test fails if one of them also carries a single sponsor card.
+- Sponsors can set an optional `cta` to replace the WhatsApp button label, for an offer the business itself confirms. Both current cards keep "Message on WhatsApp".
+
 ## 2026-12-19 - Harbor Dental Center, Tijuana dentist
 
 - Added Harbor Dental Center as the Tijuana dentist listing, free to start at the owner's request. Its branded card shows on the Tijuana city page, the San Ysidro and Otay Mesa crossing pages and the Tijuana medical trip guide, with WhatsApp and website buttons and the usual click counts.
