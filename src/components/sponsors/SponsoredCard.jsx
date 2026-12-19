@@ -10,7 +10,7 @@ import { track } from '@/lib/analytics';
 // No free text is sent.
 
 // Once per mounted card and placement: a route change to another page counts again.
-function useCardView(sponsor, placement) {
+export function useCardView(sponsor, placement) {
   const ref = useRef(null);
   useEffect(() => {
     if (!ref.current || !window.IntersectionObserver) return undefined;
@@ -25,7 +25,7 @@ function useCardView(sponsor, placement) {
   return ref;
 }
 
-const waLabel = (sponsor, lang) => sponsor.cta?.[lang] || (lang === 'es' ? 'Escribir por WhatsApp' : 'Message on WhatsApp');
+export const waLabel = (sponsor, lang) => sponsor.cta?.[lang] || (lang === 'es' ? 'Escribir por WhatsApp' : 'Message on WhatsApp');
 export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
   if (!sponsor) return null;
   if (sponsor.brand) return <BrandedSponsoredCard sponsor={sponsor} placement={placement} language={language} />;

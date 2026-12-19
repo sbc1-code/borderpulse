@@ -6,6 +6,7 @@ import BestTimeChart from './BestTimeChart';
 import CrossingRankings from './CrossingRankings';
 import CrossingWaitLinks from './CrossingWaitLinks';
 import FeaturedSponsor from './FeaturedSponsor';
+import SponsorsByCity from './SponsorsByCity';
 import ClinicRequest from './ClinicRequest';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
@@ -39,6 +40,7 @@ export const mdxComponents = {
   CrossingLink,
   CrossingWaitLinks,
   FeaturedSponsor,
+  SponsorsByCity,
   ClinicRequest,
   CrossingCameras: (props) => <Suspense fallback={null}><CrossingCameras {...props} /></Suspense>,
   BridgeStills,

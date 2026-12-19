@@ -299,7 +299,6 @@ export const SPONSORS = [
       es: 'Hola, encontré su consultorio en BorderPulse y quiero agendar una cita.',
     },
     guides: [
-      'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
       'dentist-in-juarez-from-el-paso-new-mexico', 'dentista-en-juarez-desde-el-paso-nuevo-mexico',
       'medical-trip-to-juarez-from-el-paso', 'viaje-medico-a-juarez-desde-el-paso',
       'coming-back-from-juarez-to-el-paso', 'regresar-de-juarez-a-el-paso',
@@ -384,6 +383,21 @@ export function sponsorForPort(portNumber, today = todayIso()) {
 
 export function sponsorForGuide(slug, today = todayIso()) {
   return activeSponsors(today).find(s => s.guides?.includes(slug)) || null;
+}
+
+// Guides read by people crossing at several cities. Instead of a single card,
+// they show one compact block with each city's clinic under its own city label,
+// so clinics in different cities read as options by location, not rivals.
+// A guide here is never also in a sponsor's `guides` list.
+export const CITY_SPLIT_GUIDES = {
+  'bringing-prescription-medication-back-from-mexico': { category: 'dental', cities: ['tijuana', 'juarez'] },
+  'traer-medicamentos-con-receta-de-mexico': { category: 'dental', cities: ['tijuana', 'juarez'] },
+};
+
+export function sponsorsByCityForGuide(slug, today = todayIso()) {
+  const split = CITY_SPLIT_GUIDES[slug];
+  if (!split) return [];
+  return split.cities.map(id => sponsorFor(id, split.category, today)).filter(Boolean);
 }
 
 // Taken: a live sponsor holds it, or its checkout link is retired (sold, in review).
