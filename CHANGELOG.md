@@ -6,6 +6,10 @@
 - Branded cards can now show a wide team photo above the name (`brand.banner`) and use the clinic's own font weight (`brand.weight`). The photo and Inter Tight (SIL OFL 1.1) are self-hosted under `public/sponsors/harbor-dental/` with the clinic's permission.
 - Retired the Tijuana dentist checkout link from `SLOT_CHECKOUT`, as with the Juárez dentist spot.
 
+## 2026-12-19 - Home page title names CBP and today
+
+- The English home page title is now "US-Mexico Border Wait Times Today, from CBP | BorderPulse" (was "US-Mexico Border Wait Times by Crossing"). Search Console, Dec 4-18: "cbp border wait times" showed the home page 571 times at an average position of 5.7 with no clicks (404 times at 6.3, no clicks, Nov 20-Dec 3). The description, Spanish home and every other page are unchanged.
+
 ## 2026-12-17 - Sponsor audience figures
 
 - Updated both media kits and sponsorship pages with sitewide traffic through December 16 and Google Search data through December 15. Both languages show the change versus the previous 30 days and visitor counts for the U.S. and Mexico.
