@@ -270,6 +270,8 @@ export const SPONSORS = [
       es: ['Implantes dentales', 'Carillas y diseño de sonrisa', 'Coronas', 'Rehabilitación oral completa'],
     },
     // Optional offer from the business, shown with its end date and hidden after it.
+    // Only an offer the business itself confirmed. `cta` (optional, { en, es })
+    // replaces the WhatsApp button label, e.g. with that confirmed offer.
     offer: {
       en: '25% off treatments through Nov 30, per the clinic.',
       es: '25% de descuento en tratamientos hasta el 30 de nov., según la clínica.',
@@ -339,7 +341,11 @@ export const SPONSORS = [
       en: 'Hi, I found your clinic on BorderPulse and would like to book an appointment.',
       es: 'Hola, encontré su clínica en BorderPulse y quiero agendar una cita.',
     },
-    guides: ['medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego'],
+    guides: [
+      'medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego',
+      // Shared with the Juárez dentist; the guide rotates between them by day.
+      'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
+    ],
     since: '2026-12-19',
     until: null,
   },
@@ -378,8 +384,12 @@ export function sponsorForPort(portNumber, today = todayIso()) {
   return list[dayNumber(today) % list.length];
 }
 
+// A guide holds one spot too. When several sponsors list the same guide (a
+// guide that covers more than one city), they take whole days in turn.
 export function sponsorForGuide(slug, today = todayIso()) {
-  return activeSponsors(today).find(s => s.guides?.includes(slug)) || null;
+  const list = activeSponsors(today).filter(s => s.guides?.includes(slug));
+  if (!list.length) return null;
+  return list[dayNumber(today) % list.length];
 }
 
 // Taken: a live sponsor holds it, or its checkout link is retired (sold, in review).

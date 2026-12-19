@@ -54,7 +54,10 @@ const ROUTE_BUDGETS = [
   // 107 -> 108 (2026-12-11): the best-time page builds its title with fitTitle (detailTitles.js and
   // searchSnippet.js) so the tab title matches the prerendered one and fits in 60 characters:
   // 107.0 to 107.4.
-  { label: 'best time', route: 'BestTime', maxGzipKb: 108 },
+  // 108 -> 109 (2026-12-19): sponsor cards count a view once per page when half on screen
+  // (sponsor-view), so each card can report a tap rate. The best-time page carries the card
+  // measured 107.8 KB on main and 108.0 KB with the view count.
+  { label: 'best time', route: 'BestTime', maxGzipKb: 109 },
 ];
 // Each guide's text is its own chunk on top of the guide page. A guide that
 // imports a chart or a component library would show up here.
