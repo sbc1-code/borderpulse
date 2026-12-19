@@ -27,6 +27,10 @@ test('a direct listing keeps referral attribution and empty inventory has no fal
   assert.equal(sponsor.id, 'constandse-dental');
   assert.equal(sponsorForGuide('coming-back-from-juarez-to-el-paso', day), sponsor);
   assert.equal(new URL(sponsorUrl(sponsor, 'crossing-el-paso-paso-del-norte-pdn')).searchParams.get('utm_medium'), 'sponsored');
+  const tijuana = sponsorForPort('250401', '2026-12-19');
+  assert.equal(tijuana.id, 'harbor-dental');
+  assert.equal(sponsorForGuide('medical-trip-to-tijuana-from-san-diego', '2026-12-19'), tijuana);
+  assert.equal(sponsorForPort('250401', '2026-12-18'), null);
   assert.equal(sponsorForPort('no-port', day), null);
   assert.equal(sponsorForGuide('no-guide', day), null);
 });

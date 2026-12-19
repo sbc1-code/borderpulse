@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-19 - Harbor Dental Center, Tijuana dentist
+
+- Added Harbor Dental Center as the Tijuana dentist listing, free to start at the owner's request. Its branded card shows on the Tijuana city page, the San Ysidro and Otay Mesa crossing pages and the Tijuana medical trip guide, with WhatsApp and website buttons and the usual click counts.
+- Branded cards can now show a wide team photo above the name (`brand.banner`) and use the clinic's own font weight (`brand.weight`). The photo and Inter Tight (SIL OFL 1.1) are self-hosted under `public/sponsors/harbor-dental/` with the clinic's permission.
+- Retired the Tijuana dentist checkout link from `SLOT_CHECKOUT`, as with the Juárez dentist spot.
+
 ## 2026-12-17 - Sponsor audience figures
 
 - Updated both media kits and sponsorship pages with sitewide traffic through December 16 and Google Search data through December 15. Both languages show the change versus the previous 30 days and visitor counts for the U.S. and Mexico.

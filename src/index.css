@@ -15,6 +15,14 @@
   font-style: normal;
   font-display: swap;
 }
+/* Inter Tight: SIL OFL 1.1, Harbor Dental Center's card. */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/sponsors/harbor-dental/inter-tight-500.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* Tailwind reads class names from every file under src/, imported or not.
    These shadcn/ui components sit in the repo but nothing imports them, so
