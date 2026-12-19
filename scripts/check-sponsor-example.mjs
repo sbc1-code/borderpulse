@@ -61,8 +61,14 @@ export async function checkSponsorExample(page, baseUrl) {
     for (const href of [whatsappUrl(sponsor, lang), sponsorUrl(sponsor, placement)]) {
       await card.locator(`a[href="${href}"]`).click();
     }
-    assert.deepEqual(await page.evaluate(() => window.sponsorEvents), ['whatsapp', 'site'].map(action => ({
+    const events = await page.evaluate(() => window.sponsorEvents);
+    assert.deepEqual(events.filter(e => e.event === 'sponsor-click'), ['whatsapp', 'site'].map(action => ({
       event: 'sponsor-click', data: { sponsor: sponsor.id, placement, action },
     })));
+    // The card logs at most one view per page view; it may have fired before the stub was set.
+    const views = events.filter(e => e.event === 'sponsor-view');
+    assert.ok(views.length <= 1, `${cityPath}: ${views.length} card views`);
+    for (const view of views) assert.deepEqual(view.data, { sponsor: sponsor.id, placement });
+    assert.equal(events.length, 2 + views.length);
   }
 }
