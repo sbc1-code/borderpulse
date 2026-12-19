@@ -1,4 +1,5 @@
 import { crossingDisplayName } from './crossingNames.js';
+import { fitTitle } from './searchSnippet.js';
 
 // How people actually search for a crossing (Search Console queries), used in
 // titles, descriptions and the page heading. The Mexican twin city goes in
@@ -65,14 +66,26 @@ export function crossingSearchHeading(crossing, language = 'en') {
   return language === 'es' ? `Tiempos de espera en ${name}` : `${name}${hasPlaceWord(name) ? '' : ' border'} wait times`;
 }
 
-// Title mirrors the query shape: "<crossing> border wait times today".
+// Title mirrors the query shape: "<crossing> border wait times today". The
+// longest version that fits 60 characters wins: the camera words go first,
+// then the brand suffix; "today" always stays (src/lib/searchSnippet.js).
 export function crossingSearchTitle(crossing, language = 'en', hasCameras = false) {
   const name = crossingSearchName(crossing, language);
   const enCamera = hasCameras === 'approach' ? ' & road cameras' : hasCameras === 'external' ? ' & camera sources' : hasCameras ? ' & cameras' : '';
   const esCamera = hasCameras === 'approach' ? ' y cámaras viales' : hasCameras === 'external' ? ' y fuentes de cámaras' : hasCameras ? ' y cámaras' : '';
-  return language === 'es'
-    ? `Tiempos de espera en ${name} hoy${esCamera} | Border Pulse`
-    : `${name}${hasPlaceWord(name) ? '' : ' border'} wait times today${enCamera} | Border Pulse`;
+  if (language === 'es') {
+    const base = `Tiempos de espera en ${name}`;
+    return fitTitle([`${base} hoy${esCamera}`, `${base} hoy`]);
+  }
+  const base = `${name}${hasPlaceWord(name) ? '' : ' border'} wait times`;
+  return fitTitle([`${base} today${enCamera}`, `${base} today`]);
+}
+
+// Spanish takes "la" before 1 o'clock and "las" before every other hour.
+export function spanishHourPhrase(hour) {
+  const h = Number(hour);
+  const label = `${h % 12 || 12} ${h >= 12 ? 'PM' : 'AM'}`;
+  return `${h % 12 === 1 ? 'la' : 'las'} ${label}`;
 }
 
 // Posted CBP hours in the words a searcher uses ("lukeville border hours").
@@ -92,7 +105,7 @@ export function crossingSearchDescription(crossing, language = 'en', { bestHour 
   const hour = Number.isInteger(bestHour) ? `${bestHour % 12 || 12} ${bestHour >= 12 ? 'PM' : 'AM'}` : null;
   const hours = postedHours(crossing?.hours, language);
   if (language === 'es') {
-    return `Fila y tiempo de espera actual en ${name} según CBP, por carril${hours ? `, ${hours}` : ''}.${hour ? ` Espera típica más corta en 30 días: cerca de las ${hour}.` : ''}${hasCameras ? ' Con cámaras.' : ''}`;
+    return `Fila y tiempo de espera actual en ${name} según CBP, por carril${hours ? `, ${hours}` : ''}.${hour ? ` Espera típica más corta en 30 días: cerca de ${spanishHourPhrase(bestHour)}.` : ''}${hasCameras ? ' Con cámaras.' : ''}`;
   }
   return `Current ${name} wait time from CBP, by lane${hours ? `, ${hours}` : ''}.${hour ? ` Shortest typical wait in the last 30 days: around ${hour}.` : ''}${hasCameras ? ' Nearby cameras.' : ''}`;
 }

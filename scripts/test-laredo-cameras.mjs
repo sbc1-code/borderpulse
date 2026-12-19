@@ -27,8 +27,8 @@ test('each Laredo bridge has two official still views, labeled Laredo side and M
 test('Laredo bridge titles lead with the bridge name and say cameras', () => {
   const crossing = { port_number: '230402', port_name: 'Laredo', crossing_name: 'Bridge II', name: 'Laredo - Bridge II' };
   const kind = cameraSourceFor('230402').kind;
-  assert.equal(crossingSearchTitle(crossing, 'en', kind), 'Laredo International Bridge 2 wait times today & cameras | Border Pulse');
-  assert.equal(crossingSearchTitle(crossing, 'es', kind), 'Tiempos de espera en el Puente Internacional 2 (Nuevo Laredo) hoy y cámaras | Border Pulse');
+  assert.equal(crossingSearchTitle(crossing, 'en', kind), 'Laredo International Bridge 2 wait times today & cameras');
+  assert.equal(crossingSearchTitle(crossing, 'es', kind), 'Tiempos de espera en el Puente Internacional 2 (Nuevo Laredo) hoy');
   assert.equal(crossingSearchHeading(crossing, 'en'), 'Laredo International Bridge 2 wait times');
 });
 

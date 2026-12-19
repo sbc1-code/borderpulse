@@ -1,5 +1,17 @@
 # CHANGELOG
 
+## 2026-12-16 - Crossing pages: weekday history in the first HTML, titles fit search results, "BorderPulse" suffix, Spanish "la 1 AM" (EN/ES)
+
+### Changed
+- The Dec 28 hold on the 15 bridge pages and the prescription guides is lifted (owner, 2026-12-16). `scripts/test-frozen-search-snippets.mjs`, its fixture and the homepage link-text hold are removed.
+- Crossing and cruce pages: the prerendered HTML now carries the lightest and heaviest hour for each weekday and the 30-day median, the same table the best-time pages got today, in Spanish on /cruce/. The Bridge of the Americas page now has about 330 words before the app loads. Same eligibility as the app (5+ reports, inside posted hours); labeled as past patterns, not a forecast.
+- Titles: crossing titles keep the longest version that fits 60 characters. Camera words drop first, then the brand suffix; "today"/"hoy" always stays. The suffix is now "| BorderPulse" (one word) on crossing and blog titles; blog titles keep it only when it fits.
+- Spanish meta descriptions say "cerca de la 1 AM" (hour 1 takes "la"), not "cerca de las 1 AM".
+- No URL, canonical, h1 or ad slot changed.
+
+### Tests
+- `test-search-snippets.mjs`: every crossing title in both languages fits 60 characters or stands bare with today/hoy; "la 1 AM"; blog suffix only when it fits. `test-best-time-html.mjs`: Spanish table. `check-nojs-reports.mjs` counts current-wait rows in the first table and checks the weekday heading. `test:metadata` 91 pass, `test:bundle` shell 83.1/84 KB, guide 125.9/126 KB (the client blog title rule is inlined in BlogPost.jsx so the guide route does not load an extra chunk), `test:routes` 790 navigations pass.
+
 ## 2026-12-17 - Sponsor audience figures
 
 - Updated both media kits and sponsorship pages with sitewide traffic through December 16 and Google Search data through December 15. Both languages show the change versus the previous 30 days and visitor counts for the U.S. and Mexico.
