@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { sponsorForPort, sponsorForGuide, sponsorUrl } from '../src/lib/sponsors.js';
+import { CITY_SPLIT_GUIDES, SPONSORS, sponsorForPort, sponsorForGuide, sponsorsByCityForGuide, sponsorUrl } from '../src/lib/sponsors.js';
 
 const root = new URL('../', import.meta.url);
 test('the public app and guides contain no network banners, diagnostics or redirect monitor', () => {
@@ -31,6 +31,25 @@ test('a direct listing keeps referral attribution and empty inventory has no fal
   assert.equal(tijuana.id, 'harbor-dental');
   assert.equal(sponsorForGuide('medical-trip-to-tijuana-from-san-diego', '2026-12-19'), tijuana);
   assert.equal(sponsorForPort('250401', '2026-12-18'), null);
+  // The prescription guides split the dentists by city in one block, every day.
+  for (const d of ['2026-12-20', '2026-12-21']) {
+    for (const g of ['bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico']) {
+      assert.equal(sponsorForGuide(g, d), null);
+      assert.deepEqual(sponsorsByCityForGuide(g, d).map(s => s.city), ['tijuana', 'juarez']);
+    }
+  }
+  // Owner's rule: never two competing sponsors as separate cards on one guide.
+  // A city-split guide groups them by city and carries no single card.
+  for (const slug of Object.keys(CITY_SPLIT_GUIDES)) {
+    assert.ok(!SPONSORS.some(s => s.guides?.includes(slug)), `${slug} is city-split and also has a single card`);
+  }
+  const seen = new Map();
+  for (const s of SPONSORS) for (const g of s.guides || []) {
+    const key = `${g}:${s.category}`;
+    assert.ok(!seen.has(key), `${g} would show two ${s.category} sponsors: ${seen.get(key)} and ${s.id}`);
+    seen.set(key, s.id);
+  }
+  assert.equal(sponsorForGuide('dentist-in-juarez-from-el-paso-new-mexico', '2026-12-20').id, 'constandse-dental');
   assert.equal(sponsorForPort('no-port', day), null);
   assert.equal(sponsorForGuide('no-guide', day), null);
 });

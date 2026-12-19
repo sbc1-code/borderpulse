@@ -270,6 +270,8 @@ export const SPONSORS = [
       es: ['Implantes dentales', 'Carillas y diseño de sonrisa', 'Coronas', 'Rehabilitación oral completa'],
     },
     // Optional offer from the business, shown with its end date and hidden after it.
+    // Only an offer the business itself confirmed. `cta` (optional, { en, es })
+    // replaces the WhatsApp button label, e.g. with that confirmed offer.
     offer: {
       en: '25% off treatments through Nov 30, per the clinic.',
       es: '25% de descuento en tratamientos hasta el 30 de nov., según la clínica.',
@@ -297,7 +299,6 @@ export const SPONSORS = [
       es: 'Hola, encontré su consultorio en BorderPulse y quiero agendar una cita.',
     },
     guides: [
-      'bringing-prescription-medication-back-from-mexico', 'traer-medicamentos-con-receta-de-mexico',
       'dentist-in-juarez-from-el-paso-new-mexico', 'dentista-en-juarez-desde-el-paso-nuevo-mexico',
       'medical-trip-to-juarez-from-el-paso', 'viaje-medico-a-juarez-desde-el-paso',
       'coming-back-from-juarez-to-el-paso', 'regresar-de-juarez-a-el-paso',
@@ -339,6 +340,8 @@ export const SPONSORS = [
       en: 'Hi, I found your clinic on BorderPulse and would like to book an appointment.',
       es: 'Hola, encontré su clínica en BorderPulse y quiero agendar una cita.',
     },
+    // Never add a guide that already carries another dentist: one sponsor per
+    // category per page (the prescription guides belong to the Juárez dentist).
     guides: ['medical-trip-to-tijuana-from-san-diego', 'viaje-medico-a-tijuana-desde-san-diego'],
     since: '2026-12-19',
     until: null,
@@ -380,6 +383,21 @@ export function sponsorForPort(portNumber, today = todayIso()) {
 
 export function sponsorForGuide(slug, today = todayIso()) {
   return activeSponsors(today).find(s => s.guides?.includes(slug)) || null;
+}
+
+// Guides read by people crossing at several cities. Instead of a single card,
+// they show one compact block with each city's clinic under its own city label,
+// so clinics in different cities read as options by location, not rivals.
+// A guide here is never also in a sponsor's `guides` list.
+export const CITY_SPLIT_GUIDES = {
+  'bringing-prescription-medication-back-from-mexico': { category: 'dental', cities: ['tijuana', 'juarez'] },
+  'traer-medicamentos-con-receta-de-mexico': { category: 'dental', cities: ['tijuana', 'juarez'] },
+};
+
+export function sponsorsByCityForGuide(slug, today = todayIso()) {
+  const split = CITY_SPLIT_GUIDES[slug];
+  if (!split) return [];
+  return split.cities.map(id => sponsorFor(id, split.category, today)).filter(Boolean);
 }
 
 // Taken: a live sponsor holds it, or its checkout link is retired (sold, in review).

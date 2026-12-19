@@ -1,13 +1,39 @@
+import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ExternalLink, MessageCircle, MapPin } from 'lucide-react';
 import { sponsorUrl, whatsappUrl, cityById, categoryById, offerFor } from '@/lib/sponsors';
 import { track } from '@/lib/analytics';
 
 // A labeled paid placement. Clicks log `sponsor-click` (sponsor id, placement,
-// action) so each sponsor gets a monthly count. No free text is sent.
+// action) so each sponsor gets a monthly count. A card at least half on screen
+// logs `sponsor-view` once per page view, so a report can show a tap rate.
+// No free text is sent.
+
+// Once per mounted card and placement: a route change to another page counts again.
+export function useCardView(sponsor, placement) {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (!ref.current || !window.IntersectionObserver) return undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      track('sponsor-view', { sponsor: sponsor.id, placement });
+    }, { threshold: 0.5 });
+    io.observe(ref.current);
+    return () => io.disconnect();
+  }, [sponsor, placement]);
+  return ref;
+}
+
+export const waLabel = (sponsor, lang) => sponsor.cta?.[lang] || (lang === 'es' ? 'Escribir por WhatsApp' : 'Message on WhatsApp');
 export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
   if (!sponsor) return null;
   if (sponsor.brand) return <BrandedSponsoredCard sponsor={sponsor} placement={placement} language={language} />;
+  return <PlainSponsoredCard sponsor={sponsor} placement={placement} language={language} />;
+}
+
+function PlainSponsoredCard({ sponsor, placement, language }) {
+  const ref = useCardView(sponsor, placement);
   const es = language === 'es';
   const lang = es ? 'es' : 'en';
   const log = action => track('sponsor-click', { sponsor: sponsor.id, placement, action });
@@ -18,6 +44,7 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
   const wa = whatsappUrl(sponsor, language);
   return (
     <aside
+      ref={ref}
       className="not-prose my-6 overflow-hidden rounded-xl border border-emerald-300 bg-emerald-50/60 shadow-sm dark:border-emerald-800 dark:bg-emerald-950/20"
       aria-label={es ? 'Anuncio patrocinado' : 'Sponsored listing'}
       data-sponsor={sponsor.id}
@@ -56,7 +83,7 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
               aria-label={`WhatsApp: ${sponsor.name}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-md bg-emerald-700 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-800"
             >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />{es ? 'Escribir por WhatsApp' : 'Message on WhatsApp'}
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />{waLabel(sponsor, lang)}
             </a>
           )}
           <a
@@ -91,6 +118,7 @@ export default function SponsoredCard({ sponsor, placement, language = 'en' }) {
 // its colors, typeface, photo and pill buttons, so it stands apart from BorderPulse's
 // own cards. The label, links, tracking and disclosure stay identical.
 function BrandedSponsoredCard({ sponsor, placement, language }) {
+  const ref = useCardView(sponsor, placement);
   const es = language === 'es';
   const lang = es ? 'es' : 'en';
   const b = sponsor.brand;
@@ -107,6 +135,7 @@ function BrandedSponsoredCard({ sponsor, placement, language }) {
   };
   return (
     <aside
+      ref={ref}
       style={vars}
       className="not-prose my-6 overflow-hidden rounded-[24px] border-2 border-[var(--sp-ink)] bg-[var(--sp-paper)] text-[var(--sp-ink)] shadow-md dark:border-[var(--sp-accent)] dark:bg-[var(--sp-ink)] dark:text-[var(--sp-paper)]"
       aria-label={es ? 'Anuncio patrocinado' : 'Sponsored listing'}
@@ -177,7 +206,7 @@ function BrandedSponsoredCard({ sponsor, placement, language }) {
               aria-label={`WhatsApp: ${sponsor.name}`}
               className="inline-flex min-h-11 items-center gap-1.5 rounded-full border-2 border-[var(--sp-ink)] bg-[var(--sp-ink)] px-5 py-2 text-sm font-semibold text-[var(--sp-paper)] hover:opacity-90 dark:border-[var(--sp-paper)] dark:bg-[var(--sp-paper)] dark:text-[var(--sp-ink)]"
             >
-              <MessageCircle aria-hidden="true" className="h-4 w-4" />{es ? 'Escribir por WhatsApp' : 'Message on WhatsApp'}
+              <MessageCircle aria-hidden="true" className="h-4 w-4" />{waLabel(sponsor, lang)}
             </a>
           )}
           <a
