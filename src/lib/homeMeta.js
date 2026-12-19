@@ -4,7 +4,7 @@
 // DESCRIPTION_MAX (src/lib/searchSnippet.js); scripts/test-search-snippets.mjs
 // checks it.
 export const ENGLISH_HOME = {
-  title: 'US-Mexico Border Wait Times by Crossing | BorderPulse',
+  title: 'US-Mexico Border Wait Times Today, from CBP | BorderPulse',
   description: 'Current US-Mexico border wait times from CBP, by crossing and lane: cars, Ready Lane, SENTRI and on foot. In English and Spanish.',
 };
 
