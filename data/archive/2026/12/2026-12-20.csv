@@ -2408,3 +2408,23 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-20T20:53:44.767Z,240202,240202,pedestrian_standard,delay,10,6,At 2:00 pm MST,12/20/2026 13:50:35,Open
 2026-12-20T20:53:44.767Z,240202,240202,pedestrian_ready,delay,10,6,At 2:00 pm MST,12/20/2026 13:50:35,Open
 2026-12-20T20:53:44.767Z,240204,240204,passenger_sentri,no delay,5,3,At 2:00 pm MST,12/20/2026 13:50:35,Open
+2026-12-20T21:08:39.833Z,535501,535501,passenger_ready,delay,45,4,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535501,535501,pedestrian_standard,delay,30,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,240201,240201,passenger_standard,delay,85,4,At 2:00 pm MST,12/20/2026 14:00:35,Open
+2026-12-20T21:08:39.833Z,240201,240201,passenger_ready,delay,85,9,At 2:00 pm MST,12/20/2026 14:00:35,Open
+2026-12-20T21:08:39.833Z,535504,535504,passenger_ready,delay,30,4,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535504,535504,pedestrian_standard,delay,10,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535504,535504,pedestrian_ready,no delay,0,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535503,535503,passenger_standard,delay,90,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535503,535503,passenger_ready,delay,90,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535502,535502,passenger_ready,delay,60,3,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535502,535502,passenger_sentri,no delay,5,2,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535502,535502,pedestrian_standard,no delay,0,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,535502,535502,commercial_standard,no delay,0,2,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,240104,240104,passenger_ready,delay,75,3,At 2:00 pm MST,12/20/2026 14:00:35,Open
+2026-12-20T21:08:39.833Z,240104,240104,passenger_sentri,delay,20,3,At 2:00 pm MST,12/20/2026 14:00:35,Open
+2026-12-20T21:08:39.833Z,240104,240104,pedestrian_standard,no delay,0,3,At 2:00 pm MST,12/20/2026 14:00:35,Open
+2026-12-20T21:08:39.833Z,260301,260301,passenger_standard,delay,20,2,At 2:00 pm PST,12/20/2026 13:00:35,Open
+2026-12-20T21:08:39.833Z,260301,260301,pedestrian_standard,no delay,1,1,At 2:00 pm PST,12/20/2026 13:00:35,Open
+2026-12-20T21:08:39.833Z,240301,240301,passenger_standard,delay,60,2,At 3:00 pm CST,12/20/2026 15:00:35,Open
+2026-12-20T21:08:39.833Z,240301,240301,pedestrian_standard,no delay,5,1,At 3:00 pm CST,12/20/2026 15:00:35,Open
