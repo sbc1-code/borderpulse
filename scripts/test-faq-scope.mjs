@@ -185,15 +185,9 @@ test('southbound question only where a crossing-specific guide exists, linking i
   assert.equal(faqText(es.a), 'CBP publica la espera solo para entrar a EE.UU.; ninguna fuente oficial publica cuántos minutos tarda la fila para salir a México. Lo más cercano a un dato en vivo son las cámaras de la Ciudad de San Luis sobre Main Street, la calle por la que se sale a México. La guía de la fila para salir a México tiene el enlace a esas cámaras y la última vuelta antes de México, en Urtuzuastegui y Main Street.');
   assert.deepEqual(es.a.filter((part) => typeof part === 'object'), [{ text: 'guía de la fila para salir a México', href: '/blog/fila-para-salir-a-mexico-san-luis-arizona/' }]);
   for (const item of [en, es]) assert.doesNotMatch(faqText(item.a), /\d+\s*(min|minutes|minutos)/i, 'no southbound number');
-  // San Luis I has no camera question, so it keeps all six, lanes included.
-  for (const lang of ['en', 'es']) {
-    const items = faq(sanLuisI, 'san-luis-san-luis-i', lang);
-    assert.equal(items.length, 6);
-    assert.ok(items.some((item) => /lanes are available|carriles están/.test(item.q)));
-  }
-  // San Luis II also has a camera question: seven would exceed six, so lanes is dropped there only.
-  for (const lang of ['en', 'es']) {
-    const items = faq(sanLuisII, 'san-luis-san-luis-ii', lang);
+  // Both San Luis pages also have a camera question: seven would exceed six, so lanes is dropped there only.
+  for (const [crossing, slug] of [[sanLuisI, 'san-luis-san-luis-i'], [sanLuisII, 'san-luis-san-luis-ii']]) for (const lang of ['en', 'es']) {
+    const items = faq(crossing, slug, lang);
     assert.equal(items.length, 6);
     assert.ok(items.some((item) => /southbound line|fila para salir/.test(item.q)));
     assert.ok(items.some((item) => /live camera|cámara en vivo/.test(item.q)));

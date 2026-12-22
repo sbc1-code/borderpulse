@@ -18,9 +18,11 @@ export default function CrossingCameras({ port, name, owner }) {
   const cameras = camerasFor(portKey).filter((c) => c.embedUrl);
   if (!source || !cameras.length) return null;
   const by = owner || source.owner;
+  // Spanish joins "de" and "el": "vistas del Fideicomiso", "vistas de la Ciudad".
+  const deBy = `de ${by}`.replace(/^de el /, 'del ');
   return (
     <section className="not-prose my-6 rounded-xl border border-slate-200 bg-white p-4 dark:border-gray-700 dark:bg-gray-900" aria-label={es ? `Cámaras de ${name}` : `${name} cameras`}>
-      <p className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"><Camera aria-hidden="true" className="h-4 w-4" />{es ? `${name}: vistas de ${by}` : `${name}: views from the ${by}`}</p>
+      <p className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white"><Camera aria-hidden="true" className="h-4 w-4" />{es ? `${name}: vistas ${deBy}` : `${name}: views from the ${by}`}</p>
       <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">{es ? `Toca una vista para cargar el reproductor de ${source.provider}; eso conecta tu navegador con ese servicio. La transmisión puede estar fuera de servicio.` : `Tap a view to load the ${source.provider} player; that connects your browser to that service. A stream may be down.`}</p>
       <ul className="mt-3 grid gap-3 sm:grid-cols-2">
         {cameras.map((camera) => (
@@ -35,7 +37,7 @@ export default function CrossingCameras({ port, name, owner }) {
           </li>
         ))}
       </ul>
-      <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs text-emerald-700 underline dark:text-emerald-400">{es ? `Página oficial de cámaras de ${by}` : `Official camera page: ${by}`}</a>
+      <a href={source.sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-xs text-emerald-700 underline dark:text-emerald-400">{es ? `Página oficial de cámaras ${deBy}` : `Official camera page: ${by}`}</a>
     </section>
   );
 }

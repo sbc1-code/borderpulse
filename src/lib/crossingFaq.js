@@ -186,7 +186,7 @@ function lanes(crossing, name, es) {
 
 // At most six questions, in this order. `pages` (optional) is the set of
 // crossing slugs that have a page; other crossings are not linked or named.
-// Lanes comes last, so a page with all seven (San Luis II, with its southbound
+// Lanes comes last, so a page with all seven (San Luis I and II, with its southbound
 // question) drops lanes and keeps the rest.
 export function crossingFaq(crossing, { lang = 'en', slug = null, aggregate = null, fetchedAt = null, pages = null } = {}) {
   const es = lang === 'es';

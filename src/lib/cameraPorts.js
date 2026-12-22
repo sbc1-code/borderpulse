@@ -9,6 +9,7 @@ const CAMERA_PORTS = new Set([
   '260401', '260402', // Nogales
   '230401', '230402', '230403', '230404', // Laredo stills
   '230502', // Pharr
-  '260802', // San Luis II
+  '230501', '230503', // Hidalgo, Anzalduas
+  '260801', '260802', // San Luis I and II
 ]);
 export function hasCameras(port) { return CAMERA_PORTS.has(String(port)); }

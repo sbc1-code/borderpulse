@@ -1,5 +1,20 @@
 # CHANGELOG
 
+## 2026-12-22 - Juárez and Reynosa bridge camera guides, and links to the guides search engines had not reached (EN/ES)
+
+### Added
+- Camera guides in both languages: El Paso-Juárez (all ten Fideicomiso views on one page) and McAllen-Reynosa (how to open the official Hidalgo, Anzalduas and Pharr cameras).
+- Hidalgo, Anzalduas (City of McAllen) and San Luis I (City of San Luis, AZ) now have an official camera source, as links out. Their titles, descriptions and FAQ pick it up; on San Luis I the camera question takes the place of the lanes question, as on San Luis II. The border-wide camera guides list 19 crossings, up from 16.
+- Crossing and city pages link the guides written for them (`src/lib/crossingGuides.js`). Juárez, Nogales and Reynosa join Laredo and Eagle Pass in the city camera links.
+- Guides link the wait report for their city.
+
+### Changed
+- The first HTML of crossing, city and guide pages now carries the links the app shows. Before, a crossing page's HTML linked three pages and most guides were linked only from the two home pages and the guide index. In the build, the median guide goes from 3 linking pages to 11.
+- Related guides are picked by the rarest shared tags, five instead of three, and never point to a dated notice. The plan section of a crossing page reads from `src/lib/planLinks.js`, shared with the prerenderer.
+
+### Tests
+- New `test-guide-links.mjs`: every linked guide exists in the page's language, no page lists a link twice, and the built HTML carries the same links.
+
 ## 2026-12-22 - Guides credit BorderPulse instead of a personal name (EN/ES)
 
 ### Changed

@@ -8,7 +8,7 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import EditorialArticle from '../src/components/blog/EditorialArticle.js';
 import { availableLaneWait, hasPedestrianLane } from '../src/lib/crossingAvailability.js';
-import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
+import { COMPARE_PAIRS, comparePairsFor } from '../src/lib/comparePairs.js';
 import { pageHreflangs, blogHreflangs } from '../src/lib/hreflang.js';
 import { placesJsonLd } from '../src/lib/destinationGuides.js';
 import { blogFaqJsonLd } from '../src/lib/blogFaq.js';
@@ -17,6 +17,9 @@ import { snapshotStamp } from '../src/lib/postedHours.js';
 import { getPortTimezone } from '../src/components/utils/crossingMeta.js';
 import { addRoutePreloads } from './lib/route-preload-tags.mjs';
 import { REPORT_CITIES, cityReportMeta } from '../src/lib/cityReports.js';
+import { reportCityForSlug } from '../src/lib/reportCities.js';
+import { planLinks } from '../src/lib/planLinks.js';
+import { guideCityLinks, relatedGuides } from '../src/lib/relatedGuides.js';
 import { bridgeCameraGuide } from '../src/lib/cityShortcuts.js';
 import { waitComparison } from '../src/lib/crossingDirectory.js';
 import { bestTimeDescription, bestTimeTitle } from '../src/lib/bestTimeMeta.js';
@@ -466,10 +469,25 @@ function waitSnapshotNote(fetchedAt, crossing) {
     : '<p>CBP snapshot time unavailable. Waits may have changed.</p>';
 }
 
+// The links the guide page shows under its text: the other-language version,
+// the wait report for its city, and related guides.
+function guideLinksHtml(post, posts) {
+  const es = post.lang === 'es';
+  const twin = post.translationKey && posts.find(p => p.translationKey === post.translationKey && p.lang !== post.lang);
+  const items = [
+    ...(twin ? [[`/blog/${twin.slug}/`, es ? `English: ${twin.title}` : `Español: ${twin.title}`]] : []),
+    ...guideCityLinks(post).map(link => [link.href, link.label]),
+    ...relatedGuides(post, posts).map(p => [`/blog/${p.slug}/`, p.title]),
+  ];
+  return items.length
+    ? `<nav aria-label="${es ? 'Guías relacionadas' : 'Related guides'}"><h2>${es ? 'Guías relacionadas' : 'Related guides'}</h2><ul>${items.map(([href, label]) => `<li><a href="${esc(href)}">${esc(label)}</a></li>`).join('')}</ul></nav>`
+    : '';
+}
+
 // Build an offscreen <article> snapshot of a blog post for crawler discovery.
 // Mirrors the visually-hidden pattern used for the homepage nav so the SPA
 // hydration target (#root) renders the canonical, visible version.
-function renderBlogPostBody(post, author) {
+function renderBlogPostBody(post, author, posts) {
   const mdxPath = path.resolve(root, 'src/content/blog', `${post.slug}.mdx`);
   if (!fs.existsSync(mdxPath)) return '';
   let bodyHtml;
@@ -495,6 +513,7 @@ function renderBlogPostBody(post, author) {
     ${byline}
   </header>
   ${bodyHtml}
+  ${guideLinksHtml(post, posts)}
 </article>
 `;
 }
@@ -621,6 +640,21 @@ async function main() {
 
   const aggregatesDir = path.resolve(root, 'public/data/aggregates');
   const pages = new Set(Object.values(portToSlug));
+  // Same links the crossing page shows: its plan section, its typical week, and
+  // the comparisons and other crossings of the same city.
+  const nameBySlug = Object.fromEntries(crossings.map(x => [portToSlug[x.port_number], x]));
+  const crossingLinks = (c, slug, lang) => {
+    const es = lang === 'es';
+    const others = (reportCityForSlug(slug)?.crossings || []).filter(([other]) => other !== slug && nameBySlug[other]);
+    return [
+      { to: `/best-time/${slug}/`, title: es ? `Mejor hora para cruzar: ${crossingSearchName(c, 'es')}` : `Best time to cross: ${crossingSearchName(c, 'en')}` },
+      ...others.map(([other]) => ({ to: `/${es ? 'cruce' : 'crossing'}/${other}/`, title: crossingSearchHeading(nameBySlug[other], lang) })),
+      ...comparePairsFor(slug).filter(({ otherSlug }) => nameBySlug[otherSlug]).map(({ otherSlug, path: to }) => ({
+        to, title: es ? `Compara con ${nameBySlug[otherSlug].name}` : `Compare with ${nameBySlug[otherSlug].name}`,
+      })),
+      ...planLinks(c, slug, lang),
+    ];
+  };
   let crossingCount = 0;
   let spanishCrossingCount = 0;
   for (const c of crossings) {
@@ -634,7 +668,7 @@ async function main() {
       } catch {}
     }
     const head = renderCrossingHead(c, slug, aggregate, 'en', { fetchedAt: doc.fetched_at, pages });
-    const html = injectSnapshot(rewriteIndex(originalIndex, head), snapshotHtml([c], portToSlug, doc.fetched_at, true, { history: bestTimeTableHtml(c, aggregate) }));
+    const html = injectSnapshot(rewriteIndex(originalIndex, head), snapshotHtml([c], portToSlug, doc.fetched_at, true, { history: bestTimeTableHtml(c, aggregate), links: crossingLinks(c, slug, 'en') }));
     const outDir = path.resolve(distDir, 'crossing', slug);
     fs.mkdirSync(outDir, { recursive: true });
     fs.writeFileSync(path.resolve(outDir, 'index.html'), html);
@@ -643,7 +677,7 @@ async function main() {
     const esCrossingHead = renderCrossingHead(c, slug, aggregate, 'es', { fetchedAt: doc.fetched_at, pages });
     const esCrossingHtml = injectSnapshot(
       rewriteIndex(originalIndex, esCrossingHead),
-      snapshotHtml([c], portToSlug, doc.fetched_at, true, { lang: 'es', history: bestTimeTableHtml(c, aggregate, { lang: 'es', name: crossingSearchName(c, 'es') }) }),
+      snapshotHtml([c], portToSlug, doc.fetched_at, true, { lang: 'es', history: bestTimeTableHtml(c, aggregate, { lang: 'es', name: crossingSearchName(c, 'es') }), links: crossingLinks(c, slug, 'es') }),
       { lang: 'es' },
     );
     const esOutDir = path.resolve(distDir, 'cruce', slug);
@@ -691,7 +725,7 @@ async function main() {
       const author = authors[p.author];
       const head = renderBlogPostHead(p, author, posts);
       const headHtml = rewriteIndex(originalIndex, head);
-      const articleHtml = renderBlogPostBody(p, author);
+      const articleHtml = renderBlogPostBody(p, author, posts);
       let html = injectBlogBody(headHtml, articleHtml);
       if (clinicPages.has(p.slug)) {
         // A separate document with only first-party scripts. Keep inline

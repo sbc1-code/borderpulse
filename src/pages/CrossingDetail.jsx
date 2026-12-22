@@ -33,12 +33,13 @@ import InstallPrompt from '@/components/dashboard/InstallPrompt';
 import WaitAlert from '@/components/dashboard/WaitAlert';
 import { recentTimelineEntries, RECENT_TIMELINE_DAYS } from '@/lib/timelineFreshness';
 import { isSparseCell } from '@/lib/aggregates';
-import { availableLaneWait, hasPedestrianLane } from '@/lib/crossingAvailability';
+import { availableLaneWait } from '@/lib/crossingAvailability';
 import { pickLightestHour } from '@/lib/recommendations';
 import { track } from '@/lib/analytics';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
-import { sponsorForPort, cityForPort, tripGuideCityForPort } from '@/lib/sponsors';
+import { sponsorForPort } from '@/lib/sponsors';
 import { cityReportName, reportCityForSlug } from '@/lib/reportCities';
+import { planLinks } from '@/lib/planLinks';
 import { SOUTHBOUND_GUIDE } from '@/lib/southboundGuides';
 import { reportAge } from '@/lib/reportAge';
 import { WAIT_STATUS, waitStatusKey } from '@/lib/waitStatus';
@@ -79,11 +80,6 @@ function tierFor(val) {
 const DAY_FULL = {
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   es: ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'],
-};
-
-const RX_GUIDE = {
-  en: 'bringing-prescription-medication-back-from-mexico',
-  es: 'traer-medicamentos-con-receta-de-mexico',
 };
 
 // CBP writes "At 5:00 pm PST". In a tight row the "At" is noise.
@@ -369,8 +365,6 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
 
   const hoursSummary = getHoursSummary(crossing, language);
   const sponsor = sponsorForPort(port);
-  const sponsorCity = cityForPort(port);
-  const tripCity = tripGuideCityForPort(port);
   const isSanYsidro = canonicalSlug === 'san-ysidro';
   const isSantaTeresa = String(port) === '240801';
   const comparePairs = comparePairsFor(canonicalSlug);
@@ -889,60 +883,15 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           <section className="order-10">
             <SectionTitle>{es ? 'Planea alrededor de la espera' : 'Plan around the wait'}</SectionTitle>
             <div className={`${PANEL} py-1`}>
-              {cityHref && (
+              {planLinks(crossing, canonicalSlug, language).map((link) => (
                 <PlanLink
-                  to={cityHref}
-                  title={cityReport}
-                  sub={es ? 'Todos los cruces, cada carril' : 'Every crossing, every lane'}
+                  key={link.to}
+                  to={link.to}
+                  title={link.title}
+                  sub={link.sub}
+                  onClick={link.guide ? guideClick(link.guide, 'crossing-plan') : undefined}
                 />
-              )}
-              {hasPedestrianLane(crossing) && !isSantaTeresa && (
-                <PlanLink
-                  to={`/walk-or-drive/${canonicalSlug}/`}
-                  title={es ? '¿A pie o en auto?' : 'Walk or drive?'}
-                  sub={es ? 'La fila de autos frente a la fila a pie' : 'Car line against the line on foot'}
-                />
-              )}
-              {sponsorCity?.medicalGuide && (
-                <PlanLink
-                  to={`/blog/${sponsorCity.medicalGuide[es ? 'es' : 'en']}/`}
-                  onClick={guideClick(sponsorCity.medicalGuide[es ? 'es' : 'en'], 'crossing-plan')}
-                  title={es ? `Dentista, farmacia o médico en ${sponsorCity.name}` : `Dentist, pharmacy or doctor in ${sponsorCity.name}`}
-                  sub={es ? 'Guía de cruce' : 'Crossing guide'}
-                />
-              )}
-              {SOUTHBOUND_GUIDE[String(port)] && (
-                <PlanLink
-                  to={`/blog/${SOUTHBOUND_GUIDE[String(port)][es ? 'es' : 'en']}/`}
-                  onClick={guideClick(SOUTHBOUND_GUIDE[String(port)][es ? 'es' : 'en'], 'crossing-plan')}
-                  title={es ? 'Fila para salir a México' : 'Southbound line into Mexico'}
-                  sub={es ? 'Cámaras de la ciudad y la última vuelta' : "The city's cameras and the last U-turn"}
-                />
-              )}
-              <PlanLink
-                to={`/blog/${RX_GUIDE[es ? 'es' : 'en']}/`}
-                onClick={guideClick(RX_GUIDE[es ? 'es' : 'en'], 'crossing-plan')}
-                title={es ? 'Traer medicamentos de regreso' : 'Bringing medication back'}
-                sub={es ? 'Lo que permite CBP, con fuentes' : 'What CBP allows, with sources'}
-              />
-              {tripCity?.tripGuides?.us && (
-                <PlanLink
-                  to={`/blog/${tripCity.tripGuides.us[es ? 'es' : 'en']}/`}
-                  onClick={guideClick(tripCity.tripGuides.us[es ? 'es' : 'en'], 'crossing-plan')}
-                  title={es ? `Paseos de un día desde ${tripCity.from.es}` : `Day trips from ${tripCity.from.en}`}
-                  sub={es ? 'A menos de dos horas del cruce' : 'Within two hours of the crossing'}
-                />
-              )}
-              {tripCity?.tripGuides?.mx && (
-                <PlanLink
-                  to={`/blog/${tripCity.tripGuides.mx[es ? 'es' : 'en']}/`}
-                  onClick={guideClick(tripCity.tripGuides.mx[es ? 'es' : 'en'], 'crossing-plan')}
-                  title={es
-                    ? `Paseos de un día desde ${tripCity.tripGuides.mx.place ? tripCity.tripGuides.mx.place.es : tripCity.name}`
-                    : `Day trips from ${tripCity.tripGuides.mx.place ? tripCity.tripGuides.mx.place.en : tripCity.name}`}
-                  sub={es ? 'Empieza con la alerta de viaje de EE. UU.' : 'Opens with the U.S. travel advisory'}
-                />
-              )}
+              ))}
             </div>
           </section>
         </div>

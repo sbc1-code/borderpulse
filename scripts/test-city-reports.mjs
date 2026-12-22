@@ -23,9 +23,9 @@ test('city shortcuts describe the right comparisons and link to the matching cam
         assert.ok(cityReportMeta(city, lang).intro.includes(name));
         assert.ok(html.includes(name));
       }
-      assert.equal(bridgeCameraGuide(id, lang), null);
     }
-    for (const [id, name] of [['nuevo-laredo', 'Laredo'], ['piedras-negras', 'Eagle Pass']]) {
+    assert.equal(bridgeCameraGuide('tijuana', lang), null);
+    for (const [id, name] of [['juarez', 'Juárez'], ['nogales', 'Nogales'], ['reynosa', 'Reynosa'], ['nuevo-laredo', 'Laredo'], ['piedras-negras', 'Eagle Pass']]) {
       const guide = bridgeCameraGuide(id, lang);
       assert.ok(guide.label.includes(name));
       const slug = guide.href.split('/')[2];
@@ -240,5 +240,8 @@ test('crossing pages link their city report with the words of its h1', async () 
   const page = fs.readFileSync(new URL('../src/pages/CrossingDetail.jsx', import.meta.url), 'utf8');
   assert.match(page, /import \{[^}]*\bcityReportName\b[^}]*\} from '@\/lib\/reportCities'/);
   assert.doesNotMatch(page, /city\.name\} (border )?report`/);
-  assert.equal((page.match(/\{cityReport\}|title=\{cityReport\}/g) || []).length, 2);
+  assert.equal((page.match(/\{cityReport\}/g) || []).length, 1);
+  assert.match(page, /planLinks\(crossing, canonicalSlug, language\)/);
+  const plan = fs.readFileSync(new URL('../src/lib/planLinks.js', import.meta.url), 'utf8');
+  assert.match(plan, /title: cityReportName\(city, l\)/);
 });
