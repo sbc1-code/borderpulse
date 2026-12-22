@@ -67,7 +67,11 @@ export async function checkDirectSponsors(browser, baseUrl) {
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         const cards = page.locator('[data-sponsor]');
         const expected = expectedListings(routePath);
-        if (expected.length) await cards.nth(expected.length - 1).waitFor();
+        if (expected.length) {
+          await cards.nth(expected.length - 1).waitFor().catch((error) => {
+            throw new Error(`${routePath} (${mobile ? 'mobile' : 'desktop'}): expected ${expected.length} sponsor card(s), not all visible in time`, { cause: error });
+          });
+        }
         const ids = await cards.evaluateAll(items => items.map(el => el.dataset.sponsor));
         assert.deepEqual(ids.sort(), expected.map(s => s.id).sort(), routePath);
         for (const card of await cards.all()) {
