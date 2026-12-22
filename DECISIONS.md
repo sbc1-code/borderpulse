@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-22 · Guides credit BorderPulse, not a person
+
+Owner, 2026-12-22, for privacy: no personal name or hometown on the site. Reviewed guides keep the "reviewed before publishing" disclosure; the byline and BlogPosting author are BorderPulse.
+
 ## 2026-12-22 · Sponsor figures count phones only; the sitemap lists pages worth crawling
 
 Owner, 2026-12-22: ship the search fixes and correct the visitor number. Umami's all-device total includes visits that look automated, so audience figures use device = mobile until that traffic is filtered at the source. The sitemap leaves out per-crossing Lane Flip pages and dated notices (`scripts/lib/dated-notices.mjs`) while Google leaves much of the site uncrawled. Nothing is removed or set to noindex.

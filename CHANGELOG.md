@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-12-22 - Guides credit BorderPulse instead of a personal name (EN/ES)
+
+### Changed
+- Owner decision, 2026-12-22: guides that credited "Sebastian Becerra" with a hometown bio now credit "BorderPulse". The `sebastian` entry in `src/content/authors.json` keeps its id so the 106 posts need no edit; its name, bio and schema type change (`Organization`, `reviewed: true`).
+- The guide footer still says these guides were drafted with AI tools and reviewed before publishing; only authors marked `Organization` without `reviewed` show the "published without individual human review" line.
+- The anomaly-draft prompts no longer name a person.
+
+### Fixed
+- Walk-or-drive pages dropped the crossing's paid sponsor card whenever CBP had no current pedestrian report (Paso del Norte showed "Update Pending" on Dec 22), which also failed the direct-sponsor check in `test:routes` for every open PR. The card now shows in that state too.
+- No URL, title or description changed.
+
+### Tests
+- `check-faq-scope.mjs` and `check-comparison-guide.mjs` expect the BorderPulse byline. `test:metadata` 98 pass; no "Sebastian" or "Becerra" in the built site.
+
 ## 2026-12-22 - Phone-only audience figures and a shorter sitemap
 
 - The sponsorship pages and media kits (EN/ES) now quote phone visitors only: 2,547 from Nov 22 to Dec 21, up 62%. The earlier 4,455 (Nov 17 to Dec 16) counted all devices, including about 1,140 Linux "laptop" visitors that look automated.

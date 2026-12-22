@@ -22,11 +22,11 @@ export async function checkComparisonGuide(page, context, baseUrl) {
     const schema = await page.locator('script[type="application/ld+json"]').allTextContents();
     const articleSchema = schema.map(value => JSON.parse(value)).find(value => value['@type'] === 'BlogPosting');
     assert.ok(articleSchema, 'BlogPosting metadata must exist');
-    assert.equal(articleSchema.author.name, 'Sebastian Becerra');
+    assert.equal(articleSchema.author.name, 'BorderPulse');
     assert.equal(articleSchema.datePublished, '2026-04-24T12:00:00Z');
     assert.equal(articleSchema.dateModified, '2026-10-11T12:00:00Z');
     const byline = await article.locator('header').innerText();
-    assert.ok(byline.includes('Sebastian Becerra'), 'original author stays visible');
+    assert.ok(byline.includes('BorderPulse'), 'original author stays visible');
     assert.ok(byline.includes(version.lang === 'en' ? 'April 24, 2026' : '24 de abril de 2026'), 'original publication date stays visible');
     assert.ok(byline.includes(version.lang === 'en' ? 'Updated October 11, 2026' : 'Actualizado 11 de octubre de 2026'), 'revision date stays visible');
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'guide must fit viewport');

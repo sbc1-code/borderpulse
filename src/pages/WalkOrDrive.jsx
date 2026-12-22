@@ -170,6 +170,8 @@ export default function WalkOrDrive() {
         <Link to={`/crossing/${canonicalSlug}/`} className="inline-flex items-center gap-1 text-sm font-medium text-emerald-700 dark:text-emerald-400 hover:underline">
           {language === 'en' ? `Open ${crossing.name} live page` : `Abrir página en vivo de ${crossing.name}`} <ArrowRight className="w-4 h-4" />
         </Link>
+        {/* A paid listing stays up while CBP has no pedestrian report. */}
+        <PortSponsor portNumber={crossing.port_number} placement={`walk-or-drive-${canonicalSlug}`} language={language} />
       </div>
     );
   }

@@ -154,7 +154,7 @@ export function checkBuiltFaqScope(distDir = path.join(root, 'dist')) {
       assert.equal(article.url, canonical);
       assert.equal(article.mainEntityOfPage, canonical);
       assert.equal(article.inLanguage, sample.lang === 'es' ? 'es-MX' : 'en-US');
-      assert.equal(article.author.name, 'Sebastian Becerra');
+      assert.equal(article.author.name, 'BorderPulse');
       assert.equal(article.datePublished, '2026-04-24T12:00:00Z');
       assert.equal(article.dateModified, '2026-10-11T12:00:00Z');
     }
