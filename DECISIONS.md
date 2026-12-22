@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-22 · Guides credit BorderPulse, not a person
+
+Owner, 2026-12-22, for privacy: no personal name or hometown on the site. Reviewed guides keep the "reviewed before publishing" disclosure; the byline and BlogPosting author are BorderPulse.
+
 ## 2026-12-16 · The Dec 28 search-snippet hold is lifted early
 
 Owner, 2026-12-16: "why would I wait until December 28th? Let's just keep it rolling." Title, description and body changes on the 15 bridge pages and the prescription guides ship now instead of after the measurement window. The Search Console read of the Nov 30 title change will be blended with these changes; read it as one combined before/after.

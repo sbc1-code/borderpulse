@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## 2026-12-22 - Guides credit BorderPulse instead of a personal name (EN/ES)
+
+### Changed
+- Owner decision, 2026-12-22: guides that credited "Sebastian Becerra" with a hometown bio now credit "BorderPulse". The `sebastian` entry in `src/content/authors.json` keeps its id so the 106 posts need no edit; its name, bio and schema type change (`Organization`, `reviewed: true`).
+- The guide footer still says these guides were drafted with AI tools and reviewed before publishing; only authors marked `Organization` without `reviewed` show the "published without individual human review" line.
+- The anomaly-draft prompts no longer name a person.
+- No URL, title or description changed.
+
+### Tests
+- `check-faq-scope.mjs` and `check-comparison-guide.mjs` expect the BorderPulse byline. `test:metadata` 98 pass; no "Sebastian" or "Becerra" in the built site.
+
 ## 2026-12-16 - Crossing pages: weekday history in the first HTML, titles fit search results, "BorderPulse" suffix, Spanish "la 1 AM" (EN/ES)
 
 ### Changed

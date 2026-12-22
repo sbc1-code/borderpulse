@@ -281,7 +281,7 @@ export default function BlogPost() {
         </a>{' '}
         {t.beforeTravel}
         <p className="mt-2">
-          {author.type === 'Organization' ? t.madeByAi : t.madeByPerson}{' '}
+          {author.type === 'Organization' && !author.reviewed ? t.madeByAi : t.madeByPerson}{' '}
           <Link to={lang === 'es' ? '/avisos/#how-guides-are-made' : '/disclosures/#how-guides-are-made'} className="underline">{t.howMade}</Link>
         </p>
       </footer>
