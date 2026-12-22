@@ -113,7 +113,9 @@ export default function BlogPost() {
   useEffect(() => {
     if (!post) return;
     const fm = post.frontmatter;
-    const title = `${fm.title} | Border Pulse`;
+    // Same rule as blogPostTitle in src/lib/searchSnippet.js, inlined so the
+    // guide route does not pull in an extra chunk: suffix only if it fits 60.
+    const title = [...`${fm.title} | BorderPulse`].length <= 60 ? `${fm.title} | BorderPulse` : fm.title;
     const desc = fm.description || fm.title;
     const url = `https://borderpulse.com/blog/${slug}/`;
     const imagePath = fm.ogImage || fm.hero;

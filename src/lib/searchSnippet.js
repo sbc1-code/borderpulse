@@ -24,3 +24,6 @@ export function fitDescription(candidates, { max = DESCRIPTION_MAX } = {}) {
   const list = candidates.filter(Boolean);
   return list.find(c => len(c) <= max) || list[list.length - 1];
 }
+
+// Blog and guide titles: the post's own title, with the brand suffix when it fits.
+export const blogPostTitle = (title) => fitTitle([title]);

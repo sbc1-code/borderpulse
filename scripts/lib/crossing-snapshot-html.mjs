@@ -164,6 +164,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     ${areas}
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption)}</caption><thead><tr><th scope="col">${esc(t.crossing)}</th><th scope="col">${esc(t.wait)}</th><th scope="col">${esc(t.clock)}</th><th scope="col">${esc(t.hours)}</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${otherLanesHtml}
+    ${single && options.history ? `<section>${options.history}</section>` : ''}
     ${stills}
     ${cameraLink}
     <p>${esc(t.consider)} ${link(t.methodHref, esc(t.method), framed)}</p>
