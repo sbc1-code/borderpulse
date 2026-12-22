@@ -2,6 +2,7 @@ import {
   cityBestHours, cityReportMeta, cityReportRows, shortestStandard, shortestSummary, formatHourLabel, reportDateLabel, weekdayPlural, REPORT_CITIES,
 } from '../../src/lib/cityReports.js';
 import { cbpClock } from '../../src/lib/cbpClock.js';
+import { cityGuideLinks } from '../../src/lib/crossingGuides.js';
 import { bridgeCameraGuide } from '../../src/lib/cityShortcuts.js';
 
 const esc = s => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -16,6 +17,7 @@ const COPY = {
     unavailable: 'unavailable', minutes: 'min', cameras: name => `See ${name} cameras`,
     consider: 'These are CBP reports, not our own measurement. Consider your lane, extra driving and destination: these numbers do not compare total trip time.',
     method: 'Data methodology', methodHref: '/methodology/',
+    guides: 'Crossing guides',
     other: 'Other border cities', base: 'crossing', city: 'city',
     bestTitle: day => `Lightest hour on ${day}, last 30 days`,
     bestNote: 'Standard car lanes. The lowest median wait for the whole local day in the last 30 days of CBP reports. It is historical: the hour may already have passed, and it is not a forecast.',
@@ -30,6 +32,7 @@ const COPY = {
     unavailable: 'no disponible', minutes: 'min', cameras: name => `Ver cámaras de ${name}`,
     consider: 'Son reportes de CBP, no una medición propia. Considera tu carril, el manejo extra y tu destino: estas cifras no comparan el tiempo total del viaje.',
     method: 'Metodología de los datos', methodHref: '/metodologia/',
+    guides: 'Guías para cruzar',
     other: 'Otras ciudades fronterizas', base: 'cruce', city: 'ciudad',
     bestTitle: day => `Hora con menos fila los ${day}, últimos 30 días`,
     bestNote: 'Autos, fila normal. La menor mediana de espera del día local completo en los últimos 30 días de reportes de CBP. Es histórica: esa hora puede haber pasado y no es un pronóstico.',
@@ -68,6 +71,18 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
     : '';
   const others = REPORT_CITIES.filter(c => c.id !== city.id)
     .map(c => `<a href="/${t.city}/${c.id}/" style="display:inline-block;padding:12px 12px 12px 0">${esc(c.name)}</a>`).join(' ');
+  const trips = city.tripGuides || {};
+  const medical = city.medicalGuide && {
+    to: `/blog/${city.medicalGuide[l]}/`,
+    title: l === 'es' ? `Guía para ir al dentista, la farmacia o el médico en ${city.name}` : `Guide to a dentist, pharmacy or doctor visit in ${city.name}`,
+  };
+  const dayTrips = [
+    trips.us && { to: `/blog/${trips.us[l]}/`, title: `${l === 'es' ? 'Paseos de un día desde' : 'Day trips from'} ${city.from[l]}` },
+    trips.mx && { to: `/blog/${trips.mx[l]}/`, title: `${l === 'es' ? 'Paseos de un día desde' : 'Day trips from'} ${trips.mx.place ? trips.mx.place[l] : city.name}` },
+  ];
+  const guides = [medical, ...cityGuideLinks(city, l), ...dayTrips].filter(Boolean);
+  const guideNav = guides.length
+    ? `<nav aria-label="${esc(t.guides)}"><h2>${esc(t.guides)}</h2><ul>${guides.map(g => `<li><a href="${esc(g.to)}">${esc(g.title)}</a></li>`).join('')}</ul></nav>` : '';
   return `<main data-prerender="city-report" lang="${l}" style="max-width:900px;margin:0 auto;padding:24px;color:#0f172a;background:#fff;font-family:system-ui,sans-serif">
     <h1>${esc(meta.h1)}</h1>
     <p>${esc(meta.intro)}</p>
@@ -77,6 +92,7 @@ export function cityReportHtml(city, crossings, fetchedAt, lang = 'en', aggregat
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption(city.name))}</caption><thead><tr><th scope="col" style="${cell}">${esc(t.crossing)}</th><th scope="col" style="${cell}">${esc(t.lane)}</th><th scope="col" style="${cell}">${esc(t.wait)}</th><th scope="col" style="${cell}">${esc(t.open)}</th><th scope="col" style="${cell}">${esc(t.clock)}</th></tr></thead><tbody>${body}</tbody></table></div>
     <p>${esc(t.consider)} <a href="${t.methodHref}">${esc(t.method)}</a></p>
     ${bestTable}
+    ${guideNav}
     <nav aria-label="${esc(t.other)}"><p>${esc(t.other)}:</p>${others}</nav>
   </main>`;
 }

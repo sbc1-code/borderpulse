@@ -10,6 +10,7 @@ import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
 import { blogHreflangs } from '@/lib/hreflang';
 import { isMedicalGuide } from '@/lib/medicalGuide';
+import { guideCityLinks, relatedGuides } from '@/lib/relatedGuides';
 
 const STRINGS = {
   en: {
@@ -75,24 +76,6 @@ function findTwin(post, allPosts) {
   );
 }
 
-function findRelated(post, sameLangPosts, limit = 3) {
-  const tags = new Set((post.frontmatter.tags || []).map((tag) => String(tag).toLowerCase()));
-  const pillar = post.frontmatter.pillar;
-  return sameLangPosts
-    .filter((candidate) => candidate.slug !== post.slug)
-    .map((candidate) => {
-      const cTags = candidate.frontmatter.tags || [];
-      let score = candidate.frontmatter.pillar === pillar ? 3 : 0;
-      for (const tag of cTags) {
-        if (tags.has(String(tag).toLowerCase())) score += 2;
-      }
-      return { candidate, score };
-    })
-    .sort((a, b) => b.score - a.score || (b.candidate.frontmatter.date || '').localeCompare(a.candidate.frontmatter.date || ''))
-    .slice(0, limit)
-    .map((entry) => entry.candidate);
-}
-
 // Removes the offscreen prerendered fallback article only after the lazy MDX
 // body commits cleanly, so hydrated pages keep a single <h1> while chunk load
 // failures still fall back to the prerendered article.
@@ -140,7 +123,8 @@ export default function BlogPost() {
   const allPosts = [...enPosts, ...esPosts];
   const sameLangPosts = lang === 'es' ? esPosts : enPosts;
   const twin = findTwin(post, allPosts);
-  const related = findRelated(post, sameLangPosts, 3);
+  const related = relatedGuides(fm, sameLangPosts.map((p) => p.frontmatter));
+  const cityLinks = guideCityLinks(fm);
   const twinLangLabel = twin?.frontmatter.lang === 'es' ? 'Español' : 'English';
   const guideUrl = `https://borderpulse.com/blog/${slug}/`;
   const whatsappUrl = `${guideUrl}?utm_source=whatsapp&utm_medium=share&utm_campaign=guide`;
@@ -228,6 +212,15 @@ export default function BlogPost() {
             <Copy aria-hidden="true" className="h-4 w-4" />{t.copyLink}
           </button>
         </div>
+        {cityLinks.length > 0 && (
+          <p className="mt-2 flex flex-wrap gap-x-4 text-sm">
+            {cityLinks.map((link) => (
+              <Link key={link.href} to={link.href} onClick={() => track('blog-to-waits', { slug, placement: 'city' })} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
+                {link.label}
+              </Link>
+            ))}
+          </p>
+        )}
         {copyStatus && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300" role="status">{copyStatus}</p>}
       </section>
       {related.length > 0 && (
@@ -244,14 +237,14 @@ export default function BlogPost() {
                   className="block p-3.5 hover:bg-slate-50 dark:hover:bg-slate-800/60"
                 >
                   <span className="block text-[11px] font-semibold uppercase tracking-wide text-emerald-700 dark:text-emerald-400">
-                    {pillarLabel(item.frontmatter.pillar, lang)}
+                    {pillarLabel(item.pillar, lang)}
                   </span>
                   <span className="mt-0.5 block text-sm font-semibold text-slate-900 dark:text-white">
-                    {item.frontmatter.relatedCard?.title ?? item.frontmatter.title}
+                    {item.relatedCard?.title ?? item.title}
                   </span>
-                  {item.frontmatter.description && (
+                  {item.description && (
                     <span className="mt-1 block text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
-                      {item.frontmatter.relatedCard?.description ?? item.frontmatter.description}
+                      {item.relatedCard?.description ?? item.description}
                     </span>
                   )}
                 </Link>

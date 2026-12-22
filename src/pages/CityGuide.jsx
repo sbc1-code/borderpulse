@@ -7,6 +7,7 @@ import { bridgeCameraGuide } from '@/lib/cityShortcuts';
 import { subscribeToBorderData } from '@/lib/liveDataSubscription';
 import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trustState';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
+import { cityGuideLinks } from '@/lib/crossingGuides';
 import TripGuideLinks from '@/components/TripGuideLinks';
 import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
@@ -72,6 +73,7 @@ export default function CityGuide({ lang = 'en' }) {
 
   const meta = cityReportMeta(city, l);
   const cameras = bridgeCameraGuide(city.id, l);
+  const cityGuides = cityGuideLinks(city, l);
   const rows = cityReportRows(city, feed.crossings, l);
   const { state, age } = freshnessOf(feed.fetchedAt, now);
   const stale = state === FRESHNESS.STALE || state === FRESHNESS.UNKNOWN;
@@ -299,6 +301,15 @@ export default function CityGuide({ lang = 'en' }) {
           </p>
         )}
 
+        {cityGuides.length > 0 && (
+          <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {cityGuides.map(link => (
+              <Link key={link.to} to={link.to} onClick={() => track('guide-open', { slug: link.guide, source: 'city-guides' })} className="inline-flex min-h-11 items-center text-emerald-700 underline dark:text-emerald-400">
+                {link.title}
+              </Link>
+            ))}
+          </p>
+        )}
         <TripGuideLinks city={city} lang={l} />
 
         <nav aria-label={es ? 'Otras ciudades' : 'Other cities'} className="flex flex-wrap gap-x-3 gap-y-1 text-sm">

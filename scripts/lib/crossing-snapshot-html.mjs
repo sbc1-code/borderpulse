@@ -48,6 +48,7 @@ const COPY = {
     stills: owner => `Bridge cameras: still images from the ${owner}`,
     allLanes: 'Other reported lanes',
     openLanes: n => `${n} open`,
+    plan: 'Plan around the wait',
     pageTitle: 'Published snapshot | BorderPulse',
   },
   es: {
@@ -89,6 +90,7 @@ const COPY = {
     stills: owner => `Cámaras del puente: imágenes fijas de ${owner}`,
     allLanes: 'Otros carriles reportados',
     openLanes: n => `${n} ${n === 1 ? 'abierta' : 'abiertas'}`,
+    plan: 'Planea alrededor de la espera',
     pageTitle: 'Instantánea publicada | BorderPulse',
   },
 };
@@ -165,6 +167,7 @@ export function snapshotHtml(crossings, portToSlug, fetchedAt, single = false, o
     <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse"><caption style="text-align:left;padding:12px 0">${esc(t.caption)}</caption><thead><tr><th scope="col">${esc(t.crossing)}</th><th scope="col">${esc(t.wait)}</th><th scope="col">${esc(t.clock)}</th><th scope="col">${esc(t.hours)}</th></tr></thead><tbody>${rows}</tbody></table></div>
     ${otherLanesHtml}
     ${single && options.history ? `<section>${options.history}</section>` : ''}
+    ${single && options.links?.length ? `<nav aria-label="${esc(t.plan)}"><h2>${esc(t.plan)}</h2><ul>${options.links.map(item => `<li>${link(item.to, esc(item.title), framed)}</li>`).join('')}</ul></nav>` : ''}
     ${stills}
     ${cameraLink}
     <p>${esc(t.consider)} ${link(t.methodHref, esc(t.method), framed)}</p>

@@ -12,6 +12,7 @@ const CAMERA_VIEWS = {
 const CALTRANS_SOURCE = 'https://cwwp2.dot.ca.gov/vm/streamlist.htm';
 const EAGLE_SOURCE = 'https://www.eaglepasstx.gov/335/International-Bridge-2-Cameras';
 const NOGALES_SOURCE = 'https://heroicanogales.gob.mx/webcams-garitas';
+const MCALLEN_SOURCE = 'https://www.mcallen.net/bridge-cameras';
 const LAREDO_SOURCE = 'https://www.cityoflaredo.com/departments/bridge-system/bridge-cameras';
 // Still images the City of Laredo publishes for its four bridges, linked from
 // its official bridge camera page (reviewed 2026-12-03, after the city moved
@@ -33,9 +34,13 @@ const SOURCE_BY_PORT = {
   '260402': external('Gobierno Municipal de Nogales', NOGALES_SOURCE),
   ...Object.fromEntries(Object.keys(LAREDO_STILLS).map(port => [port, LAREDO])),
   '230502': external('City of Pharr', 'https://bridge.pharr-tx.gov/'),
+  // City of McAllen page (reviewed 2026-12-22): both directions at Hidalgo, northbound at
+  // Anzalduas, in the city's own viewer. The viewer needs the shared login on that page, so a link.
+  '230501': external('City of McAllen', MCALLEN_SOURCE),
+  '230503': external('City of McAllen', MCALLEN_SOURCE),
   // City of San Luis, AZ "Border Wait Cameras" page (four live views, embeds limited to
-  // the city's site, so a link). San Luis I (260801) gets it after its title freeze ends
-  // on 2026-12-28, because a camera source changes the title.
+  // the city's site, so a link).
+  '260801': external('City of San Luis', 'https://sanluisaz.gov/community/residents/border_wait_cameras'),
   '260802': external('City of San Luis', 'https://sanluisaz.gov/community/residents/border_wait_cameras'),
 };
 const CALTRANS_VIEWS = {

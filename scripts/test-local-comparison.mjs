@@ -98,7 +98,7 @@ test('expanded camera sources preserve geography, type and official provenance',
     assert.equal(view.watchUrl, cameraSourceFor(port).sourceUrl);
   }
   assert.equal(new URL(cameraSourceFor('260802').sourceUrl).hostname, 'sanluisaz.gov');
-  assert.equal(cameraSourceFor('260801'), null, 'San Luis I title stays frozen until 2026-12-28');
-  assert.equal(cameraSourceFor('230503'), null, 'Pharr cameras cannot stand in for Anzalduas');
+  assert.equal(new URL(cameraSourceFor('260801').sourceUrl).hostname, 'sanluisaz.gov');
+  for (const port of ['230501', '230503']) assert.equal(new URL(cameraSourceFor(port).sourceUrl).hostname, 'www.mcallen.net', 'the Pharr camera cannot stand in for McAllen bridges');
   assert.equal(cameraSourceFor('250302'), null, 'missing Calexico coverage cannot be invented');
 });

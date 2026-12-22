@@ -1,0 +1,67 @@
+// Guides written for one crossing, by crossing slug. The crossing page, the
+// city page and their prerendered HTML all read this list, so the links a
+// reader sees and the links a crawler sees are the same.
+const PDN_BOTA = {
+  en: ['paso-del-norte-vs-bridge-of-the-americas', 'Paso del Norte or Bridge of the Americas?'],
+  es: ['paso-del-norte-vs-puente-de-las-americas', '¿Santa Fe o Puente de las Américas?'],
+};
+const JUAREZ_RETURN = {
+  en: ['coming-back-from-juarez-to-el-paso', 'Coming back from Juárez to El Paso'],
+  es: ['regresar-de-juarez-a-el-paso', 'Regresar de Juárez a El Paso'],
+};
+const SY_OTAY = {
+  en: ['san-ysidro-vs-otay-mesa', 'San Ysidro or Otay Mesa?'],
+  es: ['san-ysidro-vs-otay-cual-es-mas-rapida', '¿San Ysidro u Otay?'],
+};
+const NOGALES_PAIR = {
+  en: ['nogales-deconcini-vs-mariposa', 'DeConcini or Mariposa?'],
+  es: ['nogales-deconcini-vs-mariposa-cual-usar', '¿DeConcini o Mariposa?'],
+};
+const bestTime = (en, es, name) => ({
+  en: [en, `Best time to cross ${name}`],
+  es: [es, `Mejor hora para cruzar ${name}`],
+});
+export const CROSSING_GUIDES = {
+  'san-ysidro': [
+    bestTime('best-time-to-cross-san-ysidro', 'mejor-hora-para-cruzar-san-ysidro', 'San Ysidro'),
+    SY_OTAY,
+    {
+      en: ['san-ysidro-weekend-walk-or-drive', 'San Ysidro weekends: walk or drive back?'],
+      es: ['san-ysidro-a-pie-o-en-auto-fin-de-semana', 'San Ysidro en fin de semana: ¿a pie o en auto?'],
+    },
+  ],
+  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY],
+  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate')],
+  andrade: [
+    {
+      en: ['los-algodones-border-crossing-guide', 'Los Algodones crossing guide'],
+      es: ['guia-cruce-fronterizo-los-algodones', 'Guía del cruce de Los Algodones'],
+    },
+    {
+      en: ['best-time-to-cross-back-from-los-algodones', 'Best time to cross back from Los Algodones'],
+      es: ['mejor-hora-para-regresar-de-los-algodones', 'Mejor hora para regresar de Los Algodones'],
+    },
+  ],
+  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West')],
+  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East')],
+  'nogales-deconcini': [
+    bestTime('best-time-to-cross-nogales-deconcini', 'mejor-hora-para-cruzar-nogales-deconcini', 'Nogales DeConcini'),
+    NOGALES_PAIR,
+  ],
+  'nogales-mariposa': [NOGALES_PAIR],
+  'el-paso-paso-del-norte-pdn': [
+    bestTime('best-time-to-cross-paso-del-norte', 'mejor-hora-para-cruzar-paso-del-norte', 'Paso del Norte'),
+    PDN_BOTA, JUAREZ_RETURN,
+  ],
+  'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN],
+  ysleta: [JUAREZ_RETURN],
+  'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo')],
+};
+
+export const guideLinks = (guides, l) => guides.map(guide => ({ guide: guide[l][0], to: `/blog/${guide[l][0]}/`, title: guide[l][1] }));
+
+// Every guide written for a city's crossings, once each, for the city page.
+export function cityGuideLinks(city, lang = 'en') {
+  const guides = new Set((city?.crossings || []).flatMap(([slug]) => CROSSING_GUIDES[slug] || []));
+  return guideLinks([...guides], lang === 'es' ? 'es' : 'en');
+}
