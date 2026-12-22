@@ -5,6 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDatedNotice } from './lib/dated-notices.mjs';
 import { buildLlms, BASE } from './build-llms.mjs';
 
 const root = new URL('..', import.meta.url).pathname;
@@ -12,6 +13,12 @@ const read = (file) => fs.readFileSync(path.join(root, file), 'utf8');
 const FILES = ['llms.txt', 'llms-full.txt'];
 // Root files the llms files may point at besides sitemap pages.
 const ROOT_FILES = new Set([`${BASE}/llms-full.txt`, `${BASE}/sitemap.xml`, `${BASE}/rss.xml`]);
+
+// Dated notices are left out of the sitemap on purpose, but each must be a real page.
+function isBuiltNotice(url) {
+  const slug = url.match(/\/blog\/([^/]+)\/$/)?.[1];
+  return isDatedNotice(slug) && fs.existsSync(path.join(root, 'dist/blog', slug, 'index.html'));
+}
 
 function sitemapUrls() {
   const xml = read('public/sitemap.xml');
@@ -75,7 +82,7 @@ test('built llms files exist, ship in dist and link only to known pages', () => 
     assertShape(text, name);
     const found = links(text);
     assert.ok(found.length > 50, `${name} lists the site's pages (${found.length} links)`);
-    const unknown = found.filter((url) => !known.has(url) && !ROOT_FILES.has(url));
+    const unknown = found.filter((url) => !known.has(url) && !ROOT_FILES.has(url) && !isBuiltNotice(url));
     assert.deepEqual(unknown, [], `${name} links resolve to sitemap pages`);
     for (const route of ['/crossing/', '/cruce/', '/city/', '/ciudad/', '/methodology/']) {
       assert.ok(found.some((url) => url.includes(route)), `${name} links ${route} pages`);

@@ -1,6 +1,19 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { availableLaneWait } from '../src/lib/crossingAvailability.js';
+import { buildSlugMap } from '../src/lib/slugs.js';
 import { clinicPages } from '../src/lib/clinicPages.js';
 import { CITY_SPLIT_GUIDES, activeSponsors, sponsorForGuide, sponsorForPort, sponsorsByCityForGuide } from '../src/lib/sponsors.js';
+
+// Without an open pedestrian report (CBP often shows "Update Pending" around
+// midnight) the walk-or-drive page is a short notice with no sponsor card.
+const { crossings } = JSON.parse(fs.readFileSync(new URL('../dist/data/crossings.json', import.meta.url), 'utf8'));
+const { slugToPort } = buildSlugMap(crossings);
+function hasPedestrianWait(slug) {
+  const crossing = crossings.find(c => c.port_number === slugToPort[slug]);
+  assert.ok(crossing, `no crossing data for ${slug}`);
+  return ['pedestrian_standard', 'pedestrian_ready'].some(lane => availableLaneWait(crossing, lane) !== null);
+}
 
 function expectedListings(path) {
   const [, route, slug] = path.split('/');
@@ -8,6 +21,7 @@ function expectedListings(path) {
   if (route === 'blog') {
     return CITY_SPLIT_GUIDES[slug] ? sponsorsByCityForGuide(slug) : [sponsorForGuide(slug)].filter(Boolean);
   }
+  if (route === 'walk-or-drive' && !hasPedestrianWait(slug)) return [];
   const port = { 'san-ysidro': '250401', 'el-paso-paso-del-norte-pdn': '240202' }[slug];
   return port ? [sponsorForPort(port)].filter(Boolean) : [];
 }
@@ -67,7 +81,11 @@ export async function checkDirectSponsors(browser, baseUrl) {
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         const cards = page.locator('[data-sponsor]');
         const expected = expectedListings(routePath);
-        if (expected.length) await cards.nth(expected.length - 1).waitFor();
+        if (expected.length) {
+          await cards.nth(expected.length - 1).waitFor().catch((error) => {
+            throw new Error(`${routePath} (${mobile ? 'mobile' : 'desktop'}): expected ${expected.length} sponsor card(s), not all visible in time`, { cause: error });
+          });
+        }
         const ids = await cards.evaluateAll(items => items.map(el => el.dataset.sponsor));
         assert.deepEqual(ids.sort(), expected.map(s => s.id).sort(), routePath);
         for (const card of await cards.all()) {
