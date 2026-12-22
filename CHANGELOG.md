@@ -6,6 +6,9 @@
 - Owner decision, 2026-12-22: guides that credited "Sebastian Becerra" with a hometown bio now credit "BorderPulse". The `sebastian` entry in `src/content/authors.json` keeps its id so the 106 posts need no edit; its name, bio and schema type change (`Organization`, `reviewed: true`).
 - The guide footer still says these guides were drafted with AI tools and reviewed before publishing; only authors marked `Organization` without `reviewed` show the "published without individual human review" line.
 - The anomaly-draft prompts no longer name a person.
+
+### Fixed
+- Walk-or-drive pages dropped the crossing's paid sponsor card whenever CBP had no current pedestrian report (Paso del Norte showed "Update Pending" on Dec 22), which also failed the direct-sponsor check in `test:routes` for every open PR. The card now shows in that state too.
 - No URL, title or description changed.
 
 ### Tests
