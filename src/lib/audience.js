@@ -6,43 +6,44 @@
 // never project, never add a figure that a report does not show. When you
 // refresh them, change every number and every date in the same commit.
 
-export const AUDIENCE_READ = '2026-12-17';
+export const AUDIENCE_READ = '2026-12-22';
 
-// Umami, hostname = borderpulse.com, Nov 17 to Dec 16, 2026. Compare with
-// Oct 18 to Nov 16 (2,339 visitors, 4,119 views). Use the country report's
-// counts, since the overview percentages cover only the top countries.
+// Umami, hostname = borderpulse.com AND device = mobile, Nov 22 to Dec 21, 2026.
+// Compare with Oct 23 to Nov 21 (1,571 visitors). Phones only on purpose: the
+// all-device total also counts automated visits (over 1,100 Linux "laptops",
+// mostly from one city, in Nov 17 to Dec 16). Keep the filter on every refresh.
 const traffic = {
-  visitors: '4,455', views: '9,689', visitorGrowth: '90%', viewGrowth: '135%',
-  us: '3,405', mexico: '456',
+  visitors: '2,547', views: '5,325', visitorGrowth: '62%', viewGrowth: '89%',
+  us: '2,017', mexico: '476',
 };
-// Search Console, borderpulse.com domain, Web, Nov 18 to Dec 15, 2026.
-// 1,764 clicks across all devices (1,626 mobile, 128 desktop, 10 tablet).
-const search = { impressions: '134,309', mobileShare: '92%' };
+// Search Console, borderpulse.com domain, Web, Nov 23 to Dec 20, 2026.
+// 1,763 clicks across all devices (1,634 mobile, 122 desktop, 7 tablet).
+const search = { impressions: '145,578', mobileShare: '92%' };
 
 export const AUDIENCE = {
   en: {
-    title: 'Sitewide audience',
+    title: 'Sitewide phone audience',
     stats: [
-      { value: traffic.visitors, label: 'visitors in 30 days' },
-      { value: traffic.views, label: 'page views in 30 days' },
+      { value: traffic.visitors, label: 'visitors on phones in 30 days' },
+      { value: traffic.views, label: 'page views on phones in 30 days' },
       { value: search.impressions, label: 'Google Search impressions in 28 days' },
       { value: search.mobileShare, label: 'of Google Search clicks came from phones' },
     ],
-    growth: `Compared with the previous 30 days, visitors rose ${traffic.visitorGrowth} and page views rose ${traffic.viewGrowth}.`,
-    split: `BorderPulse had ${traffic.us} visitors from the U.S. and ${traffic.mexico} from Mexico.`,
-    note: 'Umami measured site traffic from Nov 17 to Dec 16, 2026. Google Search Console covers Nov 18 to Dec 15, 2026. Traffic varies by crossing.',
+    growth: `Compared with the previous 30 days, phone visitors rose ${traffic.visitorGrowth} and page views rose ${traffic.viewGrowth}.`,
+    split: `On phones, BorderPulse had ${traffic.us} visitors from the U.S. and ${traffic.mexico} from Mexico.`,
+    note: 'Umami measured phone traffic from Nov 22 to Dec 21, 2026. Visits from computers are left out because some are automated. Google Search Console covers all devices, Nov 23 to Dec 20, 2026. Traffic varies by crossing.',
   },
   es: {
-    title: 'Audiencia de todo el sitio',
+    title: 'Audiencia en celulares de todo el sitio',
     stats: [
-      { value: traffic.visitors, label: 'visitantes en 30 días' },
-      { value: traffic.views, label: 'páginas vistas en 30 días' },
+      { value: traffic.visitors, label: 'visitantes en celular en 30 días' },
+      { value: traffic.views, label: 'páginas vistas en celular en 30 días' },
       { value: search.impressions, label: 'impresiones en búsquedas de Google en 28 días' },
       { value: search.mobileShare, label: 'de los clics en Google se hicieron desde celulares' },
     ],
-    growth: `Hubo un ${traffic.visitorGrowth} más de visitantes y un ${traffic.viewGrowth} más de páginas vistas que en los 30 días anteriores.`,
-    split: `BorderPulse recibió ${traffic.us} visitantes de Estados Unidos y ${traffic.mexico} de México.`,
-    note: 'Umami midió el tráfico del sitio del 17 de noviembre al 16 de diciembre de 2026. Los datos de Google Search Console abarcan del 18 de noviembre al 15 de diciembre de 2026. El tráfico varía según el cruce.',
+    growth: `En celulares hubo un ${traffic.visitorGrowth} más de visitantes y un ${traffic.viewGrowth} más de páginas vistas que en los 30 días anteriores.`,
+    split: `En celulares, BorderPulse recibió ${traffic.us} visitantes de Estados Unidos y ${traffic.mexico} de México.`,
+    note: 'Umami midió el tráfico en celulares del 22 de noviembre al 21 de diciembre de 2026. No se incluyen las visitas desde computadoras porque algunas son automáticas. Los datos de Google Search Console abarcan todos los dispositivos, del 23 de noviembre al 20 de diciembre de 2026. El tráfico varía según el cruce.',
   },
 };
 

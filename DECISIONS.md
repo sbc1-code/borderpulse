@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-22 · Sponsor figures count phones only; the sitemap lists pages worth crawling
+
+Owner, 2026-12-22: ship the search fixes and correct the visitor number. Umami's all-device total includes visits that look automated, so audience figures use device = mobile until that traffic is filtered at the source. The sitemap leaves out per-crossing Lane Flip pages and dated notices (`scripts/lib/dated-notices.mjs`) while Google leaves much of the site uncrawled. Nothing is removed or set to noindex.
+
 ## 2026-12-16 · The Dec 28 search-snippet hold is lifted early
 
 Owner, 2026-12-16: "why would I wait until December 28th? Let's just keep it rolling." Title, description and body changes on the 15 bridge pages and the prescription guides ship now instead of after the measurement window. The Search Console read of the Nov 30 title change will be blended with these changes; read it as one combined before/after.

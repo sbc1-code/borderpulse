@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { isDatedNotice } from './lib/dated-notices.mjs';
 import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright-core';
@@ -81,6 +82,17 @@ function loadRouteManifest() {
     }
     return { path: canonical.pathname, canonical: canonical.href };
   });
+
+  // Live, linked pages left out of the sitemap on purpose: per-crossing Lane
+  // Flip pages and dated notices.
+  const listed = new Set(canonicals.map((route) => route.path));
+  for (const filePath of listIndexFiles(distDir)) {
+    const route = pathForIndex(filePath);
+    const slug = route.match(/^\/blog\/([^/]+)\/$/)?.[1];
+    if (listed.has(route) || !(/^\/lane-flip\/[^/]+\/$/.test(route) || isDatedNotice(slug))) continue;
+    if (/<meta\s+http-equiv=["']refresh["']/i.test(fs.readFileSync(filePath, 'utf8'))) continue;
+    canonicals.push({ path: route, canonical: `${productionOrigin}${route}` });
+  }
 
   const canonicalPaths = new Set(canonicals.map((route) => route.path));
   const aliases = [];
