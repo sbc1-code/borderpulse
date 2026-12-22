@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { clinicPages } from '../src/lib/clinicPages.js';
 import { CITY_SPLIT_GUIDES, activeSponsors, sponsorForGuide, sponsorForPort, sponsorsByCityForGuide } from '../src/lib/sponsors.js';
 
+// Walk-or-drive pages keep their sponsor card even when CBP has no current
+// pedestrian report (for example "Update Pending" around midnight).
 function expectedListings(path) {
   const [, route, slug] = path.split('/');
   if (route === 'city' || route === 'ciudad') return activeSponsors().filter(s => s.city === slug);
@@ -67,7 +69,11 @@ export async function checkDirectSponsors(browser, baseUrl) {
         await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
         const cards = page.locator('[data-sponsor]');
         const expected = expectedListings(routePath);
-        if (expected.length) await cards.nth(expected.length - 1).waitFor();
+        if (expected.length) {
+          await cards.nth(expected.length - 1).waitFor().catch((error) => {
+            throw new Error(`${routePath} (${mobile ? 'mobile' : 'desktop'}): expected ${expected.length} sponsor card(s), not all visible in time`, { cause: error });
+          });
+        }
         const ids = await cards.evaluateAll(items => items.map(el => el.dataset.sponsor));
         assert.deepEqual(ids.sort(), expected.map(s => s.id).sort(), routePath);
         for (const card of await cards.all()) {

@@ -14,6 +14,11 @@
 ### Tests
 - `check-faq-scope.mjs` and `check-comparison-guide.mjs` expect the BorderPulse byline. `test:metadata` 98 pass; no "Sebastian" or "Becerra" in the built site.
 
+## 2026-12-22 - Phone-only audience figures and a shorter sitemap
+
+- The sponsorship pages and media kits (EN/ES) now quote phone visitors only: 2,547 from Nov 22 to Dec 21, up 62%. The earlier 4,455 (Nov 17 to Dec 16) counted all devices, including about 1,140 Linux "laptop" visitors that look automated.
+- The sitemap no longer lists the per-crossing Lane Flip pages or the dated road notices. Both stay live and linked. Search Console (Dec 17) had 120 pages indexed and 211 discovered but never crawled, among them most city reports and the Nogales camera guides.
+
 ## 2026-12-16 - Crossing pages: weekday history in the first HTML, titles fit search results, "BorderPulse" suffix, Spanish "la 1 AM" (EN/ES)
 
 ### Changed

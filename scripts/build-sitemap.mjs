@@ -4,7 +4,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
-import { laneFlipEntries } from '../src/lib/laneFlips.js';
+import { isDatedNotice } from './lib/dated-notices.mjs';
 
 import { homeHreflangs } from '../src/lib/hreflang.js';
 
@@ -173,25 +173,9 @@ async function main() {
     });
   }
 
-  let laneFlipCount = 0;
-  urls.push({ loc: `${BASE}/lane-flip/`, changefreq: 'hourly', priority: '0.7', lastmod: today });
-  const laneFlipPath = path.resolve(root, 'public/data/lane-flips.json');
-  if (fs.existsSync(laneFlipPath)) {
-    try {
-      const artifact = JSON.parse(fs.readFileSync(laneFlipPath, 'utf8'));
-      for (const entry of laneFlipEntries(artifact)) {
-        urls.push({
-          loc: `${BASE}/lane-flip/${entry.slug}/`,
-          changefreq: 'hourly',
-          priority: '0.6',
-          lastmod: today,
-        });
-        laneFlipCount += 1;
-      }
-    } catch {
-      // A damaged summary still leaves the index URL in place.
-    }
-  }
+  // The Lane Flip index is listed; its per-crossing pages are not. Google left
+  // them uncrawled (DECISIONS.md 2026-12-22). They stay live and linked.
+  urls.push({ loc: `${BASE}/lane-flip/`, changefreq: 'daily', priority: '0.4', lastmod: today });
 
   // Keep the sitemap in lockstep with the crossing-detail links and prerender.
   for (const c of crossings.filter(hasPedestrianLane)) {
@@ -218,6 +202,7 @@ async function main() {
       }, posts[0].updated || posts[0].date),
     });
     for (const p of posts) {
+      if (isDatedNotice(p.slug)) continue;
       const url = {
         loc: `${BASE}/blog/${p.slug}/`,
         changefreq: 'monthly',
@@ -262,7 +247,7 @@ ${body}
   if (fs.existsSync(path.dirname(outDist))) fs.writeFileSync(outDist, xml);
 
   const pairCount = Object.values(twins).filter((t) => t.en && t.es).length;
-  console.log(`[sitemap] wrote ${urls.length} URLs (${posts.length} blog, ${pairCount} bilingual pairs, ${laneFlipCount} lane flips)`);
+  console.log(`[sitemap] wrote ${urls.length} URLs (${posts.filter((p) => !isDatedNotice(p.slug)).length} blog, ${pairCount} bilingual pairs)`);
 }
 
 main().catch((e) => {
