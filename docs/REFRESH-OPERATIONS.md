@@ -801,7 +801,7 @@ Google references: [site management](https://support.google.com/adsense/answer/1
   crossing-page visits, shares, and ad revenue over the first 30 days;
   continue observing refresh cadence and check AdSense review status.
   No external promotion or outreach was sent in this session.
-- Retain the December 26 Scheduler-token renewal requirement below.
+- Scheduler-token renewal: done December 21, 2026; current expiry is below.
 
 ## Verified closeout — 2026-09-27 Pacific
 
@@ -823,7 +823,8 @@ Google references: [site management](https://support.google.com/adsense/answer/1
   still require measurement; one successful scheduled delivery is not an
   uptime guarantee.
 - Next operational requirement: renew the restricted scheduler token before
-  **December 26, 2026**, and update its Authorization header. Check AdSense's
+  **December 26, 2026**, and update its Authorization header (done December 21,
+  2026; next renewal is by December 20, 2027). Check AdSense's
   review result before enabling Google ad serving.
 
 ## Configuration (2026-09-27)
@@ -837,7 +838,7 @@ Google references: [site management](https://support.google.com/adsense/answer/1
 - Existing GitHub cron remains a fallback, not evidence of timely delivery.
 - Fine-grained GitHub token: `borderpulse-cloud-scheduler`, restricted to
   `sbc1-code/borderpulse`, Actions read/write and required Metadata read.
-  Expires **2026-12-26**. Renew before that date and replace the Scheduler
+  Renewed 2026-12-21; expires **2027-12-20**. Renew before that date and replace the Scheduler
   Authorization header. Never commit or paste the token into project docs.
 - One Scheduler job uses the billing account's three-job free allowance;
   check account-wide allocation before adding more jobs. GitHub standard
