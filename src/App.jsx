@@ -31,6 +31,7 @@ const CrossingConsole = lazy(() => import('@/pages/CorridorRedirect'));
 const LaneFlip = lazy(() => import('@/pages/LaneFlip'));
 const FeatureBusiness = lazy(() => import('@/pages/FeatureBusiness'));
 const CityGuide = lazy(() => import('@/pages/CityGuide'));
+const Cities = lazy(() => import('@/pages/Cities'));
 const Atlas = lazy(() => import('@/pages/Atlas'));
 
 function RouteFallback() {
@@ -82,6 +83,8 @@ function LayoutRoutes() {
           <Route path="/accesibilidad" element={<Legal page="accessibility" lang="es" />} />
           <Route path="/feature-your-business" element={<FeatureBusiness lang="en" />} />
           <Route path="/anunciate" element={<FeatureBusiness lang="es" />} />
+          <Route path="/cities" element={<Cities lang="en" />} />
+          <Route path="/ciudades" element={<Cities lang="es" />} />
           <Route path="/city/:city" element={<CityGuide lang="en" />} />
           <Route path="/ciudad/:city" element={<CityGuide lang="es" />} />
           <Route path="/atlas" element={<Atlas lang="en" />} />

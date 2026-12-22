@@ -107,6 +107,7 @@ test('each prerendered page preloads the route module App.jsx renders there', ()
     '/crossing/san-ysidro/': ['CrossingDetail'], '/cruce/san-ysidro/': ['CrossingDetail'],
     '/blog/': ['Blog'], '/blog/day-trips-from-el-paso/': ['BlogPost', 'day-trips-from-el-paso'],
     '/city/tijuana/': ['CityGuide'], '/ciudad/tijuana/': ['CityGuide'],
+    '/cities/': ['Cities'], '/ciudades/': ['Cities'],
     '/best-time/': ['BestTime'], '/best-time/san-ysidro/': ['BestTime'],
     '/compare/san-ysidro-vs-otay-mesa/': ['Compare'], '/walk-or-drive/san-ysidro/': ['WalkOrDrive'],
     '/lane-flip/': ['LaneFlip'], '/lane-flip/otay-mesa/': ['LaneFlip'],

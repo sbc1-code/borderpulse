@@ -94,9 +94,12 @@ export default function CityGuide({ lang = 'en' }) {
 
   return (
     <div className="mx-auto max-w-[900px] p-4 sm:p-6">
-      <div className="mb-5">
+      <div className="mb-5 flex flex-wrap gap-x-2">
         <Link to={es ? '/es/' : '/'} className="-ml-2 inline-flex min-h-11 items-center gap-1 rounded-md px-3 text-sm font-medium hover:bg-slate-100 dark:hover:bg-gray-800">
           <ArrowLeft className="h-3.5 w-3.5" />{es ? 'Todos los cruces' : 'All crossings'}
+        </Link>
+        <Link to={es ? '/ciudades/' : '/cities/'} className="inline-flex min-h-11 items-center rounded-md px-3 text-sm font-medium hover:bg-slate-100 dark:hover:bg-gray-800">
+          {es ? 'Todas las ciudades' : 'All cities'}
         </Link>
       </div>
 

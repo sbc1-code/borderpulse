@@ -123,6 +123,14 @@ async function main() {
     }
   }
   const { REPORT_CITIES } = await import('../src/lib/cityReports.js');
+  const citiesAlternates = [
+    { lang: 'en', href: `${BASE}/cities/` },
+    { lang: 'es', href: `${BASE}/ciudades/` },
+    { lang: 'x-default', href: `${BASE}/cities/` },
+  ];
+  for (const loc of [`${BASE}/cities/`, `${BASE}/ciudades/`]) {
+    urls.push({ loc, changefreq: 'daily', priority: '0.8', lastmod: today, alternates: citiesAlternates });
+  }
   for (const city of REPORT_CITIES) {
     const alternates = [
       { lang: 'en', href: `${BASE}/city/${city.id}/` },

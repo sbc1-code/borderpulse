@@ -16,6 +16,7 @@ export function homeHreflangs() {
 export function pageHreflangs(canonical, lang = 'en') {
   if (canonical === HOME_URL || canonical === HOME_ES_URL) return homeHreflangs();
   for (const [en, es] of [
+    ['cities', 'ciudades'],
     ['methodology', 'metodologia'],
     ['privacy', 'privacidad'],
     ['feature-your-business', 'anunciate'],

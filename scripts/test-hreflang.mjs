@@ -38,6 +38,7 @@ test('the home page and /es/ are one reciprocal language pair', () => {
 });
 test('existing methodology, privacy, feature-your-business, widget, legal, city, and atlas twins remain reciprocal', () => {
   for (const [en, es] of [
+    ['cities', 'ciudades'],
     ['methodology', 'metodologia'],
     ['privacy', 'privacidad'],
     ['feature-your-business', 'anunciate'],

@@ -14,6 +14,7 @@ import { cityReportMeta } from '../src/lib/cityReports.js';
 import { hasPedestrianLane } from '../src/lib/crossingAvailability.js';
 import { COMPARE_PAIRS } from '../src/lib/comparePairs.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
+import { CITIES_META } from '../src/lib/citiesIndex.js';
 import { indexDescription as laneFlipIndexDescription, indexTitle as laneFlipIndexTitle } from '../src/lib/laneFlipCopy.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -149,6 +150,8 @@ function toolLines(crossingCount) {
     item(pageTitle(bestTimeIndexMeta('en', crossingCount).title), `${BASE}/best-time/`, bestTimeIndexMeta('en', crossingCount).description),
     item(pageTitle(laneFlipIndexTitle('en')), `${BASE}/lane-flip/`, laneFlipIndexDescription('en')),
     item(pageTitle(ATLAS_META.en.title), `${BASE}/atlas/`, ATLAS_META.en.description),
+    item('Border wait times by city', `${BASE}/cities/`, CITIES_META.en.desc),
+    item('Garitas y puentes por ciudad', `${BASE}/ciudades/`, 'The list of cities in Spanish.'),
     item('Atlas en español', `${BASE}/es/atlas/`, 'The Crossing Atlas in Spanish.'),
     item('Wait-time widget', `${BASE}/widget/`, 'Show official CBP wait times for a crossing or a border city on another site. Free, no sign-up and no API key.'),
     item('Widget en español', `${BASE}/es/widget/`, 'The widget guide in Spanish.'),

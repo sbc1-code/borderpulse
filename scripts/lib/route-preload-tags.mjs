@@ -14,6 +14,7 @@ export function routeModulesFor(pathname) {
   if (p === '/blog/') return ['Blog'];
   if ((m = p.match(/^\/blog\/([^/]+)\/$/))) return ['BlogPost', m[1]];
   if (/^\/(city|ciudad)\/[^/]+\/$/.test(p)) return ['CityGuide'];
+  if (p === '/cities/' || p === '/ciudades/') return ['Cities'];
   if (/^\/best-time\//.test(p)) return ['BestTime'];
   if (/^\/compare\/[^/]+\/$/.test(p)) return ['Compare'];
   if (/^\/walk-or-drive\/[^/]+\/$/.test(p)) return ['WalkOrDrive'];
