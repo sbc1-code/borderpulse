@@ -27,6 +27,7 @@ import { compareTitle, walkOrDriveTitle, compareDescription, walkOrDriveDescript
 import { planningLinks } from '../src/lib/planningLinks.js';
 import { SPANISH_HOME } from '../src/lib/homeMeta.js';
 import { ABOUT_META, ATLAS_META, bestTimeIndexMeta } from '../src/lib/pageMeta.js';
+import { CITIES_META, CITIES_PATHS, citiesIndexRows } from '../src/lib/citiesIndex.js';
 import { aboutContent } from '../src/lib/aboutContent.js';
 import { bestTimeTableHtml } from './lib/best-time-html.mjs';
 import { blogPostTitle } from '../src/lib/searchSnippet.js';
@@ -443,6 +444,7 @@ function homeNavigation(lang, hasPosts) {
   const cameras = hasPosts ? REPORT_CITIES.map(city => bridgeCameraGuide(city.id, lang))
     .filter(Boolean).map(guide => [guide.href, guide.label]) : [];
   const tools = [
+    [es ? '/ciudades/' : '/cities/', es ? 'Todas las ciudades' : 'All cities'],
     ['/best-time/', es ? 'Mejor hora para cruzar' : 'Best time to cross'],
     ['/lane-flip/', es ? 'Comparar carriles' : 'Compare lanes'],
     [es ? '/es/atlas/' : '/atlas/', es ? 'Atlas de cruces' : 'Crossing atlas'],
@@ -959,6 +961,37 @@ async function main() {
     }
   }
 
+  // /cities + /ciudades — every city with a report, hreflang-paired.
+  {
+    const hreflangs = [
+      { lang: 'en', href: `${BASE}${CITIES_PATHS.en}` },
+      { lang: 'es', href: `${BASE}${CITIES_PATHS.es}` },
+      { lang: 'x-default', href: `${BASE}${CITIES_PATHS.en}` },
+    ];
+    for (const lang of ['en', 'es']) {
+      const meta = CITIES_META[lang];
+      const es = lang === 'es';
+      const canonical = `${BASE}${CITIES_PATHS[lang]}`;
+      const head = {
+        lang, title: meta.title, desc: meta.desc, canonical, ogImage: `${BASE}/og-card.png`, hreflangs,
+        jsonLd: [{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'BorderPulse', item: `${BASE}${es ? '/es/' : '/'}` },
+            { '@type': 'ListItem', position: 2, name: meta.h1, item: canonical },
+          ],
+        }],
+      };
+      const items = citiesIndexRows([], lang)
+        .map(city => `<li><a href="${esc(city.href)}">${esc(city.name)}</a>: ${esc(city.crossings.map(row => row.label).join(', '))}</li>`).join('');
+      const body = `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>${esc(meta.h1)}</h1><p>${esc(meta.intro)}</p><ul>${items}</ul><p><a href="${es ? '/es/' : '/'}">${es ? 'Todos los cruces' : 'All crossings'}</a></p></main>`;
+      const outDir = path.resolve(distDir, CITIES_PATHS[lang].replaceAll('/', ''));
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.resolve(outDir, 'index.html'), injectSnapshot(rewriteIndex(originalIndex, head), body));
+    }
+  }
+
   // /atlas + /es/atlas — interactive Crossing Atlas, hreflang-paired.
   {
     const enCanonical = `${BASE}/atlas/`;
@@ -984,7 +1017,7 @@ async function main() {
           ],
         }],
         hreflangs,
-      }, `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>Crossing Atlas</h1><p>Explore US-Mexico live waits across 42 ports and the Washington-BC Canada pilot.</p><p><a href="/">All crossings</a> · <a href="/city/tijuana/">City directories</a></p></main>`],
+      }, `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>Crossing Atlas</h1><p>Explore US-Mexico live waits across 42 ports and the Washington-BC Canada pilot.</p><p><a href="/">All crossings</a> · <a href="/cities/">City directories</a></p></main>`],
       [['es', 'atlas'], {
         lang: 'es',
         title: ATLAS_META.es.title,
@@ -1000,7 +1033,7 @@ async function main() {
           ],
         }],
         hreflangs,
-      }, `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>Atlas de cruces</h1><p>Explora las esperas en vivo entre EE.UU. y México (42 garitas) y el piloto Canadá-EE.UU.</p><p><a href="/es/">Todos los cruces</a> · <a href="/ciudad/tijuana/">Directorios por ciudad</a></p></main>`],
+      }, `<main style="max-width:1100px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><h1>Atlas de cruces</h1><p>Explora las esperas en vivo entre EE.UU. y México (42 garitas) y el piloto Canadá-EE.UU.</p><p><a href="/es/">Todos los cruces</a> · <a href="/ciudades/">Directorios por ciudad</a></p></main>`],
     ];
     for (const [parts, head, body] of atlasPages) {
       const html = injectSnapshot(rewriteIndex(originalIndex, head), body);

@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-22 - The Cities button lists every city (EN/ES)
+
+### Fixed
+- Cities in the menu opened Tijuana for everyone without a saved crossing, and one city for everyone else, so the site looked like it covered a single city. It now opens a list of all 11 city reports, `/cities/` and `/ciudades/`, west to east, with the current standard car wait at each crossing (or the reported lane, by name, where there is no standard car report).
+- City pages have an "All cities" link at the top; the other cities were only listed at the very bottom. The Atlas "City directories" link opens the list too.
+
+### Tests
+- `check-cities.mjs` (in `test:routes`) presses Cities with and without a saved crossing and opens every city, desktop in English and phone in Spanish.
+
 ## 2026-12-22 - Juárez and Reynosa bridge camera guides, and links to the guides search engines had not reached (EN/ES)
 
 ### Added

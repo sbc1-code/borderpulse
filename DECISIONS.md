@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-22 · Cities in the menu is a list, not one city
+
+Owner, 2026-12-22: "it only shows Tijuana." The Cities button used to jump to the saved crossing's city, or Tijuana. A menu label in the plural opens the full list; the saved crossing already has its own tab.
+
 ## 2026-12-22 · One link list for the app and the first HTML
 
 Search Console (Dec 17) had 211 pages discovered but never crawled, and the first HTML of most pages linked almost nothing. Crossing, city and guide pages now take their links from `src/lib/planLinks.js`, `crossingGuides.js` and `relatedGuides.js` in both the app and the prerenderer, so what a crawler gets is what a reader sees. Add a guide's link there, not in one of the two. McAllen's camera viewer needs a shared login the city posts on its page; we link the page and do not repeat the login.

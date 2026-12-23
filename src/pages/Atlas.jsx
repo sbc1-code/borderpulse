@@ -632,7 +632,7 @@ export default function Atlas({ lang = 'en' }) {
             <Link to={es ? '/es/' : '/'}>{t.allCrossings}</Link>
           </Button>
           <Button asChild variant="outline" size="sm" className="min-h-11 gap-1.5 px-2.5 text-xs sm:text-sm">
-            <Link to={es ? '/ciudad/tijuana/' : '/city/tijuana/'}>
+            <Link to={es ? '/ciudades/' : '/cities/'}>
               <Building2 className="h-4 w-4 shrink-0" aria-hidden="true" />
               {t.citiesLink}
             </Link>

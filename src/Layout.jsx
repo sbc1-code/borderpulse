@@ -101,8 +101,8 @@ export default function Layout({ children }) {
   const spanishCrossing = /^\/cruce\/[^/]+\/?$/.test(location.pathname);
   const spanishAtlas = /^\/es\/atlas\/?$/.test(location.pathname);
   const spanishWidget = /^\/es\/widget\/?$/.test(location.pathname);
-  const spanishFixedRoute = /^\/(ciudad\/[^/]+|metodologia|privacidad|terminos|avisos|accesibilidad|anunciate)\/?$/.test(location.pathname);
-  const englishFixedRoute = /^\/(city\/[^/]+|methodology|privacy|terms|disclosures|accessibility|feature-your-business)\/?$/.test(location.pathname);
+  const spanishFixedRoute = /^\/(ciudad\/[^/]+|ciudades|metodologia|privacidad|terminos|avisos|accesibilidad|anunciate)\/?$/.test(location.pathname);
+  const englishFixedRoute = /^\/(city\/[^/]+|cities|methodology|privacy|terms|disclosures|accessibility|feature-your-business)\/?$/.test(location.pathname);
   const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget || spanishFixedRoute
     ? 'es'
     : englishFixedRoute
@@ -138,7 +138,7 @@ export default function Layout({ children }) {
   useEffect(() => {
     const pageOwnsLanguage =
       /^\/(blog|city|ciudad|cruce)\/[^/]+\/?$/.test(location.pathname) ||
-      /^\/(methodology|metodologia|privacy|privacidad|terms|terminos|disclosures|avisos|accessibility|accesibilidad|feature-your-business|anunciate|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
+      /^\/(cities|ciudades|methodology|metodologia|privacy|privacidad|terms|terminos|disclosures|avisos|accessibility|accesibilidad|feature-your-business|anunciate|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
     if (pageOwnsLanguage) return;
     document.documentElement.lang = language;
   }, [language, location.pathname]);
@@ -179,6 +179,7 @@ export default function Layout({ children }) {
     }
     const normalized = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
     const fixedPairs = [
+      ['/cities/', '/ciudades/'],
       ['/methodology/', '/metodologia/'],
       ['/privacy/', '/privacidad/'],
       ['/terms/', '/terminos/'],
@@ -226,7 +227,9 @@ export default function Layout({ children }) {
   const pageId = `page${location.pathname.replace(/[^a-zA-Z0-9]+/g, '-').replace(/-$/, '') || '-home'}${homeView === 'map' || homeView === 'list' ? `-${homeView}` : ''}`;
   const urlLane = normalizeLane(new URLSearchParams(location.search).get('lane'));
   const cityBase = es ? '/ciudad' : '/city';
-  const cityHref = `${cityBase}/${myCrossing?.city || 'tijuana'}/`;
+  // The list of every city. It used to open one city (the saved crossing's, or
+  // Tijuana), which read as if the site covered only that one.
+  const citiesHref = es ? '/ciudades/' : '/cities/';
   // One tap back to the saved crossing, in the lane last chosen there.
   const myCrossingHref = myCrossing
     ? withLane(`${es ? '/cruce' : '/crossing'}/${myCrossing.slug}/`, savedLane)
@@ -242,7 +245,7 @@ export default function Layout({ children }) {
       icon: WaitsIcon,
       current: onHome || (/^\/(crossing|cruce)\//.test(location.pathname) && !onMyCrossing) || location.pathname.startsWith('/corridor/'),
     },
-    { key: 'cities', name: t.cities, href: cityHref, icon: Building2, current: /^\/(city|ciudad)\//.test(location.pathname) },
+    { key: 'cities', name: t.cities, href: citiesHref, icon: Building2, current: /^\/(city|ciudad|cities|ciudades)(\/|$)/.test(location.pathname) },
     { key: 'guides', name: t.guides, href: '/blog/', icon: BookOpen, current: location.pathname.startsWith('/blog') },
     // Cameras replaced Lane flips and Atlas in the main menu on 2026-12-16: camera
     // searches are measured demand (DECISIONS.md); those two pages had about 25

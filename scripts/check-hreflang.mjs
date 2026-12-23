@@ -22,6 +22,8 @@ export function checkBuiltHreflangs(dist = path.join(root, 'dist')) {
     ['/es/', pair('/', '/es/')],
     ['/snapshot/', single('/snapshot/')],
     ['/snapshot/es/', single('/snapshot/es/', 'es')],
+    ['/cities/', pair('/cities/', '/ciudades/')],
+    ['/ciudades/', pair('/cities/', '/ciudades/')],
     ['/methodology/', pair('/methodology/', '/metodologia/')],
     ['/metodologia/', pair('/methodology/', '/metodologia/')],
     ['/privacy/', pair('/privacy/', '/privacidad/')],

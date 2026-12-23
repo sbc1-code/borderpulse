@@ -27,6 +27,7 @@ import { assertNoGlobalFaq, checkBuiltFaqScope, checkFaqNavigation } from './che
 import { checkBuiltHreflangs, checkHreflangNavigation } from './check-hreflang.mjs';
 import { checkDocumentLanguage } from './check-document-language.mjs';
 import { checkBorderMap } from './check-border-map.mjs';
+import { checkCities } from './check-cities.mjs';
 import { checkLaneFlips } from './check-lane-flips.mjs';
 import { checkChunkFallback } from './check-chunk-fallback.mjs';
 
@@ -445,6 +446,7 @@ async function main() {
       await checkDirectSponsors(browser, baseUrl);
       if (process.argv.includes('--ads-only')) return;
     }
+    if (!sponsorOnly) await checkCities(browser, baseUrl);
     const sponsorPage = await browser.newPage({ serviceWorkers: 'block' });
     try {
       await sponsorPage.route('**/*', route => new URL(route.request().url()).origin === baseUrl.origin
