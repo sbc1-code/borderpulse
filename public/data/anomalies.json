@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T13:25:47.038Z",
-  "snapshot_at": "2026-12-23T13:23:48.293Z",
+  "generated_at": "2026-12-23T19:51:50.132Z",
+  "snapshot_at": "2026-12-23T19:38:43.497Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -145,16 +145,16 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-23T13:25:47.038Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Wednesday hour so far is 4 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Nogales - Mariposa es 4 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
+      "detected_at": "2026-12-23T19:51:50.132Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Wednesday hour so far is 4 AM (median 0 min) — ~100% below the 30-day baseline of 45 min.",
+      "summary_es": "Ahora mismo la hora más ligera del miércoles en Nogales - Mariposa es 4 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 45 min.",
       "evidence": {
         "day_of_week": 3,
         "day_label": "Wed",
         "best_hour": 4,
         "best_median": 0,
-        "overall_median": 40,
-        "samples": 17
+        "overall_median": 45,
+        "samples": 19
       }
     },
     {
@@ -244,6 +244,24 @@
         "best_median": 5,
         "overall_median": 70,
         "samples": 22
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "eagle-pass-bridge-i",
+      "port_name": "Eagle Pass - Bridge I",
+      "state": "TX",
+      "severity": 0.9166666666666666,
+      "detected_at": "2026-12-23T19:51:50.132Z",
+      "summary_en": "Right now Eagle Pass - Bridge I's lightest Wednesday hour so far is 5 AM (median 5 min) — ~92% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del miércoles en Eagle Pass - Bridge I es 5 AM (mediana 5 min) — ~92% debajo de la base de 30 días de 60 min.",
+      "evidence": {
+        "day_of_week": 3,
+        "day_label": "Wed",
+        "best_hour": 5,
+        "best_median": 5,
+        "overall_median": 60,
+        "samples": 3
       }
     },
     {
