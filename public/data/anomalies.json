@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-23T19:51:50.132Z",
-  "snapshot_at": "2026-12-23T19:38:43.497Z",
+  "generated_at": "2026-12-24T00:04:06.822Z",
+  "snapshot_at": "2026-12-23T23:53:53.013Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -85,23 +85,6 @@
         "overall_median": 100,
         "samples": 18,
         "ratio": 2.2
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "calexico-east",
-      "port_name": "Calexico - East",
-      "state": "CA",
-      "severity": 1,
-      "detected_at": "2026-12-23T05:27:36.215Z",
-      "summary_en": "Heads up: Calexico - East's Sunday peak hits 160 min around 4 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Calexico - East alcanza 160 min cerca de las 4 PM — ~200% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 16,
-        "peak_median": 160,
-        "overall_median": 80,
-        "samples": 17,
-        "ratio": 2
       }
     },
     {
@@ -320,6 +303,23 @@
     },
     {
       "type": "sunday_spike",
+      "port_slug": "calexico-east",
+      "port_name": "Calexico - East",
+      "state": "CA",
+      "severity": 0.7777777777777777,
+      "detected_at": "2026-12-24T00:04:06.822Z",
+      "summary_en": "Heads up: Calexico - East's Sunday peak hits 160 min around 4 PM — ~178% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Calexico - East alcanza 160 min cerca de las 4 PM — ~178% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 16,
+        "peak_median": 160,
+        "overall_median": 90,
+        "samples": 17,
+        "ratio": 1.7777777777777777
+      }
+    },
+    {
+      "type": "sunday_spike",
       "port_slug": "brownsville-gateway",
       "port_name": "Brownsville - Gateway",
       "state": "TX",
@@ -354,6 +354,24 @@
       }
     },
     {
+      "type": "lowest_today",
+      "port_slug": "calexico-east",
+      "port_name": "Calexico - East",
+      "state": "CA",
+      "severity": 0.6666666666666667,
+      "detected_at": "2026-12-24T00:04:06.822Z",
+      "summary_en": "Right now Calexico - East's lightest Wednesday hour so far is 12 AM (median 30 min) — ~67% below the 30-day baseline of 90 min.",
+      "summary_es": "Ahora mismo la hora más ligera del miércoles en Calexico - East es 12 AM (mediana 30 min) — ~67% debajo de la base de 30 días de 90 min.",
+      "evidence": {
+        "day_of_week": 3,
+        "day_label": "Wed",
+        "best_hour": 0,
+        "best_median": 30,
+        "overall_median": 90,
+        "samples": 10
+      }
+    },
+    {
       "type": "sunday_spike",
       "port_slug": "hidalgo-pharr-hidalgo",
       "port_name": "Hidalgo/Pharr - Hidalgo",
@@ -372,29 +390,11 @@
     },
     {
       "type": "lowest_today",
-      "port_slug": "calexico-east",
-      "port_name": "Calexico - East",
-      "state": "CA",
-      "severity": 0.625,
-      "detected_at": "2026-12-23T13:25:47.038Z",
-      "summary_en": "Right now Calexico - East's lightest Wednesday hour so far is 12 AM (median 30 min) — ~63% below the 30-day baseline of 80 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Calexico - East es 12 AM (mediana 30 min) — ~63% debajo de la base de 30 días de 80 min.",
-      "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 0,
-        "best_median": 30,
-        "overall_median": 80,
-        "samples": 10
-      }
-    },
-    {
-      "type": "lowest_today",
       "port_slug": "hidalgo-pharr-pharr",
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
       "severity": 0.5714285714285714,
-      "detected_at": "2026-12-23T13:25:47.038Z",
+      "detected_at": "2026-12-24T00:04:06.822Z",
       "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Wednesday hour so far is 2 PM (median 15 min) — ~57% below the 30-day baseline of 35 min.",
       "summary_es": "Ahora mismo la hora más ligera del miércoles en Hidalgo/Pharr - Pharr es 2 PM (mediana 15 min) — ~57% debajo de la base de 30 días de 35 min.",
       "evidence": {
@@ -403,7 +403,7 @@
         "best_hour": 14,
         "best_median": 15,
         "overall_median": 35,
-        "samples": 14
+        "samples": 17
       }
     },
     {
