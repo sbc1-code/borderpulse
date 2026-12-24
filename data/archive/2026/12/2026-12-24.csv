@@ -1904,3 +1904,19 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-24T14:23:26.119Z,250501,250501,pedestrian_ready,N/A,,,,12/24/2026 06:23:05,Open
 2026-12-24T14:23:26.119Z,250501,250501,commercial_standard,Lanes Closed,,,,12/24/2026 06:23:05,Open
 2026-12-24T14:23:26.119Z,250501,250501,commercial_fast,N/A,,,,12/24/2026 06:23:05,Open
+2026-12-24T14:38:06.391Z,240201,240201,passenger_standard,no delay,6,3,At 8:00 am MST,12/24/2026 07:34:14,Open
+2026-12-24T14:38:06.391Z,240201,240201,passenger_ready,no delay,5,6,At 8:00 am MST,12/24/2026 07:34:14,Open
+2026-12-24T14:38:06.391Z,240201,240201,pedestrian_standard,no delay,0,4,At 8:00 am MST,12/24/2026 07:34:14,Open
+2026-12-24T14:38:06.391Z,240201,240201,commercial_standard,no delay,0,2,At 8:00 am MST,12/24/2026 07:34:14,Open
+2026-12-24T14:38:06.391Z,240201,240201,commercial_fast,no delay,0,2,At 8:00 am MST,12/24/2026 07:34:14,Open
+2026-12-24T14:38:06.391Z,230301,230301,passenger_ready,delay,20,2,At 8:00 am CST,12/24/2026 08:34:14,Open
+2026-12-24T14:38:06.391Z,230302,230302,passenger_standard,delay,20,2,At 8:00 am CST,12/24/2026 08:34:14,Open
+2026-12-24T14:38:06.391Z,230302,230302,passenger_sentri,no delay,5,1,At 8:00 am CST,12/24/2026 08:34:14,Open
+2026-12-24T14:38:06.391Z,230302,230302,commercial_standard,no delay,1,1,At 8:00 am CST,12/24/2026 08:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,passenger_standard,delay,15,1,At 7:00 am PST,12/24/2026 06:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,passenger_ready,N/A,,,,12/24/2026 06:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,passenger_sentri,N/A,,,,12/24/2026 06:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,pedestrian_standard,no delay,1,1,At 7:00 am PST,12/24/2026 06:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,pedestrian_ready,N/A,,,,12/24/2026 06:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,commercial_standard,Lanes Closed,,,,12/24/2026 06:34:14,Open
+2026-12-24T14:38:06.391Z,260301,260301,commercial_fast,N/A,,,,12/24/2026 06:34:14,Open
