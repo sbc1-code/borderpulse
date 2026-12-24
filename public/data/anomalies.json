@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-24T15:32:20.428Z",
-  "snapshot_at": "2026-12-24T15:23:13.850Z",
+  "generated_at": "2026-12-24T21:10:48.486Z",
+  "snapshot_at": "2026-12-24T21:08:11.617Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -92,16 +92,16 @@
       "port_slug": "calexico-east",
       "port_name": "Calexico - East",
       "state": "CA",
-      "severity": 1,
-      "detected_at": "2026-12-24T07:12:01.974Z",
-      "summary_en": "Heads up: Calexico - East's Sunday peak hits 160 min around 4 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Calexico - East alcanza 160 min cerca de las 4 PM — ~200% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.1333333333333333,
+      "detected_at": "2026-12-24T21:10:48.486Z",
+      "summary_en": "Heads up: Calexico - East's Sunday peak hits 160 min around 4 PM — ~213% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Calexico - East alcanza 160 min cerca de las 4 PM — ~213% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
         "peak_median": 160,
-        "overall_median": 80,
+        "overall_median": 75,
         "samples": 17,
-        "ratio": 2
+        "ratio": 2.1333333333333333
       }
     },
     {
@@ -322,16 +322,16 @@
       "port_slug": "calexico-east",
       "port_name": "Calexico - East",
       "state": "CA",
-      "severity": 0.75,
-      "detected_at": "2026-12-24T15:32:20.428Z",
-      "summary_en": "Right now Calexico - East's lightest Thursday hour so far is 12 AM (median 20 min) — ~75% below the 30-day baseline of 80 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en Calexico - East es 12 AM (mediana 20 min) — ~75% debajo de la base de 30 días de 80 min.",
+      "severity": 0.7333333333333334,
+      "detected_at": "2026-12-24T21:10:48.486Z",
+      "summary_en": "Right now Calexico - East's lightest Thursday hour so far is 12 AM (median 20 min) — ~73% below the 30-day baseline of 75 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Calexico - East es 12 AM (mediana 20 min) — ~73% debajo de la base de 30 días de 75 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 0,
         "best_median": 20,
-        "overall_median": 80,
+        "overall_median": 75,
         "samples": 7
       }
     },
@@ -406,24 +406,6 @@
         "best_median": 15,
         "overall_median": 35,
         "samples": 10
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "eagle-pass-bridge-i",
-      "port_name": "Eagle Pass - Bridge I",
-      "state": "TX",
-      "severity": 0.9166666666666666,
-      "detected_at": "2026-12-23T19:51:50.132Z",
-      "summary_en": "Right now Eagle Pass - Bridge I's lightest Wednesday hour so far is 5 AM (median 5 min) — ~92% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Eagle Pass - Bridge I es 5 AM (mediana 5 min) — ~92% debajo de la base de 30 días de 60 min.",
-      "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 5,
-        "best_median": 5,
-        "overall_median": 60,
-        "samples": 3
       }
     }
   ]
