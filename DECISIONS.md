@@ -12,6 +12,10 @@ Search Console (Dec 17) had 211 pages discovered but never crawled, and the firs
 
 Owner, 2026-12-22, for privacy: no personal name or hometown on the site. Reviewed guides keep the "reviewed before publishing" disclosure; the byline and BlogPosting author are BorderPulse.
 
+## 2026-12-26 · BorderPulse is a community project, not a business
+
+Owner decision: stop running BorderPulse as a business and leave it as a community build. The site stays up, free, with as little upkeep as possible. Selling stops: no sales pages, prices, checkout links, media kit or sponsor outreach. This replaces the sponsorship-sales decisions of 2026-11-11, 2026-12-04, 2026-12-17 and 2026-12-22. Existing local business cards are unpaid and stay labeled Sponsored, because a card is still a placement and not a recommendation. Retired URLs redirect in their own language rather than returning 404. "Community" describes who it is for; the license and outside contributions are unchanged. Google ads stay an option (owner, 2026-12-26: only if they need no extra work). The code, `ads.txt` and privacy wording remain, switched off. One spot is wired at the bottom of the home page; limits are no ad at the top of a page, two spots at most and no adult ads. Copy must not promise an ad-free site.
+
 ## 2026-12-22 · Sponsor figures count phones only; the sitemap lists pages worth crawling
 
 Owner, 2026-12-22: ship the search fixes and correct the visitor number. Umami's all-device total includes visits that look automated, so audience figures use device = mobile until that traffic is filtered at the source. The sitemap leaves out per-crossing Lane Flip pages and dated notices (`scripts/lib/dated-notices.mjs`) while Google leaves much of the site uncrawled. Nothing is removed or set to noindex.

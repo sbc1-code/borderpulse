@@ -758,6 +758,13 @@ management; preserve BorderPulse's own domain, brand and audience.
   apply; calls go through Google's supported callback queue. Keep Google's
   automatic US Do Not Sell or Share link. No custom consent record, Adsterra
   opt-in, analytics change or global blocking is added.
+- **Turning Google ads on (updated 2026-12-26).** Needs the owner's yes and an
+  approved AdSense account. In Google: keep Auto ads off (they can place ads at
+  the top of a page), block the sexual content categories, publish the privacy
+  messages. In the repo: set `GOOGLE_ADS_ENABLED` to true, make
+  `googlePrivacyNotice.js` say ads are active, and update the off assertion in
+  `check-google-ads.mjs`. The spot is already wired in `Dashboard.jsx`, below
+  the crossings. Two spots at most.
 - After Google approves, verify account onboarding and BorderPulse **Ready**,
   obtain owner rollout approval, publish the existing Google drafts and change
   the flag to true. Update conditional EN/ES privacy wording to the active

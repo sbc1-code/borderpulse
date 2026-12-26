@@ -47,12 +47,11 @@ const COPY = {
     accessibility: 'Accessibility',
     doNotSell: 'Do not sell or share my info',
     legal: 'Legal',
-    feature: 'Feature your business',
     bestLong: 'Best time to cross',
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
     cityReports: 'City reports',
     site: 'BorderPulse',
-    operator: 'Run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA',
+    operator: 'A free community project run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA',
   },
   es: {
     skip: 'Ir al contenido',
@@ -81,12 +80,11 @@ const COPY = {
     accessibility: 'Accesibilidad',
     doNotSell: 'No vender ni compartir mis datos',
     legal: 'Legal',
-    feature: 'Anuncia tu negocio',
     bestLong: 'Mejor hora para cruzar',
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
     cityReports: 'Reportes por ciudad',
     site: 'BorderPulse',
-    operator: 'Opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
+    operator: 'Proyecto comunitario gratuito que opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
   },
 };
 
@@ -101,8 +99,8 @@ export default function Layout({ children }) {
   const spanishCrossing = /^\/cruce\/[^/]+\/?$/.test(location.pathname);
   const spanishAtlas = /^\/es\/atlas\/?$/.test(location.pathname);
   const spanishWidget = /^\/es\/widget\/?$/.test(location.pathname);
-  const spanishFixedRoute = /^\/(ciudad\/[^/]+|ciudades|metodologia|privacidad|terminos|avisos|accesibilidad|anunciate)\/?$/.test(location.pathname);
-  const englishFixedRoute = /^\/(city\/[^/]+|cities|methodology|privacy|terms|disclosures|accessibility|feature-your-business)\/?$/.test(location.pathname);
+  const spanishFixedRoute = /^\/(ciudad\/[^/]+|ciudades|metodologia|privacidad|terminos|avisos|accesibilidad)\/?$/.test(location.pathname);
+  const englishFixedRoute = /^\/(city\/[^/]+|cities|methodology|privacy|terms|disclosures|accessibility)\/?$/.test(location.pathname);
   const language = spanishHome || spanishCrossing || spanishAtlas || spanishWidget || spanishFixedRoute
     ? 'es'
     : englishFixedRoute
@@ -138,7 +136,7 @@ export default function Layout({ children }) {
   useEffect(() => {
     const pageOwnsLanguage =
       /^\/(blog|city|ciudad|cruce)\/[^/]+\/?$/.test(location.pathname) ||
-      /^\/(cities|ciudades|methodology|metodologia|privacy|privacidad|terms|terminos|disclosures|avisos|accessibility|accesibilidad|feature-your-business|anunciate|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
+      /^\/(cities|ciudades|methodology|metodologia|privacy|privacidad|terms|terminos|disclosures|avisos|accessibility|accesibilidad|es|atlas|es\/atlas|widget|es\/widget)\/?$/.test(location.pathname);
     if (pageOwnsLanguage) return;
     document.documentElement.lang = language;
   }, [language, location.pathname]);
@@ -185,7 +183,6 @@ export default function Layout({ children }) {
       ['/terms/', '/terminos/'],
       ['/disclosures/', '/avisos/'],
       ['/accessibility/', '/accesibilidad/'],
-      ['/feature-your-business/', '/anunciate/'],
       ['/atlas/', '/es/atlas/'],
       ['/widget/', '/es/widget/'],
     ];
@@ -261,7 +258,6 @@ export default function Layout({ children }) {
     { name: t.methodology, href: es ? '/metodologia/' : '/methodology/' },
     { name: t.privacy, href: es ? '/privacidad/' : '/privacy/' },
     { name: t.terms, href: es ? '/terminos/' : '/terms/' },
-    { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
   ];
 
   const focusSearch = (event) => {
@@ -374,7 +370,6 @@ export default function Layout({ children }) {
               { name: t.atlas, href: es ? '/es/atlas/' : '/atlas/' },
               { name: t.guides, href: '/blog/' },
               { name: t.widget, href: es ? '/es/widget/' : '/widget/' },
-              { name: t.feature, href: es ? '/anunciate/' : '/feature-your-business/' },
               { name: t.about, href: '/about/' },
               { name: t.contact, href: '/about/#contact' },
             ].map((item) => (

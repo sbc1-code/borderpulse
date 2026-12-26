@@ -182,7 +182,7 @@ All routes live in `src/App.jsx`. Dashboard is eagerly imported; every other rou
 | **SEO** | ✅ | `lib/seo.js`, `prerender.mjs`, `build-sitemap.mjs` | Sitemap, RSS, JSON-LD (WebApplication, Dataset, FAQPage, BreadcrumbList, Place), OG cards, canonical, hreflang |
 | **Browser notifications** | ✅ | `notifyService.js`, `public/sw.js` | Per-crossing threshold (above/below), NB or SB, cooldown via localStorage |
 | **Dark mode** | ✅ | `Layout.jsx`, `src/index.css` | `.dark` class on `<html>`, localStorage persist, full CSS-variable swap |
-| **Direct sponsors** | ✅ Active | `SponsoredCard.jsx`, `sponsors.js` | One listing per category per city |
+| **Local business cards** | ✅ Unpaid | `SponsoredCard.jsx`, `sponsors.js` | Nothing is sold since 2026-12-26 |
 | **Share/snapshot** | ✅ | `ShareModal.jsx`, `/status/:id` route | Emoji-based unique snapshot IDs |
 | **RSS feed** | ✅ | `build-rss.mjs` → `dist/rss.xml` | Blog posts |
 | **Public JSON API** | ✅ | `public/data/*` + `pages/Api.jsx` docs | 5+ documented endpoints |

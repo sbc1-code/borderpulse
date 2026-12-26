@@ -21,8 +21,8 @@ const paragraphs = {
     "en": "This-tab alerts save the crossing, lane and threshold in the browser and check waits while the page is open. Umami may receive those details and the alert method when alerts are set, triggered or stopped. If email or device alerts are offered and you subscribe, BorderPulse also stores your language and email or push subscription in private Vercel storage. Email alerts require confirmation and use Resend. Device alerts use your browser’s push provider. Unsubscribing deletes the alert record. For help, email hello@borderpulse.com."
   },
   "sponsorships": {
-    "en": "BorderPulse displays labeled listings from local sponsors without loading ad network scripts. A sponsor can receive a count of clicks on its listing. If you open a link, the destination can see that you came from BorderPulse and its own privacy policy applies.",
-    "es": "BorderPulse muestra anuncios identificados como patrocinados por negocios locales, sin cargar código de redes publicitarias. El patrocinador puede recibir un conteo de clics en su anuncio. Si abres un enlace, el destino puede saber que vienes de BorderPulse y se aplica su propio aviso de privacidad."
+    "en": "BorderPulse shows labeled cards for some local businesses without loading ad network scripts. A business can receive a count of clicks on its card. If you open a link, the destination can see that you came from BorderPulse and its own privacy policy applies.",
+    "es": "BorderPulse muestra tarjetas con etiqueta de algunos negocios locales, sin cargar código de redes publicitarias. El negocio puede recibir un conteo de clics en su tarjeta. Si abres un enlace, el destino puede saber que vienes de BorderPulse y se aplica su propio aviso de privacidad."
   }
 };
 
@@ -33,8 +33,8 @@ export function privacyParagraphs(lang = 'en') {
 // Sections added Dec 1, 2026: who handles data, U.S. state rights, Europe,
 // retention, children, requests and changes. Describe what runs today.
 export const PRIVACY_UPDATED = {
-  en: 'Updated: December 17, 2026.',
-  es: 'Actualizado: 17 de diciembre de 2026.',
+  en: 'Updated: December 26, 2026.',
+  es: 'Actualizado: 26 de diciembre de 2026.',
 };
 
 const rightsSections = [
@@ -55,11 +55,11 @@ const rightsSections = [
     heading: { en: 'Health information in clinic requests', es: 'Información de salud en solicitudes a clínicas' },
     paragraphs: {
       en: [
-        'The treatment you name in a clinic request can be health information, and some U.S. states, such as Washington and Nevada, treat it as consumer health data. BorderPulse collects it only when you send a request, uses it only to answer that request, and passes it to a clinic only after you check the consent box on the form. The clinic is an independent business that answers under its own privacy notice, and it may be a BorderPulse sponsor. BorderPulse does not sell this information or use it for advertising.',
+        'The treatment you name in a clinic request can be health information, and some U.S. states, such as Washington and Nevada, treat it as consumer health data. BorderPulse collects it only when you send a request, uses it only to answer that request, and passes it to a clinic only after you check the consent box on the form. The clinic is an independent business that answers under its own privacy notice, and it may be one whose card appears on BorderPulse. BorderPulse does not sell this information or use it for advertising.',
         'You can withdraw your consent, or ask to see or delete your request, by emailing hello@borderpulse.com. Withdrawing stops BorderPulse from passing on your request; a clinic that already received it keeps its own copy under its own policies.',
       ],
       es: [
-        'El tratamiento que mencionas en una solicitud a una clínica puede ser información de salud, y algunos estados de EE. UU., como Washington y Nevada, la consideran datos de salud del consumidor. En México es un dato personal sensible. BorderPulse la recibe solo cuando envías una solicitud, la usa solo para atenderla y la pasa a una clínica solo después de que marcas la casilla de consentimiento del formulario. La clínica es un negocio independiente que responde bajo su propio aviso de privacidad, y puede ser patrocinador de BorderPulse. BorderPulse no vende esta información ni la usa para publicidad.',
+        'El tratamiento que mencionas en una solicitud a una clínica puede ser información de salud, y algunos estados de EE. UU., como Washington y Nevada, la consideran datos de salud del consumidor. En México es un dato personal sensible. BorderPulse la recibe solo cuando envías una solicitud, la usa solo para atenderla y la pasa a una clínica solo después de que marcas la casilla de consentimiento del formulario. La clínica es un negocio independiente que responde bajo su propio aviso de privacidad, y puede ser uno de los que tienen tarjeta en BorderPulse. BorderPulse no vende esta información ni la usa para publicidad.',
         'Puedes retirar tu consentimiento, o pedir ver o borrar tu solicitud, escribiendo a hello@borderpulse.com. Al retirarlo, BorderPulse deja de pasar tu solicitud; una clínica que ya la recibió guarda su propia copia según sus propias políticas.',
       ],
     },
@@ -70,11 +70,11 @@ const rightsSections = [
     paragraphs: {
       en: [
         'Vercel receives the requested URL, IP address and browser information when serving a page. Other providers receive technical details when your browser connects to them.',
-        'Umami measures visits without cookies. Camera providers are listed above. Stripe processes payments for sponsored listings and receives the payment card details.',
+        'Umami measures visits without cookies. Camera providers are listed above.',
       ],
       es: [
         'Vercel recibe la dirección de la página solicitada, tu dirección IP y datos del navegador al servir la página. Otros proveedores reciben datos técnicos cuando tu navegador se conecta a ellos.',
-        'Umami mide las visitas sin cookies. Los proveedores de cámaras se indican arriba. Stripe procesa los pagos de anuncios patrocinados y recibe los datos de la tarjeta.',
+        'Umami mide las visitas sin cookies. Los proveedores de cámaras se indican arriba.',
       ],
     },
   },
@@ -101,11 +101,11 @@ const rightsSections = [
     heading: { en: 'Do not sell or share my info', es: 'No vender ni compartir mis datos' },
     paragraphs: {
       en: [
-        'You can save an opt-out on this device and browser until you clear site data or change your choice. Sponsor listings appear independently of this setting. They do not load an ad network script.',
+        'You can save an opt-out on this device and browser until you clear site data or change your choice. Local business cards appear independently of this setting. They do not load an ad network script.',
         'If your browser sends a Global Privacy Control (GPC) signal, BorderPulse treats it as the same opt-out.',
       ],
       es: [
-        'Puedes guardar tu preferencia de exclusión en este dispositivo y navegador hasta que borres los datos del sitio o cambies tu elección. Los anuncios patrocinados se muestran independientemente de esta opción y no cargan código de redes publicitarias.',
+        'Puedes guardar tu preferencia de exclusión en este dispositivo y navegador hasta que borres los datos del sitio o cambies tu elección. Las tarjetas de negocios locales se muestran independientemente de esta opción y no cargan código de redes publicitarias.',
         'Si tu navegador envía una señal de Global Privacy Control (GPC), BorderPulse la trata como la misma elección.',
       ],
     },

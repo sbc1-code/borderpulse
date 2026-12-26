@@ -3,6 +3,7 @@ import { useLocation, useSearchParams } from 'react-router-dom';
 import { RefreshCw, BarChart3, Share2, Search, X, MapPin, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { GOOGLE_ADS_ENABLED } from '@/lib/googleAds';
 // The share dialog and the detailed list are their own chunks: neither is
 // needed to show the by-city list.
 const ShareModal = React.lazy(() => import('@/components/dashboard/ShareModal'));
@@ -10,6 +11,8 @@ const DashboardListView = React.lazy(() => import('@/components/dashboard/Dashbo
 const SavedCrossingsBar = React.lazy(() => import('@/components/dashboard/SavedCrossingsBar'));
 const CrossingMapExplorer = React.lazy(() => import('@/components/dashboard/CrossingMapExplorer'));
 const AnalyticsView = React.lazy(() => import('@/components/dashboard/AnalyticsView'));
+// The one Google ad spot, below everything on the home page. Off with the flag.
+const GoogleAdBanner = GOOGLE_ADS_ENABLED ? React.lazy(() => import('@/components/ads/GoogleAdBanner')) : null;
 import AboutFooter from '@/components/dashboard/AboutFooter';
 import InstallPrompt from '@/components/dashboard/InstallPrompt';
 import SkeletonCard from '@/components/dashboard/SkeletonCard';
@@ -781,6 +784,10 @@ export default function Dashboard() {
           <PopularCrossings lane={lane} crossings={state.crossings} language={language} crossingBase={crossingBase} />
 
           {!hero && <InstallPrompt language={language} ready={favorites.length > 0} />}
+
+          {GoogleAdBanner && (
+            <Suspense fallback={null}><GoogleAdBanner language={language} /></Suspense>
+          )}
 
           <AboutFooter
             language={language}

@@ -64,7 +64,6 @@ async function main() {
   const aboutDate = fileLastmod('src/pages/About.jsx', '2026-12-01');
   const privacyDate = fileLastmod('src/lib/privacyParagraphs.js', '2026-12-01');
   const methodologyDate = fileLastmod('src/pages/Methodology.jsx', '2026-12-01');
-  const featureDate = fileLastmod('src/pages/FeatureBusiness.jsx', '2026-12-01');
   const widgetDate = fileLastmod('src/lib/embedWidget.js', '2026-12-01');
   const legalDate = fileLastmod('src/lib/legalPages.js', '2026-12-01');
   const today = dataDate;
@@ -78,11 +77,6 @@ async function main() {
     { lang: 'en', href: `${BASE}/privacy/` },
     { lang: 'es', href: `${BASE}/privacidad/` },
     { lang: 'x-default', href: `${BASE}/privacy/` },
-  ];
-  const featureAlternates = [
-    { lang: 'en', href: `${BASE}/feature-your-business/` },
-    { lang: 'es', href: `${BASE}/anunciate/` },
-    { lang: 'x-default', href: `${BASE}/feature-your-business/` },
   ];
   const atlasAlternates = [
     { lang: 'en', href: `${BASE}/atlas/` },
@@ -105,8 +99,6 @@ async function main() {
     { loc: `${BASE}/privacidad/`, changefreq: 'yearly', priority: '0.2', lastmod: privacyDate, alternates: privacyAlternates },
     { loc: `${BASE}/methodology/`, changefreq: 'monthly', priority: '0.5', lastmod: methodologyDate, alternates: methodologyAlternates },
     { loc: `${BASE}/metodologia/`, changefreq: 'monthly', priority: '0.5', lastmod: methodologyDate, alternates: methodologyAlternates },
-    { loc: `${BASE}/feature-your-business/`, changefreq: 'monthly', priority: '0.4', lastmod: featureDate, alternates: featureAlternates },
-    { loc: `${BASE}/anunciate/`, changefreq: 'monthly', priority: '0.4', lastmod: featureDate, alternates: featureAlternates },
     { loc: `${BASE}/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: widgetDate, alternates: widgetAlternates },
     { loc: `${BASE}/es/widget/`, changefreq: 'monthly', priority: '0.5', lastmod: widgetDate, alternates: widgetAlternates },
   ];

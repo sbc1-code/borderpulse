@@ -27,7 +27,6 @@ export function routeModulesFor(pathname) {
   if (p === '/methodology/' || p === '/metodologia/') return ['Methodology'];
   if (p === '/privacy/' || p === '/privacidad/') return ['Privacy'];
   if (/^\/(terms|terminos|disclosures|avisos|accessibility|accesibilidad)\/$/.test(p)) return ['Legal'];
-  if (p === '/feature-your-business/' || p === '/anunciate/') return ['FeatureBusiness'];
   return [];
 }
 

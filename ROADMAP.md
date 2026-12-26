@@ -7,6 +7,13 @@ Status legend: `[ ]` open · `[~]` in flight · `[x]` shipped · `[-]` won't do
 
 ---
 
+## Status: 2026-12-26
+
+BorderPulse is a free community project (DECISIONS.md 2026-12-26). It is kept running,
+not grown as a business. Sponsor sales, pricing, audience figures and outreach items
+below are closed and kept as history.
+
+
 ## Product direction — 2026-09-28
 
 BorderPulse is an independently branded product built by DIGITO. Its own domain,
@@ -382,8 +389,8 @@ Snapshot of features live on borderpulse.com today.
 ## Direct sponsorships
 
 - [x] 2026-12-17 Direct listings only. Retired the network banner and its redirect monitor. No fallback for unfilled slots.
-- [ ] Validate the $99 monthly offer using each crossing’s dated audience, sponsor clicks and actual replies. Separate examples from real referrals. Keep organic growth and the current search experiment intact.
-- [ ] Before new outreach, check prior contact and opt-outs, confirm the business mailbox is approved to receive mail, and use the business sender and a clear opt-out. Keep recipient data out of this repository.
+- [-] Validate the $99 monthly offer using each crossing’s dated audience, sponsor clicks and actual replies. Separate examples from real referrals. Keep organic growth and the current search experiment intact.
+- [-] Before new outreach, check prior contact and opt-outs, confirm the business mailbox is approved to receive mail, and use the business sender and a clear opt-out. Keep recipient data out of this repository.
 
 - Pharmacy sponsor for the medication guides (highest-traffic slot). Not being pitched yet; needs a trusted contact and a vetting pass first.
 - City guides as sponsor inventory: Tijuana, Los Algodones, Nuevo Progreso, Nogales. One featured business per category section.
@@ -393,7 +400,7 @@ Snapshot of features live on borderpulse.com today.
 - [x] Markdown tables in guides render as tables (remark-gfm, 2026-11-14).
 - Swap the first sponsor's link to its own domain once it has one (currently constandse-dental.vercel.app).
 - [x] Advertise page with dated audience figures and a contact email, plus a one-page media kit at /media-kit/ and /kit-de-medios/ (2026-12-04).
-- Refresh `src/lib/audience.js` monthly (last updated 2026-12-17). Use 28 days of Search Console data and 30 complete days of Umami traffic for borderpulse.com, compared with the previous 30 days.
+- [-] Refresh `src/lib/audience.js` monthly (file removed 2026-12-26). Use 28 days of Search Console data and 30 complete days of Umami traffic for borderpulse.com, compared with the previous 30 days.
 
 ### Shipped 2026-11-10
 

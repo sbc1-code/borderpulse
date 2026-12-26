@@ -113,7 +113,6 @@ export async function checkDocumentLanguage(page, context, baseUrl) {
       ['/terms/', '/terminos/'],
       ['/disclosures/', '/avisos/'],
       ['/accessibility/', '/accesibilidad/'],
-      ['/feature-your-business/', '/anunciate/'],
       ['/city/juarez/', '/ciudad/juarez/'],
     ]) {
       await page.evaluate(() => { localStorage.setItem('borderPulse_language', 'es'); });

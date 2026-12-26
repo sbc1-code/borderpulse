@@ -12,7 +12,7 @@ export const ABOUT_CONTACT = {
 export const ABOUT_CONTENT = {
   en: {
     h1: 'About BorderPulse',
-    intro: 'BorderPulse shows how long the line is at each U.S.-Mexico land border crossing into the United States, by lane, in English and Spanish. It is free to use and needs no account.',
+    intro: 'BorderPulse shows how long the line is at each U.S.-Mexico land border crossing into the United States, by lane, in English and Spanish. It is a free community project and needs no account.',
     sections: [
       {
         id: 'what',
@@ -34,35 +34,34 @@ export const ABOUT_CONTENT = {
         id: 'who',
         heading: 'Who runs it',
         paragraphs: [
-          'BorderPulse is an independent project run by DIGITO, an independent studio in California. The guides are researched with AI tools and checked against the official sources they link; the disclosures page explains how each kind of page is made.',
+          'BorderPulse is an independent community project run by DIGITO, an independent studio in California. The guides are researched with AI tools and checked against the official sources they link; the disclosures page explains how each kind of page is made.',
         ],
       },
       {
         id: 'funding',
         heading: 'How it is paid for',
         paragraphs: [
-          'Local businesses can sponsor labeled listings below the wait times. Sponsorships do not change a wait, a forecast or the order of crossings.',
+          'DIGITO covers the running costs. BorderPulse sells no listings or subscriptions. A few pages show a labeled card for a local business, placed at no charge. The cards do not change a wait, a forecast or the order of crossings.',
         ],
       },
       {
         id: 'contact',
         heading: 'Contact',
         paragraphs: [
-          'Email hello@borderpulse.com for corrections, questions, privacy requests, accessibility problems or advertising. Letters can go to DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA.',
+          'Email hello@borderpulse.com for corrections, questions, privacy requests or accessibility problems. Letters can go to DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA.',
         ],
       },
     ],
     links: [
       { href: '/methodology/', label: 'Methodology' },
-      { href: '/disclosures/', label: 'Ads, sponsors and AI disclosure' },
+      { href: '/disclosures/', label: 'Funding, business cards and AI disclosure' },
       { href: '/privacy/', label: 'Privacy' },
       { href: '/terms/', label: 'Terms of use' },
-      { href: '/feature-your-business/', label: 'Feature your business' },
     ],
   },
   es: {
     h1: 'Acerca de BorderPulse',
-    intro: 'BorderPulse muestra cuánto dura la línea en cada cruce fronterizo terrestre entre México y Estados Unidos hacia EE. UU., por carril, en español e inglés. Es gratis y no necesita cuenta.',
+    intro: 'BorderPulse muestra cuánto dura la línea en cada cruce fronterizo terrestre entre México y Estados Unidos hacia EE. UU., por carril, en español e inglés. Es un proyecto comunitario gratuito y no necesita cuenta.',
     sections: [
       {
         id: 'what',
@@ -84,30 +83,29 @@ export const ABOUT_CONTENT = {
         id: 'who',
         heading: 'Quién lo opera',
         paragraphs: [
-          'BorderPulse es un proyecto independiente que opera DIGITO, un estudio independiente en California. Las guías se investigan con herramientas de IA y se revisan contra las fuentes oficiales que enlazan; la página de avisos explica cómo se hace cada tipo de página.',
+          'BorderPulse es un proyecto comunitario independiente que opera DIGITO, un estudio independiente en California. Las guías se investigan con herramientas de IA y se revisan contra las fuentes oficiales que enlazan; la página de avisos explica cómo se hace cada tipo de página.',
         ],
       },
       {
         id: 'funding',
         heading: 'Cómo se paga',
         paragraphs: [
-          'Los negocios locales pueden contratar espacios identificados como patrocinados debajo de los tiempos de espera. El patrocinio no cambia la línea, los pronósticos ni el orden de los cruces.',
+          'DIGITO cubre los gastos del sitio. BorderPulse no vende espacios ni suscripciones. Algunas páginas muestran una tarjeta con etiqueta de un negocio local, publicada sin costo. Las tarjetas no cambian la línea, los pronósticos ni el orden de los cruces.',
         ],
       },
       {
         id: 'contact',
         heading: 'Contacto',
         paragraphs: [
-          'Escribe a hello@borderpulse.com para correcciones, preguntas, solicitudes de privacidad, problemas de accesibilidad o publicidad. Las cartas pueden enviarse a DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
+          'Escribe a hello@borderpulse.com para correcciones, preguntas, solicitudes de privacidad o problemas de accesibilidad. Las cartas pueden enviarse a DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
         ],
       },
     ],
     links: [
       { href: '/metodologia/', label: 'Metodología' },
-      { href: '/avisos/', label: 'Avisos de publicidad, patrocinios e IA' },
+      { href: '/avisos/', label: 'Avisos sobre financiamiento, tarjetas de negocios e IA' },
       { href: '/privacidad/', label: 'Privacidad' },
       { href: '/terminos/', label: 'Términos de uso' },
-      { href: '/anunciate/', label: 'Anuncia tu negocio' },
     ],
   },
 };
