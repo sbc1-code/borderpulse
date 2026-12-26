@@ -1482,3 +1482,19 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-26T12:38:22.702Z,230201,230201,passenger_standard,delay,15,1,At 7:00 am CST,12/26/2026 06:32:39,Open
 2026-12-26T12:38:22.702Z,230201,230201,passenger_ready,delay,15,2,At 7:00 am CST,12/26/2026 06:32:39,Open
 2026-12-26T12:38:22.702Z,230201,230201,passenger_sentri,no delay,0,1,At 7:00 am CST,12/26/2026 06:32:39,Open
+2026-12-26T12:53:35.304Z,240104,240104,passenger_ready,delay,15,3,At 6:00 am MST,12/26/2026 05:52:40,Open
+2026-12-26T12:53:35.304Z,240104,240104,passenger_sentri,no delay,5,3,At 6:00 am MST,12/26/2026 05:52:40,Open
+2026-12-26T12:53:35.304Z,240104,240104,pedestrian_standard,no delay,5,2,At 6:00 am MST,12/26/2026 05:52:40,Open
+2026-12-26T12:53:35.304Z,260201,260201,passenger_standard,no delay,5,1,At 6:00 am MST,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,260201,260201,passenger_ready,Lanes Closed,,,,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,260201,260201,passenger_sentri,N/A,,,,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,260201,260201,pedestrian_standard,N/A,,,,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,260201,260201,pedestrian_ready,N/A,,,,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,260201,260201,commercial_standard,Lanes Closed,,,,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,260201,260201,commercial_fast,N/A,,,,12/26/2026 05:52:40,Closed
+2026-12-26T12:53:35.304Z,230901,230901,passenger_standard,no delay,5,1,At 6:00 am CST,12/26/2026 06:52:41,Open
+2026-12-26T12:53:35.304Z,250401,250401,passenger_standard,delay,15,5,At 4:00 am PST,12/26/2026 04:52:41,Open
+2026-12-26T12:53:35.304Z,250401,250401,passenger_ready,delay,10,13,At 4:00 am PST,12/26/2026 04:52:41,Open
+2026-12-26T12:53:35.304Z,250401,250401,passenger_sentri,no delay,5,4,At 4:00 am PST,12/26/2026 04:52:41,Open
+2026-12-26T12:53:35.304Z,250401,250401,pedestrian_standard,no delay,5,12,At 4:00 am PST,12/26/2026 04:52:41,Open
+2026-12-26T12:53:35.304Z,250401,250401,pedestrian_ready,no delay,1,1,At 4:00 am PST,12/26/2026 04:52:41,Open
