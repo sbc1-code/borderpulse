@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-25T22:38:21.063Z",
-  "snapshot_at": "2026-12-25T22:23:40.242Z",
+  "generated_at": "2026-12-26T02:50:02.698Z",
+  "snapshot_at": "2026-12-26T02:38:42.530Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -127,15 +127,15 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-25T10:01:45.488Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Friday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
-      "summary_es": "Ahora mismo la hora más ligera del viernes en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
+      "detected_at": "2026-12-26T02:50:02.698Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Friday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 35 min.",
+      "summary_es": "Ahora mismo la hora más ligera del viernes en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 35 min.",
       "evidence": {
         "day_of_week": 5,
         "day_label": "Fri",
         "best_hour": 0,
         "best_median": 0,
-        "overall_median": 40,
+        "overall_median": 35,
         "samples": 17
       }
     },
