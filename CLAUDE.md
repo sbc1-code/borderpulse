@@ -84,8 +84,7 @@ These are listed in DECISIONS.md but worth surfacing here too:
 - **No forward-looking privacy promises** ("we don't / never / ever").
   Describe what's running today, not what we commit to do/not-do tomorrow.
 - **No fake contact paths.** `hello@borderpulse.com` exists since
-  2026-11-30 (forwards to the owner) and is used by the clinic request
-  form. Any other contact path or CTA still needs real infra behind it.
+  2026-11-30 (forwards to the owner). Any other contact path or CTA still needs real infra behind it.
 - **Embed pages are `noindex`** — they're for iframe use, not search
   competition with the canonical `/crossing/:slug` pages.
 - **Branches and worktrees:** when running multiple agents in parallel,

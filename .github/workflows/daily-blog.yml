@@ -56,6 +56,8 @@ jobs:
         if: steps.clock.outputs.run == 'true' && vars.BLOG_PILOT_ENABLED == 'true' && (github.event_name == 'schedule' || !inputs.dry_run)
         env:
           BLOG_PILOT_ENABLED: ${{ vars.BLOG_PILOT_ENABLED }}
+          # A report changes no dependencies (scripts/check-audit.mjs).
+          AUDIT_REPORT_ONLY: '1'
         run: node scripts/publish-daily-blog.mjs
       - name: Dispatch the existing Vercel publisher
         # A retry after a committed source but failed dispatch must recover publication.

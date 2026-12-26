@@ -7,9 +7,9 @@ updates:
       day: "monday"
       time: "14:00"
       timezone: "UTC"
-    open-pull-requests-limit: 5
-    reviewers:
-      - "sbc1-code"
+    # Routine version bumps are off: the project runs unattended. Security
+    # update pull requests are not affected by this limit.
+    open-pull-requests-limit: 0
     labels:
       - "deps"
       - "automated"
@@ -70,7 +70,7 @@ updates:
       day: "monday"
       time: "14:00"
       timezone: "UTC"
-    open-pull-requests-limit: 3
+    open-pull-requests-limit: 0
     labels:
       - "deps"
       - "github-actions"

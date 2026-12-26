@@ -288,12 +288,9 @@ Work top to bottom; restore product trust before expanding the URL inventory.
 ## Deferred / blocked on infra
 
 - [ ] **B2B contact CTA** — `hello@borderpulse.com` exists since
-      2026-11-30 (used by the clinic request form). Add a lightweight
+      2026-11-30. Add a lightweight
       business contact path on `/about` or `/methodology`.
-- [ ] **Clinic request endpoint** — requests go by `mailto:` today
-      (DECISIONS 2026-12-01). Measure demand using received emails.
-      A server-side form would require owner approval and review of the
-      personal data involved.
+- [-] **Clinic request endpoint** — closed 2026-12-26 with the request form.
 - [ ] **Embed analytics** — track which sites embed the widget. Needs
       a server (Cloudflare worker or similar). GitHub Pages doesn't
       expose access logs.

@@ -112,7 +112,8 @@ async function checkClinicDocuments(browser, baseUrl) {
       await page.goto(new URL(home, baseUrl).href);
       await page.waitForFunction(() => window.providerLoaded);
       await page.locator(`#root a[href="/blog/${slug}/"]`).first().click();
-      await page.locator('#cr-name').waitFor();
+      // The meta tag exists only in the fresh clinic document.
+      await page.waitForFunction(() => document.querySelector('meta[name="clinic-page"]') && document.querySelector('#root article'));
       assert.equal(await page.evaluate(() => Boolean(window.providerLoaded)), false);
       assert.equal(await page.locator('[data-ad-slot="network"]').count(), 0);
       await page.locator(`#root article section a[href="${home}"]`).first().click();

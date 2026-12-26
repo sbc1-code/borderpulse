@@ -7,7 +7,6 @@ import CrossingRankings from './CrossingRankings';
 import CrossingWaitLinks from './CrossingWaitLinks';
 import FeaturedSponsor from './FeaturedSponsor';
 import SponsorsByCity from './SponsorsByCity';
-import ClinicRequest from './ClinicRequest';
 import { lazyWithRetry } from '@/lib/lazyWithRetry';
 
 // Camera players load in their own chunk, only on guides that use them.
@@ -41,7 +40,6 @@ export const mdxComponents = {
   CrossingWaitLinks,
   FeaturedSponsor,
   SponsorsByCity,
-  ClinicRequest,
   CrossingCameras: (props) => <Suspense fallback={null}><CrossingCameras {...props} /></Suspense>,
   BridgeStills,
   a: (props) => {

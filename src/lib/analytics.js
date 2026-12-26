@@ -73,8 +73,8 @@ import { clinicPages } from './clinicPages.js';
 //   sponsor-view        card at least half on screen, once per page view; sponsor id, placement.
 //                       Taps divided by views give each card's tap rate.
 //
-// Clinic request forms have no analytics events. Even a fixed list of
-// treatment choices can reveal sensitive information.
+// The Juárez medical guides (clinicPages.js) send no events: opening one can
+// reveal sensitive information.
 //
 // Wait alerts (src/components/dashboard/WaitAlert.jsx, api/alerts.js):
 //   wait-alert-set        alert created; slug, lane, threshold, method=tab|push|email

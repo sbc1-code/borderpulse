@@ -24,6 +24,11 @@
  * `to={someValue}` / `navigate(someValue)` appears -- do the v7 migration
  * instead of widening this gate.
  *
+ * AUDIT_REPORT_ONLY=1 turns a failure into a warning. Only the scheduled and
+ * dispatched publications and the daily report set it: they rebuild dependencies that are already
+ * live, so blocking them would stop the daily data without removing any risk.
+ * Pull requests and code pushes still fail.
+ *
  * Re-check with: npm audit
  */
 import { execFile } from 'node:child_process';
@@ -31,6 +36,13 @@ import { promisify } from 'node:util';
 import { advisory, verifyInstalledGuard } from './guard-picomatch.mjs';
 
 const run = promisify(execFile);
+const REPORT_ONLY = process.env.AUDIT_REPORT_ONLY === '1';
+// Exit for a failed gate: blocks by default, warns on a data-only publication.
+function fail() {
+  if (!REPORT_ONLY) process.exit(1);
+  console.log('::warning title=Dependency audit::Not blocking this data publication. See the audit output above.');
+  process.exit(0);
+}
 const THRESHOLD = ['critical', 'high'];
 // Accept by ADVISORY ID, not by package name. Excusing the whole package
 // would also silence a future critical in react-router, which is exactly the
@@ -77,7 +89,7 @@ try {
   raw = err.stdout;
   if (!raw) {
     console.error('[audit] could not run npm audit:', err.message);
-    process.exit(1);
+    fail();
   }
 }
 
@@ -86,12 +98,12 @@ try {
   report = JSON.parse(raw);
 } catch {
   console.error('[audit] npm audit did not return parseable JSON');
-  process.exit(1);
+  fail();
 }
 
 if (report.error || !report.metadata?.vulnerabilities || !report.vulnerabilities) {
   console.error('[audit] registry audit did not return a complete report; refusing to treat unavailable data as zero advisories');
-  process.exit(1);
+  fail();
 }
 const counts = report.metadata.vulnerabilities;
 const vulns = Object.values(report.vulnerabilities ?? {});
@@ -139,4 +151,4 @@ console.error(
   'reachability first and record the decision in this file rather than ' +
   'silently raising the threshold.'
 );
-process.exit(1);
+fail();

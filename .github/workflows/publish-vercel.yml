@@ -71,6 +71,10 @@ jobs:
             vercel build --token="$VERCEL_TOKEN"
           fi
       - name: Run release checks against the built artifact
+        env:
+          # Only a code push can change dependencies. The daily data run reports
+          # a new advisory without stopping (scripts/check-audit.mjs).
+          AUDIT_REPORT_ONLY: ${{ github.event_name != 'push' && '1' || '0' }}
         run: npm test
       - name: Recheck data freshness before uploading
         run: npm run publish:validate
