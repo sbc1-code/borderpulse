@@ -170,8 +170,8 @@ export default function About() {
           </li>
           <li>
             {language === 'en'
-              ? <>Local sponsors appear in labeled listings. <Link to="/privacy/#advertising" className="underline">Privacy details</Link>.</>
-              : <>Los negocios locales aparecen en espacios marcados como patrocinados. <Link to="/privacidad/#advertising" className="underline">Detalles de privacidad</Link>.</>}
+              ? <>Local business cards are labeled. <Link to="/privacy/#advertising" className="underline">Privacy details</Link>.</>
+              : <>Las tarjetas de negocios locales llevan etiqueta. <Link to="/privacidad/#advertising" className="underline">Detalles de privacidad</Link>.</>}
           </li>
           <li>
             {language === 'en'

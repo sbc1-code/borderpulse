@@ -14,6 +14,16 @@
       ]
     }
   ],
+  "redirects": [
+    { "source": "/feature-your-business", "destination": "/disclosures/", "permanent": true },
+    { "source": "/feature-your-business/", "destination": "/disclosures/", "permanent": true },
+    { "source": "/media-kit", "destination": "/disclosures/", "permanent": true },
+    { "source": "/media-kit/", "destination": "/disclosures/", "permanent": true },
+    { "source": "/anunciate", "destination": "/avisos/", "permanent": true },
+    { "source": "/anunciate/", "destination": "/avisos/", "permanent": true },
+    { "source": "/kit-de-medios", "destination": "/avisos/", "permanent": true },
+    { "source": "/kit-de-medios/", "destination": "/avisos/", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/s/:slug/:v/card.png", "destination": "/api/share?slug=:slug&v=:v&card=1" },
     { "source": "/s/:slug/:v", "destination": "/api/share?slug=:slug&v=:v" },

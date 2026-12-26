@@ -890,50 +890,8 @@ async function main() {
     fs.writeFileSync(path.resolve(esDir, 'index.html'), esHtml);
   }
 
-  // /feature-your-business + /anunciate — self-serve sponsor page, hreflang-paired.
-  {
-    const enCanonical = `${BASE}/feature-your-business/`;
-    const esCanonical = `${BASE}/anunciate/`;
-    const hreflangs = [
-      { lang: 'en', href: enCanonical },
-      { lang: 'es', href: esCanonical },
-      { lang: 'x-default', href: enCanonical },
-    ];
-    const heads = [
-      ['feature-your-business', {
-        lang: 'en',
-        title: 'Feature your business | BorderPulse',
-        desc: 'A labeled spot on BorderPulse crossing pages for one business per category in each border city. $99 a month.',
-        canonical: enCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-      }, `<main style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/">All crossings</a> · <a href="/anunciate/">Español</a></p><h1>Put your business in front of people crossing the border</h1><p>A labeled spot on BorderPulse crossing pages for one business per category in each border city. $99 a month.</p></main>`],
-      ['anunciate', {
-        lang: 'es',
-        title: 'Anuncia tu negocio | BorderPulse',
-        desc: 'Un espacio patrocinado en las páginas de cruces de BorderPulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.',
-        canonical: esCanonical, ogImage: `${BASE}/og-card.png`, jsonLd: [], hreflangs,
-      }, `<main lang="es" style="max-width:900px;margin:0 auto;padding:24px;font-family:system-ui,sans-serif;color:#0f172a"><p><a href="/es/">Todos los cruces</a> · <a href="/feature-your-business/">English</a></p><h1>Pon tu negocio frente a quienes cruzan la frontera</h1><p>Un espacio patrocinado en las páginas de cruces de BorderPulse para un negocio por categoría en cada ciudad fronteriza. $99 dólares al mes.</p></main>`],
-    ];
-    for (const [route, head, body] of heads) {
-      const outDir = path.resolve(distDir, route);
-      fs.mkdirSync(outDir, { recursive: true });
-      fs.writeFileSync(path.resolve(outDir, 'index.html'), injectSnapshot(rewriteIndex(originalIndex, head), body));
-    }
-  }
-
-  // /media-kit + /kit-de-medios: one-page media kit for sponsors. Static, no app
-  // script, noindex, hreflang-paired. Kept out of the sitemap; asserted in
-  // check-sponsor-example.mjs instead.
-  {
-    const { mediaKitHtml } = await import('./lib/media-kit-html.mjs');
-    for (const [route, lang] of [['media-kit', 'en'], ['kit-de-medios', 'es']]) {
-      const outDir = path.resolve(distDir, route);
-      fs.mkdirSync(outDir, { recursive: true });
-      fs.writeFileSync(path.resolve(outDir, 'index.html'), mediaKitHtml(lang));
-    }
-  }
-
-  // /city/:id + /ciudad/:id — one live wait report per border city (sponsor
-  // cities also list businesses), hreflang-paired, with a visible snapshot.
+  // /city/:id + /ciudad/:id — one live wait report per border city (some
+  // also show a local business card), hreflang-paired, with a visible snapshot.
   {
     const { cityReportHtml } = await import('./lib/city-report-html.mjs');
     const readAggregate = (slug) => {
@@ -1105,7 +1063,7 @@ async function main() {
     const enHead = {
       lang: 'en',
       title: 'Privacy and advertising | BorderPulse',
-      desc: 'How BorderPulse uses browser preferences, analytics, and sponsored listings.',
+      desc: 'How BorderPulse uses browser preferences, analytics, and local business cards.',
       canonical: enCanonical,
       ogImage: `${BASE}/og-card.png`,
       jsonLd: [],
@@ -1115,7 +1073,7 @@ async function main() {
       ...enHead,
       lang: 'es',
       title: 'Privacidad y publicidad | BorderPulse',
-      desc: 'Cómo BorderPulse usa preferencias del navegador, analítica y anuncios patrocinados.',
+      desc: 'Cómo BorderPulse usa preferencias del navegador, analítica y tarjetas de negocios locales.',
       canonical: esCanonical,
     };
     for (const [route, head] of [['privacy', enHead], ['privacidad', esHead]]) {
@@ -1132,7 +1090,7 @@ async function main() {
         ${section('public-site', es ? 'El sitio público' : 'The public site', [notice.publicSite, notice.analytics])}
         ${section('clinic-requests', es ? 'Solicitudes a clínicas' : 'Clinic requests', [notice.clinicRequests])}
         ${section('wait-alerts', es ? 'Alertas de espera' : 'Wait alerts', [notice.waitAlerts])}
-        ${section('advertising', es ? 'Anuncios patrocinados' : 'Sponsored listings', [notice.sponsorships])}
+        ${section('advertising', es ? 'Tarjetas de negocios locales' : 'Local business cards', [notice.sponsorships])}
         ${section('google-advertising', google.title, google.paragraphs, google.links)}
         ${privacyRightsSections(head.lang).map(s => section(s.id, s.heading, s.paragraphs, s.links)).join('\n        ')}
         <p>${PRIVACY_UPDATED[es ? 'es' : 'en']}</p>

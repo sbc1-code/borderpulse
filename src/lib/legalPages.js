@@ -21,8 +21,8 @@ export const OPERATOR = {
 };
 
 export const LEGAL_UPDATED = {
-  en: 'Updated: December 17, 2026.',
-  es: 'Actualizado: 17 de diciembre de 2026.',
+  en: 'Updated: December 26, 2026.',
+  es: 'Actualizado: 26 de diciembre de 2026.',
 };
 
 const terms = {
@@ -63,15 +63,15 @@ const terms = {
         paragraphs: [
           'Pages about dental, medical and pharmacy visits in Mexico are travel information. They are not medical advice and do not replace a licensed professional. BorderPulse does not examine, rate, recommend or vouch for any clinic, doctor, dentist or pharmacy.',
           'Clinics and pharmacies are independent businesses. Any care, price, payment or result is between you and the provider. Check a provider’s professional license (for example in Mexico’s national professional registry) and talk with your own doctor before treatment.',
-          'If you use the clinic request form, your request may be passed to a clinic so it can answer you, as the form and the privacy notice describe. The clinic replies to you directly. A clinic that receives a request may be a BorderPulse sponsor.',
+          'If you use the clinic request form, your request may be passed to a clinic so it can answer you, as the form and the privacy notice describe. The clinic replies to you directly. A clinic that receives a request may be one whose card appears on BorderPulse.',
         ],
       },
       {
         id: 'sponsors-and-ads',
-        heading: 'Sponsored listings and links',
+        heading: 'Local business cards and links',
         paragraphs: [
-          'Local businesses pay for listings labeled Sponsored. BorderPulse does not evaluate or recommend those businesses. The disclosures page explains how listings work.',
-          'The site links to and embeds other services, such as government sites, public cameras, maps and sponsor websites. BorderPulse does not control them and is not responsible for their content, availability or practices.',
+          'Some pages show a card for a local business, labeled Sponsored. BorderPulse does not evaluate or recommend those businesses. The disclosures page explains how the cards work. BorderPulse sells no listings and has no paid plans today.',
+          'The site links to and embeds other services, such as government sites, public cameras, maps and the websites of those businesses. BorderPulse does not control them and is not responsible for their content, availability or practices.',
         ],
       },
       {
@@ -89,15 +89,6 @@ const terms = {
         paragraphs: [
           'Do not use the site in a way that breaks the law, harms other people, or overloads or disrupts the site (including heavy automated requests). Do not copy the site and present it as your own, remove its credits, or pass off BorderPulse data as coming from another source.',
           'If you send BorderPulse information, for example through the clinic request form or by email, send only what is needed and make sure it is accurate and yours to share.',
-        ],
-      },
-      {
-        id: 'sponsor-terms',
-        heading: 'Businesses that buy a sponsored listing',
-        paragraphs: [
-          'Sponsored listings are billed monthly through Stripe at the price shown on the Feature your business page when you buy. Each listing is reviewed before it goes live; if it is not approved, the payment is refunded.',
-          'A sponsor can cancel at any time by emailing hello@borderpulse.com. Cancelling stops the next renewal, and the listing stays up through the month already paid. BorderPulse may remove a listing that is inaccurate, misleading or unlawful, or that breaks these terms.',
-          'BorderPulse has no paid plans for visitors today.',
         ],
       },
       {
@@ -120,7 +111,7 @@ const terms = {
         heading: 'Changes and contact',
         paragraphs: [
           'When these terms change, the date at the bottom of this page changes. Using the site after a change means you accept the updated terms.',
-          'BorderPulse is an independent project run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. It is not affiliated with U.S. Customs and Border Protection or any government agency. Questions about these terms: hello@borderpulse.com.',
+          'BorderPulse is an independent community project run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. It is not affiliated with U.S. Customs and Border Protection or any government agency. Questions about these terms: hello@borderpulse.com.',
         ],
       },
     ],
@@ -161,15 +152,15 @@ const terms = {
         paragraphs: [
           'Las páginas sobre visitas al dentista, al médico o a la farmacia en México son información de viaje. No son consejo médico y no sustituyen a un profesional con licencia. BorderPulse no examina, califica, recomienda ni respalda a ninguna clínica, médico, dentista o farmacia.',
           'Las clínicas y farmacias son negocios independientes. La atención, el precio, el pago y el resultado son entre tú y el proveedor. Revisa la cédula profesional del proveedor (por ejemplo en el Registro Nacional de Profesionistas) y habla con tu propio médico antes de un tratamiento.',
-          'Si usas el formulario de solicitud a clínicas, tu solicitud puede pasarse a una clínica para que te responda, como lo describen el formulario y el aviso de privacidad. La clínica te contesta directamente. Una clínica que recibe una solicitud puede ser patrocinadora de BorderPulse.',
+          'Si usas el formulario de solicitud a clínicas, tu solicitud puede pasarse a una clínica para que te responda, como lo describen el formulario y el aviso de privacidad. La clínica te contesta directamente. Una clínica que recibe una solicitud puede ser una de las que tienen tarjeta en BorderPulse.',
         ],
       },
       {
         id: 'sponsors-and-ads',
-        heading: 'Anuncios patrocinados y enlaces',
+        heading: 'Tarjetas de negocios locales y enlaces',
         paragraphs: [
-          'Los negocios locales pagan por anuncios con la etiqueta Patrocinado. BorderPulse no evalúa ni recomienda a esos negocios. La página de avisos explica cómo funcionan los anuncios.',
-          'El sitio enlaza e inserta otros servicios, como sitios de gobierno, cámaras públicas, mapas y sitios de patrocinadores. BorderPulse no los controla y no es responsable de su contenido, disponibilidad ni prácticas.',
+          'Algunas páginas muestran la tarjeta de un negocio local, con la etiqueta Patrocinado. BorderPulse no evalúa ni recomienda a esos negocios. La página de avisos explica cómo funcionan las tarjetas. Hoy BorderPulse no vende espacios ni tiene planes de pago.',
+          'El sitio enlaza e inserta otros servicios, como sitios de gobierno, cámaras públicas, mapas y los sitios de esos negocios. BorderPulse no los controla y no es responsable de su contenido, disponibilidad ni prácticas.',
         ],
       },
       {
@@ -187,15 +178,6 @@ const terms = {
         paragraphs: [
           'No uses el sitio de forma que viole la ley, dañe a otras personas o sature o interrumpa el sitio (incluidas solicitudes automáticas excesivas). No copies el sitio para presentarlo como tuyo, no quites sus créditos y no hagas pasar los datos de BorderPulse como si vinieran de otra fuente.',
           'Si le envías información a BorderPulse, por ejemplo con el formulario de solicitud a clínicas o por correo, envía solo lo necesario y asegúrate de que sea correcta y de que puedes compartirla.',
-        ],
-      },
-      {
-        id: 'sponsor-terms',
-        heading: 'Negocios que compran un anuncio patrocinado',
-        paragraphs: [
-          'Los anuncios patrocinados se cobran cada mes con Stripe al precio que muestra la página Anuncia tu negocio al momento de la compra. Cada anuncio se revisa antes de publicarse; si no se aprueba, se reembolsa el pago.',
-          'Un patrocinador puede cancelar en cualquier momento escribiendo a hello@borderpulse.com. Al cancelar se detiene la siguiente renovación y el anuncio sigue publicado durante el mes ya pagado. BorderPulse puede retirar un anuncio inexacto, engañoso o ilegal, o que no cumpla estos términos.',
-          'BorderPulse no tiene planes de pago para visitantes hoy.',
         ],
       },
       {
@@ -218,7 +200,7 @@ const terms = {
         heading: 'Cambios y contacto',
         paragraphs: [
           'Cuando estos términos cambian, cambia la fecha al final de esta página. Usar el sitio después de un cambio significa que aceptas los términos actualizados.',
-          'BorderPulse es un proyecto independiente que opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno. Dudas sobre estos términos: hello@borderpulse.com.',
+          'BorderPulse es un proyecto comunitario independiente que opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno. Dudas sobre estos términos: hello@borderpulse.com.',
         ],
       },
     ],
@@ -228,24 +210,24 @@ const terms = {
 const disclosures = {
   paths: { en: '/disclosures/', es: '/avisos/' },
   en: {
-    title: 'Ads, sponsors and AI disclosure | BorderPulse',
-    description: 'How local sponsorships work on BorderPulse, how wait times stay independent and how we use AI to write guides.',
+    title: 'Funding, business cards and AI disclosure | BorderPulse',
+    description: 'How BorderPulse is funded, what the local business cards are, how wait times stay independent and how we use AI to write guides.',
     h1: 'How BorderPulse is paid for and made',
-    intro: 'BorderPulse is free to use. Local businesses can sponsor a listing. This page explains how we label listings, keep wait data independent and write our guides.',
+    intro: 'BorderPulse is a free community project run by DIGITO, which covers its running costs. This page explains the local business cards, how wait data stays independent and how the guides are written.',
     sections: [
       {
         id: 'sponsored',
-        heading: 'Sponsored listings',
+        heading: 'Local business cards',
         paragraphs: [
-          'Local businesses can pay for a card labeled Sponsored. Its links are marked as sponsored. A crossing page or guide shows at most one card below the wait times or the guide’s answer. City pages list up to one business per category. The widget has no ads.',
-          'A card shows facts the business gives: its name, city, the services it lists and its links. BorderPulse does not rate, rank, recommend or vet sponsors, and has not evaluated their care or service.',
+          'BorderPulse does not sell listings. The cards on the site today were placed at no charge for businesses the operator knows, and they carry the label Sponsored so they are not mistaken for a recommendation. Their links are marked as sponsored. Cards sit below the wait times or the guide’s answer. The widget has no ads.',
+          'A card shows facts the business gives: its name, city, the services it lists and its links. BorderPulse does not rate, rank, recommend or vet these businesses, and has not evaluated their care or service.',
         ],
       },
       {
         id: 'independence',
-        heading: 'Money does not touch the wait data',
+        heading: 'Cards do not touch the wait data',
         paragraphs: [
-          'Sponsors do not change wait times, forecasts, best-time pages, rankings or the order in which crossings are listed. Wait times are CBP’s reports as received. Which crossing looks fastest depends only on those reports.',
+          'Business cards do not change wait times, forecasts, best-time pages, rankings or the order in which crossings are listed. Wait times are CBP’s reports as received. Which crossing looks fastest depends only on those reports.',
           'BorderPulse is run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA. It is not affiliated with U.S. Customs and Border Protection or any government agency.',
         ],
       },
@@ -253,7 +235,7 @@ const disclosures = {
         id: 'clinic-requests',
         heading: 'Clinic requests',
         paragraphs: [
-          'The Ciudad Juárez clinic form opens a draft in your email app. You choose whether to send it to BorderPulse. With your consent we may pass the request to a clinic that offers the treatment. That clinic may be a BorderPulse sponsor. BorderPulse does not recommend or vouch for the clinic.',
+          'The Ciudad Juárez clinic form opens a draft in your email app. You choose whether to send it to BorderPulse. With your consent we may pass the request to a clinic that offers the treatment. That clinic may be one whose card appears on BorderPulse. BorderPulse does not recommend or vouch for the clinic.',
         ],
       },
       {
@@ -269,30 +251,30 @@ const disclosures = {
         id: 'no-reviews',
         heading: 'No reviews or testimonials',
         paragraphs: [
-          'BorderPulse does not publish customer reviews, ratings or testimonials of businesses. Traffic figures on the Feature your business page name their source and date.',
+          'BorderPulse does not publish customer reviews, ratings or testimonials of businesses.',
         ],
       },
     ],
   },
   es: {
-    title: 'Avisos sobre publicidad, patrocinios e IA | BorderPulse',
-    description: 'Cómo funcionan los patrocinios locales en BorderPulse, cómo se mantienen independientes los datos de la línea y cómo usamos la IA al redactar las guías.',
+    title: 'Financiamiento, tarjetas de negocios e IA | BorderPulse',
+    description: 'Cómo se financia BorderPulse, qué son las tarjetas de negocios locales y cómo usamos la IA al redactar las guías.',
     h1: 'Cómo se paga y se hace BorderPulse',
-    intro: 'BorderPulse es gratis. Los negocios locales pueden patrocinar un espacio. Aquí explicamos cómo identificamos los anuncios, mantenemos independientes los datos de la línea y redactamos las guías.',
+    intro: 'BorderPulse es un proyecto comunitario gratuito que opera DIGITO, que cubre sus gastos. Aquí explicamos qué son las tarjetas de negocios locales, cómo se mantienen independientes los datos de la línea y cómo se redactan las guías.',
     sections: [
       {
         id: 'sponsored',
-        heading: 'Anuncios patrocinados',
+        heading: 'Tarjetas de negocios locales',
         paragraphs: [
-          'Los negocios locales pueden pagar por una tarjeta con la etiqueta Patrocinado. Los enlaces se marcan como patrocinados. Cada cruce o guía muestra como máximo una tarjeta debajo de la línea o de la respuesta de la guía. Las páginas de ciudades muestran hasta un negocio por categoría. El widget no tiene anuncios.',
-          'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. BorderPulse no califica, ordena, recomienda ni verifica a los patrocinadores, y no ha evaluado su atención ni su servicio.',
+          'BorderPulse no vende espacios. Las tarjetas que hoy aparecen en el sitio se publicaron sin costo para negocios que el operador conoce, y llevan la etiqueta Patrocinado para que no se confundan con una recomendación. Sus enlaces se marcan como patrocinados. Las tarjetas van debajo de la línea o de la respuesta de la guía. El widget no tiene anuncios.',
+          'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. BorderPulse no califica, ordena, recomienda ni verifica a estos negocios, y no ha evaluado su atención ni su servicio.',
         ],
       },
       {
         id: 'independence',
-        heading: 'El dinero no toca los datos de la línea',
+        heading: 'Las tarjetas no tocan los datos de la línea',
         paragraphs: [
-          'Los patrocinadores no cambian los tiempos de espera, los pronósticos, las páginas de mejor hora, las clasificaciones ni el orden en que aparecen los cruces. La línea es el reporte de CBP tal como llega. Qué cruce se ve más rápido depende solo de esos reportes.',
+          'Las tarjetas de negocios no cambian los tiempos de espera, los pronósticos, las páginas de mejor hora, las clasificaciones ni el orden en que aparecen los cruces. La línea es el reporte de CBP tal como llega. Qué cruce se ve más rápido depende solo de esos reportes.',
           'BorderPulse lo opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno.',
         ],
       },
@@ -300,7 +282,7 @@ const disclosures = {
         id: 'clinic-requests',
         heading: 'Solicitudes a clínicas',
         paragraphs: [
-          'El formulario para clínicas de Ciudad Juárez abre un borrador en tu app de correo. Tú decides si lo envías a BorderPulse. Con tu consentimiento podemos pasar la solicitud a una clínica que ofrezca el tratamiento. Esa clínica puede ser patrocinadora de BorderPulse. BorderPulse no recomienda ni respalda a la clínica.',
+          'El formulario para clínicas de Ciudad Juárez abre un borrador en tu app de correo. Tú decides si lo envías a BorderPulse. Con tu consentimiento podemos pasar la solicitud a una clínica que ofrezca el tratamiento. Esa clínica puede ser una de las que tienen tarjeta en BorderPulse. BorderPulse no recomienda ni respalda a la clínica.',
         ],
       },
       {
@@ -316,7 +298,7 @@ const disclosures = {
         id: 'no-reviews',
         heading: 'Sin reseñas ni testimonios',
         paragraphs: [
-          'BorderPulse no publica reseñas, calificaciones ni testimonios de clientes sobre negocios. Las cifras de tráfico de la página Anuncia tu negocio indican su fuente y su fecha.',
+          'BorderPulse no publica reseñas, calificaciones ni testimonios de clientes sobre negocios.',
         ],
       },
     ],

@@ -6,7 +6,7 @@ import { CITIES } from './sponsors.js';
 // One live wait report per border city: every crossing into the U.S. from that
 // city, by lane, from the same CBP feed as the crossing pages. The five sponsor
 // cities keep their business listings below the report. The rest are report
-// only until a city has listings to sell. Single-crossing towns are left to
+// only. Single-crossing towns are left to
 // their crossing page, which already answers the same question.
 //
 // `term` is what people in that city call the crossing: "garita" in Baja

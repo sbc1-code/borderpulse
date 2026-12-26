@@ -7,7 +7,7 @@ Reported northbound US-Mexico border waits and historical planning views at [bor
 - Data: U.S. Customs and Border Protection official feed (`bwt.cbp.gov/api/bwtpublicmod`)
 - Exchange rate: `exchangerate.host` / `open.er-api.com`
 - Serving: static Vite frontend, with a configured Vercel current-data endpoint and a dated bundled-data fallback; see [refresh operations](docs/REFRESH-OPERATIONS.md) for deployment evidence.
-- Direct sponsorships only. Unfilled placements have no ad fallback. See `src/lib/sponsors.js` for inventory and `src/lib/audience.js` for the bilingual offer.
+- A free community project: nothing on the site is for sale. Local business cards in `src/lib/sponsors.js` are unpaid and labeled. The selling pages were retired on 2026-12-26 (see DECISIONS.md).
 
 ## Data pipeline
 `scripts/fetch-cbp.mjs` runs on a scheduled GitHub Action. It hits the CBP JSON endpoint, accepts either English or Spanish localized border/status values, normalizes the shape, and commits `public/data/crossings.json`. Same cadence for `public/data/exchange-rate.json`.

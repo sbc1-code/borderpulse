@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 2026-12-26 - BorderPulse becomes a free community project (EN/ES)
+
+### Removed
+- The sponsor sales pages (`/feature-your-business/`, `/anunciate/`) and media kits (`/media-kit/`, `/kit-de-medios/`). They redirect permanently to `/disclosures/` and `/avisos/`.
+- The $99 offer, open spots, Stripe checkout links and audience figures, with their menu, footer, card, sitemap and hreflang entries.
+
+### Changed
+- About, disclosures, terms, privacy, the footer and the home page's questions describe a free community project run by DIGITO, with nothing for sale.
+- City pages show the local business section only where a card exists (Juárez and Tijuana). The two existing cards stay, unpaid and labeled.
+- No wait-time page, guide, URL, title or description changed, apart from the disclosures and privacy pages.
+
+### Tests
+- `test-retired-sales-pages.mjs` replaces the media kit test: redirects exist and no sales link or checkout returns. `check-listing-cards.mjs` replaces `check-sponsor-example.mjs`.
+
 ## 2026-12-22 - The Cities button lists every city (EN/ES)
 
 ### Fixed
