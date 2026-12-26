@@ -10,15 +10,24 @@ test('the public app and guides contain no network banners, diagnostics or redir
     const folder = new URL(directory, root);
     for (const name of fs.readdirSync(folder, { recursive: true })) {
       if (!/\.(jsx?|mdx|mjs|yml)$/.test(name)) continue;
-      // Google preparation remains disabled and unreachable from the application.
+      // Google preparation stays off; its one mount point is checked below.
       if (['lib/googleAds.js', 'components/ads/GoogleAdBanner.jsx'].includes(name)) continue;
-      const source = fs.readFileSync(new URL(name, folder), 'utf8');
+      let source = fs.readFileSync(new URL(name, folder), 'utf8');
+      if (name === 'pages/Dashboard.jsx') source = source.replaceAll('GoogleAdBanner', '');
       assert.ok(!retired.test(source), directory + name);
     }
   }
   for (const name of ['.github/workflows/ad-navigation.yml', 'api/ad-navigation.js']) {
     assert.equal(fs.existsSync(new URL(name, root)), false);
   }
+});
+
+test('Google ads have one flag-gated spot, below the crossings on the home page', () => {
+  const dashboard = fs.readFileSync(new URL('src/pages/Dashboard.jsx', root), 'utf8');
+  assert.match(dashboard, /const GoogleAdBanner = GOOGLE_ADS_ENABLED \? /);
+  assert.equal(dashboard.match(/<GoogleAdBanner\b/g).length, 1);
+  const spot = dashboard.indexOf('<GoogleAdBanner');
+  assert.ok(spot > dashboard.indexOf('<PopularCrossings') && spot < dashboard.indexOf('<AboutFooter'));
 });
 
 test('a direct listing keeps referral attribution and empty inventory has no fallback', () => {

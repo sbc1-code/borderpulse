@@ -9,6 +9,7 @@
 ### Changed
 - About, disclosures, terms, privacy, the footer and the home page's questions describe a free community project run by DIGITO, with nothing for sale.
 - City pages show the local business section only where a card exists (Juárez and Tijuana). The two existing cards stay, unpaid and labeled.
+- The switched-off Google ad now has one wired spot at the bottom of the home page, so turning it on is a flag plus the privacy wording. No ad loads today.
 - No wait-time page, guide, URL, title or description changed, apart from the disclosures and privacy pages.
 
 ### Tests

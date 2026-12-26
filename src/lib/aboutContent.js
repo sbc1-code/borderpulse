@@ -41,7 +41,7 @@ export const ABOUT_CONTENT = {
         id: 'funding',
         heading: 'How it is paid for',
         paragraphs: [
-          'DIGITO covers the running costs. BorderPulse sells no ads, listings or subscriptions. A few pages show a labeled card for a local business, placed at no charge. The cards do not change a wait, a forecast or the order of crossings.',
+          'DIGITO covers the running costs. BorderPulse sells no listings or subscriptions. A few pages show a labeled card for a local business, placed at no charge. The cards do not change a wait, a forecast or the order of crossings.',
         ],
       },
       {
@@ -90,7 +90,7 @@ export const ABOUT_CONTENT = {
         id: 'funding',
         heading: 'Cómo se paga',
         paragraphs: [
-          'DIGITO cubre los gastos del sitio. BorderPulse no vende anuncios, espacios ni suscripciones. Algunas páginas muestran una tarjeta con etiqueta de un negocio local, publicada sin costo. Las tarjetas no cambian la línea, los pronósticos ni el orden de los cruces.',
+          'DIGITO cubre los gastos del sitio. BorderPulse no vende espacios ni suscripciones. Algunas páginas muestran una tarjeta con etiqueta de un negocio local, publicada sin costo. Las tarjetas no cambian la línea, los pronósticos ni el orden de los cruces.',
         ],
       },
       {
