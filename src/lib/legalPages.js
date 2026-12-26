@@ -63,7 +63,6 @@ const terms = {
         paragraphs: [
           'Pages about dental, medical and pharmacy visits in Mexico are travel information. They are not medical advice and do not replace a licensed professional. BorderPulse does not examine, rate, recommend or vouch for any clinic, doctor, dentist or pharmacy.',
           'Clinics and pharmacies are independent businesses. Any care, price, payment or result is between you and the provider. Check a provider’s professional license (for example in Mexico’s national professional registry) and talk with your own doctor before treatment.',
-          'If you use the clinic request form, your request may be passed to a clinic so it can answer you, as the form and the privacy notice describe. The clinic replies to you directly. A clinic that receives a request may be one whose card appears on BorderPulse.',
         ],
       },
       {
@@ -88,7 +87,7 @@ const terms = {
         heading: 'Using the site',
         paragraphs: [
           'Do not use the site in a way that breaks the law, harms other people, or overloads or disrupts the site (including heavy automated requests). Do not copy the site and present it as your own, remove its credits, or pass off BorderPulse data as coming from another source.',
-          'If you send BorderPulse information, for example through the clinic request form or by email, send only what is needed and make sure it is accurate and yours to share.',
+          'If you send BorderPulse information, for example by email, send only what is needed and make sure it is accurate and yours to share.',
         ],
       },
       {
@@ -152,7 +151,6 @@ const terms = {
         paragraphs: [
           'Las páginas sobre visitas al dentista, al médico o a la farmacia en México son información de viaje. No son consejo médico y no sustituyen a un profesional con licencia. BorderPulse no examina, califica, recomienda ni respalda a ninguna clínica, médico, dentista o farmacia.',
           'Las clínicas y farmacias son negocios independientes. La atención, el precio, el pago y el resultado son entre tú y el proveedor. Revisa la cédula profesional del proveedor (por ejemplo en el Registro Nacional de Profesionistas) y habla con tu propio médico antes de un tratamiento.',
-          'Si usas el formulario de solicitud a clínicas, tu solicitud puede pasarse a una clínica para que te responda, como lo describen el formulario y el aviso de privacidad. La clínica te contesta directamente. Una clínica que recibe una solicitud puede ser una de las que tienen tarjeta en BorderPulse.',
         ],
       },
       {
@@ -177,7 +175,7 @@ const terms = {
         heading: 'Uso del sitio',
         paragraphs: [
           'No uses el sitio de forma que viole la ley, dañe a otras personas o sature o interrumpa el sitio (incluidas solicitudes automáticas excesivas). No copies el sitio para presentarlo como tuyo, no quites sus créditos y no hagas pasar los datos de BorderPulse como si vinieran de otra fuente.',
-          'Si le envías información a BorderPulse, por ejemplo con el formulario de solicitud a clínicas o por correo, envía solo lo necesario y asegúrate de que sea correcta y de que puedes compartirla.',
+          'Si le envías información a BorderPulse, por ejemplo por correo, envía solo lo necesario y asegúrate de que sea correcta y de que puedes compartirla.',
         ],
       },
       {
@@ -232,13 +230,6 @@ const disclosures = {
         ],
       },
       {
-        id: 'clinic-requests',
-        heading: 'Clinic requests',
-        paragraphs: [
-          'The Ciudad Juárez clinic form opens a draft in your email app. You choose whether to send it to BorderPulse. With your consent we may pass the request to a clinic that offers the treatment. That clinic may be one whose card appears on BorderPulse. BorderPulse does not recommend or vouch for the clinic.',
-        ],
-      },
-      {
         id: 'how-guides-are-made',
         heading: 'How guides and reports are written',
         paragraphs: [
@@ -276,13 +267,6 @@ const disclosures = {
         paragraphs: [
           'Las tarjetas de negocios no cambian los tiempos de espera, los pronósticos, las páginas de mejor hora, las clasificaciones ni el orden en que aparecen los cruces. La línea es el reporte de CBP tal como llega. Qué cruce se ve más rápido depende solo de esos reportes.',
           'BorderPulse lo opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU. No está afiliado a Aduanas y Protección Fronteriza de EE. UU. ni a ninguna agencia de gobierno.',
-        ],
-      },
-      {
-        id: 'clinic-requests',
-        heading: 'Solicitudes a clínicas',
-        paragraphs: [
-          'El formulario para clínicas de Ciudad Juárez abre un borrador en tu app de correo. Tú decides si lo envías a BorderPulse. Con tu consentimiento podemos pasar la solicitud a una clínica que ofrezca el tratamiento. Esa clínica puede ser una de las que tienen tarjeta en BorderPulse. BorderPulse no recomienda ni respalda a la clínica.',
         ],
       },
       {

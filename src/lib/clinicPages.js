@@ -1,4 +1,4 @@
-// Keep this small list in sync with MDX in test-clinic-request.mjs.
+// Juárez medical guides load no analytics or third-party scripts.
 export const clinicPages = new Set([
   'medical-trip-to-juarez-from-el-paso',
   'viaje-medico-a-juarez-desde-el-paso',

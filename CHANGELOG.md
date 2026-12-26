@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 2026-12-26 - The site runs without routine upkeep (EN/ES)
+
+### Removed
+- The clinic request form on the six Juárez medical guides. It said a person reads each request. Terms and disclosures no longer mention it; the privacy page explains what happened to requests already sent.
+
+### Changed
+- The daily publication and daily report runs report a new high or critical dependency advisory as a warning instead of stopping. Pull requests and code pushes still fail on one.
+- Dependabot opens no routine version pull requests. Security updates are unaffected.
+
 ## 2026-12-26 - BorderPulse becomes a free community project (EN/ES)
 
 ### Removed
