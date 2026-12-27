@@ -767,3 +767,20 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-27T05:38:17.480Z,250401,250401,pedestrian_ready,no delay,5,1,At 9:00 pm PST,12/26/2026 21:31:59,Open
 2026-12-27T05:38:17.480Z,250501,250501,passenger_standard,delay,30,2,At 9:00 pm PST,12/26/2026 21:31:59,Open
 2026-12-27T05:38:17.480Z,250501,250501,pedestrian_standard,delay,15,3,At 9:00 pm PST,12/26/2026 21:31:59,Open
+2026-12-27T05:54:02.204Z,250302,250302,passenger_standard,delay,150,3,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250302,250302,passenger_ready,delay,150,4,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250302,250302,passenger_sentri,delay,25,4,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250302,250302,pedestrian_standard,no delay,5,3,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250302,250302,pedestrian_ready,no delay,5,3,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,240601,240601,passenger_standard,no delay,5,1,At 11:00 pm MST,12/26/2026 22:52:00,Open
+2026-12-27T05:54:02.204Z,240601,240601,pedestrian_standard,no delay,0,1,At 11:00 pm MST,12/26/2026 22:52:00,Open
+2026-12-27T05:54:02.204Z,240104,240104,passenger_ready,delay,65,2,At 10:00 pm MST,12/26/2026 22:52:00,Open
+2026-12-27T05:54:02.204Z,240104,240104,passenger_sentri,no delay,5,2,At 10:00 pm MST,12/26/2026 22:52:00,Open
+2026-12-27T05:54:02.204Z,240104,240104,pedestrian_standard,no delay,1,2,At 10:00 pm MST,12/26/2026 22:52:00,Open
+2026-12-27T05:54:02.204Z,250401,250401,passenger_standard,delay,75,5,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250401,250401,passenger_ready,delay,60,16,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250401,250401,passenger_sentri,delay,10,7,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250401,250401,pedestrian_standard,delay,20,19,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250401,250401,pedestrian_ready,no delay,5,1,At 10:00 pm PST,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250501,250501,passenger_standard,Lanes Closed,,,,12/26/2026 21:52:00,Open
+2026-12-27T05:54:02.204Z,250501,250501,pedestrian_standard,Lanes Closed,,,,12/26/2026 21:52:00,Open
