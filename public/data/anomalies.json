@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-27T00:27:37.576Z",
-  "snapshot_at": "2026-12-27T00:23:14.372Z",
+  "generated_at": "2026-12-27T06:57:10.754Z",
+  "snapshot_at": "2026-12-27T06:53:14.189Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -24,16 +24,16 @@
       "port_slug": "tecate",
       "port_name": "Tecate",
       "state": "CA",
-      "severity": 2.5,
-      "detected_at": "2026-12-23T05:27:36.215Z",
-      "summary_en": "Heads up: Tecate's Sunday peak hits 210 min around 4 PM — ~350% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Tecate alcanza 210 min cerca de las 4 PM — ~350% de la mediana de 30 días. Planea alrededor.",
+      "severity": 2.230769230769231,
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Heads up: Tecate's Sunday peak hits 210 min around 4 PM — ~323% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Tecate alcanza 210 min cerca de las 4 PM — ~323% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
         "peak_median": 210,
-        "overall_median": 60,
+        "overall_median": 65,
         "samples": 17,
-        "ratio": 3.5
+        "ratio": 3.230769230769231
       }
     },
     {
@@ -41,16 +41,16 @@
       "port_slug": "calexico-west",
       "port_name": "Calexico - West",
       "state": "CA",
-      "severity": 2.5,
-      "detected_at": "2026-12-25T22:38:21.063Z",
-      "summary_en": "Heads up: Calexico - West's Sunday peak hits 210 min around 4 PM — ~350% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Calexico - West alcanza 210 min cerca de las 4 PM — ~350% de la mediana de 30 días. Planea alrededor.",
+      "severity": 2,
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Heads up: Calexico - West's Sunday peak hits 210 min around 4 PM — ~300% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Calexico - West alcanza 210 min cerca de las 4 PM — ~300% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
         "peak_median": 210,
-        "overall_median": 60,
+        "overall_median": 70,
         "samples": 17,
-        "ratio": 3.5
+        "ratio": 3
       }
     },
     {
@@ -162,7 +162,7 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-27T00:27:37.576Z",
+      "detected_at": "2026-12-27T06:57:10.754Z",
       "summary_en": "Right now Nogales - Mariposa's lightest Saturday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
       "summary_es": "Ahora mismo la hora más ligera del sábado en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
       "evidence": {
@@ -171,7 +171,25 @@
         "best_hour": 0,
         "best_median": 0,
         "overall_median": 40,
-        "samples": 17
+        "samples": 21
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "laredo-bridge-i",
+      "port_name": "Laredo - Bridge I",
+      "state": "TX",
+      "severity": 1,
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Right now Laredo - Bridge I's lightest Sunday hour so far is 10 AM (median 0 min) — ~100% below the 30-day baseline of 0 min.",
+      "summary_es": "Ahora mismo la hora más ligera del domingo en Laredo - Bridge I es 10 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 0 min.",
+      "evidence": {
+        "day_of_week": 0,
+        "day_label": "Sun",
+        "best_hour": 10,
+        "best_median": 0,
+        "overall_median": 0,
+        "samples": 7
       }
     },
     {
@@ -180,34 +198,16 @@
       "port_name": "Laredo - Colombia Solidarity",
       "state": "TX",
       "severity": 1,
-      "detected_at": "2026-12-26T09:35:35.927Z",
-      "summary_en": "Right now Laredo - Colombia Solidarity's lightest Saturday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 10 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Laredo - Colombia Solidarity es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 10 min.",
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Right now Laredo - Colombia Solidarity's lightest Sunday hour so far is 5 AM (median 0 min) — ~100% below the 30-day baseline of 10 min.",
+      "summary_es": "Ahora mismo la hora más ligera del domingo en Laredo - Colombia Solidarity es 5 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 10 min.",
       "evidence": {
-        "day_of_week": 6,
-        "day_label": "Sat",
-        "best_hour": 0,
+        "day_of_week": 0,
+        "day_label": "Sun",
+        "best_hour": 5,
         "best_median": 0,
         "overall_median": 10,
-        "samples": 17
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "brownsville-gateway",
-      "port_name": "Brownsville - Gateway",
-      "state": "TX",
-      "severity": 0.9777777777777777,
-      "detected_at": "2026-12-26T09:35:35.927Z",
-      "summary_en": "Right now Brownsville - Gateway's lightest Saturday hour so far is 10 PM (median 1 min) — ~98% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Brownsville - Gateway es 10 PM (mediana 1 min) — ~98% debajo de la base de 30 días de 45 min.",
-      "evidence": {
-        "day_of_week": 6,
-        "day_label": "Sat",
-        "best_hour": 22,
-        "best_median": 1,
-        "overall_median": 45,
-        "samples": 12
+        "samples": 5
       }
     },
     {
@@ -248,6 +248,24 @@
     },
     {
       "type": "lowest_today",
+      "port_slug": "calexico-west",
+      "port_name": "Calexico - West",
+      "state": "CA",
+      "severity": 0.8571428571428572,
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Right now Calexico - West's lightest Saturday hour so far is 2 AM (median 10 min) — ~86% below the 30-day baseline of 70 min.",
+      "summary_es": "Ahora mismo la hora más ligera del sábado en Calexico - West es 2 AM (mediana 10 min) — ~86% debajo de la base de 30 días de 70 min.",
+      "evidence": {
+        "day_of_week": 6,
+        "day_label": "Sat",
+        "best_hour": 2,
+        "best_median": 10,
+        "overall_median": 70,
+        "samples": 13
+      }
+    },
+    {
+      "type": "lowest_today",
       "port_slug": "el-paso-bridge-of-the-americas-bota",
       "port_name": "El Paso - Bridge of the Americas (BOTA)",
       "state": "TX",
@@ -262,42 +280,6 @@
         "best_median": 10,
         "overall_median": 70,
         "samples": 20
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "calexico-west",
-      "port_name": "Calexico - West",
-      "state": "CA",
-      "severity": 0.8333333333333334,
-      "detected_at": "2026-12-26T16:06:46.931Z",
-      "summary_en": "Right now Calexico - West's lightest Saturday hour so far is 2 AM (median 10 min) — ~83% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Calexico - West es 2 AM (mediana 10 min) — ~83% debajo de la base de 30 días de 60 min.",
-      "evidence": {
-        "day_of_week": 6,
-        "day_label": "Sat",
-        "best_hour": 2,
-        "best_median": 10,
-        "overall_median": 60,
-        "samples": 13
-      }
-    },
-    {
-      "type": "lowest_today",
-      "port_slug": "hidalgo-pharr-pharr",
-      "port_name": "Hidalgo/Pharr - Pharr",
-      "state": "TX",
-      "severity": 0.8333333333333334,
-      "detected_at": "2026-12-26T09:35:35.927Z",
-      "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Saturday hour so far is 12 AM (median 5 min) — ~83% below the 30-day baseline of 30 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Hidalgo/Pharr - Pharr es 12 AM (mediana 5 min) — ~83% debajo de la base de 30 días de 30 min.",
-      "evidence": {
-        "day_of_week": 6,
-        "day_label": "Sat",
-        "best_hour": 0,
-        "best_median": 5,
-        "overall_median": 30,
-        "samples": 16
       }
     },
     {
@@ -372,22 +354,59 @@
     },
     {
       "type": "lowest_today",
+      "port_slug": "hidalgo-pharr-pharr",
+      "port_name": "Hidalgo/Pharr - Pharr",
+      "state": "TX",
+      "severity": 0.6666666666666667,
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Sunday hour so far is 12 AM (median 10 min) — ~67% below the 30-day baseline of 30 min.",
+      "summary_es": "Ahora mismo la hora más ligera del domingo en Hidalgo/Pharr - Pharr es 12 AM (mediana 10 min) — ~67% debajo de la base de 30 días de 30 min.",
+      "evidence": {
+        "day_of_week": 0,
+        "day_label": "Sun",
+        "best_hour": 0,
+        "best_median": 10,
+        "overall_median": 30,
+        "samples": 17
+      }
+    },
+    {
+      "type": "lowest_today",
       "port_slug": "hidalgo-pharr-hidalgo",
       "port_name": "Hidalgo/Pharr - Hidalgo",
       "state": "TX",
       "severity": 0.5,
-      "detected_at": "2026-12-26T09:35:35.927Z",
-      "summary_en": "Right now Hidalgo/Pharr - Hidalgo's lightest Saturday hour so far is 2 AM (median 30 min) — ~50% below the 30-day baseline of 60 min.",
-      "summary_es": "Ahora mismo la hora más ligera del sábado en Hidalgo/Pharr - Hidalgo es 2 AM (mediana 30 min) — ~50% debajo de la base de 30 días de 60 min.",
+      "detected_at": "2026-12-27T06:57:10.754Z",
+      "summary_en": "Right now Hidalgo/Pharr - Hidalgo's lightest Sunday hour so far is 12 AM (median 30 min) — ~50% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del domingo en Hidalgo/Pharr - Hidalgo es 12 AM (mediana 30 min) — ~50% debajo de la base de 30 días de 60 min.",
       "evidence": {
-        "day_of_week": 6,
-        "day_label": "Sat",
-        "best_hour": 2,
+        "day_of_week": 0,
+        "day_label": "Sun",
+        "best_hour": 0,
         "best_median": 30,
         "overall_median": 60,
-        "samples": 17
+        "samples": 9
       }
     }
   ],
-  "trailing_24h": []
+  "trailing_24h": [
+    {
+      "type": "lowest_today",
+      "port_slug": "brownsville-gateway",
+      "port_name": "Brownsville - Gateway",
+      "state": "TX",
+      "severity": 0.9777777777777777,
+      "detected_at": "2026-12-26T09:35:35.927Z",
+      "summary_en": "Right now Brownsville - Gateway's lightest Saturday hour so far is 10 PM (median 1 min) — ~98% below the 30-day baseline of 45 min.",
+      "summary_es": "Ahora mismo la hora más ligera del sábado en Brownsville - Gateway es 10 PM (mediana 1 min) — ~98% debajo de la base de 30 días de 45 min.",
+      "evidence": {
+        "day_of_week": 6,
+        "day_label": "Sat",
+        "best_hour": 22,
+        "best_median": 1,
+        "overall_median": 45,
+        "samples": 12
+      }
+    }
+  ]
 }
