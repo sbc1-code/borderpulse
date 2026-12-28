@@ -21,8 +21,8 @@ export const OPERATOR = {
 };
 
 export const LEGAL_UPDATED = {
-  en: 'Updated: December 17, 2026.',
-  es: 'Actualizado: 17 de diciembre de 2026.',
+  en: 'Updated: December 28, 2026.',
+  es: 'Actualizado: 28 de diciembre de 2026.',
 };
 
 const terms = {
@@ -96,6 +96,7 @@ const terms = {
         paragraphs: [
           'Sponsored listings are billed monthly through Stripe at the price shown on the Feature your business page when you buy. Each listing is reviewed before it goes live; if it is not approved, the payment is refunded.',
           'A sponsor can cancel at any time by emailing hello@borderpulse.com. Cancelling stops the next renewal, and the listing stays up through the month already paid. BorderPulse may remove a listing that is inaccurate, misleading or unlawful, or that breaks these terms.',
+          'BorderPulse does not promise any number of views, clicks, calls, patients or sales. The sponsor is responsible for its own licenses and permits, its prices and claims, the services it provides and everything its card says. BorderPulse can decline a listing, and refunds the payment when it does.',
           'BorderPulse has no paid plans for visitors today.',
         ],
       },
@@ -193,6 +194,7 @@ const terms = {
         paragraphs: [
           'Los anuncios patrocinados se cobran cada mes con Stripe al precio que muestra la página Anuncia tu negocio al momento de la compra. Cada anuncio se revisa antes de publicarse; si no se aprueba, se reembolsa el pago.',
           'Un patrocinador puede cancelar en cualquier momento escribiendo a hello@borderpulse.com. Al cancelar se detiene la siguiente renovación y el anuncio sigue publicado durante el mes ya pagado. BorderPulse puede retirar un anuncio inexacto, engañoso o ilegal, o que no cumpla estos términos.',
+          'BorderPulse no promete un número de vistas, clics, llamadas, pacientes ni ventas. El patrocinador es responsable de sus licencias y permisos, sus precios y afirmaciones, los servicios que presta y todo lo que dice su tarjeta. BorderPulse puede rechazar un anuncio y, si lo hace, reembolsa el pago.',
           'BorderPulse no tiene planes de pago para visitantes hoy.',
         ],
       },
@@ -236,7 +238,7 @@ const disclosures = {
         heading: 'Sponsored listings',
         paragraphs: [
           'Local businesses can pay for a card labeled Sponsored, and some cards were placed at no charge. Every card carries the same label so it is not mistaken for a recommendation, and its links are marked as sponsored. A crossing page or guide shows at most one card, below the wait times or the guide’s answer. A city has at most one business per category. The widget has no ads.',
-          'Some pages without a card show one Google AdSense ad, labeled Advertisement. Google picks the ad; BorderPulse does not choose or endorse it, and it never sits at the top of a page or next to a card. The privacy page explains Google’s cookies and how to opt out.',
+          'Pages also show Google AdSense ads, including pages with a sponsored card. Medical, dental and pharmacy guides show none. Google picks the ads and, on some pages, where they appear, including at the top of a page. BorderPulse does not choose or endorse them, and an ad is not a sponsored card. The privacy page explains Google’s cookies and how to opt out.',
           'A card shows facts the business gives: its name, city, the services it lists and its links. BorderPulse does not rate, rank, recommend or vet these businesses, and has not evaluated their care or service.',
         ],
       },
@@ -277,7 +279,7 @@ const disclosures = {
         heading: 'Anuncios patrocinados',
         paragraphs: [
           'Los negocios locales pueden pagar por una tarjeta con la etiqueta Patrocinado, y algunas tarjetas se publicaron sin costo. Todas llevan la misma etiqueta para que no se confundan con una recomendación, y sus enlaces se marcan como patrocinados. Cada cruce o guía muestra como máximo una tarjeta, debajo de la línea o de la respuesta de la guía. Cada ciudad tiene como máximo un negocio por categoría. El widget no tiene anuncios.',
-          'Algunas páginas sin tarjeta muestran un anuncio de Google AdSense, con la etiqueta Publicidad. Google elige el anuncio; BorderPulse no lo escoge ni lo respalda, y nunca va arriba de la página ni junto a una tarjeta. La página de privacidad explica las cookies de Google y cómo excluirte.',
+          'Las páginas también muestran anuncios de Google AdSense, incluso las que tienen una tarjeta patrocinada. Las guías médicas, dentales y de farmacia no muestran ninguno. Google elige los anuncios y, en algunas páginas, dónde aparecen, incluso arriba de la página. BorderPulse no los escoge ni los respalda, y un anuncio no es una tarjeta patrocinada. La página de privacidad explica las cookies de Google y cómo excluirte.',
           'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. BorderPulse no califica, ordena, recomienda ni verifica a estos negocios, y no ha evaluado su atención ni su servicio.',
         ],
       },

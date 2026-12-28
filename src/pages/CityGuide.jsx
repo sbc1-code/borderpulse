@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Plus } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
@@ -9,6 +9,9 @@ import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trust
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { cityGuideLinks } from '@/lib/crossingGuides';
 import TripGuideLinks from '@/components/TripGuideLinks';
+import { GOOGLE_ADS_ENABLED } from '@/lib/googleAds';
+// One Google spot at the bottom of every city page.
+const GoogleAdBanner = GOOGLE_ADS_ENABLED ? React.lazy(() => import('@/components/ads/GoogleAdBanner')) : null;
 import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
   REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, cityTypicalNow, formatHourLabel, reportCityById, reportDateLabel,
@@ -320,6 +323,9 @@ export default function CityGuide({ lang = 'en' }) {
             <Link key={c.id} to={`/${es ? 'ciudad' : 'city'}/${c.id}/`} className="inline-flex min-h-11 items-center underline">{c.name}</Link>
           ))}
         </nav>
+        {GoogleAdBanner && (
+          <Suspense fallback={null}><GoogleAdBanner language={l} /></Suspense>
+        )}
         </>)}
       </div>
     </div>

@@ -4,13 +4,19 @@ export const GOOGLE_ADS_ENABLED = true;
 export const GOOGLE_PUBLISHER = 'ca-pub-7889422382615234';
 export const GOOGLE_SLOT = '2612112583';
 
-// Pages that may carry the one Google spot: home, crossing pages and single
-// guides. Embeds, tools, city pages, legal pages and previews never do.
+// Pages that may carry the one Google spot: home, crossing pages, guides and the
+// guide list, best-time pages and city pages. Embeds, tools, legal pages and
+// previews never do, and neither do medical, dental and pharmacy guides (BlogPost.jsx),
+// so no ad tag runs beside health content. A page shows at most one Google spot
+// and one business card.
 const AD_PATHS = [
   /^\/(es\/?)?$/,
   /^\/Dashboard\/?$/,
   /^\/(crossing|cruce)\/[a-z0-9-]+\/?$/,
+  /^\/blog\/?$/,
   /^\/blog\/[a-z0-9-]+\/?$/,
+  /^\/best-time\/[a-z0-9-]+\/?$/,
+  /^\/(city|ciudad)\/[a-z0-9-]+\/?$/,
 ];
 
 export function googleAdsAllowed(location, enabled = GOOGLE_ADS_ENABLED) {

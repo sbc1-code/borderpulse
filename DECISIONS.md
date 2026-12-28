@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-28 · Every main page gets one Google spot, beside at most one sponsor card
+
+Owner, 2026-12-28, after turning on Auto ads in AdSense: "ads in place of a sponsor. If a sponsor buys a slot, they buy the slot. Or both, honestly ... people can handle it. But just one ad slot and one sponsor slot, so like we also don't just like spam." Asked about Auto ads placing ads at the top: "Its fine honestly". So home, crossing pages, guides, the guide list, best-time and city pages each carry one manual Google spot. On a crossing page it takes the card spot when there is no sponsor and moves to the end of the page when there is one. Medical guides included. Auto ads can add Google-placed ads on top of that; the owner accepted it. Disclosures say Google picks the ads and can place some at the top. Replaces the "no ad beside a card" and "never at the top" parts of the earlier 2026-12-28 Google ads decision. Sponsor terms now also say there is no promised result and that the sponsor owns its licenses and claims (owner: "Just make sure we dont get sued").
+
 ## 2026-12-28 · Self-serve listings come back, nothing else that needs a person
 
 Owner, 2026-12-28: "it's a mortgage, or like even after taxes. So how do you make it happen? I don't want your ifs and buts", while keeping it something he does not count on or stress over. So the Dec 26 sales retirement is reversed for self-serve listings only: the Feature your business page, the media kit, the open-spot buttons on city pages and the one-sale Stripe link per city and category come back as they were on Dec 25. Still retired: sponsor outreach, sales calls and the clinic request form (2026-12-26, run unattended). One business per category per city, never two rivals on one page. Google ads stay as set on 2026-12-28. Replaces the selling part of 2026-12-26.

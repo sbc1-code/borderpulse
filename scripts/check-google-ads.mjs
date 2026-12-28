@@ -6,10 +6,10 @@ const ads = await import(`data:text/javascript;base64,${Buffer.from(source).toSt
 assert.equal(ads.GOOGLE_ADS_ENABLED, true, 'Google ads are on since 2026-12-28');
 const production = new URL('https://borderpulse.com/');
 assert.equal(ads.googleAdsAllowed(production, false), false, 'The flag alone switches every spot off');
-for (const url of ['https://borderpulse.com/', 'https://borderpulse.com/es/', 'https://www.borderpulse.com/crossing/san-ysidro/', 'https://borderpulse.com/cruce/san-ysidro', 'https://borderpulse.com/blog/sentri-vs-global-entry/']) {
+for (const url of ['https://borderpulse.com/', 'https://borderpulse.com/es/', 'https://www.borderpulse.com/crossing/san-ysidro/', 'https://borderpulse.com/cruce/san-ysidro', 'https://borderpulse.com/blog/sentri-vs-global-entry/', 'https://borderpulse.com/blog/', 'https://borderpulse.com/best-time/san-ysidro/', 'https://borderpulse.com/city/tijuana/', 'https://borderpulse.com/ciudad/tijuana/']) {
   assert.equal(ads.googleAdsAllowed(new URL(url), true), true, url);
 }
-for (const url of ['https://example.vercel.app/crossing/san-ysidro/', 'http://localhost:3000/', 'http://borderpulse.com/', 'https://digito.technology/play', 'https://borderpulse.com/embed/san-ysidro', 'https://borderpulse.com/blog/', 'https://borderpulse.com/best-time/san-ysidro/', 'https://borderpulse.com/compare/a-vs-b/', 'https://borderpulse.com/city/tijuana/', 'https://borderpulse.com/privacy/', 'https://borderpulse.com/atlas']) {
+for (const url of ['https://example.vercel.app/crossing/san-ysidro/', 'http://localhost:3000/', 'http://borderpulse.com/', 'https://digito.technology/play', 'https://borderpulse.com/embed/san-ysidro', 'https://borderpulse.com/compare/a-vs-b/', 'https://borderpulse.com/privacy/', 'https://borderpulse.com/atlas']) {
   assert.equal(ads.googleAdsAllowed(new URL(url), true), false, url);
 }
 
