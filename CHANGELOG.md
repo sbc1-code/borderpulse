@@ -1,5 +1,8 @@
 # CHANGELOG
 
+## 2026-12-28 - Spanish crossing titles lead with "Fila" (ES)
+
+- Spanish crossing page titles now start with "Fila y tiempo de espera en ..." (or "Fila y espera en ..." when the longer one runs past 60 characters), and keep the old "Tiempos de espera en ..." wording only where neither fits. 32 of 42 crossings change. Search Console, 28 days to Dec 27: the Spanish /cruce/ pages drew 16.3K impressions at position 9.7 and 0.6% clicks, and their top searches start with "fila" ("fila para cruzar a san luis az", 323 impressions). Google AI Mode named BorderPulse in 0 of 3 Spanish questions on Dec 28. Read it again 28 days after merge.
 ## 2026-12-28 - Footer and legal pass (EN/ES)
 
 - Footer says BorderPulse is independent and not affiliated with CBP or any government agency, on every page. Spanish operator line now reads "Operado por DIGITO".

@@ -46,7 +46,7 @@ test('top crossings use the names searchers use, with the Mexican twin city', ()
   const otay = { port_number: '250601', name: 'Otay Mesa', hours: '24 hrs/day' };
   assert.match(crossingSearchTitle(otay, 'en', 'approach'), /^Otay Mesa \(Tijuana\) border wait times today & road cameras/);
   // The Spanish camera words would push this title past 60 characters, so they drop and "hoy" stays.
-  assert.equal(crossingSearchTitle(otay, 'es', 'approach'), 'Tiempos de espera en la garita de Otay (Tijuana) hoy');
+  assert.equal(crossingSearchTitle(otay, 'es', 'approach'), 'Fila y tiempo de espera en la garita de Otay (Tijuana) hoy');
   const luke = { port_number: '260201', name: 'Lukeville', hours: '6 am-8 pm' };
   assert.equal(crossingSearchHeading(luke, 'en'), 'Lukeville (Sonoyta) border wait times');
   assert.match(crossingSearchDescription(luke, 'en', { bestHour: 7 }), /^Current Lukeville \(Sonoyta\) wait time from CBP, by lane, posted hours 6 am-8 pm\. .*around 7 AM\.$/);

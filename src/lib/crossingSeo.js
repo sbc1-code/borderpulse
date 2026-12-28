@@ -74,8 +74,17 @@ export function crossingSearchTitle(crossing, language = 'en', hasCameras = fals
   const enCamera = hasCameras === 'approach' ? ' & road cameras' : hasCameras === 'external' ? ' & camera sources' : hasCameras ? ' & cameras' : '';
   const esCamera = hasCameras === 'approach' ? ' y cámaras viales' : hasCameras === 'external' ? ' y fuentes de cámaras' : hasCameras ? ' y cámaras' : '';
   if (language === 'es') {
+    // Spanish searchers type "fila" first ("fila para cruzar a san luis az",
+    // Search Console, 28 days to Dec 27, 2026), so the longest title that
+    // fits leads with it. The older "Tiempos de espera" wording stays last.
     const base = `Tiempos de espera en ${name}`;
-    return fitTitle([`${base} hoy${esCamera}`, `${base} hoy`]);
+    return fitTitle([
+      `Fila y tiempo de espera en ${name} hoy${esCamera}`,
+      `Fila y tiempo de espera en ${name} hoy`,
+      `Fila y espera en ${name} hoy`,
+      `${base} hoy${esCamera}`,
+      `${base} hoy`,
+    ]);
   }
   const base = `${name}${hasPlaceWord(name) ? '' : ' border'} wait times`;
   return fitTitle([`${base} today${enCamera}`, `${base} today`]);
