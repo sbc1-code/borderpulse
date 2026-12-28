@@ -35,7 +35,7 @@ test('Google ads have one flag-gated spot per page, beside at most one sponsor c
   const crossing = read('src/pages/CrossingDetail.jsx');
   assert.match(crossing, /\{GoogleAdBanner && \(\s*<div className=\{`\$\{sponsor \? 'order-last' : 'order-4'\}/, 'crossing: the card spot without a sponsor, the end of the page with one');
   const guide = read('src/pages/BlogPost.jsx');
-
+  assert.match(guide, /\{GoogleAdBanner && !isMedicalGuide\(fm\.tags\) && \(/, 'guide: no Google ad on medical, dental or pharmacy guides');
   assert.ok(guide.indexOf('<GoogleAdBanner') > guide.indexOf('{Body && <Body />}'), 'guide: after the body');
   const best = read('src/pages/BestTime.jsx');
   assert.ok(best.indexOf('<GoogleAdBanner') > best.lastIndexOf('</footer>'), 'best time: bottom of the page');

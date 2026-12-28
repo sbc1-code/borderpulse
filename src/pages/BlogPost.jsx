@@ -226,7 +226,7 @@ export default function BlogPost() {
         )}
         {copyStatus && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300" role="status">{copyStatus}</p>}
       </section>
-      {GoogleAdBanner && (
+      {GoogleAdBanner && !isMedicalGuide(fm.tags) && (
         <Suspense fallback={null}><GoogleAdBanner language={lang} className="mt-8" /></Suspense>
       )}
       {related.length > 0 && (

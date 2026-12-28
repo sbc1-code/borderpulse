@@ -238,7 +238,7 @@ const disclosures = {
         heading: 'Sponsored listings',
         paragraphs: [
           'Local businesses can pay for a card labeled Sponsored, and some cards were placed at no charge. Every card carries the same label so it is not mistaken for a recommendation, and its links are marked as sponsored. A crossing page or guide shows at most one card, below the wait times or the guide’s answer. A city has at most one business per category. The widget has no ads.',
-          'Pages also show Google AdSense ads, including pages with a sponsored card. Google picks the ads and, on some pages, where they appear, including at the top of a page. BorderPulse does not choose or endorse them, and an ad is not a sponsored card. The privacy page explains Google’s cookies and how to opt out.',
+          'Pages also show Google AdSense ads, including pages with a sponsored card. Medical, dental and pharmacy guides show none. Google picks the ads and, on some pages, where they appear, including at the top of a page. BorderPulse does not choose or endorse them, and an ad is not a sponsored card. The privacy page explains Google’s cookies and how to opt out.',
           'A card shows facts the business gives: its name, city, the services it lists and its links. BorderPulse does not rate, rank, recommend or vet these businesses, and has not evaluated their care or service.',
         ],
       },
@@ -279,7 +279,7 @@ const disclosures = {
         heading: 'Anuncios patrocinados',
         paragraphs: [
           'Los negocios locales pueden pagar por una tarjeta con la etiqueta Patrocinado, y algunas tarjetas se publicaron sin costo. Todas llevan la misma etiqueta para que no se confundan con una recomendación, y sus enlaces se marcan como patrocinados. Cada cruce o guía muestra como máximo una tarjeta, debajo de la línea o de la respuesta de la guía. Cada ciudad tiene como máximo un negocio por categoría. El widget no tiene anuncios.',
-          'Las páginas también muestran anuncios de Google AdSense, incluso las que tienen una tarjeta patrocinada. Google elige los anuncios y, en algunas páginas, dónde aparecen, incluso arriba de la página. BorderPulse no los escoge ni los respalda, y un anuncio no es una tarjeta patrocinada. La página de privacidad explica las cookies de Google y cómo excluirte.',
+          'Las páginas también muestran anuncios de Google AdSense, incluso las que tienen una tarjeta patrocinada. Las guías médicas, dentales y de farmacia no muestran ninguno. Google elige los anuncios y, en algunas páginas, dónde aparecen, incluso arriba de la página. BorderPulse no los escoge ni los respalda, y un anuncio no es una tarjeta patrocinada. La página de privacidad explica las cookies de Google y cómo excluirte.',
           'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. BorderPulse no califica, ordena, recomienda ni verifica a estos negocios, y no ha evaluado su atención ni su servicio.',
         ],
       },
