@@ -101,6 +101,10 @@ function PlainSponsoredCard({ sponsor, placement, language }) {
         <p className="mt-3 text-xs text-slate-600 dark:text-slate-400">
           {es ? 'Espacio patrocinado. BorderPulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. BorderPulse has not evaluated this business’s care.'}
           {' '}
+          <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline hover:text-slate-900 dark:hover:text-white">
+            {es ? 'Anuncia tu negocio' : 'Feature your business'}
+          </Link>
+          {' · '}
           <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline hover:text-slate-900 dark:hover:text-white">
             {es ? 'Cómo funcionan los patrocinios' : 'How sponsorships work'}
           </Link>
@@ -220,6 +224,10 @@ function BrandedSponsoredCard({ sponsor, placement, language }) {
         <p className="mt-3 text-xs text-[var(--sp-muted)] dark:text-slate-300">
           {es ? 'Espacio patrocinado. BorderPulse no ha evaluado la atención de este negocio.' : 'Sponsored placement. BorderPulse has not evaluated this business’s care.'}
           {' '}
+          <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">
+            {es ? 'Anuncia tu negocio' : 'Feature your business'}
+          </Link>
+          {' · '}
           <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline">
             {es ? 'Cómo funcionan los patrocinios' : 'How sponsorships work'}
           </Link>

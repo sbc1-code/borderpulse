@@ -35,6 +35,10 @@ export default function SponsorsByCity() {
       <p className="mt-3 px-1 text-xs text-slate-600 dark:text-slate-400">
         {es ? 'Espacios patrocinados. BorderPulse no ha evaluado la atención de estos negocios.' : 'Sponsored placements. BorderPulse has not evaluated these businesses’ care.'}
         {' '}
+        <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline hover:text-slate-900 dark:hover:text-white">
+          {es ? 'Anuncia tu negocio' : 'Feature your business'}
+        </Link>
+        {' · '}
         <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline hover:text-slate-900 dark:hover:text-white">
           {es ? 'Cómo funcionan los patrocinios' : 'How sponsorships work'}
         </Link>

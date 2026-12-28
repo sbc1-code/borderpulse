@@ -3,6 +3,11 @@
 ## 2026-12-28 - Laredo camera guide snippets match what people search (EN/ES)
 
 - The Laredo bridge camera guides now lead with "Laredo bridge cameras today" and "Cámaras de los puentes de Laredo hoy", name all four bridges and both sides, and say the CBP wait sits beside each. Search Console, 28 days to Dec 26: camera queries for Laredo drew about 8,200 impressions at position 9.4 and 12 clicks (0.15%). Read it again 28 days after merge.
+## 2026-12-28 - Self-serve listings are back (EN/ES)
+
+- Businesses can again pick an open city and category and pay $99 a month through Stripe, with no call: /feature-your-business/ and /anunciate/, the media kits, and the open-spot buttons on the five sponsor city pages are restored from Dec 25. Each spot keeps its one-sale Stripe link, so it cannot be sold twice.
+- About, disclosures and privacy say listings can be paid and that some pages show one Google ad. The Google ad spots from Dec 28 are unchanged.
+- Still off: sponsor outreach and the clinic request form.
 
 ## 2026-12-28 - Google ads switched on (EN/ES)
 
