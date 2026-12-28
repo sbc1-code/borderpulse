@@ -206,7 +206,7 @@ export default function Blog() {
         </ul>
       )}
 
-      {GoogleAdBanner && <Suspense fallback={null}><GoogleAdBanner language={lang} className="mt-8" /></Suspense>}
+      {GoogleAdBanner && <Suspense fallback={null}><GoogleAdBanner language={language} className="mt-8" /></Suspense>}
     </div>
   );
 }
