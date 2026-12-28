@@ -10,6 +10,7 @@ const CrossingPhotoCard = React.lazy(() => import('@/components/dashboard/Crossi
 const CrossingCameras = React.lazy(() => import('@/components/dashboard/CrossingCameras'));
 // The embed dialog brings the dialog library with it; load it on first use.
 const EmbedSnippetModal = React.lazy(() => import('@/components/dashboard/EmbedSnippetModal'));
+const GoogleAdBanner = GOOGLE_ADS_ENABLED ? React.lazy(() => import('@/components/ads/GoogleAdBanner')) : null;
 // The FAQ answers near the end of the page load on demand (crossing page JS budget).
 // If the chunk cannot load, the list is left out rather than the page failing.
 const CrossingFaq = React.lazy(() => importWithRetry(() => import('@/components/crossing/CrossingFaq'))
@@ -38,6 +39,7 @@ import { pickLightestHour } from '@/lib/recommendations';
 import { track } from '@/lib/analytics';
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { sponsorForPort } from '@/lib/sponsors';
+import { GOOGLE_ADS_ENABLED } from '@/lib/googleAds';
 import { cityReportName, reportCityForSlug } from '@/lib/reportCities';
 import { planLinks } from '@/lib/planLinks';
 import { SOUTHBOUND_GUIDE } from '@/lib/southboundGuides';
@@ -838,6 +840,12 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
           {sponsor && (
             <div className="order-4 [&>aside]:my-0">
               <SponsoredCard sponsor={sponsor} placement={`crossing-${canonicalSlug}`} language={language} />
+            </div>
+          )}
+          {/* Same spot as a sponsor card, and only where there is none: one per page. */}
+          {!sponsor && GoogleAdBanner && (
+            <div className="order-4 empty:hidden">
+              <Suspense fallback={null}><GoogleAdBanner language={language} className="my-0" /></Suspense>
             </div>
           )}
 

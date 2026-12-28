@@ -33,8 +33,8 @@ export function privacyParagraphs(lang = 'en') {
 // Sections added Dec 1, 2026: who handles data, U.S. state rights, Europe,
 // retention, children, requests and changes. Describe what runs today.
 export const PRIVACY_UPDATED = {
-  en: 'Updated: December 26, 2026.',
-  es: 'Actualizado: 26 de diciembre de 2026.',
+  en: 'Updated: December 28, 2026.',
+  es: 'Actualizado: 28 de diciembre de 2026.',
 };
 
 const rightsSections = [
@@ -85,13 +85,13 @@ const rightsSections = [
       en: [
         'In the last 12 months, hosting, analytics and advertising services may have received IP addresses, browser and device details, pages viewed, actions on the site and approximate locations inferred from IP addresses. If you emailed a clinic request, BorderPulse received your contact details and the request. We use it to answer you and, with your consent, to pass it to a clinic.',
         'Before the December 16, 2026 update, opening a clinic email draft could send the guide, treatment category, timing and preferred reply method to Umami even if you never sent the email. That event excluded your name, phone number and note. The update stopped these events. Earlier records may still exist.',
-        'BorderPulse does not sell personal information for money. Until December 17, 2026, a third-party ad network could collect identifiers and browsing data for advertising. California and some other states may treat this as a "sale" or "sharing" of personal information. BorderPulse does not use information from clinic requests for advertising.',
+        'BorderPulse does not sell personal information for money. Until December 17, 2026, a third-party ad network could collect identifiers and browsing data for advertising. Since December 28, 2026, Google AdSense can do the same on pages that show a Google ad. California and some other states may treat this as a "sale" or "sharing" of personal information. BorderPulse does not use information from clinic requests for advertising.',
         'You can ask to know, delete or correct personal information BorderPulse holds about you, and you will not be treated differently for asking. See How to make a request below.',
       ],
       es: [
         'En los últimos 12 meses, los servicios de alojamiento, analítica y publicidad pueden haber recibido direcciones IP, datos del navegador y dispositivo, páginas visitadas, acciones en el sitio y ubicaciones aproximadas deducidas de las direcciones IP. Si enviaste una solicitud por correo, BorderPulse recibió tus datos de contacto y la solicitud. Los usamos para responderte y, con tu consentimiento, pasar la solicitud a una clínica.',
         'Antes de la actualización del 16 de diciembre de 2026, abrir un borrador de correo para una clínica podía enviar a Umami la guía, el tipo de tratamiento, el plazo y el medio de respuesta aunque no enviaras el correo. Ese evento no incluía tu nombre, teléfono ni nota. La actualización desactivó esos eventos. Es posible que aún existan registros anteriores.',
-        'BorderPulse no vende información personal a cambio de dinero. Hasta el 17 de diciembre de 2026, una red publicitaria externa podía recopilar identificadores y datos de navegación para publicidad. California y otros estados pueden considerar esto una "venta" o un "intercambio" de información personal. BorderPulse no usa la información de las solicitudes a clínicas para publicidad.',
+        'BorderPulse no vende información personal a cambio de dinero. Hasta el 17 de diciembre de 2026, una red publicitaria externa podía recopilar identificadores y datos de navegación para publicidad. Desde el 28 de diciembre de 2026, Google AdSense puede hacer lo mismo en las páginas que muestran un anuncio de Google. California y otros estados pueden considerar esto una "venta" o un "intercambio" de información personal. BorderPulse no usa la información de las solicitudes a clínicas para publicidad.',
         'Puedes pedir conocer, borrar o corregir la información personal que BorderPulse tenga sobre ti, y no recibirás un trato distinto por pedirlo. Consulta Cómo hacer una solicitud, más abajo.',
       ],
     },
@@ -101,11 +101,11 @@ const rightsSections = [
     heading: { en: 'Do not sell or share my info', es: 'No vender ni compartir mis datos' },
     paragraphs: {
       en: [
-        'You can save an opt-out on this device and browser until you clear site data or change your choice. Local business cards appear independently of this setting. They do not load an ad network script.',
+        'You can save an opt-out on this device and browser until you clear site data or change your choice. It keeps the Google ad script from loading. Local business cards appear independently of this setting. They do not load an ad network script.',
         'If your browser sends a Global Privacy Control (GPC) signal, BorderPulse treats it as the same opt-out.',
       ],
       es: [
-        'Puedes guardar tu preferencia de exclusión en este dispositivo y navegador hasta que borres los datos del sitio o cambies tu elección. Las tarjetas de negocios locales se muestran independientemente de esta opción y no cargan código de redes publicitarias.',
+        'Puedes guardar tu preferencia de exclusión en este dispositivo y navegador hasta que borres los datos del sitio o cambies tu elección. Evita que se cargue el código de anuncios de Google. Las tarjetas de negocios locales se muestran independientemente de esta opción y no cargan código de redes publicitarias.',
         'Si tu navegador envía una señal de Global Privacy Control (GPC), BorderPulse la trata como la misma elección.',
       ],
     },

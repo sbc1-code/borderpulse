@@ -551,3 +551,8 @@ html, body {
    One notch darker in light mode (4.75:1); dark mode keeps the stock value. */
 :root { --color-slate-500: #5e7088; }
 .dark { --color-slate-500: #62748e; }
+
+/* A Google spot with no ad to show folds away instead of leaving an empty labeled box. */
+aside[data-google-ad]:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}

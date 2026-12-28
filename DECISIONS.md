@@ -12,6 +12,10 @@ Search Console (Dec 17) had 211 pages discovered but never crawled, and the firs
 
 Owner, 2026-12-22, for privacy: no personal name or hometown on the site. Reviewed guides keep the "reviewed before publishing" disclosure; the byline and BlogPosting author are BorderPulse.
 
+## 2026-12-28 · Google ads on, set and forget
+
+Owner, 2026-12-28, after Google approved the site: "Set up the ad slots", "but still keep it not something that eats my time or is expected to be a biz". So Google AdSense runs with no upkeep: manual units only (Auto ads stays off in the AdSense account, because it can place ads at the top), one ad per page at most, never at the top and never on a page with a local business card. Spots: bottom of home, the card spot on crossing pages, after the next-step box on non-medical guides. Medical guides stay ad-free so Google cannot put a rival clinic or a health ad beside the advice. No revenue reporting, routine or monitoring is added. Partially amends 2026-12-17 (no network refill) for Google only.
+
 ## 2026-12-26 · The site has to run unattended
 
 Owner decision: no recurring work on BorderPulse. Anything that promises or needs a person is automated or removed, so the clinic request form is gone. The daily publication no longer stops on a new dependency advisory, because it rebuilds dependencies that are already live and stopping only makes the data stale (this happened Oct 3 to 6). The data gates still stop a bad publication. Still needs a person: renewing the scheduler key by 2027-12-20 (without it the GitHub cron keeps refreshing, less punctually) and keeping the domain paid.

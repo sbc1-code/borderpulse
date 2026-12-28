@@ -218,6 +218,7 @@ const disclosures = {
         heading: 'Local business cards',
         paragraphs: [
           'BorderPulse does not sell listings. The cards on the site today were placed at no charge for businesses the operator knows, and they carry the label Sponsored so they are not mistaken for a recommendation. Their links are marked as sponsored. Cards sit below the wait times or the guide’s answer. The widget has no ads.',
+          'Some pages without a card show one Google AdSense ad, labeled Advertisement. Google picks the ad; BorderPulse does not choose or endorse it, and it never sits at the top of a page or next to a card. The privacy page explains Google’s cookies and how to opt out.',
           'A card shows facts the business gives: its name, city, the services it lists and its links. BorderPulse does not rate, rank, recommend or vet these businesses, and has not evaluated their care or service.',
         ],
       },
@@ -258,6 +259,7 @@ const disclosures = {
         heading: 'Tarjetas de negocios locales',
         paragraphs: [
           'BorderPulse no vende espacios. Las tarjetas que hoy aparecen en el sitio se publicaron sin costo para negocios que el operador conoce, y llevan la etiqueta Patrocinado para que no se confundan con una recomendación. Sus enlaces se marcan como patrocinados. Las tarjetas van debajo de la línea o de la respuesta de la guía. El widget no tiene anuncios.',
+          'Algunas páginas sin tarjeta muestran un anuncio de Google AdSense, con la etiqueta Publicidad. Google elige el anuncio; BorderPulse no lo escoge ni lo respalda, y nunca va arriba de la página ni junto a una tarjeta. La página de privacidad explica las cookies de Google y cómo excluirte.',
           'La tarjeta muestra datos que da el negocio: nombre, ciudad, los servicios que anuncia y sus enlaces. BorderPulse no califica, ordena, recomienda ni verifica a estos negocios, y no ha evaluado su atención ni su servicio.',
         ],
       },

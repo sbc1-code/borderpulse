@@ -10,10 +10,10 @@ test('the public app and guides contain no network banners, diagnostics or redir
     const folder = new URL(directory, root);
     for (const name of fs.readdirSync(folder, { recursive: true })) {
       if (!/\.(jsx?|mdx|mjs|yml)$/.test(name)) continue;
-      // Google preparation stays off; its one mount point is checked below.
+      // Google's own files and its three mount points are checked below.
       if (['lib/googleAds.js', 'components/ads/GoogleAdBanner.jsx'].includes(name)) continue;
       let source = fs.readFileSync(new URL(name, folder), 'utf8');
-      if (name === 'pages/Dashboard.jsx') source = source.replaceAll('GoogleAdBanner', '');
+      if (['pages/Dashboard.jsx', 'pages/CrossingDetail.jsx', 'pages/BlogPost.jsx'].includes(name)) source = source.replaceAll('GoogleAdBanner', '');
       assert.ok(!retired.test(source), directory + name);
     }
   }
@@ -22,12 +22,30 @@ test('the public app and guides contain no network banners, diagnostics or redir
   }
 });
 
-test('Google ads have one flag-gated spot, below the crossings on the home page', () => {
-  const dashboard = fs.readFileSync(new URL('src/pages/Dashboard.jsx', root), 'utf8');
-  assert.match(dashboard, /const GoogleAdBanner = GOOGLE_ADS_ENABLED \? /);
-  assert.equal(dashboard.match(/<GoogleAdBanner\b/g).length, 1);
+test('Google ads have one flag-gated spot per page, never beside a sponsor card', () => {
+  const read = (name) => fs.readFileSync(new URL(name, root), 'utf8');
+  for (const page of ['Dashboard', 'CrossingDetail', 'BlogPost']) {
+    const source = read(`src/pages/${page}.jsx`);
+    assert.match(source, /const GoogleAdBanner = GOOGLE_ADS_ENABLED \? /, page);
+    assert.equal(source.match(/<GoogleAdBanner\b/g).length, 1, page);
+  }
+  const dashboard = read('src/pages/Dashboard.jsx');
   const spot = dashboard.indexOf('<GoogleAdBanner');
-  assert.ok(spot > dashboard.indexOf('<PopularCrossings') && spot < dashboard.indexOf('<AboutFooter'));
+  assert.ok(spot > dashboard.indexOf('<PopularCrossings') && spot < dashboard.indexOf('<AboutFooter'), 'home: bottom of the page');
+  const crossing = read('src/pages/CrossingDetail.jsx');
+  assert.match(crossing, /\{!sponsor && GoogleAdBanner && \(\s*<div className="order-4/, 'crossing: the sponsor card spot, only without a sponsor');
+  const guide = read('src/pages/BlogPost.jsx');
+  assert.match(guide, /GoogleAdBanner && guideTakesGoogleAd\(slug, fm\.tags\)/, 'guide: only where guideTakesGoogleAd allows');
+  assert.ok(guide.indexOf('<GoogleAdBanner') > guide.indexOf('{Body && <Body />}'), 'guide: after the body');
+});
+
+test('a guide with a card, a city block or a medical topic gets no Google ad', async () => {
+  const { guideTakesGoogleAd } = await import('../src/lib/guideAds.js');
+  const day = '2026-12-19';
+  assert.equal(guideTakesGoogleAd('coming-back-from-juarez-to-el-paso', [], day), false, 'sponsored guide');
+  assert.equal(guideTakesGoogleAd('bringing-prescription-medication-back-from-mexico', [], day), false, 'city block guide');
+  assert.equal(guideTakesGoogleAd('any-guide', ['dental'], day), false, 'medical guide');
+  assert.equal(guideTakesGoogleAd('sentri-vs-global-entry', ['sentri'], day), true);
 });
 
 test('a direct listing keeps referral attribution and empty inventory has no fallback', () => {

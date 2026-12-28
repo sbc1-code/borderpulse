@@ -1,12 +1,22 @@
-// Activation requires Google site approval, published CMP messages and owner OK.
-export const GOOGLE_ADS_ENABLED = false;
+// On since 2026-12-28 (site approved by Google, owner's go-ahead). Setting this
+// to false removes every Google ad and its script at the next deploy.
+export const GOOGLE_ADS_ENABLED = true;
 export const GOOGLE_PUBLISHER = 'ca-pub-7889422382615234';
 export const GOOGLE_SLOT = '2612112583';
+
+// Pages that may carry the one Google spot: home, crossing pages and single
+// guides. Embeds, tools, city pages, legal pages and previews never do.
+const AD_PATHS = [
+  /^\/(es\/?)?$/,
+  /^\/Dashboard\/?$/,
+  /^\/(crossing|cruce)\/[a-z0-9-]+\/?$/,
+  /^\/blog\/[a-z0-9-]+\/?$/,
+];
 
 export function googleAdsAllowed(location, enabled = GOOGLE_ADS_ENABLED) {
   return enabled && location?.protocol === 'https:'
     && ['borderpulse.com', 'www.borderpulse.com'].includes(location.hostname)
-    && ['/', '/Dashboard', '/Dashboard/'].includes(location.pathname);
+    && AD_PATHS.some((path) => path.test(location.pathname));
 }
 
 // Google's published Privacy & messaging messages are delivered by this tag.
