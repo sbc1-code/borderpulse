@@ -52,13 +52,15 @@ const rightsSections = [
   },
   {
     id: 'health-data',
-    heading: { en: 'Health information in clinic requests', es: 'Información de salud en solicitudes a clínicas' },
+    heading: { en: 'Consumer health data', es: 'Datos de salud del consumidor' },
     paragraphs: {
       en: [
+        'Reading a page is not shared as health information. Medical, dental and pharmacy guides show no Google ads and load no ad code. The visit counter (Umami) uses no cookies and does not identify you. BorderPulse does not collect, sell or use consumer health data for advertising.',
         'The treatment you named in a past clinic request can be health information, and some U.S. states, such as Washington and Nevada, treat it as consumer health data. BorderPulse received it only if you sent a request. It is used only to answer that request, and is passed to a clinic only if you checked the consent box on the form. The clinic is an independent business that answers under its own privacy notice, and it may be one whose card appears on BorderPulse. BorderPulse does not sell this information or use it for advertising.',
         'You can withdraw your consent, or ask to see or delete your request, by emailing hello@borderpulse.com. Withdrawing stops BorderPulse from passing on your request; a clinic that already received it keeps its own copy under its own policies.',
       ],
       es: [
+        'Leer una página no se comparte como información de salud. Las guías médicas, dentales y de farmacia no muestran anuncios de Google ni cargan código de anuncios. El contador de visitas (Umami) no usa cookies y no te identifica. BorderPulse no recopila, vende ni usa datos de salud del consumidor para publicidad.',
         'El tratamiento que mencionaste en una solicitud anterior a una clínica puede ser información de salud, y algunos estados de EE. UU., como Washington y Nevada, la consideran datos de salud del consumidor. En México es un dato personal sensible. BorderPulse la recibió solo si enviaste una solicitud. Se usa solo para atenderla y se pasa a una clínica solo si marcaste la casilla de consentimiento del formulario. La clínica es un negocio independiente que responde bajo su propio aviso de privacidad, y puede ser uno de los que tienen tarjeta en BorderPulse. BorderPulse no vende esta información ni la usa para publicidad.',
         'Puedes retirar tu consentimiento, o pedir ver o borrar tu solicitud, escribiendo a hello@borderpulse.com. Al retirarlo, BorderPulse deja de pasar tu solicitud; una clínica que ya la recibió guarda su propia copia según sus propias políticas.',
       ],

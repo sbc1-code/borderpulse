@@ -1,5 +1,9 @@
 # DECISIONS
 
+## 2026-12-28 · Footer and legal pages say what a lawsuit would test
+
+Owner, 2026-12-28: "Basically i want all the legal and footer shit on point", after "Just make sure we dont get sued". The footer now names the site as independent of CBP and any government agency on every page (impersonation of a government source is the clearest risk for a border-wait site). The privacy notice's health section covers page visits, not only old clinic requests, because Washington's My Health My Data Act lets people sue over health data collected through ad tracking. Sponsor terms bar result or cure claims and pharmacy cards that offer shipping to the U.S. or prescription medicine without a prescription, since the site could be named alongside a sponsor for its ad.
+
 ## 2026-12-28 · Every main page gets one Google spot, beside at most one sponsor card
 
 Owner, 2026-12-28, after turning on Auto ads in AdSense: "ads in place of a sponsor. If a sponsor buys a slot, they buy the slot. Or both, honestly ... people can handle it. But just one ad slot and one sponsor slot, so like we also don't just like spam." Asked about Auto ads placing ads at the top: "Its fine honestly". So home, crossing pages, guides, the guide list, best-time and city pages each carry one manual Google spot. On a crossing page it takes the card spot when there is no sponsor and moves to the end of the page when there is one. Medical guides included. Auto ads can add Google-placed ads on top of that; the owner accepted it. Disclosures say Google picks the ads and can place some at the top. Replaces the "no ad beside a card" and "never at the top" parts of the earlier 2026-12-28 Google ads decision. Sponsor terms now also say there is no promised result and that the sponsor owns its licenses and claims (owner: "Just make sure we dont get sued").

@@ -97,6 +97,7 @@ const terms = {
           'Sponsored listings are billed monthly through Stripe at the price shown on the Feature your business page when you buy. Each listing is reviewed before it goes live; if it is not approved, the payment is refunded.',
           'A sponsor can cancel at any time by emailing hello@borderpulse.com. Cancelling stops the next renewal, and the listing stays up through the month already paid. BorderPulse may remove a listing that is inaccurate, misleading or unlawful, or that breaks these terms.',
           'BorderPulse does not promise any number of views, clicks, calls, patients or sales. The sponsor is responsible for its own licenses and permits, its prices and claims, the services it provides and everything its card says. BorderPulse can decline a listing, and refunds the payment when it does.',
+          'Health businesses cannot promise results or cures on their card. A pharmacy card shows the store, its hours and its links; it cannot offer to ship medicine to the United States or to sell prescription medicine without a prescription.',
           'BorderPulse has no paid plans for visitors today.',
         ],
       },
@@ -195,6 +196,7 @@ const terms = {
           'Los anuncios patrocinados se cobran cada mes con Stripe al precio que muestra la página Anuncia tu negocio al momento de la compra. Cada anuncio se revisa antes de publicarse; si no se aprueba, se reembolsa el pago.',
           'Un patrocinador puede cancelar en cualquier momento escribiendo a hello@borderpulse.com. Al cancelar se detiene la siguiente renovación y el anuncio sigue publicado durante el mes ya pagado. BorderPulse puede retirar un anuncio inexacto, engañoso o ilegal, o que no cumpla estos términos.',
           'BorderPulse no promete un número de vistas, clics, llamadas, pacientes ni ventas. El patrocinador es responsable de sus licencias y permisos, sus precios y afirmaciones, los servicios que presta y todo lo que dice su tarjeta. BorderPulse puede rechazar un anuncio y, si lo hace, reembolsa el pago.',
+          'Los negocios de salud no pueden prometer resultados ni curas en su tarjeta. La tarjeta de una farmacia muestra la tienda, su horario y sus enlaces; no puede ofrecer enviar medicamentos a Estados Unidos ni vender medicamentos de receta sin receta.',
           'BorderPulse no tiene planes de pago para visitantes hoy.',
         ],
       },
@@ -231,7 +233,7 @@ const disclosures = {
     title: 'Ads, sponsors and AI disclosure | BorderPulse',
     description: 'How local sponsorships work on BorderPulse, how wait times stay independent and how we use AI to write guides.',
     h1: 'How BorderPulse is paid for and made',
-    intro: 'BorderPulse is free to use. Local businesses can sponsor a listing. This page explains how we label listings, keep wait data independent and write our guides.',
+    intro: 'BorderPulse is free to use. Local businesses can sponsor a listing, and pages show Google ads. This page explains how we label listings and ads, keep wait data independent and write our guides.',
     sections: [
       {
         id: 'sponsored',
@@ -272,7 +274,7 @@ const disclosures = {
     title: 'Avisos sobre publicidad, patrocinios e IA | BorderPulse',
     description: 'Cómo funcionan los patrocinios locales en BorderPulse, cómo se mantienen independientes los datos de la línea y cómo usamos la IA al redactar las guías.',
     h1: 'Cómo se paga y se hace BorderPulse',
-    intro: 'BorderPulse es gratis. Los negocios locales pueden patrocinar un espacio. Aquí explicamos cómo identificamos los anuncios, mantenemos independientes los datos de la línea y redactamos las guías.',
+    intro: 'BorderPulse es gratis. Los negocios locales pueden patrocinar un espacio, y las páginas muestran anuncios de Google. Aquí explicamos cómo identificamos los anuncios, mantenemos independientes los datos de la línea y redactamos las guías.',
     sections: [
       {
         id: 'sponsored',
