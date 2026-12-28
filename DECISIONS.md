@@ -1,8 +1,8 @@
 # DECISIONS
 
-## 2026-12-28 · A page without a sponsor card gets a Google ad
+## 2026-12-28 · Every main page gets one Google spot, beside at most one sponsor card
 
-Owner, 2026-12-28, after turning on Auto ads in AdSense: "Sponsored slot takes the priority", and where there is no sponsor, "let's put in an ad, or ... an ad at the bottom". Asked about Auto ads placing ads at the top: "Its fine honestly". So the one manual Google spot now also sits at the bottom of the guide list, best-time pages and city pages, and medical guides without a card get the after-body spot. A page that shows a local business card still gets no manual Google spot. Disclosures say Google picks the ads and can place some at the top. Replaces the medical-guide exclusion and the "never at the top" wording of the 2026-12-28 Google ads decision. Sponsor terms now also say there is no promised result and that the sponsor owns its licenses and claims (owner: "Just make sure we dont get sued").
+Owner, 2026-12-28, after turning on Auto ads in AdSense: "ads in place of a sponsor. If a sponsor buys a slot, they buy the slot. Or both, honestly ... people can handle it. But just one ad slot and one sponsor slot, so like we also don't just like spam." Asked about Auto ads placing ads at the top: "Its fine honestly". So home, crossing pages, guides, the guide list, best-time and city pages each carry one manual Google spot. On a crossing page it takes the card spot when there is no sponsor and moves to the end of the page when there is one. Medical guides included. Auto ads can add Google-placed ads on top of that; the owner accepted it. Disclosures say Google picks the ads and can place some at the top. Replaces the "no ad beside a card", medical-guide exclusion and "never at the top" parts of the earlier 2026-12-28 Google ads decision. Sponsor terms now also say there is no promised result and that the sponsor owns its licenses and claims (owner: "Just make sure we dont get sued").
 
 ## 2026-12-28 · Self-serve listings come back, nothing else that needs a person
 

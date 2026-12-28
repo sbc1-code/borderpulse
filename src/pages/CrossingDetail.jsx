@@ -842,9 +842,10 @@ export default function CrossingDetail({ forcedLang = null } = {}) {
               <SponsoredCard sponsor={sponsor} placement={`crossing-${canonicalSlug}`} language={language} />
             </div>
           )}
-          {/* Same spot as a sponsor card, and only where there is none: one per page. */}
-          {!sponsor && GoogleAdBanner && (
-            <div className="order-4 empty:hidden">
+          {/* One Google spot per page: in the card spot when there is no sponsor,
+              at the end of the page when a sponsor card holds that spot. */}
+          {GoogleAdBanner && (
+            <div className={`${sponsor ? 'order-last' : 'order-4'} empty:hidden`}>
               <Suspense fallback={null}><GoogleAdBanner language={language} className="my-0" /></Suspense>
             </div>
           )}

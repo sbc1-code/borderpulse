@@ -1,8 +1,8 @@
 # CHANGELOG
 
-## 2026-12-28 - Google ads on every page without a sponsor; sponsor terms tightened (EN/ES)
+## 2026-12-28 - One Google spot on every main page; sponsor terms tightened (EN/ES)
 
-- One Google spot at the bottom of the guide list, best-time pages without a card and city pages without a card. Medical guides without a card now take the spot after the guide too. Pages with a local business card are unchanged.
+- One Google spot on every main page: the guide list, best-time and city pages get one at the bottom, every guide gets one after the text (medical guides too), and a crossing page with a sponsor card shows it at the end of the page instead of the card spot. At most one sponsor card and one manual Google spot per page.
 - Disclosures, About and the privacy notice say Google picks the ads and can place some at the top (Auto ads is on).
 - Terms for sponsors: no promised views, clicks, calls or patients; the sponsor owns its licenses, prices, claims and services; BorderPulse can decline a listing and refunds it.
 

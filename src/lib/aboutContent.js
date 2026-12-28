@@ -41,7 +41,7 @@ export const ABOUT_CONTENT = {
         id: 'funding',
         heading: 'How it is paid for',
         paragraphs: [
-          'Local businesses can sponsor labeled listings below the wait times, and pages without one show Google ads. Neither changes a wait, a forecast or the order of crossings.',
+          'Local businesses can sponsor labeled listings below the wait times, and pages show Google ads. Neither changes a wait, a forecast or the order of crossings.',
         ],
       },
       {
@@ -91,7 +91,7 @@ export const ABOUT_CONTENT = {
         id: 'funding',
         heading: 'Cómo se paga',
         paragraphs: [
-          'Los negocios locales pueden contratar espacios identificados como patrocinados debajo de los tiempos de espera, y las páginas sin patrocinio muestran anuncios de Google. Ninguno cambia la línea, los pronósticos ni el orden de los cruces.',
+          'Los negocios locales pueden contratar espacios identificados como patrocinados debajo de los tiempos de espera, y las páginas muestran anuncios de Google. Ninguno cambia la línea, los pronósticos ni el orden de los cruces.',
         ],
       },
       {

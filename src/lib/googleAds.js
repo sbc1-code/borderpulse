@@ -6,7 +6,7 @@ export const GOOGLE_SLOT = '2612112583';
 
 // Pages that may carry the one Google spot: home, crossing pages, guides and the
 // guide list, best-time pages and city pages. Embeds, tools, legal pages and
-// previews never do. A page with a local business card shows no Google spot.
+// previews never do. A page shows at most one Google spot and one business card.
 const AD_PATHS = [
   /^\/(es\/?)?$/,
   /^\/Dashboard\/?$/,
