@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, X } from 'lucide-react';
 import { listPosts, pillarLabel } from '@/lib/blog-runtime';
 import { resetPageMeta, updatePageMeta } from '@/lib/seo';
 import { usePersistentLanguage } from '@/lib/useLanguage';
+import { GOOGLE_ADS_ENABLED } from '@/lib/googleAds';
+// One Google spot at the bottom of the guide list.
+const GoogleAdBanner = GOOGLE_ADS_ENABLED ? React.lazy(() => import('@/components/ads/GoogleAdBanner')) : null;
 
 const PILLARS = ['crossing-guides', 'data-analysis', 'policy-programs', 'traveler-tips'];
 
@@ -203,6 +206,7 @@ export default function Blog() {
         </ul>
       )}
 
+      {GoogleAdBanner && <Suspense fallback={null}><GoogleAdBanner language={lang} className="mt-8" /></Suspense>}
     </div>
   );
 }

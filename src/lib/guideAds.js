@@ -1,9 +1,8 @@
 import { sponsorForGuide, sponsorsByCityForGuide } from './sponsors.js';
-import { isMedicalGuide } from './medicalGuide.js';
 
-// One Google spot after a guide and its next step. Never on a guide that
-// carries a local business card, and never on a medical guide, where Google
-// could show a rival clinic beside the card or a health ad beside the advice.
+// One Google spot after a guide and its next step, on every guide that carries
+// no local business card (owner, 2026-12-28: the sponsor takes priority, and a
+// page without one gets an ad). Medical guides without a card included.
 export function guideTakesGoogleAd(slug, tags, today) {
-  return !sponsorForGuide(slug, today) && sponsorsByCityForGuide(slug, today).length === 0 && !isMedicalGuide(tags);
+  return !sponsorForGuide(slug, today) && sponsorsByCityForGuide(slug, today).length === 0;
 }

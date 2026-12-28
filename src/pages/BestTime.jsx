@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { Suspense, useEffect, useMemo, useState } from 'react';
 import { useParams, useSearchParams, Link, Navigate } from 'react-router-dom';
 import { ArrowLeft, Clock, Sparkles } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,10 @@ import { isSparseCell } from '@/lib/aggregates';
 import { pickLightestHour } from '@/lib/recommendations';
 import { DEFAULT_LANE, laneLabel, normalizeLane, withLane } from '@/lib/laneContext';
 import PortSponsor from '@/components/sponsors/PortSponsor';
+import { sponsorForPort } from '@/lib/sponsors';
+import { GOOGLE_ADS_ENABLED } from '@/lib/googleAds';
+// One Google spot at the bottom, only where no local business card shows.
+const GoogleAdBanner = GOOGLE_ADS_ENABLED ? React.lazy(() => import('@/components/ads/GoogleAdBanner')) : null;
 
 const DAY_LABELS = {
   en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
@@ -577,6 +581,9 @@ export default function BestTime() {
           ? ' · Patterns derived from 30-day rolling standard-passenger sample.'
           : ' · Patrones de auto estándar derivados de una muestra rotativa de 30 días.'}
       </footer>
+      {GoogleAdBanner && !sponsorForPort(crossing.port_number) && (
+        <Suspense fallback={null}><GoogleAdBanner language={language} /></Suspense>
+      )}
     </div>
   );
 }

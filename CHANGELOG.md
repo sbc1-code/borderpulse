@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 - Google ads on every page without a sponsor; sponsor terms tightened (EN/ES)
+
+- One Google spot at the bottom of the guide list, best-time pages without a card and city pages without a card. Medical guides without a card now take the spot after the guide too. Pages with a local business card are unchanged.
+- Disclosures, About and the privacy notice say Google picks the ads and can place some at the top (Auto ads is on).
+- Terms for sponsors: no promised views, clicks, calls or patients; the sponsor owns its licenses, prices, claims and services; BorderPulse can decline a listing and refunds it.
+
 ## 2026-12-28 - Laredo camera guide snippets match what people search (EN/ES)
 
 - The Laredo bridge camera guides now lead with "Laredo bridge cameras today" and "Cámaras de los puentes de Laredo hoy", name all four bridges and both sides, and say the CBP wait sits beside each. Search Console, 28 days to Dec 26: camera queries for Laredo drew about 8,200 impressions at position 9.4 and 12 clicks (0.15%). Read it again 28 days after merge.
