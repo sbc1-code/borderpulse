@@ -114,8 +114,8 @@ test('each prerendered page preloads the route module App.jsx renders there', ()
     '/embed/city/tijuana/': ['EmbedCity'], '/embed/san-ysidro/': ['Embed'],
     '/atlas/': ['Atlas'], '/es/atlas/': ['Atlas'], '/widget/': ['WidgetGuide'], '/es/widget/': ['WidgetGuide'],
     '/about/': ['About'], '/methodology/': ['Methodology'], '/metodologia/': ['Methodology'],
-    '/privacy/': ['Privacy'], '/privacidad/': ['Privacy'], '/terms/': ['Legal'], '/terminos/': ['Legal'], '/disclosures/': ['Legal'], '/avisos/': ['Legal'], '/accessibility/': ['Legal'], '/accesibilidad/': ['Legal'],
-    '/corridor/san-diego-tijuana/': [], '/feature-your-business/': [], '/anunciate/': [], '/snapshot/': [],
+    '/privacy/': ['Privacy'], '/privacidad/': ['Privacy'], '/terms/': ['Legal'], '/terminos/': ['Legal'], '/disclosures/': ['Legal'], '/avisos/': ['Legal'], '/accessibility/': ['Legal'], '/accesibilidad/': ['Legal'], '/feature-your-business/': ['FeatureBusiness'], '/anunciate/': ['FeatureBusiness'],
+    '/corridor/san-diego-tijuana/': [], '/snapshot/': [],
   };
   for (const [path, expected] of Object.entries(cases)) assert.deepEqual(routeModulesFor(path), expected, path);
   // Every module named above is still a lazy route in App.jsx.

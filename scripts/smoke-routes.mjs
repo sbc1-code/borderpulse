@@ -22,7 +22,7 @@ import { checkSantaTeresaActions } from './check-santa-teresa-actions.mjs';
 import { checkHiddenCrossings } from './check-hidden-crossings.mjs';
 import { checkReportTimes } from './check-report-times.mjs';
 import { checkDirectSponsors } from './check-direct-sponsors.mjs';
-import { checkListingCards } from './check-listing-cards.mjs';
+import { checkSponsorExample } from './check-sponsor-example.mjs';
 import { assertNoGlobalFaq, checkBuiltFaqScope, checkFaqNavigation } from './check-faq-scope.mjs';
 import { checkBuiltHreflangs, checkHreflangNavigation } from './check-hreflang.mjs';
 import { checkDocumentLanguage } from './check-document-language.mjs';
@@ -451,7 +451,7 @@ async function main() {
     try {
       await sponsorPage.route('**/*', route => new URL(route.request().url()).origin === baseUrl.origin
         ? route.continue() : route.abort());
-      await checkListingCards(sponsorPage, baseUrl);
+      await checkSponsorExample(sponsorPage, baseUrl);
     } finally {
       await sponsorPage.close();
     }

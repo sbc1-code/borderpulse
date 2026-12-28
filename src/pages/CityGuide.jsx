@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Plus } from 'lucide-react';
 import { updatePageMeta, resetPageMeta } from '@/lib/seo';
 import { track } from '@/lib/analytics';
 import { bridgeCameraGuide } from '@/lib/cityShortcuts';
@@ -9,19 +9,25 @@ import { FRESHNESS, fetchLabel, freshnessOf, reportTimeLabel } from '@/lib/trust
 import SponsoredCard from '@/components/sponsors/SponsoredCard';
 import { cityGuideLinks } from '@/lib/crossingGuides';
 import TripGuideLinks from '@/components/TripGuideLinks';
-import { CATEGORIES, sponsorFor } from '@/lib/sponsors';
+import { CATEGORIES, LISTING_PRICE_USD, checkoutFor, sponsorFor } from '@/lib/sponsors';
 import {
   REPORT_CITIES, cityBestHours, cityReportMeta, cityReportRows, cityTypicalNow, formatHourLabel, reportCityById, reportDateLabel,
   shortestStandard, shortestSummary, weekdayPlural,
 } from '@/lib/cityReports';
 
 // One page per border city. The answer comes first: what CBP reports right now
-// for every crossing from that city, by lane. A city with a local business card
-// then shows it below the report, labeled.
+// for every crossing from that city, by lane. Sponsor cities then list local
+// businesses by category, with one labeled listing per category.
 
 export function cityMeta(city, es) {
   const { title, desc } = cityReportMeta(city, es ? 'es' : 'en');
   return { title, desc };
+}
+
+function checkoutHref(slot) {
+  const u = new URL(checkoutFor(slot));
+  u.searchParams.set('client_reference_id', slot);
+  return u.toString();
 }
 
 export default function CityGuide({ lang = 'en' }) {
@@ -80,9 +86,10 @@ export default function CityGuide({ lang = 'en' }) {
   const hasBest = best.rows.some(row => row.hour != null);
 
   const section = 'rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5';
-  const listings = CATEGORIES
-    .map(cat => ({ cat, slot: `${city.id}-${cat.id}`, sponsor: sponsorFor(city.id, cat.id) }))
-    .filter(item => item.sponsor);
+  const listings = city.listings ? CATEGORIES.map(cat => ({ cat, slot: `${city.id}-${cat.id}`, sponsor: sponsorFor(city.id, cat.id) })) : [];
+  const liveSponsors = listings.filter(item => item.sponsor);
+  const reserved = listings.filter(item => !item.sponsor && !checkoutFor(item.slot));
+  const openSpots = listings.filter(item => !item.sponsor && checkoutFor(item.slot));
   const others = REPORT_CITIES.filter(c => c.id !== city.id);
 
   return (
@@ -244,26 +251,56 @@ export default function CityGuide({ lang = 'en' }) {
         </section>
 
         {!feed.loading && (<>
-        {listings.length > 0 && (
+        {city.listings && (
           <section aria-labelledby="local-businesses" className="space-y-3">
             <h2 id="local-businesses" className="pt-2 text-lg font-semibold text-slate-900 dark:text-white">
               {es ? `Negocios locales en ${city.name}` : `Local businesses in ${city.name}`}
             </h2>
-            {listings.map(({ cat, slot, sponsor }) => (
+            {liveSponsors.map(({ cat, slot, sponsor }) => (
               <div key={cat.id}>
                 <h3 className="font-semibold text-slate-900 dark:text-white">{cat[l]}</h3>
                 <SponsoredCard sponsor={sponsor} placement={`city-${slot}`} language={l} />
               </div>
             ))}
+            {reserved.length > 0 && (
+              <p className="rounded-md border border-slate-200 px-3 py-3 text-sm text-slate-600 dark:border-gray-800 dark:text-slate-400">
+                {es ? 'Espacio reservado, anuncio en revisión: ' : 'Spot reserved, listing in review: '}
+                {reserved.map(item => item.cat[l]).join(', ')}.
+              </p>
+            )}
+            {openSpots.length > 0 && (
+              <div className={section} data-testid="open-spots">
+                <p className="text-sm text-slate-800 dark:text-slate-200">
+                  {es
+                    ? `Un negocio por categoría, ${LISTING_PRICE_USD} USD al mes. Estas categorías están libres en ${city.name}:`
+                    : `One business per category, $${LISTING_PRICE_USD} USD a month. These categories are open in ${city.name}:`}
+                </p>
+                <ul className="mt-2 flex flex-wrap gap-2">
+                  {openSpots.map(({ cat, slot }) => (
+                    <li key={cat.id}>
+                      <a
+                        href={checkoutHref(slot)}
+                        onClick={() => track('sponsor-checkout', { slot, placement: 'city' })}
+                        aria-label={es ? `Espacio libre: ${cat.es} en ${city.name}. Anúnciate aquí.` : `Open spot: ${cat.en} in ${city.name}. Get listed here.`}
+                        className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-dashed border-slate-400 px-3 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-gray-600 dark:text-slate-200 dark:hover:bg-gray-800"
+                      >
+                        <Plus aria-hidden="true" className="h-4 w-4 shrink-0" />
+                        {cat[l]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </section>
         )}
 
-        {listings.length > 0 && (
+        {city.listings && (
           <p className="text-xs text-slate-600 dark:text-slate-400">
             {es
-              ? 'Los negocios en esta página llevan la etiqueta Patrocinado. BorderPulse no califica ni recomienda negocios. '
-              : 'Businesses on this page are labeled Sponsored. BorderPulse does not rate or recommend businesses. '}
-            <Link to={es ? '/avisos/#sponsored' : '/disclosures/#sponsored'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
+              ? 'Los negocios en esta página son anuncios patrocinados. BorderPulse no califica ni recomienda negocios. '
+              : 'Businesses on this page are sponsored listings. BorderPulse does not rate or recommend businesses. '}
+            <Link to={es ? '/anunciate/' : '/feature-your-business/'} className="underline">{es ? 'Cómo funciona' : 'How it works'}</Link>
           </p>
         )}
 

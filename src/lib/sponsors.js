@@ -1,11 +1,10 @@
-// Local business cards. One per page; every
+// Sponsored placements from local businesses. One commercial spot per page; every
 // card is labeled Sponsored. Keep entries factual: name, city, what the business
 // itself lists, links. No medical or price claims in BorderPulse's voice; the
 // business owns its own claims, and they are shown as the business's.
 // Remove an entry (or set `until`) to end a placement.
 
-// Cities whose pages can carry a local business card, and the crossing pages that show it.
-// Nothing here is for sale: listings stopped being sold on Dec 26, 2026 (DECISIONS.md).
+// Cities a business can sponsor, and the crossing pages that show its card.
 export const CITIES = [
   {
     id: 'juarez', name: 'Ciudad Juárez', from: { en: 'El Paso', es: 'El Paso' },
@@ -77,7 +76,7 @@ export const CITIES = [
   },
 ];
 
-// Corridors that have destination guides but no business card list. Same shape
+// Corridors that have destination guides but no sponsor city page. Same shape
 // as a CITIES entry, minus `crossings`, so TripGuideLinks can render them.
 export const TRIP_GUIDE_CORRIDORS = [
   {
@@ -222,6 +221,43 @@ export const CATEGORIES = [
   { id: 'beauty', en: 'Salon & beauty', es: 'Salón y belleza' },
 ];
 
+// One Stripe Payment Link per open spot, each limited to one completed
+// purchase. Stripe deactivates a link after its sale, so a spot cannot be sold
+// twice; a second buyer sees "this spot was just taken". BorderPulse reviews
+// each listing before adding it below, then removes that slot from this map.
+export const LISTING_PRICE_USD = 99;
+export const SLOT_CHECKOUT = {
+  'juarez-pharmacy': 'https://buy.stripe.com/aFa28qagb7TH6PI22X9AA04',
+  'juarez-medical': 'https://buy.stripe.com/00weVc73Zei50rk8rl9AA05',
+  'juarez-food': 'https://buy.stripe.com/fZudR8agbde18XQ22X9AA06',
+  'juarez-auto': 'https://buy.stripe.com/cNi14m4VR5Lz8XQePJ9AA07',
+  'juarez-beauty': 'https://buy.stripe.com/6oUaEW8830rf5LEdLF9AA08',
+  'tijuana-pharmacy': 'https://buy.stripe.com/6oUcN44VRgqd8XQ3719AA0a',
+  'tijuana-medical': 'https://buy.stripe.com/6oUdR8coj6PD8XQcHB9AA0b',
+  'tijuana-food': 'https://buy.stripe.com/eVqaEWagb8XL7TMePJ9AA0c',
+  'tijuana-auto': 'https://buy.stripe.com/cNiaEWdsn5Lz3DwcHB9AA0d',
+  'tijuana-beauty': 'https://buy.stripe.com/00w4gy0FB1vja1Uazt9AA0e',
+  'algodones-dental': 'https://buy.stripe.com/6oU8wObkf6PD7TM5f99AA0f',
+  'algodones-pharmacy': 'https://buy.stripe.com/14A6oGcojc9X1voePJ9AA0g',
+  'algodones-medical': 'https://buy.stripe.com/dRmdR85ZVei5eiadLF9AA0h',
+  'algodones-food': 'https://buy.stripe.com/eVqdR83RNb5Tca2fTN9AA0i',
+  'algodones-auto': 'https://buy.stripe.com/6oU8wObkfc9Xde63719AA0j',
+  'algodones-beauty': 'https://buy.stripe.com/fZueVc4VR6PDde6ePJ9AA0k',
+  'nogales-dental': 'https://buy.stripe.com/cNi14mewr1vj0rkgXR9AA0l',
+  'nogales-pharmacy': 'https://buy.stripe.com/14A28q3RN7THca25f99AA0m',
+  'nogales-medical': 'https://buy.stripe.com/8x2bJ0gEz6PD5LE8rl9AA0n',
+  'nogales-food': 'https://buy.stripe.com/6oU5kCgEz0rfca2ePJ9AA0o',
+  'nogales-auto': 'https://buy.stripe.com/aFa7sKagbde1fme7nh9AA0p',
+  'nogales-beauty': 'https://buy.stripe.com/5kQ5kCcoj8XL1vo8rl9AA0q',
+  'progreso-dental': 'https://buy.stripe.com/dRmeVc9c7a1P4HAfTN9AA0r',
+  'progreso-pharmacy': 'https://buy.stripe.com/7sY4gy9c7a1P5LE22X9AA0s',
+  'progreso-medical': 'https://buy.stripe.com/dRm3cu3RN0rffme6jd9AA0t',
+  'progreso-food': 'https://buy.stripe.com/4gMeVc4VR1vj0rkdLF9AA0u',
+  'progreso-auto': 'https://buy.stripe.com/14A00i883gqdfmecHB9AA0v',
+  'progreso-beauty': 'https://buy.stripe.com/4gM7sK73Za1P8XQ4b59AA0w',
+};
+export const checkoutFor = slot => SLOT_CHECKOUT[slot] || null;
+
 export const SPONSORS = [
   {
     id: 'constandse-dental',
@@ -362,6 +398,12 @@ export function sponsorsByCityForGuide(slug, today = todayIso()) {
   const split = CITY_SPLIT_GUIDES[slug];
   if (!split) return [];
   return split.cities.map(id => sponsorFor(id, split.category, today)).filter(Boolean);
+}
+
+// Taken: a live sponsor holds it, or its checkout link is retired (sold, in review).
+export function slotTaken(cityId, categoryId, today = todayIso()) {
+  return activeSponsors(today).some(s => s.city === cityId && s.category === categoryId)
+    || !checkoutFor(`${cityId}-${categoryId}`);
 }
 
 export function offerFor(sponsor, today = todayIso()) {

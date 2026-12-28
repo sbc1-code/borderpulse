@@ -16,8 +16,8 @@ export default function Privacy({ lang = 'en' }) {
     const title = es ? 'Privacidad | BorderPulse' : 'Privacy | BorderPulse';
     const canonical = `https://borderpulse.com/${es ? 'privacidad' : 'privacy'}/`;
     const description = es
-      ? 'Aviso sobre preferencias del navegador, analítica y tarjetas de negocios locales en BorderPulse.'
-      : 'Notice about browser preferences, analytics, and local business cards on BorderPulse.';
+      ? 'Aviso sobre preferencias del navegador, analítica y anuncios patrocinados en BorderPulse.'
+      : 'Notice about browser preferences, analytics, and sponsored listings on BorderPulse.';
     updatePageMeta({ title, description, ogTitle: title, ogDescription: description, ogUrl: canonical, canonical, lang: es ? 'es' : 'en' });
     return () => resetPageMeta();
   }, [es]);
@@ -71,7 +71,7 @@ export default function Privacy({ lang = 'en' }) {
         <section id="advertising" className="scroll-mt-20 rounded-xl border border-slate-200 bg-white/80 p-4 dark:border-gray-700 dark:bg-gray-900/50 sm:p-5">
           <h2 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
             <Megaphone className="h-4 w-4 text-emerald-600" />
-            {es ? 'Tarjetas de negocios locales' : 'Local business cards'}
+            {es ? 'Anuncios patrocinados' : 'Sponsored listings'}
           </h2>
           <div className="mt-3 space-y-3 text-sm leading-6 text-slate-700 dark:text-slate-300">
             <p>{notice.sponsorships}</p>

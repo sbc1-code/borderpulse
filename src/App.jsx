@@ -29,6 +29,7 @@ const Privacy = lazy(() => import('@/pages/Privacy'));
 const Legal = lazy(() => import('@/pages/Legal'));
 const CrossingConsole = lazy(() => import('@/pages/CorridorRedirect'));
 const LaneFlip = lazy(() => import('@/pages/LaneFlip'));
+const FeatureBusiness = lazy(() => import('@/pages/FeatureBusiness'));
 const CityGuide = lazy(() => import('@/pages/CityGuide'));
 const Cities = lazy(() => import('@/pages/Cities'));
 const Atlas = lazy(() => import('@/pages/Atlas'));
@@ -80,11 +81,8 @@ function LayoutRoutes() {
           <Route path="/avisos" element={<Legal page="disclosures" lang="es" />} />
           <Route path="/accessibility" element={<Legal page="accessibility" lang="en" />} />
           <Route path="/accesibilidad" element={<Legal page="accessibility" lang="es" />} />
-          {/* Retired sales pages. vercel.json redirects them; these cover other hosts. */}
-          <Route path="/feature-your-business" element={<Navigate to="/disclosures/" replace />} />
-          <Route path="/media-kit" element={<Navigate to="/disclosures/" replace />} />
-          <Route path="/anunciate" element={<Navigate to="/avisos/" replace />} />
-          <Route path="/kit-de-medios" element={<Navigate to="/avisos/" replace />} />
+          <Route path="/feature-your-business" element={<FeatureBusiness lang="en" />} />
+          <Route path="/anunciate" element={<FeatureBusiness lang="es" />} />
           <Route path="/cities" element={<Cities lang="en" />} />
           <Route path="/ciudades" element={<Cities lang="es" />} />
           <Route path="/city/:city" element={<CityGuide lang="en" />} />
