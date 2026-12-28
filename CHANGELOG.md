@@ -1,5 +1,12 @@
 # CHANGELOG
 
+## 2026-12-28 - Google ads switched on (EN/ES)
+
+### Changed
+- Google AdSense is on, one ad per page at most: the bottom of the home page (English and Spanish), the sponsor-card spot on crossing pages that have no card, and after the next-step box on guides that have no card and are not medical. Tools, city pages, embeds, legal pages and previews show none. Turning `GOOGLE_ADS_ENABLED` off removes them all.
+- An ad Google does not fill folds away instead of leaving an empty labeled box.
+- Privacy, Do not sell and disclosures wording now describe the Google ad as it runs.
+
 ## 2026-12-26 - The site runs without routine upkeep (EN/ES)
 
 ### Removed

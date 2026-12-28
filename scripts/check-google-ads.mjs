@@ -3,11 +3,13 @@ import { readFileSync } from 'node:fs';
 
 const source = readFileSync(new URL('../src/lib/googleAds.js', import.meta.url), 'utf8');
 const ads = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
-assert.equal(ads.GOOGLE_ADS_ENABLED, false, 'Preparation must not activate Google ads');
+assert.equal(ads.GOOGLE_ADS_ENABLED, true, 'Google ads are on since 2026-12-28');
 const production = new URL('https://borderpulse.com/');
-assert.equal(ads.googleAdsAllowed(production), false);
-assert.equal(ads.googleAdsAllowed(production, true), true);
-for (const url of ['https://example.vercel.app/tools/test', 'http://localhost:3000/tools/test', 'https://digito.technology/play', 'https://digito.technology/play/touchline', 'https://borderpulse.com/crossing/san-ysidro']) {
+assert.equal(ads.googleAdsAllowed(production, false), false, 'The flag alone switches every spot off');
+for (const url of ['https://borderpulse.com/', 'https://borderpulse.com/es/', 'https://www.borderpulse.com/crossing/san-ysidro/', 'https://borderpulse.com/cruce/san-ysidro', 'https://borderpulse.com/blog/sentri-vs-global-entry/']) {
+  assert.equal(ads.googleAdsAllowed(new URL(url), true), true, url);
+}
+for (const url of ['https://example.vercel.app/crossing/san-ysidro/', 'http://localhost:3000/', 'http://borderpulse.com/', 'https://digito.technology/play', 'https://borderpulse.com/embed/san-ysidro', 'https://borderpulse.com/blog/', 'https://borderpulse.com/best-time/san-ysidro/', 'https://borderpulse.com/compare/a-vs-b/', 'https://borderpulse.com/city/tijuana/', 'https://borderpulse.com/privacy/', 'https://borderpulse.com/atlas']) {
   assert.equal(ads.googleAdsAllowed(new URL(url), true), false, url);
 }
 
@@ -31,7 +33,7 @@ globalThis.document = {
   head: { appendChild: (script) => scripts.push(script) },
 };
 const element = { dataset: {} };
-ads.requestGoogleAd(element, (value) => privacyStates.push(value));
+ads.requestGoogleAd(element, (value) => privacyStates.push(value), false);
 assert.equal(scripts.length, 0);
 assert.equal(window.googlefc, undefined, 'Disabled means no CMP bootstrap either');
 const cleanup = ads.requestGoogleAd(element, (value) => privacyStates.push(value), true);
@@ -66,4 +68,4 @@ ads.requestGoogleAd({ dataset: {} }, () => {}, true);
 assert.equal(requests.length, 2, 'No preview ad requests');
 delete globalThis.window;
 delete globalThis.document;
-console.log('Google ad preparation: inactive default, production/route boundaries, singleton SDK, no refresh and native privacy controls passed.');
+console.log('Google ads: flag switch, production/route boundaries, singleton SDK, no refresh and native privacy controls passed.');

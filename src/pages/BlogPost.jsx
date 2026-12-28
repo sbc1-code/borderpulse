@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useEffect, useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Copy, MessageCircle } from 'lucide-react';
 import { MDXProvider } from '@mdx-js/react';
@@ -11,6 +11,10 @@ import { track } from '@/lib/analytics';
 import { blogHreflangs } from '@/lib/hreflang';
 import { isMedicalGuide } from '@/lib/medicalGuide';
 import { guideCityLinks, relatedGuides } from '@/lib/relatedGuides';
+import { GOOGLE_ADS_ENABLED } from '@/lib/googleAds';
+import { guideTakesGoogleAd } from '@/lib/guideAds';
+
+const GoogleAdBanner = GOOGLE_ADS_ENABLED ? React.lazy(() => import('@/components/ads/GoogleAdBanner')) : null;
 
 const STRINGS = {
   en: {
@@ -223,6 +227,9 @@ export default function BlogPost() {
         )}
         {copyStatus && <p className="mt-2 text-xs text-slate-600 dark:text-slate-300" role="status">{copyStatus}</p>}
       </section>
+      {GoogleAdBanner && guideTakesGoogleAd(slug, fm.tags) && (
+        <Suspense fallback={null}><GoogleAdBanner language={lang} className="mt-8" /></Suspense>
+      )}
       {related.length > 0 && (
         <section className="mt-8" aria-labelledby="related-guides">
           <h2 id="related-guides" className="text-base font-semibold text-slate-900 dark:text-white">
