@@ -36,11 +36,12 @@ test('the home page and /es/ are one reciprocal language pair', () => {
   assert.deepEqual(pageHreflangs(base + '/'), expected);
   assert.deepEqual(pageHreflangs(base + '/es/', 'es'), expected);
 });
-test('existing methodology, privacy, widget, legal, city, and atlas twins remain reciprocal', () => {
+test('existing methodology, privacy, feature-your-business, widget, legal, city, and atlas twins remain reciprocal', () => {
   for (const [en, es] of [
     ['cities', 'ciudades'],
     ['methodology', 'metodologia'],
     ['privacy', 'privacidad'],
+    ['feature-your-business', 'anunciate'],
     ['atlas', 'es/atlas'],
     ['widget', 'es/widget'],
     ['terms', 'terminos'],

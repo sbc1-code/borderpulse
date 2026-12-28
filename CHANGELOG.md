@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 - Self-serve listings are back (EN/ES)
+
+- Businesses can again pick an open city and category and pay $99 a month through Stripe, with no call: /feature-your-business/ and /anunciate/, the media kits, and the open-spot buttons on the five sponsor city pages are restored from Dec 25. Each spot keeps its one-sale Stripe link, so it cannot be sold twice.
+- About, disclosures and privacy say listings can be paid and that some pages show one Google ad. The Google ad spots from Dec 28 are unchanged.
+- Still off: sponsor outreach and the clinic request form.
+
 ## 2026-12-28 - Google ads switched on (EN/ES)
 
 ### Changed

@@ -68,10 +68,13 @@ import { clinicPages } from './clinicPages.js';
 //   guide-open          guide link opened from a wait page; slug (the guide),
 //                       source=crossing-plan|home-plan
 //
-// Local business cards:
+// Sponsors:
 //   sponsor-click       sponsor id, placement (crossing-<slug> | guide-<slug>), action=site|whatsapp
 //   sponsor-view        card at least half on screen, once per page view; sponsor id, placement.
 //                       Taps divided by views give each card's tap rate.
+//   sponsor-checkout    open listing spot tapped; slot, placement=city (none on the sales page)
+//   sponsor-contact     a business opens the sales email or the media kit; method=email|media-kit,
+//                       source=advertise (the advertise page)
 //
 // The Juárez medical guides (clinicPages.js) send no events: opening one can
 // reveal sensitive information.

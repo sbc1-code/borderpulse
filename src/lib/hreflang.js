@@ -19,6 +19,7 @@ export function pageHreflangs(canonical, lang = 'en') {
     ['cities', 'ciudades'],
     ['methodology', 'metodologia'],
     ['privacy', 'privacidad'],
+    ['feature-your-business', 'anunciate'],
     ['atlas', 'es/atlas'],
     ['widget', 'es/widget'],
     ['terms', 'terminos'],

@@ -21,8 +21,8 @@ const paragraphs = {
     "en": "This-tab alerts save the crossing, lane and threshold in the browser and check waits while the page is open. Umami may receive those details and the alert method when alerts are set, triggered or stopped. If email or device alerts are offered and you subscribe, BorderPulse also stores your language and email or push subscription in private Vercel storage. Email alerts require confirmation and use Resend. Device alerts use your browser’s push provider. Unsubscribing deletes the alert record. For help, email hello@borderpulse.com."
   },
   "sponsorships": {
-    "en": "BorderPulse shows labeled cards for some local businesses without loading ad network scripts. A business can receive a count of clicks on its card. If you open a link, the destination can see that you came from BorderPulse and its own privacy policy applies.",
-    "es": "BorderPulse muestra tarjetas con etiqueta de algunos negocios locales, sin cargar código de redes publicitarias. El negocio puede recibir un conteo de clics en su tarjeta. Si abres un enlace, el destino puede saber que vienes de BorderPulse y se aplica su propio aviso de privacidad."
+    "en": "BorderPulse displays labeled listings from local sponsors without loading ad network scripts. A sponsor can receive a count of clicks on its listing. If you open a link, the destination can see that you came from BorderPulse and its own privacy policy applies.",
+    "es": "BorderPulse muestra anuncios identificados como patrocinados por negocios locales, sin cargar código de redes publicitarias. El patrocinador puede recibir un conteo de clics en su anuncio. Si abres un enlace, el destino puede saber que vienes de BorderPulse y se aplica su propio aviso de privacidad."
   }
 };
 
@@ -70,11 +70,11 @@ const rightsSections = [
     paragraphs: {
       en: [
         'Vercel receives the requested URL, IP address and browser information when serving a page. Other providers receive technical details when your browser connects to them.',
-        'Umami measures visits without cookies. Camera providers are listed above.',
+        'Umami measures visits without cookies. Camera providers are listed above. Stripe processes payments for sponsored listings and receives the payment card details.',
       ],
       es: [
         'Vercel recibe la dirección de la página solicitada, tu dirección IP y datos del navegador al servir la página. Otros proveedores reciben datos técnicos cuando tu navegador se conecta a ellos.',
-        'Umami mide las visitas sin cookies. Los proveedores de cámaras se indican arriba.',
+        'Umami mide las visitas sin cookies. Los proveedores de cámaras se indican arriba. Stripe procesa los pagos de anuncios patrocinados y recibe los datos de la tarjeta.',
       ],
     },
   },
