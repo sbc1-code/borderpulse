@@ -50,6 +50,7 @@ const COPY = {
     feature: 'Feature your business',
     bestLong: 'Best time to cross',
     source: 'Waits come from U.S. Customs and Border Protection (CBP). Each one shows the time CBP reported it.',
+    independent: 'BorderPulse is independent and not affiliated with CBP or any government agency.',
     cityReports: 'City reports',
     site: 'BorderPulse',
     operator: 'Run by DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, USA',
@@ -84,9 +85,10 @@ const COPY = {
     feature: 'Anuncia tu negocio',
     bestLong: 'Mejor hora para cruzar',
     source: 'Las esperas vienen de Aduanas y Protección Fronteriza de EE. UU. (CBP). Cada una muestra la hora en que CBP la reportó.',
+    independent: 'BorderPulse es independiente y no está afiliado a CBP ni a ninguna agencia de gobierno.',
     cityReports: 'Reportes por ciudad',
     site: 'BorderPulse',
-    operator: 'Opera DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
+    operator: 'Operado por DIGITO, 5708 Hollister Ave Suite A PMB 1042, Goleta, CA 93117, EE. UU.',
   },
 };
 
@@ -358,6 +360,7 @@ export default function Layout({ children }) {
               {t.methodology}
             </Link>
           </p>
+          <p>{t.independent}</p>
           <p className="flex flex-wrap items-center gap-x-1 gap-y-0">
             <span className="mr-1 font-semibold text-slate-800 dark:text-slate-100">{t.cityReports}:</span>
             {REPORT_CITY_LINKS.map((city) => (

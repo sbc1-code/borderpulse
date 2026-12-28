@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-28 - Footer and legal pass (EN/ES)
+
+- Footer says BorderPulse is independent and not affiliated with CBP or any government agency, on every page. Spanish operator line now reads "Operado por DIGITO".
+- Privacy: the health section is now "Consumer health data" and says reading a page is not shared as health information (medical, dental and pharmacy guides load no ad code; Umami uses no cookies).
+- Disclosures intro names Google ads. Sponsor terms: health businesses cannot promise results or cures, and pharmacy cards cannot offer to ship medicine to the U.S. or sell prescription medicine without a prescription.
+
 ## 2026-12-28 - One Google spot on every main page; sponsor terms tightened (EN/ES)
 
 - One Google spot on every main page: the guide list, best-time and city pages get one at the bottom, every guide gets one after the text except medical, dental and pharmacy guides, which keep no ad code (health-data risk), and a crossing page with a sponsor card shows it at the end of the page instead of the card spot. At most one sponsor card and one manual Google spot per page.
