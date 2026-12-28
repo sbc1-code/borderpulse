@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-28 - Laredo camera guide snippets match what people search (EN/ES)
+
+- The Laredo bridge camera guides now lead with "Laredo bridge cameras today" and "Cámaras de los puentes de Laredo hoy", name all four bridges and both sides, and say the CBP wait sits beside each. Search Console, 28 days to Dec 26: camera queries for Laredo drew about 8,200 impressions at position 9.4 and 12 clicks (0.15%). Read it again 28 days after merge.
+
 ## 2026-12-28 - Google ads switched on (EN/ES)
 
 ### Changed
