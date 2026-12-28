@@ -5,7 +5,7 @@ Reported northbound US-Mexico border waits and historical planning views at [bor
 ## Stack
 - Vite + React 18 + Tailwind + shadcn/ui
 - Data: U.S. Customs and Border Protection official feed (`bwt.cbp.gov/api/bwtpublicmod`)
-- Exchange rate: `exchangerate.host` / `open.er-api.com`
+- Exchange rate: `allratestoday.com` (ECB reference rate) / `open.er-api.com`
 - Serving: static Vite frontend, with a configured Vercel current-data endpoint and a dated bundled-data fallback; see [refresh operations](docs/REFRESH-OPERATIONS.md) for deployment evidence.
 - A free community project: nothing on the site is for sale. Local business cards in `src/lib/sponsors.js` are unpaid and labeled. The selling pages were retired on 2026-12-26 (see DECISIONS.md).
 

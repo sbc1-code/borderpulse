@@ -6,7 +6,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const PRIMARY = 'https://api.exchangerate.host/latest?base=USD&symbols=MXN';
+const PRIMARY = 'https://allratestoday.com/api/compat/exchangerate-host/latest?base=USD&symbols=MXN';
 const FALLBACK = 'https://open.er-api.com/v6/latest/USD';
 const OUT_PATH = path.join(process.cwd(), 'public', 'data', 'exchange-rate.json');
 
@@ -22,7 +22,7 @@ async function main() {
 
   try {
     const j = await tryFetch(PRIMARY);
-    if (j?.rates?.MXN) { rate = j.rates.MXN; source = 'exchangerate.host'; }
+    if (j?.rates?.MXN) { rate = j.rates.MXN; source = 'allratestoday.com'; }
   } catch (e) {
     console.warn(`primary FX source failed: ${e.message}`);
   }
