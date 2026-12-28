@@ -6,8 +6,11 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 
-const PRIMARY = 'https://api.exchangerate.host/latest?base=USD&symbols=MXN';
-const FALLBACK = 'https://open.er-api.com/v6/latest/USD';
+// exchangerate.host now needs an API key and fails on every run, so the
+// rate came from open.er-api.com anyway. That stays first; Frankfurter
+// (European Central Bank reference rates, no key) is the backup.
+const PRIMARY = 'https://open.er-api.com/v6/latest/USD';
+const FALLBACK = 'https://api.frankfurter.app/latest?from=USD&to=MXN';
 const OUT_PATH = path.join(process.cwd(), 'public', 'data', 'exchange-rate.json');
 
 async function tryFetch(url) {
@@ -22,13 +25,13 @@ async function main() {
 
   try {
     const j = await tryFetch(PRIMARY);
-    if (j?.rates?.MXN) { rate = j.rates.MXN; source = 'exchangerate.host'; }
+    if (j?.rates?.MXN) { rate = j.rates.MXN; source = 'open.er-api.com'; }
   } catch (e) {
     console.warn(`primary FX source failed: ${e.message}`);
   }
   if (!rate) {
     const j = await tryFetch(FALLBACK);
-    if (j?.rates?.MXN) { rate = j.rates.MXN; source = 'open.er-api.com'; }
+    if (j?.rates?.MXN) { rate = j.rates.MXN; source = 'frankfurter.app'; }
   }
   if (!rate) throw new Error('All FX sources failed');
 
