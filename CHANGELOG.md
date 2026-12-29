@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Christmas week added to the holiday waits guide (EN/ES)
+
+- The holiday border waits guide pair now shows Christmas Eve, Christmas Day and the weekend after at eight crossings, against earlier December weekends, with a note on New Year's falling on a Friday like Christmas. scripts/verify-holiday-waits-2026.mjs checks every new figure.
+
 ## 2026-12-29 - Sunday drive back from Valle de Guadalupe (EN/ES)
 
 - New guide pair compares Sunday car waits at Tecate, Otay Mesa and San Ysidro over five December Sundays: Tecate was not a shortcut from late morning to evening. Covers Tecate's 6 AM to 10 PM hours and the Baja California advisory. Linked from the Tecate and Otay Mesa crossing pages.
