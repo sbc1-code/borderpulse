@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Quiet border crossings guide (EN/ES)
+
+- One guide pair compares Roma, Rio Grande City, Presidio, Columbus and Naco, five crossings with December median waits of 5 to 10 minutes, with hours, best times and each state's travel advisory. Linked from those five crossing pages.
+
 ## 2026-12-29 - Best-time guides for Progreso, San Luis, Douglas and Lukeville (EN/ES)
 
 - Added four guide pairs built from 30 days of stored CBP reports, each led by the State Department advisory for Tamaulipas or Sonora.
