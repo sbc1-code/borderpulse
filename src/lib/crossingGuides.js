@@ -56,6 +56,9 @@ export const CROSSING_GUIDES = {
   'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN],
   ysleta: [JUAREZ_RETURN],
   'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo')],
+  'santa-teresa-santa-teresa-port-of-entry': [bestTime('best-time-to-cross-santa-teresa', 'mejor-hora-para-cruzar-santa-teresa', 'Santa Teresa')],
+  'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
+  'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
 };
 
 export const guideLinks = (guides, l) => guides.map(guide => ({ guide: guide[l][0], to: `/blog/${guide[l][0]}/`, title: guide[l][1] }));

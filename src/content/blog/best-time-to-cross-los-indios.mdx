@@ -1,0 +1,80 @@
+---
+title: "Best time to cross the Los Indios bridge: 30 days of CBP waits"
+description: "When the Los Indios bridge near Harlingen and San Benito moves fastest, by hour and day, from CBP reports Nov 29 to Dec 28, 2026, plus hours, lanes and toll."
+slug: best-time-to-cross-los-indios
+date: "2026-12-29"
+author: sebastian
+pillar: data-analysis
+lang: en
+tags:
+  - los-indios
+  - harlingen
+  - brownsville
+  - tamaulipas
+  - rgv
+  - best-time-to-cross
+translationKey: los-indios-best-time
+hero: /og/blog/best-time-to-cross-los-indios.png
+relatedCrossings:
+  - "535503"
+  - "535504"
+officialSources:
+  - label: "CBP Border Wait Times: Los Indios"
+    url: "https://bwt.cbp.gov/api/bwtrss/rssbyportnum/HTML/ALL/535503"
+  - label: "Cameron County: Free Trade International Bridge"
+    url: "https://www.cameroncountytx.gov/?p=26638"
+  - label: "U.S. State Department: Mexico travel advisory"
+    url: "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+travelAdvisory:
+  state: "Tamaulipas"
+  level: 4
+  checked: "2026-12-28"
+  url: "https://travel.state.gov/en/international-travel/travel-advisories/mexico.html"
+faq:
+  - q: "What are the hours at the Los Indios bridge?"
+    a: "CBP lists Los Indios as open 6 AM to 10 PM."
+  - q: "Can you walk across the Los Indios bridge?"
+    a: "CBP shows no pedestrian lane at Los Indios. If you plan to walk, use a Brownsville or Progreso bridge."
+---
+
+<OfficialSource agency="U.S. Department of State" url="https://travel.state.gov/en/international-travel/travel-advisories/mexico.html">
+  As of December 28, 2026, the Mexico travel advisory (issued May 29, 2026) puts Tamaulipas at Level 4, "Do not travel," because of crime and kidnapping. It says U.S. government employees have a midnight to 6 a.m. curfew in Matamoros. Read it before you cross.
+</OfficialSource>
+
+The Free Trade International Bridge at Los Indios sits about eight miles south of Harlingen and San Benito, according to Cameron County. In the CBP reports we stored from November 29 to December 28, 2026, the standard car lane had a median wait of **30 minutes**, lower than most Rio Grande Valley bridges. The catch is that the wait swings hard by hour.
+
+<BestTimeChart slug="brownsville-los-indios" title="Los Indios: median northbound wait" />
+
+## When it moves fastest
+
+- **Evenings:** from 7 to 9 PM, the median was 5 minutes. This is the clearest window on the bridge.
+- **Early morning:** the 6 AM reports had a median of 10 minutes.
+- **Midweek:** Thursday had a median of 10 minutes and Wednesday 15.
+
+## When it's slowest
+
+- **Midday:** noon had a median of 75 minutes and 3 PM 67.5.
+- **Sundays:** Sunday had a median of 90 minutes, the worst day by far.
+- **Mondays and Saturdays:** both ran in the mid-40s.
+
+These are December numbers, a busy holiday month. Expect lighter waits outside the season.
+
+## Hours, lanes and toll
+
+CBP lists Los Indios as open 6 AM to 10 PM.
+
+- **Standard lanes:** some days CBP reports the standard car lanes closed while the Ready Lane is open. Without a Ready Lane document, check the live page first.
+- **Ready Lane:** median of 30 minutes, the same as the standard lane.
+- **SENTRI:** CBP shows no SENTRI lane here.
+- **Walking:** CBP shows no pedestrian lane at Los Indios. If you plan to walk, use a Brownsville or Progreso bridge.
+- **Toll:** Cameron County raised the car toll at all its bridges to $5 on September 1, 2025, as [KRGV reported](https://www.krgv.com/news/cameron-county-increasing-toll-prices-at-their-international-bridges).
+
+## Los Indios or a Brownsville bridge?
+
+Los Indios is the closest crossing to Harlingen and San Benito, and it usually beats the Brownsville bridges in the evening. Around midday it often doesn't. Compare the live waits before you leave.
+
+<CrossingWaitLinks items={[["brownsville-los-indios", "Los Indios"], ["brownsville-veterans-international", "Veterans International"], ["brownsville-gateway", "Gateway"]]} />
+
+## How these numbers were made
+
+BorderPulse stores each CBP wait report for Los Indios. The figures above are medians of the reports CBP posted between November 29 and December 28, 2026, by the hour of the report, in Central Time. The chart shows BorderPulse's published 30-day history, which updates on its own schedule. A median is used because one long backup shouldn't move a typical hour.
