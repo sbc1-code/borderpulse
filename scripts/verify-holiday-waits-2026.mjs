@@ -165,6 +165,30 @@ for (const [port, walk] of Object.entries(WALK)) {
   check(`${PORTS[port][0]} pedestrian avg`, mean(hourly[port].pedestrian_standard.filter((x) => day(x) && inRange(x, '2026-10-15', '2026-12-14')).map((x) => x.m)), walk);
 }
 
+// Christmas week (Dec 24, Dec 25, Dec 26-27) against earlier December weekends (Dec 5-20, Sat/Sun)
+const XMAS = {
+  // port: [Dec 24, Dec 25 or null, Dec 26-27, earlier weekends]
+  '250401': [11, null, 79, 157], '250601': [12, 23, 68, 117], '250302': [46, 23, 95, 116], '250501': [38, 53, 134, 134],
+  '240201': [26, 42, 74, 76], '240202': [27, 38, 67, 71], '535501': [28, 38, 93, 58], '250201': [17, 26, 72, 86],
+};
+for (const [port, [eve, xmas, wkend, base]] of Object.entries(XMAS)) {
+  const d = std(port).filter(day);
+  const n = PORTS[port][0];
+  check(`${n} Dec 24`, mean(d.filter((x) => x.date === '2026-12-24').map((x) => x.m)), eve);
+  const x25 = d.filter((x) => x.date === '2026-12-25');
+  if (xmas === null) check(`${n} Dec 25 too few reports`, x25.length < 12 ? 1 : 0, 1);
+  else check(`${n} Dec 25`, mean(x25.map((x) => x.m)), xmas);
+  check(`${n} Dec 26-27`, mean(d.filter((x) => inRange(x, '2026-12-26', '2026-12-27')).map((x) => x.m)), wkend);
+  check(`${n} earlier Dec weekends`, mean(d.filter((x) => inRange(x, '2026-12-05', '2026-12-20') && WEEKEND.has(x.dow)).map((x) => x.m)), base);
+}
+// Tecate peak on Sunday Dec 27 at noon
+{
+  const t = std('250501').filter((x) => x.date === '2026-12-27');
+  const top = Math.max(...t.map((x) => x.m));
+  check('Tecate Dec 27 peak', top, 210);
+  check('Tecate Dec 27 peak at noon', t.find((x) => x.m === top).hour === 12 ? 1 : 0, 1);
+}
+
 if (fails.length) {
   console.error(`verify-holiday-waits-2026: ${fails.length} mismatch(es), ${pass} ok`);
   for (const f of fails) console.error(`  - ${f}`);
