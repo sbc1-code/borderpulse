@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-29 - Best-time guides for Progreso, San Luis, Douglas and Lukeville (EN/ES)
+
+- Added four guide pairs built from 30 days of stored CBP reports, each led by the State Department advisory for Tamaulipas or Sonora.
+- Douglas hours are converted from CBP's Pacific-time labels to Arizona time. Lukeville focuses on its 6 AM to 8 PM hours on the Puerto Peñasco route.
+- Linked each guide from its crossing page.
+
 ## 2026-12-29 - Best-time guides for Brownsville and Del Rio (EN/ES)
 
 - Two new guide pairs from CBP reports Nov 29 to Dec 28, 2026: Brownsville's three bridges compared (Veterans in the evening, Gateway and B&M overnight, where walkers and SENTRI cross fastest), and Del Rio (24 hours, near zero overnight and midweek, Sundays slowest). Each leads with the State Department advisory and is linked from its crossing pages.
