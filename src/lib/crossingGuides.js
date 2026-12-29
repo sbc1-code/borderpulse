@@ -29,6 +29,10 @@ const QUIET_CROSSINGS = {
   en: ['quiet-border-crossings', 'Five quiet border crossings'],
   es: ['garitas-tranquilas-fila-corta', 'Cinco garitas tranquilas'],
 };
+const VALLE_SUNDAY = {
+  en: ['valle-de-guadalupe-sunday-drive-back', 'Sunday drive back from Valle de Guadalupe'],
+  es: ['regreso-valle-de-guadalupe-en-domingo', 'Regreso del Valle de Guadalupe en domingo'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -43,8 +47,8 @@ export const CROSSING_GUIDES = {
       es: ['san-ysidro-a-pie-o-en-auto-fin-de-semana', 'San Ysidro en fin de semana: ¿a pie o en auto?'],
     },
   ],
-  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY],
-  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate')],
+  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, VALLE_SUNDAY],
+  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY],
   andrade: [
     {
       en: ['los-algodones-border-crossing-guide', 'Los Algodones crossing guide'],

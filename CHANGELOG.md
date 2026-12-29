@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Sunday drive back from Valle de Guadalupe (EN/ES)
+
+- New guide pair compares Sunday car waits at Tecate, Otay Mesa and San Ysidro over five December Sundays: Tecate was not a shortcut from late morning to evening. Covers Tecate's 6 AM to 10 PM hours and the Baja California advisory. Linked from the Tecate and Otay Mesa crossing pages.
+
 ## 2026-12-29 - Pet travel guide and screwworm update (EN/ES)
 
 - New guide pair on crossing the border with a dog or cat both ways, from the USDA APHIS and CDC pages: Mexico's screwworm inspection document for dogs (since Aug 3, 2026), the USDA screwworm certificate for dogs returning from Mexico, CDC dog rules, and cat rules.
