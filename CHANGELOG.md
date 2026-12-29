@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Best-time guides for Brownsville and Del Rio (EN/ES)
+
+- Two new guide pairs from CBP reports Nov 29 to Dec 28, 2026: Brownsville's three bridges compared (Veterans in the evening, Gateway and B&M overnight, where walkers and SENTRI cross fastest), and Del Rio (24 hours, near zero overnight and midweek, Sundays slowest). Each leads with the State Department advisory and is linked from its crossing pages.
+
 ## 2026-12-29 - Best-time guides for Laredo and Eagle Pass (EN/ES)
 
 - Two new guide pairs comparing each city's bridges, from CBP reports Nov 29 to Dec 28, 2026: Laredo (Bridge II around the clock, Colombia Solidarity 8 AM to midnight, Bridge I for walkers and SENTRI) and Eagle Pass (Bridge II, Bridge I's Ready Lanes, and Sundays). Each leads with the State Department advisory and is linked from its crossing pages.
