@@ -21,6 +21,9 @@ const bestTime = (en, es, name) => ({
   en: [en, `Best time to cross ${name}`],
   es: [es, `Mejor hora para cruzar ${name}`],
 });
+// One guide per city covers several bridges; one object each so a city page lists it once.
+const LAREDO_BEST_TIME = bestTime('best-time-to-cross-laredo', 'mejor-hora-para-cruzar-laredo', 'Laredo');
+const EAGLE_PASS_BEST_TIME = bestTime('best-time-to-cross-eagle-pass', 'mejor-hora-para-cruzar-eagle-pass', 'Eagle Pass');
 export const CROSSING_GUIDES = {
   'san-ysidro': [
     bestTime('best-time-to-cross-san-ysidro', 'mejor-hora-para-cruzar-san-ysidro', 'San Ysidro'),
@@ -61,6 +64,11 @@ export const CROSSING_GUIDES = {
   'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
   'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
+  'laredo-bridge-ii': [LAREDO_BEST_TIME],
+  'laredo-colombia-solidarity': [LAREDO_BEST_TIME],
+  'laredo-bridge-i': [LAREDO_BEST_TIME],
+  'eagle-pass-bridge-ii': [EAGLE_PASS_BEST_TIME],
+  'eagle-pass-bridge-i': [EAGLE_PASS_BEST_TIME],
 };
 
 export const guideLinks = (guides, l) => guides.map(guide => ({ guide: guide[l][0], to: `/blog/${guide[l][0]}/`, title: guide[l][1] }));
