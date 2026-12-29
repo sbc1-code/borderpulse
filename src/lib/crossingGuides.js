@@ -56,6 +56,7 @@ export const CROSSING_GUIDES = {
   'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN],
   ysleta: [JUAREZ_RETURN],
   'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo')],
+  'hidalgo-pharr-anzalduas-international-bridge': [bestTime('best-time-to-cross-anzalduas', 'mejor-hora-para-cruzar-anzalduas', 'Anzalduas')],
   'santa-teresa-santa-teresa-port-of-entry': [bestTime('best-time-to-cross-santa-teresa', 'mejor-hora-para-cruzar-santa-teresa', 'Santa Teresa')],
   'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
   'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
