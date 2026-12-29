@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-28T15:57:00.698Z",
-  "snapshot_at": "2026-12-28T15:53:10.758Z",
+  "generated_at": "2026-12-29T00:35:28.647Z",
+  "snapshot_at": "2026-12-29T00:32:02.995Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -55,6 +55,23 @@
     },
     {
       "type": "sunday_spike",
+      "port_slug": "san-ysidro",
+      "port_name": "San Ysidro",
+      "state": "CA",
+      "severity": 1.3888888888888888,
+      "detected_at": "2026-12-29T00:35:28.647Z",
+      "summary_en": "Heads up: San Ysidro's Sunday peak hits 215 min around 4 PM — ~239% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 215 min cerca de las 4 PM — ~239% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 16,
+        "peak_median": 215,
+        "overall_median": 90,
+        "samples": 21,
+        "ratio": 2.388888888888889
+      }
+    },
+    {
+      "type": "sunday_spike",
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
@@ -68,23 +85,6 @@
         "overall_median": 80,
         "samples": 22,
         "ratio": 2.375
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "san-ysidro",
-      "port_name": "San Ysidro",
-      "state": "CA",
-      "severity": 1.263157894736842,
-      "detected_at": "2026-12-28T15:57:00.698Z",
-      "summary_en": "Heads up: San Ysidro's Sunday peak hits 215 min around 4 PM — ~226% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 215 min cerca de las 4 PM — ~226% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 16,
-        "peak_median": 215,
-        "overall_median": 95,
-        "samples": 21,
-        "ratio": 2.263157894736842
       }
     },
     {
@@ -268,16 +268,16 @@
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
-      "severity": 0.6842105263157895,
-      "detected_at": "2026-12-28T15:57:00.698Z",
-      "summary_en": "Right now San Ysidro's lightest Monday hour so far is 1 AM (median 30 min) — ~68% below the 30-day baseline of 95 min.",
-      "summary_es": "Ahora mismo la hora más ligera del lunes en San Ysidro es 1 AM (mediana 30 min) — ~68% debajo de la base de 30 días de 95 min.",
+      "severity": 0.6666666666666667,
+      "detected_at": "2026-12-29T00:35:28.647Z",
+      "summary_en": "Right now San Ysidro's lightest Monday hour so far is 1 AM (median 30 min) — ~67% below the 30-day baseline of 90 min.",
+      "summary_es": "Ahora mismo la hora más ligera del lunes en San Ysidro es 1 AM (mediana 30 min) — ~67% debajo de la base de 30 días de 90 min.",
       "evidence": {
         "day_of_week": 1,
         "day_label": "Mon",
         "best_hour": 1,
         "best_median": 30,
-        "overall_median": 95,
+        "overall_median": 90,
         "samples": 15
       }
     },
