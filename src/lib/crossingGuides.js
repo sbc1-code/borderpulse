@@ -59,6 +59,7 @@ export const CROSSING_GUIDES = {
   'santa-teresa-santa-teresa-port-of-entry': [bestTime('best-time-to-cross-santa-teresa', 'mejor-hora-para-cruzar-santa-teresa', 'Santa Teresa')],
   'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
   'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
+  'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
 };
 
 export const guideLinks = (guides, l) => guides.map(guide => ({ guide: guide[l][0], to: `/blog/${guide[l][0]}/`, title: guide[l][1] }));

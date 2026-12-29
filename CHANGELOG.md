@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-29 - Driving into Mexico guide and a Tornillo best-time guide (EN/ES)
+
+- New guide pair: what a US driver needs to drive into Mexico, step by step: plates, Mexican car insurance, the Banjercito permit and when Baja California, Baja California Sur and Sonora skip it, the FMM entry permit, Mexican customs allowance and the trip back. Sources: State Department travel guidance, Mexico's government permit guide and the Mexican consulate's allowance guide.
+- New guide pair: best time to cross at Tornillo (Marcelino Serna), from CBP reports Nov 29 to Dec 28, 2026, with hours, lanes and the live cameras. Linked from the Tornillo crossing page.
+
 ## 2026-12-29 - Best-time guides for Santa Teresa, Los Indios and Donna (EN/ES)
 
 - Six new guides: when Santa Teresa, Los Indios and Donna move fastest, from CBP reports Nov 29 to Dec 28, 2026, plus hours, lanes, tolls and the nearest alternative. Each leads with the State Department advisory for its state and links from its crossing page.
