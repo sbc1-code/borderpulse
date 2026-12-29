@@ -33,6 +33,10 @@ const VALLE_SUNDAY = {
   en: ['valle-de-guadalupe-sunday-drive-back', 'Sunday drive back from Valle de Guadalupe'],
   es: ['regreso-valle-de-guadalupe-en-domingo', 'Regreso del Valle de Guadalupe en domingo'],
 };
+const TIJUANA_RETURN = {
+  en: ['coming-back-from-tijuana-to-san-diego', 'Coming back from Tijuana to San Diego'],
+  es: ['regresar-de-tijuana-a-san-diego', 'Regresar de Tijuana a San Diego'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -46,8 +50,9 @@ export const CROSSING_GUIDES = {
       en: ['san-ysidro-weekend-walk-or-drive', 'San Ysidro weekends: walk or drive back?'],
       es: ['san-ysidro-a-pie-o-en-auto-fin-de-semana', 'San Ysidro en fin de semana: ¿a pie o en auto?'],
     },
+    TIJUANA_RETURN,
   ],
-  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, VALLE_SUNDAY],
+  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, TIJUANA_RETURN, VALLE_SUNDAY],
   tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY],
   andrade: [
     {
