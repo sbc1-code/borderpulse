@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Best-time guides for Laredo and Eagle Pass (EN/ES)
+
+- Two new guide pairs comparing each city's bridges, from CBP reports Nov 29 to Dec 28, 2026: Laredo (Bridge II around the clock, Colombia Solidarity 8 AM to midnight, Bridge I for walkers and SENTRI) and Eagle Pass (Bridge II, Bridge I's Ready Lanes, and Sundays). Each leads with the State Department advisory and is linked from its crossing pages.
+
 ## 2026-12-29 - Crossing with kids guide and an Anzalduas best-time guide (EN/ES)
 
 - New guide pair: what documents children need to cross into Mexico and back by land, what to carry when only one parent or another adult is along, and Mexico's SAM exit form for Mexican minors. Sources: CBP's WHTI fact sheet, the State Department's minors page and Mexico advisory, USA.gov, and the Mexican consulate's 2024 guide.
