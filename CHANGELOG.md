@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Coming back from Tijuana to San Diego guide (EN/ES)
+
+- New guide pair for the trip north from Tijuana: documents, the $800 exemption, California's AB 2751 alcohol limit (6 liters every 31 days from Jan 1, 2027) next to the federal 1-liter duty-free amount, food rules, which crossing to use, Ready Lane and SENTRI. Linked from the San Ysidro and Otay Mesa pages.
+
 ## 2026-12-29 - Christmas week added to the holiday waits guide (EN/ES)
 
 - The holiday border waits guide pair now shows Christmas Eve, Christmas Day and the weekend after at eight crossings, against earlier December weekends, with a note on New Year's falling on a Friday like Christmas. scripts/verify-holiday-waits-2026.mjs checks every new figure.
