@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-29 - Pet travel guide and screwworm update (EN/ES)
+
+- New guide pair on crossing the border with a dog or cat both ways, from the USDA APHIS and CDC pages: Mexico's screwworm inspection document for dogs (since Aug 3, 2026), the USDA screwworm certificate for dogs returning from Mexico, CDC dog rules, and cat rules.
+- The existing CDC dog guide pair now notes the USDA screwworm certificate and links the new guide.
+
 ## 2026-12-29 - Quiet border crossings guide (EN/ES)
 
 - One guide pair compares Roma, Rio Grande City, Presidio, Columbus and Naco, five crossings with December median waits of 5 to 10 minutes, with hours, best times and each state's travel advisory. Linked from those five crossing pages.
