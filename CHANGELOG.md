@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-29 - Coming back from Reynosa to McAllen guide (EN/ES)
+
+- New guide pair for the trip north from Reynosa: documents, the $800 exemption, TABC alcohol and cigarette rules with the four Valley booths, food rules, cash reporting, and a comparison of the Hidalgo, Anzalduas, Pharr and Donna bridges from December CBP data. Leads with the Tamaulipas Level 4 advisory. Linked from the Hidalgo, Anzalduas and Pharr pages.
+
 ## 2026-12-29 - Coming back from Tijuana to San Diego guide (EN/ES)
 
 - New guide pair for the trip north from Tijuana: documents, the $800 exemption, California's AB 2751 alcohol limit (6 liters every 31 days from Jan 1, 2027) next to the federal 1-liter duty-free amount, food rules, which crossing to use, Ready Lane and SENTRI. Linked from the San Ysidro and Otay Mesa pages.

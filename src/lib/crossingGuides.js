@@ -37,6 +37,10 @@ const TIJUANA_RETURN = {
   en: ['coming-back-from-tijuana-to-san-diego', 'Coming back from Tijuana to San Diego'],
   es: ['regresar-de-tijuana-a-san-diego', 'Regresar de Tijuana a San Diego'],
 };
+const REYNOSA_RETURN = {
+  en: ['coming-back-from-reynosa-to-mcallen', 'Coming back from Reynosa to McAllen'],
+  es: ['regresar-de-reynosa-a-mcallen', 'Regresar de Reynosa a McAllen'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -77,8 +81,9 @@ export const CROSSING_GUIDES = {
   ],
   'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN],
   ysleta: [JUAREZ_RETURN],
-  'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo')],
-  'hidalgo-pharr-anzalduas-international-bridge': [bestTime('best-time-to-cross-anzalduas', 'mejor-hora-para-cruzar-anzalduas', 'Anzalduas')],
+  'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo'), REYNOSA_RETURN],
+  'hidalgo-pharr-pharr': [REYNOSA_RETURN],
+  'hidalgo-pharr-anzalduas-international-bridge': [bestTime('best-time-to-cross-anzalduas', 'mejor-hora-para-cruzar-anzalduas', 'Anzalduas'), REYNOSA_RETURN],
   'santa-teresa-santa-teresa-port-of-entry': [bestTime('best-time-to-cross-santa-teresa', 'mejor-hora-para-cruzar-santa-teresa', 'Santa Teresa')],
   'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
   'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
