@@ -25,7 +25,16 @@ const bestTime = (en, es, name) => ({
 const LAREDO_BEST_TIME = bestTime('best-time-to-cross-laredo', 'mejor-hora-para-cruzar-laredo', 'Laredo');
 const BROWNSVILLE_BEST_TIME = bestTime('best-time-to-cross-brownsville', 'mejor-hora-para-cruzar-brownsville', 'Brownsville');
 const EAGLE_PASS_BEST_TIME = bestTime('best-time-to-cross-eagle-pass', 'mejor-hora-para-cruzar-eagle-pass', 'Eagle Pass');
+const QUIET_CROSSINGS = {
+  en: ['quiet-border-crossings', 'Five quiet border crossings'],
+  es: ['garitas-tranquilas-fila-corta', 'Cinco garitas tranquilas'],
+};
 export const CROSSING_GUIDES = {
+  roma: [QUIET_CROSSINGS],
+  'rio-grande-city': [QUIET_CROSSINGS],
+  'presidio-presidio-port-of-entry': [QUIET_CROSSINGS],
+  columbus: [QUIET_CROSSINGS],
+  naco: [QUIET_CROSSINGS],
   'san-ysidro': [
     bestTime('best-time-to-cross-san-ysidro', 'mejor-hora-para-cruzar-san-ysidro', 'San Ysidro'),
     SY_OTAY,
