@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-29 - Crossing with kids guide and an Anzalduas best-time guide (EN/ES)
+
+- New guide pair: what documents children need to cross into Mexico and back by land, what to carry when only one parent or another adult is along, and Mexico's SAM exit form for Mexican minors. Sources: CBP's WHTI fact sheet, the State Department's minors page and Mexico advisory, USA.gov, and the Mexican consulate's 2024 guide.
+- New guide pair: best time to cross the Anzalduas bridge, from CBP reports Nov 29 to Dec 28, 2026, with hours and lanes. Linked from the Anzalduas crossing page.
+
 ## 2026-12-29 - Driving into Mexico guide and a Tornillo best-time guide (EN/ES)
 
 - New guide pair: what a US driver needs to drive into Mexico, step by step: plates, Mexican car insurance, the Banjercito permit and when Baja California, Baja California Sur and Sonora skip it, the FMM entry permit, Mexican customs allowance and the trip back. Sources: State Department travel guidance, Mexico's government permit guide and the Mexican consulate's allowance guide.
