@@ -663,3 +663,11 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-30T22:38:44.657Z,090101,090101,passenger_sentri,no delay,4,1,At 5:17 pm EST,12/30/2026 17:29:17,Open
 2026-12-30T22:38:44.657Z,090101,090101,commercial_standard,delay,18,4,At 5:17 pm EST,12/30/2026 17:29:17,Open
 2026-12-30T22:38:44.657Z,090102,090102,passenger_standard,no delay,4,5,At 5:17 pm EST,12/30/2026 17:29:17,Open
+2026-12-30T22:53:33.794Z,090104,090104,passenger_standard,delay,27,6,At 5:37 pm EST,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,090104,090104,commercial_standard,no delay,9,2,At 5:37 pm EST,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,090101,090101,passenger_standard,delay,18,4,At 5:37 pm EST,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,090101,090101,passenger_sentri,Lanes Closed,,,,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,090101,090101,commercial_standard,no delay,8,4,At 5:37 pm EST,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,090102,090102,passenger_standard,no delay,4,5,At 5:37 pm EST,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,070101,070101,passenger_standard,no delay,0,1,At 7:00 pm EST,12/30/2026 17:49:18,Open
+2026-12-30T22:53:33.794Z,070101,070101,commercial_standard,no delay,0,1,At 7:00 pm EST,12/30/2026 17:49:18,Open
