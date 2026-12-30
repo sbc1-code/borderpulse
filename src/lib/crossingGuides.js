@@ -41,6 +41,26 @@ const REYNOSA_RETURN = {
   en: ['coming-back-from-reynosa-to-mcallen', 'Coming back from Reynosa to McAllen'],
   es: ['regresar-de-reynosa-a-mcallen', 'Regresar de Reynosa a McAllen'],
 };
+const ENSENADA_TRIP = {
+  en: ['ensenada-from-san-diego', 'Ensenada from San Diego'],
+  es: ['ensenada-desde-san-diego', 'Ensenada desde San Diego'],
+};
+const SAN_FELIPE_TRIP = {
+  en: ['san-felipe-from-calexico', 'San Felipe from Calexico'],
+  es: ['san-felipe-desde-calexico', 'San Felipe desde Calexico'],
+};
+const SONORA_TRIP = {
+  en: ['san-carlos-and-hermosillo-from-nogales', 'San Carlos and Hermosillo from Nogales'],
+  es: ['san-carlos-y-hermosillo-desde-nogales', 'San Carlos y Hermosillo desde Nogales'],
+};
+const CHIHUAHUA_TRIP = {
+  en: ['chihuahua-city-from-el-paso', 'Chihuahua City from El Paso'],
+  es: ['ciudad-chihuahua-desde-el-paso', 'Chihuahua capital desde El Paso'],
+};
+const MONTERREY_TRIP = {
+  en: ['monterrey-from-laredo', 'Monterrey from Laredo'],
+  es: ['monterrey-desde-laredo', 'Monterrey desde Laredo'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -56,8 +76,8 @@ export const CROSSING_GUIDES = {
     },
     TIJUANA_RETURN,
   ],
-  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, TIJUANA_RETURN, VALLE_SUNDAY],
-  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY],
+  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, TIJUANA_RETURN, VALLE_SUNDAY, ENSENADA_TRIP],
+  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY, ENSENADA_TRIP],
   andrade: [
     {
       en: ['los-algodones-border-crossing-guide', 'Los Algodones crossing guide'],
@@ -68,18 +88,20 @@ export const CROSSING_GUIDES = {
       es: ['mejor-hora-para-regresar-de-los-algodones', 'Mejor hora para regresar de Los Algodones'],
     },
   ],
-  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West')],
-  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East')],
+  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West'), SAN_FELIPE_TRIP],
+  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East'), SAN_FELIPE_TRIP],
   'nogales-deconcini': [
     bestTime('best-time-to-cross-nogales-deconcini', 'mejor-hora-para-cruzar-nogales-deconcini', 'Nogales DeConcini'),
     NOGALES_PAIR,
+    SONORA_TRIP,
   ],
-  'nogales-mariposa': [NOGALES_PAIR],
+  'nogales-mariposa': [NOGALES_PAIR, SONORA_TRIP],
   'el-paso-paso-del-norte-pdn': [
     bestTime('best-time-to-cross-paso-del-norte', 'mejor-hora-para-cruzar-paso-del-norte', 'Paso del Norte'),
     PDN_BOTA, JUAREZ_RETURN,
+    CHIHUAHUA_TRIP,
   ],
-  'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN],
+  'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN, CHIHUAHUA_TRIP],
   ysleta: [JUAREZ_RETURN],
   'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo'), REYNOSA_RETURN],
   'hidalgo-pharr-pharr': [REYNOSA_RETURN],
@@ -92,9 +114,9 @@ export const CROSSING_GUIDES = {
   'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas')],
   'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville')],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
-  'laredo-bridge-ii': [LAREDO_BEST_TIME],
-  'laredo-colombia-solidarity': [LAREDO_BEST_TIME],
-  'laredo-bridge-i': [LAREDO_BEST_TIME],
+  'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP],
+  'laredo-colombia-solidarity': [LAREDO_BEST_TIME, MONTERREY_TRIP],
+  'laredo-bridge-i': [LAREDO_BEST_TIME, MONTERREY_TRIP],
   'eagle-pass-bridge-ii': [EAGLE_PASS_BEST_TIME],
   'eagle-pass-bridge-i': [EAGLE_PASS_BEST_TIME],
   'brownsville-veterans-international': [BROWNSVILLE_BEST_TIME],

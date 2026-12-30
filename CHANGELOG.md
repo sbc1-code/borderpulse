@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 2026-12-30 - Trip guides: Ensenada, San Felipe, San Carlos and Hermosillo, Chihuahua City, Monterrey (EN/ES)
+
+- Ensenada from San Diego: the FMM that Ensenada needs and Tijuana doesn't, the toll road and its three booths, cruise-day documents, what to see and December Sunday waits back north.
+- San Felipe from Calexico: the advisory's Mexicali Valley limits along Highway 5, a route that skips the valley, paperwork, what's there and December Sunday waits at Calexico East and West.
+- San Carlos and Hermosillo from Nogales: the advisory's Highway 15 and 124 route rules, daylight only, paperwork, San Carlos in brief and December Sunday waits at DeConcini and Mariposa.
+- Chihuahua City from El Paso: the advisory's Highway 45 route and allowed stops, the Banjercito car permit Chihuahua requires, the FMM and December Sunday waits at Bridge of the Americas and Paso del Norte.
+- Monterrey from Laredo: the Colombia bridge lands in Nuevo León (Level 2) while Bridges I and II land in Nuevo Laredo, Tamaulipas (Level 4); the night-driving warning, car permit, FMM and December Sunday waits at Colombia and Bridge II.
+- Linked from the Otay Mesa, Tecate, Calexico East, Calexico West, DeConcini, Mariposa, Bridge of the Americas, Paso del Norte and three Laredo bridge pages.
 ## 2026-12-30 - Start collecting US-Canada border waits
 
 - The CBP collector now also keeps the 30 Canadian-border ports from the same feed in data/canada/crossings.json and archives them day by day under data/archive-canada/. Nothing on the site changes yet; this builds the history future US-Canada pages need. A northern failure never blocks the Mexican snapshot.

@@ -51,7 +51,10 @@ const ROUTE_BUDGETS = [
   // registers the on-demand camera block and end-of-guide ad spot: 124.5 to 125.2.
   // 126 -> 127 (2026-12-16): the holiday border waits data story (EN/ES) adds two index entries:
   // 125.9 to 126.3, measured on main vs the PR branch.
-  { label: 'guide', route: 'BlogPost', maxGzipKb: 127 },
+  // 127 -> 129 (2026-12-30): five trip guide pairs (Ensenada, San Felipe, San Carlos-Hermosillo,
+  // Chihuahua City, Monterrey) add ten index entries: 126.4 to 128.3, measured on main vs the PR
+  // branch. Each guide adds about 0.19 KB here, so loading the index on demand is the next fix.
+  { label: 'guide', route: 'BlogPost', maxGzipKb: 129 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
   // 107 -> 108 (2026-12-11): the best-time page builds its title with fitTitle (detailTitles.js and
   // searchSnippet.js) so the tab title matches the prerendered one and fits in 60 characters:
