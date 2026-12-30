@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-30 - Start collecting US-Canada border waits
+
+- The CBP collector now also keeps the 30 Canadian-border ports from the same feed in data/canada/crossings.json and archives them day by day under data/archive-canada/. Nothing on the site changes yet; this builds the history future US-Canada pages need. A northern failure never blocks the Mexican snapshot.
+
 ## 2026-12-29 - Coming back from Reynosa to McAllen guide (EN/ES)
 
 - New guide pair for the trip north from Reynosa: documents, the $800 exemption, TABC alcohol and cigarette rules with the four Valley booths, food rules, cash reporting, and a comparison of the Hidalgo, Anzalduas, Pharr and Donna bridges from December CBP data. Leads with the Tamaulipas Level 4 advisory. Linked from the Hidalgo, Anzalduas and Pharr pages.
