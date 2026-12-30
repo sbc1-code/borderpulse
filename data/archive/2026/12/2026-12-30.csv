@@ -2001,3 +2001,21 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-30T16:08:33.622Z,250501,250501,passenger_standard,delay,60,2,At 8:00 am PST,12/30/2026 08:03:55,Open
 2026-12-30T16:08:33.622Z,250501,250501,pedestrian_standard,no delay,5,3,At 8:00 am PST,12/30/2026 08:03:55,Open
 2026-12-30T16:08:33.622Z,250501,250501,commercial_standard,delay,15,2,At 8:00 am PST,12/30/2026 08:03:55,Open
+2026-12-30T16:23:49.784Z,230503,230503,passenger_standard,delay,55,2,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230503,230503,passenger_ready,delay,50,4,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230501,230501,passenger_standard,delay,65,1,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230501,230501,passenger_ready,delay,60,3,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230501,230501,passenger_sentri,delay,10,2,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230501,230501,pedestrian_standard,delay,30,4,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230502,230502,commercial_standard,no delay,5,5,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,230502,230502,commercial_fast,no delay,3,1,At 10:00 am CST,12/30/2026 10:18:55,Open
+2026-12-30T16:23:49.784Z,260301,260301,passenger_standard,no delay,1,1,At 9:00 am PST,12/30/2026 08:18:55,Open
+2026-12-30T16:23:49.784Z,260301,260301,pedestrian_standard,no delay,1,1,At 9:00 am PST,12/30/2026 08:18:55,Open
+2026-12-30T16:23:49.784Z,260301,260301,commercial_standard,no delay,1,1,At 9:00 am PST,12/30/2026 08:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,passenger_standard,N/A,,,,12/30/2026 09:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,passenger_ready,N/A,,,,12/30/2026 09:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,passenger_sentri,N/A,,,,12/30/2026 09:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,pedestrian_standard,N/A,,,,12/30/2026 09:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,pedestrian_ready,N/A,,,,12/30/2026 09:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,commercial_standard,no delay,5,2,At 9:00 am MST,12/30/2026 09:18:55,Open
+2026-12-30T16:23:49.784Z,260802,260802,commercial_fast,N/A,,,,12/30/2026 09:18:55,Open
