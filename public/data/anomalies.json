@@ -1,22 +1,22 @@
 {
-  "generated_at": "2026-12-29T22:37:59.739Z",
-  "snapshot_at": "2026-12-29T22:23:21.140Z",
+  "generated_at": "2026-12-30T03:20:17.709Z",
+  "snapshot_at": "2026-12-30T03:08:35.021Z",
   "active": [
     {
       "type": "sunday_spike",
       "port_slug": "laredo-colombia-solidarity",
       "port_name": "Laredo - Colombia Solidarity",
       "state": "TX",
-      "severity": 5,
-      "detected_at": "2026-12-28T05:32:26.484Z",
-      "summary_en": "Heads up: Laredo - Colombia Solidarity's Sunday peak hits 60 min around 6 PM — ~600% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Laredo - Colombia Solidarity alcanza 60 min cerca de las 6 PM — ~600% de la mediana de 30 días. Planea alrededor.",
+      "severity": 4,
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: Laredo - Colombia Solidarity's Sunday peak hits 50 min around 4 PM — ~500% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Laredo - Colombia Solidarity alcanza 50 min cerca de las 4 PM — ~500% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
-        "peak_hour": 18,
-        "peak_median": 60,
+        "peak_hour": 16,
+        "peak_median": 50,
         "overall_median": 10,
-        "samples": 21,
-        "ratio": 6
+        "samples": 11,
+        "ratio": 5
       }
     },
     {
@@ -25,14 +25,14 @@
       "port_name": "Tecate",
       "state": "CA",
       "severity": 2,
-      "detected_at": "2026-12-28T05:32:26.484Z",
+      "detected_at": "2026-12-30T03:20:17.709Z",
       "summary_en": "Heads up: Tecate's Sunday peak hits 210 min around 4 PM — ~300% of the 30-day median. Plan around it.",
       "summary_es": "Atención: el pico dominical de Tecate alcanza 210 min cerca de las 4 PM — ~300% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
         "peak_median": 210,
         "overall_median": 70,
-        "samples": 21,
+        "samples": 17,
         "ratio": 3
       }
     },
@@ -42,14 +42,14 @@
       "port_name": "Calexico - West",
       "state": "CA",
       "severity": 1.4,
-      "detected_at": "2026-12-28T05:32:26.484Z",
-      "summary_en": "Heads up: Calexico - West's Sunday peak hits 180 min around 6 PM — ~240% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Calexico - West alcanza 180 min cerca de las 6 PM — ~240% de la mediana de 30 días. Planea alrededor.",
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: Calexico - West's Sunday peak hits 180 min around 4 PM — ~240% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Calexico - West alcanza 180 min cerca de las 4 PM — ~240% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
-        "peak_hour": 18,
+        "peak_hour": 16,
         "peak_median": 180,
         "overall_median": 75,
-        "samples": 20,
+        "samples": 17,
         "ratio": 2.4
       }
     },
@@ -58,16 +58,16 @@
       "port_slug": "otay-mesa",
       "port_name": "Otay Mesa",
       "state": "CA",
-      "severity": 1.375,
-      "detected_at": "2026-12-28T05:32:26.484Z",
-      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 190 min around 5 PM — ~238% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 190 min cerca de las 5 PM — ~238% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.25,
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: Otay Mesa's Sunday peak hits 180 min around 4 PM — ~225% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Otay Mesa alcanza 180 min cerca de las 4 PM — ~225% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
-        "peak_hour": 17,
-        "peak_median": 190,
+        "peak_hour": 16,
+        "peak_median": 180,
         "overall_median": 80,
-        "samples": 22,
-        "ratio": 2.375
+        "samples": 17,
+        "ratio": 2.25
       }
     },
     {
@@ -75,16 +75,16 @@
       "port_slug": "san-ysidro",
       "port_name": "San Ysidro",
       "state": "CA",
-      "severity": 1.263157894736842,
-      "detected_at": "2026-12-29T16:25:41.539Z",
-      "summary_en": "Heads up: San Ysidro's Sunday peak hits 215 min around 4 PM — ~226% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 215 min cerca de las 4 PM — ~226% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.1052631578947367,
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: San Ysidro's Sunday peak hits 200 min around 4 PM — ~211% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de San Ysidro alcanza 200 min cerca de las 4 PM — ~211% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 16,
-        "peak_median": 215,
+        "peak_median": 200,
         "overall_median": 95,
-        "samples": 21,
-        "ratio": 2.263157894736842
+        "samples": 17,
+        "ratio": 2.1052631578947367
       }
     },
     {
@@ -92,16 +92,16 @@
       "port_slug": "hidalgo-pharr-pharr",
       "port_name": "Hidalgo/Pharr - Pharr",
       "state": "TX",
-      "severity": 1.1428571428571428,
-      "detected_at": "2026-12-28T05:32:26.484Z",
-      "summary_en": "Heads up: Hidalgo/Pharr - Pharr's Sunday peak hits 75 min around 9 PM — ~214% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Hidalgo/Pharr - Pharr alcanza 75 min cerca de las 9 PM — ~214% de la mediana de 30 días. Planea alrededor.",
+      "severity": 1.0857142857142859,
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: Hidalgo/Pharr - Pharr's Sunday peak hits 73 min around 9 PM — ~209% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Hidalgo/Pharr - Pharr alcanza 73 min cerca de las 9 PM — ~209% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 21,
-        "peak_median": 75,
+        "peak_median": 73,
         "overall_median": 35,
-        "samples": 21,
-        "ratio": 2.142857142857143
+        "samples": 20,
+        "ratio": 2.085714285714286
       }
     },
     {
@@ -128,14 +128,14 @@
       "port_name": "Nogales - Deconcini",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-28T05:32:26.484Z",
-      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 90 min around 7 PM — ~200% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 90 min cerca de las 7 PM — ~200% de la mediana de 30 días. Planea alrededor.",
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: Nogales - Deconcini's Sunday peak hits 90 min around 5 PM — ~200% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Deconcini alcanza 90 min cerca de las 5 PM — ~200% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
-        "peak_hour": 19,
+        "peak_hour": 17,
         "peak_median": 90,
         "overall_median": 45,
-        "samples": 20,
+        "samples": 17,
         "ratio": 2
       }
     },
@@ -199,14 +199,14 @@
       "port_name": "Brownsville - Gateway",
       "state": "TX",
       "severity": 1,
-      "detected_at": "2026-12-28T05:32:26.484Z",
+      "detected_at": "2026-12-30T03:20:17.709Z",
       "summary_en": "Heads up: Brownsville - Gateway's Sunday peak hits 90 min around 5 PM — ~200% of the 30-day median. Plan around it.",
       "summary_es": "Atención: el pico dominical de Brownsville - Gateway alcanza 90 min cerca de las 5 PM — ~200% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 17,
         "peak_median": 90,
         "overall_median": 45,
-        "samples": 21,
+        "samples": 17,
         "ratio": 2
       }
     },
@@ -283,23 +283,6 @@
       }
     },
     {
-      "type": "sunday_spike",
-      "port_slug": "nogales-mariposa",
-      "port_name": "Nogales - Mariposa",
-      "state": "AZ",
-      "severity": 0.7857142857142858,
-      "detected_at": "2026-12-29T16:25:41.539Z",
-      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 75 min around 5 PM — ~179% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 75 min cerca de las 5 PM — ~179% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 17,
-        "peak_median": 75,
-        "overall_median": 42,
-        "samples": 21,
-        "ratio": 1.7857142857142858
-      }
-    },
-    {
       "type": "lowest_today",
       "port_slug": "tecate",
       "port_name": "Tecate",
@@ -341,14 +324,14 @@
       "port_name": "Hidalgo/Pharr - Hidalgo",
       "state": "TX",
       "severity": 0.6666666666666667,
-      "detected_at": "2026-12-28T05:32:26.484Z",
+      "detected_at": "2026-12-30T03:20:17.709Z",
       "summary_en": "Heads up: Hidalgo/Pharr - Hidalgo's Sunday peak hits 100 min around 5 PM — ~167% of the 30-day median. Plan around it.",
       "summary_es": "Atención: el pico dominical de Hidalgo/Pharr - Hidalgo alcanza 100 min cerca de las 5 PM — ~167% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 17,
         "peak_median": 100,
         "overall_median": 60,
-        "samples": 21,
+        "samples": 17,
         "ratio": 1.6666666666666667
       }
     },
@@ -368,6 +351,23 @@
         "best_median": 30,
         "overall_median": 80,
         "samples": 12
+      }
+    },
+    {
+      "type": "sunday_spike",
+      "port_slug": "nogales-mariposa",
+      "port_name": "Nogales - Mariposa",
+      "state": "AZ",
+      "severity": 0.6190476190476191,
+      "detected_at": "2026-12-30T03:20:17.709Z",
+      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 68 min around 4 PM — ~162% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 68 min cerca de las 4 PM — ~162% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 16,
+        "peak_median": 68,
+        "overall_median": 42,
+        "samples": 17,
+        "ratio": 1.619047619047619
       }
     },
     {
@@ -412,14 +412,14 @@
       "port_name": "Calexico - East",
       "state": "CA",
       "severity": 0.5384615384615385,
-      "detected_at": "2026-12-29T22:37:59.739Z",
+      "detected_at": "2026-12-30T03:20:17.709Z",
       "summary_en": "Heads up: Calexico - East's Sunday peak hits 120 min around 7 PM — ~154% of the 30-day median. Plan around it.",
       "summary_es": "Atención: el pico dominical de Calexico - East alcanza 120 min cerca de las 7 PM — ~154% de la mediana de 30 días. Planea alrededor.",
       "evidence": {
         "peak_hour": 19,
         "peak_median": 120,
         "overall_median": 78,
-        "samples": 21,
+        "samples": 20,
         "ratio": 1.5384615384615385
       }
     },
