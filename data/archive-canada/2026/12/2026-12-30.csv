@@ -337,3 +337,18 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-30T17:38:07.396Z,300901,300901,passenger_standard,delay,10,1,At 9:00 am PST,12/30/2026 09:33:59,Open
 2026-12-30T17:38:07.396Z,300901,300901,passenger_sentri,no delay,5,1,At 9:00 am PST,12/30/2026 09:33:59,Open
 2026-12-30T17:38:07.396Z,300901,300901,commercial_standard,no delay,5,1,At 9:00 am PST,12/30/2026 09:33:59,Open
+2026-12-30T17:53:47.856Z,300401,300401,passenger_standard,delay,40,4,At 9:00 am PST,12/30/2026 09:49:00,Open
+2026-12-30T17:53:47.856Z,300401,300401,passenger_sentri,no delay,0,1,At 9:00 am PST,12/30/2026 09:49:00,Open
+2026-12-30T17:53:47.856Z,300401,300401,commercial_standard,no delay,5,3,At 9:00 am PST,12/30/2026 09:49:00,Open
+2026-12-30T17:53:47.856Z,300402,300402,passenger_standard,delay,40,7,At 9:00 am PST,12/30/2026 09:49:00,Open
+2026-12-30T17:53:47.856Z,300402,300402,passenger_sentri,delay,10,2,At 9:00 am PST,12/30/2026 09:49:00,Open
+2026-12-30T17:53:47.856Z,090104,090104,passenger_standard,delay,32,6,At 12:37 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,090104,090104,commercial_standard,no delay,1,2,At 12:37 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,090101,090101,passenger_standard,delay,54,6,At 12:37 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,090101,090101,passenger_sentri,Lanes Closed,,,,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,090101,090101,commercial_standard,delay,18,4,At 12:37 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,090102,090102,passenger_standard,delay,29,5,At 12:37 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,071201,071201,passenger_standard,delay,55,5,At 1:00 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,071201,071201,passenger_sentri,no delay,0,1,At 1:00 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,071201,071201,commercial_standard,no delay,0,2,At 1:00 pm EST,12/30/2026 12:49:00,Open
+2026-12-30T17:53:47.856Z,071201,071201,commercial_fast,no delay,0,1,At 1:00 pm EST,12/30/2026 12:49:00,Open
