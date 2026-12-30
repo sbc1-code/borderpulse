@@ -57,6 +57,10 @@ const CHIHUAHUA_TRIP = {
   en: ['chihuahua-city-from-el-paso', 'Chihuahua City from El Paso'],
   es: ['ciudad-chihuahua-desde-el-paso', 'Chihuahua capital desde El Paso'],
 };
+const MONTERREY_TRIP = {
+  en: ['monterrey-from-laredo', 'Monterrey from Laredo'],
+  es: ['monterrey-desde-laredo', 'Monterrey desde Laredo'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -110,9 +114,9 @@ export const CROSSING_GUIDES = {
   'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas')],
   'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville')],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
-  'laredo-bridge-ii': [LAREDO_BEST_TIME],
-  'laredo-colombia-solidarity': [LAREDO_BEST_TIME],
-  'laredo-bridge-i': [LAREDO_BEST_TIME],
+  'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP],
+  'laredo-colombia-solidarity': [LAREDO_BEST_TIME, MONTERREY_TRIP],
+  'laredo-bridge-i': [LAREDO_BEST_TIME, MONTERREY_TRIP],
   'eagle-pass-bridge-ii': [EAGLE_PASS_BEST_TIME],
   'eagle-pass-bridge-i': [EAGLE_PASS_BEST_TIME],
   'brownsville-veterans-international': [BROWNSVILLE_BEST_TIME],
