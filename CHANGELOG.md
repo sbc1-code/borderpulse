@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 2026-12-30 - Baja trip guides: Ensenada and San Felipe (EN/ES)
+
+- Ensenada from San Diego: the FMM that Ensenada needs and Tijuana doesn't, the toll road and its three booths, cruise-day documents, what to see and December Sunday waits back north.
+- San Felipe from Calexico: the advisory's Mexicali Valley limits along Highway 5, a route that skips the valley, paperwork, what's there and December Sunday waits at Calexico East and West.
+- Linked from the Otay Mesa, Tecate, Calexico East and Calexico West pages.
+
 ## 2026-12-29 - Coming back from Reynosa to McAllen guide (EN/ES)
 
 - New guide pair for the trip north from Reynosa: documents, the $800 exemption, TABC alcohol and cigarette rules with the four Valley booths, food rules, cash reporting, and a comparison of the Hidalgo, Anzalduas, Pharr and Donna bridges from December CBP data. Leads with the Tamaulipas Level 4 advisory. Linked from the Hidalgo, Anzalduas and Pharr pages.

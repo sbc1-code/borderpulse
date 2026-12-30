@@ -41,6 +41,14 @@ const REYNOSA_RETURN = {
   en: ['coming-back-from-reynosa-to-mcallen', 'Coming back from Reynosa to McAllen'],
   es: ['regresar-de-reynosa-a-mcallen', 'Regresar de Reynosa a McAllen'],
 };
+const ENSENADA_TRIP = {
+  en: ['ensenada-from-san-diego', 'Ensenada from San Diego'],
+  es: ['ensenada-desde-san-diego', 'Ensenada desde San Diego'],
+};
+const SAN_FELIPE_TRIP = {
+  en: ['san-felipe-from-calexico', 'San Felipe from Calexico'],
+  es: ['san-felipe-desde-calexico', 'San Felipe desde Calexico'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -56,8 +64,8 @@ export const CROSSING_GUIDES = {
     },
     TIJUANA_RETURN,
   ],
-  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, TIJUANA_RETURN, VALLE_SUNDAY],
-  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY],
+  'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, TIJUANA_RETURN, VALLE_SUNDAY, ENSENADA_TRIP],
+  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY, ENSENADA_TRIP],
   andrade: [
     {
       en: ['los-algodones-border-crossing-guide', 'Los Algodones crossing guide'],
@@ -68,8 +76,8 @@ export const CROSSING_GUIDES = {
       es: ['mejor-hora-para-regresar-de-los-algodones', 'Mejor hora para regresar de Los Algodones'],
     },
   ],
-  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West')],
-  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East')],
+  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West'), SAN_FELIPE_TRIP],
+  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East'), SAN_FELIPE_TRIP],
   'nogales-deconcini': [
     bestTime('best-time-to-cross-nogales-deconcini', 'mejor-hora-para-cruzar-nogales-deconcini', 'Nogales DeConcini'),
     NOGALES_PAIR,
