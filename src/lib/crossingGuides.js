@@ -49,6 +49,10 @@ const SAN_FELIPE_TRIP = {
   en: ['san-felipe-from-calexico', 'San Felipe from Calexico'],
   es: ['san-felipe-desde-calexico', 'San Felipe desde Calexico'],
 };
+const SONORA_TRIP = {
+  en: ['san-carlos-and-hermosillo-from-nogales', 'San Carlos and Hermosillo from Nogales'],
+  es: ['san-carlos-y-hermosillo-desde-nogales', 'San Carlos y Hermosillo desde Nogales'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -81,8 +85,9 @@ export const CROSSING_GUIDES = {
   'nogales-deconcini': [
     bestTime('best-time-to-cross-nogales-deconcini', 'mejor-hora-para-cruzar-nogales-deconcini', 'Nogales DeConcini'),
     NOGALES_PAIR,
+    SONORA_TRIP,
   ],
-  'nogales-mariposa': [NOGALES_PAIR],
+  'nogales-mariposa': [NOGALES_PAIR, SONORA_TRIP],
   'el-paso-paso-del-norte-pdn': [
     bestTime('best-time-to-cross-paso-del-norte', 'mejor-hora-para-cruzar-paso-del-norte', 'Paso del Norte'),
     PDN_BOTA, JUAREZ_RETURN,
