@@ -61,6 +61,14 @@ const MONTERREY_TRIP = {
   en: ['monterrey-from-laredo', 'Monterrey from Laredo'],
   es: ['monterrey-desde-laredo', 'Monterrey desde Laredo'],
 };
+const MATAMOROS_RETURN = {
+  en: ['coming-back-from-matamoros-to-brownsville', 'Coming back from Matamoros to Brownsville'],
+  es: ['regresar-de-matamoros-a-brownsville', 'Regresar de Matamoros a Brownsville'],
+};
+const MEXICALI_RETURN = {
+  en: ['coming-back-from-mexicali-to-calexico', 'Coming back from Mexicali to Calexico'],
+  es: ['regresar-de-mexicali-a-calexico', 'Regresar de Mexicali a Calexico'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -88,8 +96,8 @@ export const CROSSING_GUIDES = {
       es: ['mejor-hora-para-regresar-de-los-algodones', 'Mejor hora para regresar de Los Algodones'],
     },
   ],
-  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West'), SAN_FELIPE_TRIP],
-  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East'), SAN_FELIPE_TRIP],
+  'calexico-west': [bestTime('best-time-to-cross-calexico-west', 'mejor-hora-para-cruzar-calexico-west', 'Calexico West'), SAN_FELIPE_TRIP, MEXICALI_RETURN],
+  'calexico-east': [bestTime('best-time-to-cross-calexico-east', 'mejor-hora-para-cruzar-calexico-east', 'Calexico East'), SAN_FELIPE_TRIP, MEXICALI_RETURN],
   'nogales-deconcini': [
     bestTime('best-time-to-cross-nogales-deconcini', 'mejor-hora-para-cruzar-nogales-deconcini', 'Nogales DeConcini'),
     NOGALES_PAIR,
@@ -119,9 +127,9 @@ export const CROSSING_GUIDES = {
   'laredo-bridge-i': [LAREDO_BEST_TIME, MONTERREY_TRIP],
   'eagle-pass-bridge-ii': [EAGLE_PASS_BEST_TIME],
   'eagle-pass-bridge-i': [EAGLE_PASS_BEST_TIME],
-  'brownsville-veterans-international': [BROWNSVILLE_BEST_TIME],
-  'brownsville-gateway': [BROWNSVILLE_BEST_TIME],
-  'brownsville-b-and-m': [BROWNSVILLE_BEST_TIME],
+  'brownsville-veterans-international': [BROWNSVILLE_BEST_TIME, MATAMOROS_RETURN],
+  'brownsville-gateway': [BROWNSVILLE_BEST_TIME, MATAMOROS_RETURN],
+  'brownsville-b-and-m': [BROWNSVILLE_BEST_TIME, MATAMOROS_RETURN],
   'del-rio': [bestTime('best-time-to-cross-del-rio', 'mejor-hora-para-cruzar-del-rio', 'Del Rio')],
 };
 
