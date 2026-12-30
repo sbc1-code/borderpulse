@@ -52,10 +52,17 @@ export function utcDay(iso) {
   return new Date(iso).toISOString().slice(0, 10);
 }
 
-export function dayFile(day) {
+export function dayFile(day, archiveDir = ARCHIVE_DIR) {
   const [y, m] = day.split('-');
-  return `${ARCHIVE_DIR}/${y}/${m}/${day}.csv`;
+  return `${archiveDir}/${y}/${m}/${day}.csv`;
 }
+
+// Second archive for CBP's northern ports (see createCanadaPayload).
+export const CANADA_SOURCE = {
+  dataFile: 'data/canada/crossings.json',
+  archiveDir: 'data/archive-canada',
+  description: 'CBP wait reports for US-bound lanes at Canadian-border ports, retained by the BorderPulse collector. One CSV per UTC day; a row is written when a lane report changes. Values are as stored after BorderPulse normalization, not raw CBP responses.',
+};
 
 function csvCell(value) {
   if (value === null || value === undefined) return '';
@@ -114,8 +121,8 @@ export function toCsv(rows) {
   return `${[COLUMNS, ...rows].map((r) => r.map(csvCell).join(',')).join('\n')}\n`;
 }
 
-function listCommits(git) {
-  const out = git(['log', '--format=%H %cI', '--', DATA_FILE]);
+function listCommits(git, dataFile = DATA_FILE) {
+  const out = git(['log', '--format=%H %cI', '--', dataFile]);
   return out.split('\n').filter(Boolean).map((line) => {
     const [sha, date] = line.split(' ');
     return { sha, time: new Date(date).getTime() };
@@ -126,13 +133,17 @@ export function buildArchive({
   root = defaultRoot, now = new Date(), includeCurrent = false,
   backfillPerRun = DEFAULT_BACKFILL_PER_RUN, canonical = (p) => p, log = console.log,
   allowShallow = false, // tests only
+  dataFile = DATA_FILE, archiveDir = ARCHIVE_DIR,
+  description = 'CBP wait reports retained by the BorderPulse collector. One CSV per UTC day; a row is written when a lane report changes. Values are as stored after BorderPulse normalization, not raw CBP responses.',
 } = {}) {
   const git = gitRunner(root);
   if (!allowShallow && git(['rev-parse', '--is-shallow-repository']) === 'true') {
     throw new Error('Shallow clone: the archive needs complete Git history (fetch-depth: 0)');
   }
-  const commits = listCommits(git);
-  if (!commits.length) throw new Error(`No commits touch ${DATA_FILE}`);
+  const commits = listCommits(git, dataFile);
+  // A brand-new source has no committed history yet; today's file can still be
+  // built from the working copy.
+  if (!commits.length && !includeCurrent) throw new Error(`No commits touch ${dataFile}`);
 
   const today = utcDay(now.toISOString());
   const yesterday = utcDay(new Date(now.getTime() - 86400000).toISOString());
@@ -141,12 +152,12 @@ export function buildArchive({
   const commitDays = new Set(commits.flatMap((c) => [
     utcDay(new Date(c.time).toISOString()), utcDay(new Date(c.time - LATE_COMMIT_MS).toISOString()),
   ]));
-  const indexPath = path.join(root, ARCHIVE_DIR, 'index.json');
+  const indexPath = path.join(root, archiveDir, 'index.json');
   let previousIndex = {};
   try { previousIndex = JSON.parse(fs.readFileSync(indexPath, 'utf8')); } catch { previousIndex = {}; }
   // Candidate days already checked and found to hold no snapshot.
   const knownEmpty = new Set(previousIndex.empty_days ?? []);
-  const exists = (day) => fs.existsSync(path.join(root, dayFile(day)));
+  const exists = (day) => fs.existsSync(path.join(root, dayFile(day, archiveDir)));
   const missing = [...commitDays].filter((d) => d < yesterday && !exists(d) && !knownEmpty.has(d)).sort();
   const backfill = backfillPerRun === Infinity ? missing : missing.slice(0, backfillPerRun);
   const days = [...new Set([...backfill, yesterday, today])];
@@ -160,11 +171,12 @@ export function buildArchive({
     for (const c of commits) {
       if (c.time < start || c.time >= end + LATE_COMMIT_MS) continue;
       let snap;
-      try { snap = parseSnapshot(git(['show', `${c.sha}:${DATA_FILE}`])); } catch { snap = null; }
+      try { snap = parseSnapshot(git(['show', `${c.sha}:${dataFile}`])); } catch { snap = null; }
       if (snap && utcDay(snap.fetched_at) === day) bySnapshot.set(snap.fetched_at, snap);
     }
     if (includeCurrent && day === today) {
-      const current = parseSnapshot(fs.readFileSync(path.join(root, DATA_FILE), 'utf8'));
+      let current = null;
+      try { current = parseSnapshot(fs.readFileSync(path.join(root, dataFile), 'utf8')); } catch { current = null; }
       if (current && utcDay(current.fetched_at) === day) bySnapshot.set(current.fetched_at, current);
     }
     if (!bySnapshot.size) {
@@ -174,10 +186,10 @@ export function buildArchive({
     const snaps = [...bySnapshot.values()];
     const rows = dayRows(snaps, canonical);
     const csv = toCsv(rows);
-    outputs.set(dayFile(day), csv);
+    outputs.set(dayFile(day, archiveDir), csv);
     const times = snaps.map((s) => s.fetched_at).sort();
     dayStats[day] = {
-      file: dayFile(day), snapshots: snaps.length, rows: rows.length,
+      file: dayFile(day, archiveDir), snapshots: snaps.length, rows: rows.length,
       bytes: Buffer.byteLength(csv), first: times[0], last: times.at(-1),
     };
   }
@@ -185,18 +197,18 @@ export function buildArchive({
   // Index of every day on disk, including days built in earlier runs.
   const allDays = { ...(previousIndex.days ?? {}), ...dayStats };
   for (const day of Object.keys(allDays)) {
-    if (!outputs.has(dayFile(day)) && !exists(day)) delete allDays[day];
+    if (!outputs.has(dayFile(day, archiveDir)) && !exists(day)) delete allDays[day];
   }
   const sorted = Object.fromEntries(Object.entries(allDays).sort(([a], [b]) => a.localeCompare(b)));
   const totals = Object.values(sorted).reduce((t, d) => ({
     days: t.days + 1, snapshots: t.snapshots + d.snapshots, rows: t.rows + d.rows, bytes: t.bytes + d.bytes,
   }), { days: 0, snapshots: 0, rows: 0, bytes: 0 });
   const index = {
-    source: DATA_FILE,
-    description: 'CBP wait reports retained by the BorderPulse collector. One CSV per UTC day; a row is written when a lane report changes. Values are as stored after BorderPulse normalization, not raw CBP responses.',
+    source: dataFile,
+    description,
     columns: COLUMNS,
     lanes: LANES,
-    first_commit_day: [...commitDays].sort()[0],
+    first_commit_day: [...commitDays].sort()[0] ?? today,
     pending_backfill_days: missing.length - backfill.length,
     empty_days: [...knownEmpty].sort(),
     totals,
@@ -220,12 +232,15 @@ async function main() {
   const strict = args.includes('--strict');
   const perRunArg = args.find((a) => a.startsWith('--backfill-per-run='));
   try {
+    const canada = args.includes('--source=canada');
     const { canonicalPortNumber } = await import(path.resolve(defaultRoot, 'src/lib/portIdentity.js'));
     buildArchive({
+      ...(canada ? CANADA_SOURCE : {}),
       includeCurrent: args.includes('--include-current'),
       backfillPerRun: args.includes('--backfill-all') ? Infinity
         : perRunArg ? Number(perRunArg.split('=')[1]) : DEFAULT_BACKFILL_PER_RUN,
-      canonical: (p) => String(canonicalPortNumber(p)),
+      // Port identity pinning covers the Mexican border only.
+      canonical: canada ? (p) => String(p) : (p) => String(canonicalPortNumber(p)),
     });
   } catch (error) {
     console.error(`[archive] skipped: ${error.message}`);

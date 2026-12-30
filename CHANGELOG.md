@@ -8,6 +8,9 @@
 - Chihuahua City from El Paso: the advisory's Highway 45 route and allowed stops, the Banjercito car permit Chihuahua requires, the FMM and December Sunday waits at Bridge of the Americas and Paso del Norte.
 - Monterrey from Laredo: the Colombia bridge lands in Nuevo León (Level 2) while Bridges I and II land in Nuevo Laredo, Tamaulipas (Level 4); the night-driving warning, car permit, FMM and December Sunday waits at Colombia and Bridge II.
 - Linked from the Otay Mesa, Tecate, Calexico East, Calexico West, DeConcini, Mariposa, Bridge of the Americas, Paso del Norte and three Laredo bridge pages.
+## 2026-12-30 - Start collecting US-Canada border waits
+
+- The CBP collector now also keeps the 30 Canadian-border ports from the same feed in data/canada/crossings.json and archives them day by day under data/archive-canada/. Nothing on the site changes yet; this builds the history future US-Canada pages need. A northern failure never blocks the Mexican snapshot.
 
 ## 2026-12-29 - Coming back from Reynosa to McAllen guide (EN/ES)
 

@@ -10,16 +10,17 @@ const mode = process.argv[2];
 const modes = {
   cbp: {
     paths: ['public/data/crossings.json', 'public/data/exchange-rate.json', 'public/data/snapshot-history.json'],
-    optionalPaths: ['public/data/lane-flips.json'],
+    optionalPaths: ['public/data/lane-flips.json', 'data/canada/crossings.json'],
     // Permanent per-day archive. Its builder logs and writes nothing on
     // failure, so it never blocks the CBP snapshot.
-    optionalDirs: ['data/archive'],
+    optionalDirs: ['data/archive', 'data/archive-canada'],
     message: 'chore(data): refresh CBP + FX snapshot',
     commands: [
       ['node', 'scripts/fetch-cbp.mjs'],
       ['node', 'scripts/fetch-fx.mjs'],
       ['npm', 'run', 'history:build', '--', '--include-current'],
       ['node', 'scripts/build-wait-archive.mjs', '--include-current'],
+      ['node', 'scripts/build-wait-archive.mjs', '--include-current', '--source=canada'],
       ['npm', 'run', 'build'],
     ],
   },

@@ -63,6 +63,7 @@ const normalizeBorder = (v) => BORDER_MAP[normalizeKey(v)] ?? passthrough(v);
 const normalizePortStatus = (v) => PORT_STATUS_MAP[normalizeKey(v)] ?? passthrough(v);
 const normalizeLaneStatus = (v) => LANE_STATUS_MAP[normalizeKey(v)] ?? passthrough(v);
 const isMexicanBorder = (p) => BORDER_MAP[normalizeKey(p?.border)] === 'Mexican Border';
+const isCanadianBorder = (p) => BORDER_MAP[normalizeKey(p?.border)] === 'Canadian Border';
 
 // CBP uses these as `crossing_name` but they're lane-type labels, not crossings.
 // Drop them from the display name (they'd produce rows like "Otay Mesa - Passenger").
@@ -366,15 +367,74 @@ export function createCbpPayload(data, { fetchedAt = new Date().toISOString() } 
   };
 }
 
+// --- Canadian border (collected and archived, not yet shown on the site) ---
+// CBP publishes its northern ports in the same feed. They are stored outside
+// public/ so the site keeps serving the Mexican-border snapshot unchanged,
+// while day-by-day history builds up for future US-Canada pages.
+export const CANADA_OUT_PATH = path.join(process.cwd(), 'data', 'canada', 'crossings.json');
+// The northern feed held 30 rows on Nov 2, 2026 (fixture). Below this, keep
+// the last good file rather than writing a collapsed one.
+export const MIN_CANADA_CROSSINGS = 20;
+
+// port_name -> US state for the northern ports CBP lists.
+const NORTHERN_STATE = {
+  'Blaine': 'WA', 'Lynden': 'WA', 'Sumas': 'WA',
+  'Sweetgrass': 'MT', 'Pembina': 'ND', 'International Falls': 'MN',
+  'Detroit': 'MI', 'Port Huron': 'MI', 'Sault Ste. Marie': 'MI',
+  'Buffalo/Niagara Falls': 'NY', 'Alexandria Bay': 'NY', 'Massena': 'NY',
+  'Ogdensburg': 'NY', 'Champlain': 'NY',
+  'Highgate Springs': 'VT', 'Derby Line': 'VT', 'Norton': 'VT',
+  'Jackman': 'ME', 'Houlton': 'ME', 'Calais': 'ME', 'Madawaska': 'ME',
+};
+
+export function createCanadaPayload(data, { fetchedAt = new Date().toISOString() } = {}) {
+  if (!Array.isArray(data)) throw new Error('CBP response was not an array');
+  const seen = new Set();
+  const crossings = [];
+  for (const row of data.filter(isCanadianBorder)) {
+    const mapped = mapPort(row);
+    const id = String(mapped.port_number ?? '');
+    // One row per CBP port number; a repeat is skipped, never merged.
+    if (!id || seen.has(id)) continue;
+    seen.add(id);
+    crossings.push({ ...mapped, state: NORTHERN_STATE[mapped.port_name] ?? null });
+  }
+  if (crossings.length < MIN_CANADA_CROSSINGS) {
+    throw new Error(
+      `Refusing to write the Canada snapshot: ${crossings.length} Canadian-border crossings ` +
+      `(expected >= ${MIN_CANADA_CROSSINGS}). Last-good file left intact.`,
+    );
+  }
+  return {
+    source: 'U.S. Customs and Border Protection',
+    source_url: CBP_URL,
+    border: 'Canadian Border',
+    fetched_at: fetchedAt,
+    count: crossings.length,
+    crossings,
+  };
+}
+
 async function main() {
   console.log(`Fetching ${CBP_URL}...`);
   const res = await fetch(CBP_URL, { headers: { 'User-Agent': 'borderpulse.com/1.0 (static-fetch)' } });
   if (!res.ok) throw new Error(`CBP fetch failed: HTTP ${res.status}`);
-  const payload = createCbpPayload(await res.json());
+  const data = await res.json();
+  const payload = createCbpPayload(data);
 
   await fs.mkdir(path.dirname(OUT_PATH), { recursive: true });
   await fs.writeFile(OUT_PATH, JSON.stringify(payload, null, 2));
   console.log(`Wrote ${payload.count} Mexican-border crossings → ${OUT_PATH}`);
+
+  // The northern snapshot must never block the Mexican one.
+  try {
+    const canada = createCanadaPayload(data, { fetchedAt: payload.fetched_at });
+    await fs.mkdir(path.dirname(CANADA_OUT_PATH), { recursive: true });
+    await fs.writeFile(CANADA_OUT_PATH, JSON.stringify(canada, null, 2));
+    console.log(`Wrote ${canada.count} Canadian-border crossings → ${CANADA_OUT_PATH}`);
+  } catch (error) {
+    console.warn(`[canada] skipped: ${error.message}`);
+  }
 }
 
 // The Vercel public endpoint imports the parser without triggering a file write.
