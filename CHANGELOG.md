@@ -1,11 +1,12 @@
 # CHANGELOG
 
-## 2026-12-30 - Trip guides: Ensenada, San Felipe, San Carlos and Hermosillo (EN/ES)
+## 2026-12-30 - Trip guides: Ensenada, San Felipe, San Carlos and Hermosillo, Chihuahua City (EN/ES)
 
 - Ensenada from San Diego: the FMM that Ensenada needs and Tijuana doesn't, the toll road and its three booths, cruise-day documents, what to see and December Sunday waits back north.
 - San Felipe from Calexico: the advisory's Mexicali Valley limits along Highway 5, a route that skips the valley, paperwork, what's there and December Sunday waits at Calexico East and West.
 - San Carlos and Hermosillo from Nogales: the advisory's Highway 15 and 124 route rules, daylight only, paperwork, San Carlos in brief and December Sunday waits at DeConcini and Mariposa.
-- Linked from the Otay Mesa, Tecate, Calexico East, Calexico West, DeConcini and Mariposa pages.
+- Chihuahua City from El Paso: the advisory's Highway 45 route and allowed stops, the Banjercito car permit Chihuahua requires, the FMM and December Sunday waits at Bridge of the Americas and Paso del Norte.
+- Linked from the Otay Mesa, Tecate, Calexico East, Calexico West, DeConcini, Mariposa, Bridge of the Americas and Paso del Norte pages.
 
 ## 2026-12-29 - Coming back from Reynosa to McAllen guide (EN/ES)
 

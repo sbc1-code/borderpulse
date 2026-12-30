@@ -53,6 +53,10 @@ const SONORA_TRIP = {
   en: ['san-carlos-and-hermosillo-from-nogales', 'San Carlos and Hermosillo from Nogales'],
   es: ['san-carlos-y-hermosillo-desde-nogales', 'San Carlos y Hermosillo desde Nogales'],
 };
+const CHIHUAHUA_TRIP = {
+  en: ['chihuahua-city-from-el-paso', 'Chihuahua City from El Paso'],
+  es: ['ciudad-chihuahua-desde-el-paso', 'Chihuahua capital desde El Paso'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -91,8 +95,9 @@ export const CROSSING_GUIDES = {
   'el-paso-paso-del-norte-pdn': [
     bestTime('best-time-to-cross-paso-del-norte', 'mejor-hora-para-cruzar-paso-del-norte', 'Paso del Norte'),
     PDN_BOTA, JUAREZ_RETURN,
+    CHIHUAHUA_TRIP,
   ],
-  'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN],
+  'el-paso-bridge-of-the-americas-bota': [PDN_BOTA, JUAREZ_RETURN, CHIHUAHUA_TRIP],
   ysleta: [JUAREZ_RETURN],
   'hidalgo-pharr-hidalgo': [bestTime('best-time-to-cross-hidalgo', 'mejor-hora-para-cruzar-hidalgo', 'Hidalgo'), REYNOSA_RETURN],
   'hidalgo-pharr-pharr': [REYNOSA_RETURN],
