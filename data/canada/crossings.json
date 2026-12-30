@@ -2,7 +2,7 @@
   "source": "U.S. Customs and Border Protection",
   "source_url": "https://bwt.cbp.gov/api/bwtpublicmod",
   "border": "Canadian Border",
-  "fetched_at": "2026-12-30T20:39:02.789Z",
+  "fetched_at": "2026-12-30T20:53:44.637Z",
   "count": 30,
   "crossings": [
     {
@@ -17,7 +17,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": null,
       "status": "unknown",
       "lanes": {
@@ -26,49 +26,49 @@
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -84,7 +84,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 12:29:10",
+      "updated_at": "12/30/2026 12:49:11",
       "current_wait_time": 70,
       "status": "heavy",
       "lanes": {
@@ -93,49 +93,49 @@
           "delay_minutes": 70,
           "lanes_open": 4,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_sentri": {
           "status": "delay",
           "delay_minutes": 15,
           "lanes_open": 1,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_standard": {
           "status": "delay",
           "delay_minutes": 10,
           "lanes_open": 2,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_fast": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         }
       }
     },
@@ -151,7 +151,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 12:29:10",
+      "updated_at": "12/30/2026 12:49:11",
       "current_wait_time": 65,
       "status": "heavy",
       "lanes": {
@@ -160,49 +160,49 @@
           "delay_minutes": 65,
           "lanes_open": 7,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_sentri": {
           "status": "delay",
           "delay_minutes": 15,
           "lanes_open": 2,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         }
       }
     },
@@ -218,7 +218,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 12:29:10",
+      "updated_at": "12/30/2026 12:49:11",
       "current_wait_time": null,
       "status": "unknown",
       "lanes": {
@@ -227,49 +227,49 @@
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_sentri": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_ready": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_standard": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_ready": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_standard": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_fast": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         }
       }
     },
@@ -285,58 +285,58 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
-      "current_wait_time": 24,
+      "updated_at": "12/30/2026 15:49:11",
+      "current_wait_time": 23,
       "status": "moderate",
       "lanes": {
         "passenger_standard": {
           "status": "delay",
-          "delay_minutes": 24,
+          "delay_minutes": 23,
           "lanes_open": 6,
-          "update_time": "At 3:17 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 3:37 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
-          "delay_minutes": 1,
+          "delay_minutes": 0,
           "lanes_open": 2,
-          "update_time": "At 3:17 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 3:37 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -352,58 +352,58 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": "A Ready Lane is available from 2-6pm Monday through Thursday. ",
-      "updated_at": "12/30/2026 15:29:10",
-      "current_wait_time": 33,
+      "updated_at": "12/30/2026 15:49:11",
+      "current_wait_time": 35,
       "status": "moderate",
       "lanes": {
         "passenger_standard": {
           "status": "delay",
-          "delay_minutes": 33,
-          "lanes_open": 8,
-          "update_time": "At 3:17 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "delay_minutes": 35,
+          "lanes_open": 7,
+          "update_time": "At 3:37 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
-          "delay_minutes": 5,
+          "delay_minutes": 4,
           "lanes_open": 1,
-          "update_time": "At 3:17 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 3:37 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "delay",
-          "delay_minutes": 39,
+          "delay_minutes": 19,
           "lanes_open": 4,
-          "update_time": "At 3:17 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 3:37 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -419,58 +419,58 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": "A Ready Lane is available from 3-7pm Monday through Thursday.  ",
-      "updated_at": "12/30/2026 15:29:10",
-      "current_wait_time": 26,
+      "updated_at": "12/30/2026 15:49:11",
+      "current_wait_time": 15,
       "status": "moderate",
       "lanes": {
         "passenger_standard": {
           "status": "delay",
-          "delay_minutes": 26,
-          "lanes_open": 6,
-          "update_time": "At 3:17 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "delay_minutes": 15,
+          "lanes_open": 4,
+          "update_time": "At 3:37 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -486,7 +486,7 @@
       "hours": "7 am-11 pm",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": null,
       "status": "unknown",
       "lanes": {
@@ -495,49 +495,49 @@
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "Update Pending",
           "delay_minutes": null,
           "lanes_open": 0,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -553,7 +553,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -562,49 +562,49 @@
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -620,7 +620,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -629,49 +629,49 @@
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -687,7 +687,7 @@
       "hours": "8 am-4 pm",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -696,49 +696,49 @@
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -754,58 +754,58 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
-      "current_wait_time": 45,
-      "status": "heavy",
+      "updated_at": "12/30/2026 15:49:11",
+      "current_wait_time": 15,
+      "status": "moderate",
       "lanes": {
         "passenger_standard": {
           "status": "delay",
-          "delay_minutes": 45,
+          "delay_minutes": 15,
           "lanes_open": 8,
-          "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 2,
-          "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -821,58 +821,58 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
-      "current_wait_time": 40,
+      "updated_at": "12/30/2026 15:49:11",
+      "current_wait_time": 30,
       "status": "moderate",
       "lanes": {
         "passenger_standard": {
           "status": "delay",
-          "delay_minutes": 40,
-          "lanes_open": 3,
-          "update_time": "At 2:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "delay_minutes": 30,
+          "lanes_open": 4,
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 2:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -888,7 +888,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": "A Ready Lane is available from 11am-2pm Monday through Friday.  More at: https://www.cbp.gov/travel",
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 5,
       "status": "good",
       "lanes": {
@@ -897,49 +897,49 @@
           "delay_minutes": 5,
           "lanes_open": 4,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 5,
           "lanes_open": 2,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -955,7 +955,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 5,
       "status": "good",
       "lanes": {
@@ -964,49 +964,49 @@
           "delay_minutes": 5,
           "lanes_open": 8,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 2,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 3,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1022,7 +1022,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": "A Ready Lane is available from 11am-2pm Monday through Friday.  More at: https://www.cbp.gov/travel",
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 5,
       "status": "good",
       "lanes": {
@@ -1031,49 +1031,49 @@
           "delay_minutes": 5,
           "lanes_open": 3,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1089,7 +1089,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 45,
       "status": "heavy",
       "lanes": {
@@ -1098,49 +1098,49 @@
           "delay_minutes": 45,
           "lanes_open": 5,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1156,7 +1156,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 1,
       "status": "good",
       "lanes": {
@@ -1165,49 +1165,49 @@
           "delay_minutes": 1,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 2,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1223,7 +1223,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 14:29:10",
+      "updated_at": "12/30/2026 14:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1231,50 +1231,50 @@
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 3:00 pm CST",
-          "source_updated_at": "12/30/2026 14:29:10"
+          "update_time": "At 4:00 pm CST",
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 3:00 pm CST",
-          "source_updated_at": "12/30/2026 14:29:10"
+          "update_time": "At 4:00 pm CST",
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         }
       }
     },
@@ -1290,7 +1290,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1299,49 +1299,49 @@
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1357,7 +1357,7 @@
       "hours": "8 am-Midnight",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 12:29:10",
+      "updated_at": "12/30/2026 12:49:11",
       "current_wait_time": 40,
       "status": "moderate",
       "lanes": {
@@ -1366,49 +1366,49 @@
           "delay_minutes": 40,
           "lanes_open": 3,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 5,
           "lanes_open": 1,
           "update_time": "At Noon PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         }
       }
     },
@@ -1424,7 +1424,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1433,49 +1433,49 @@
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1491,7 +1491,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1500,49 +1500,49 @@
           "delay_minutes": 0,
           "lanes_open": 3,
           "update_time": "At 9:00 am EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 3,
           "update_time": "At 9:00 am EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1558,7 +1558,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1566,50 +1566,50 @@
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 2:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
-          "update_time": "At 2:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "update_time": "At 4:00 pm EST",
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1625,7 +1625,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1634,49 +1634,49 @@
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 5:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 1,
           "lanes_open": 1,
           "update_time": "At 5:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1692,7 +1692,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 14:29:10",
+      "updated_at": "12/30/2026 14:49:11",
       "current_wait_time": 3,
       "status": "good",
       "lanes": {
@@ -1701,49 +1701,49 @@
           "delay_minutes": 3,
           "lanes_open": 1,
           "update_time": "At 1:00 pm CST",
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "passenger_sentri": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 1:00 pm CST",
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 14:29:10"
+          "source_updated_at": "12/30/2026 14:49:11"
         }
       }
     },
@@ -1759,7 +1759,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 25,
       "status": "moderate",
       "lanes": {
@@ -1768,49 +1768,49 @@
           "delay_minutes": 25,
           "lanes_open": 6,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 8,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "delay",
           "delay_minutes": 15,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "no delay",
           "delay_minutes": 8,
           "lanes_open": 1,
           "update_time": "At 3:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1826,7 +1826,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 15:29:10",
+      "updated_at": "12/30/2026 15:49:11",
       "current_wait_time": 0,
       "status": "good",
       "lanes": {
@@ -1835,49 +1835,49 @@
           "delay_minutes": 0,
           "lanes_open": 2,
           "update_time": "At 4:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_sentri": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 0,
           "lanes_open": 1,
           "update_time": "At 4:00 pm EST",
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 15:29:10"
+          "source_updated_at": "12/30/2026 15:49:11"
         }
       }
     },
@@ -1893,7 +1893,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 12:29:10",
+      "updated_at": "12/30/2026 12:49:11",
       "current_wait_time": 10,
       "status": "good",
       "lanes": {
@@ -1902,49 +1902,49 @@
           "delay_minutes": 10,
           "lanes_open": 1,
           "update_time": "At 9:00 am PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_sentri": {
           "status": "no delay",
           "delay_minutes": 5,
           "lanes_open": 1,
           "update_time": "At 9:00 am PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "passenger_ready": {
           "status": "Lanes Closed",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 5,
           "lanes_open": 1,
           "update_time": "At 9:00 am PST",
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 12:29:10"
+          "source_updated_at": "12/30/2026 12:49:11"
         }
       }
     },
@@ -1960,7 +1960,7 @@
       "hours": "24 hrs/day",
       "port_status": "Open",
       "construction_notice": null,
-      "updated_at": "12/30/2026 13:29:10",
+      "updated_at": "12/30/2026 13:49:11",
       "current_wait_time": 5,
       "status": "good",
       "lanes": {
@@ -1969,49 +1969,49 @@
           "delay_minutes": 5,
           "lanes_open": 1,
           "update_time": "At 7:00 am MST",
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         },
         "passenger_sentri": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         },
         "passenger_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         },
         "pedestrian_standard": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         },
         "pedestrian_ready": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         },
         "commercial_standard": {
           "status": "no delay",
           "delay_minutes": 5,
           "lanes_open": 1,
           "update_time": "At 7:00 am MST",
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         },
         "commercial_fast": {
           "status": "N/A",
           "delay_minutes": null,
           "lanes_open": null,
           "update_time": null,
-          "source_updated_at": "12/30/2026 13:29:10"
+          "source_updated_at": "12/30/2026 13:49:11"
         }
       }
     }
