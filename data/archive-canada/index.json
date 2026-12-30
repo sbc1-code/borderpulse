@@ -1,0 +1,44 @@
+{
+ "source": "data/canada/crossings.json",
+ "description": "CBP wait reports for US-bound lanes at Canadian-border ports, retained by the BorderPulse collector. One CSV per UTC day; a row is written when a lane report changes. Values are as stored after BorderPulse normalization, not raw CBP responses.",
+ "columns": [
+  "fetched_at",
+  "port_number",
+  "canonical_port",
+  "lane",
+  "status",
+  "delay_minutes",
+  "lanes_open",
+  "update_time",
+  "source_updated_at",
+  "port_status"
+ ],
+ "lanes": [
+  "passenger_standard",
+  "passenger_ready",
+  "passenger_sentri",
+  "pedestrian_standard",
+  "pedestrian_ready",
+  "commercial_standard",
+  "commercial_fast"
+ ],
+ "first_commit_day": "2026-12-30",
+ "pending_backfill_days": 0,
+ "empty_days": [],
+ "totals": {
+  "days": 1,
+  "snapshots": 1,
+  "rows": 210,
+  "bytes": 20536
+ },
+ "days": {
+  "2026-12-30": {
+   "file": "data/archive-canada/2026/12/2026-12-30.csv",
+   "snapshots": 1,
+   "rows": 210,
+   "bytes": 20536,
+   "first": "2026-12-30T15:54:51.498Z",
+   "last": "2026-12-30T15:54:51.498Z"
+  }
+ }
+}

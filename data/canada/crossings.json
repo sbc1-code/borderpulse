@@ -1,0 +1,2019 @@
+{
+  "source": "U.S. Customs and Border Protection",
+  "source_url": "https://bwt.cbp.gov/api/bwtpublicmod",
+  "border": "Canadian Border",
+  "fetched_at": "2026-12-30T15:54:51.498Z",
+  "count": 30,
+  "crossings": [
+    {
+      "id": "070801",
+      "cbp_id": "070801",
+      "port_number": "070801",
+      "name": "Alexandria Bay - Thousand Islands Bridge",
+      "port_name": "Alexandria Bay",
+      "crossing_name": "Thousand Islands Bridge",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": null,
+      "status": "unknown",
+      "lanes": {
+        "passenger_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "300401",
+      "cbp_id": "300401",
+      "port_number": "300401",
+      "name": "Blaine - Pacific Highway",
+      "port_name": "Blaine",
+      "crossing_name": "Pacific Highway",
+      "state": "WA",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 07:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 3,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_fast": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        }
+      }
+    },
+    {
+      "id": "300402",
+      "cbp_id": "300402",
+      "port_number": "300402",
+      "name": "Blaine - Peace Arch",
+      "port_name": "Blaine",
+      "crossing_name": "Peace Arch",
+      "state": "WA",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 07:48:53",
+      "current_wait_time": 10,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 10,
+          "lanes_open": 2,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        }
+      }
+    },
+    {
+      "id": "300403",
+      "cbp_id": "300403",
+      "port_number": "300403",
+      "name": "Blaine - Point Roberts",
+      "port_name": "Blaine",
+      "crossing_name": "Point Roberts",
+      "state": "WA",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 07:48:53",
+      "current_wait_time": null,
+      "status": "unknown",
+      "lanes": {
+        "passenger_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_ready": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_fast": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        }
+      }
+    },
+    {
+      "id": "090104",
+      "cbp_id": "090104",
+      "port_number": "090104",
+      "name": "Buffalo/Niagara Falls - Lewiston Bridge",
+      "port_name": "Buffalo/Niagara Falls",
+      "crossing_name": "Lewiston Bridge",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 13,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 13,
+          "lanes_open": 5,
+          "update_time": "At 10:37 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 2,
+          "update_time": "At 10:37 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "090101",
+      "cbp_id": "090101",
+      "port_number": "090101",
+      "name": "Buffalo/Niagara Falls - Peace Bridge",
+      "port_name": "Buffalo/Niagara Falls",
+      "crossing_name": "Peace Bridge",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": "A Ready Lane is available from 2-6pm Monday through Thursday. ",
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 27,
+      "status": "moderate",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 27,
+          "lanes_open": 7,
+          "update_time": "At 10:37 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "delay",
+          "delay_minutes": 22,
+          "lanes_open": 4,
+          "update_time": "At 10:37 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "090102",
+      "cbp_id": "090102",
+      "port_number": "090102",
+      "name": "Buffalo/Niagara Falls - Rainbow Bridge",
+      "port_name": "Buffalo/Niagara Falls",
+      "crossing_name": "Rainbow Bridge",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": "A Ready Lane is available from 3-7pm Monday through Thursday.  ",
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 16,
+      "status": "moderate",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 16,
+          "lanes_open": 5,
+          "update_time": "At 10:37 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "090103",
+      "cbp_id": "090103",
+      "port_number": "090103",
+      "name": "Buffalo/Niagara Falls - Whirlpool Bridge",
+      "port_name": "Buffalo/Niagara Falls",
+      "crossing_name": "Whirlpool Bridge",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "7 am-11 pm",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": null,
+      "status": "unknown",
+      "lanes": {
+        "passenger_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "Update Pending",
+          "delay_minutes": null,
+          "lanes_open": 0,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "011501",
+      "cbp_id": "011501",
+      "port_number": "011501",
+      "name": "Calais - Ferry Point",
+      "port_name": "Calais",
+      "crossing_name": "Ferry Point",
+      "state": "ME",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "011503",
+      "cbp_id": "011503",
+      "port_number": "011503",
+      "name": "Calais - International Avenue",
+      "port_name": "Calais",
+      "crossing_name": "International Avenue",
+      "state": "ME",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "011502",
+      "cbp_id": "011502",
+      "port_number": "011502",
+      "name": "Calais - Milltown",
+      "port_name": "Calais",
+      "crossing_name": "Milltown",
+      "state": "ME",
+      "border": "Canadian Border",
+      "hours": "8 am-4 pm",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "071201",
+      "cbp_id": "071201",
+      "port_number": "071201",
+      "name": "Champlain",
+      "port_name": "Champlain",
+      "crossing_name": "",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 50,
+      "status": "heavy",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 50,
+          "lanes_open": 5,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 2,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "020901",
+      "cbp_id": "020901",
+      "port_number": "020901",
+      "name": "Derby Line - Derby Line I-91",
+      "port_name": "Derby Line",
+      "crossing_name": "Derby Line I-91",
+      "state": "VT",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 10,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 10,
+          "lanes_open": 2,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "380001",
+      "cbp_id": "380001",
+      "port_number": "380001",
+      "name": "Detroit - Ambassador Bridge",
+      "port_name": "Detroit",
+      "crossing_name": "Ambassador Bridge",
+      "state": "MI",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": "A Ready Lane is available from 11am-2pm Monday through Friday.  More at: https://www.cbp.gov/travel",
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 3,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 3,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "380102",
+      "cbp_id": "380102",
+      "port_number": "380102",
+      "name": "Detroit - Gordie Howe International Bridge",
+      "port_name": "Detroit",
+      "crossing_name": "Gordie Howe International Bridge",
+      "state": "MI",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 10,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 10,
+          "lanes_open": 7,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "delay",
+          "delay_minutes": 10,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 2,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 3,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "380002",
+      "cbp_id": "380002",
+      "port_number": "380002",
+      "name": "Detroit - Windsor Tunnel",
+      "port_name": "Detroit",
+      "crossing_name": "Windsor Tunnel",
+      "state": "MI",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": "A Ready Lane is available from 11am-2pm Monday through Friday.  More at: https://www.cbp.gov/travel",
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 4,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "021201",
+      "cbp_id": "021201",
+      "port_number": "021201",
+      "name": "Highgate Springs",
+      "port_name": "Highgate Springs",
+      "crossing_name": "",
+      "state": "VT",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 10,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 10,
+          "lanes_open": 3,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "010601",
+      "cbp_id": "010601",
+      "port_number": "010601",
+      "name": "Houlton",
+      "port_name": "Houlton",
+      "crossing_name": "",
+      "state": "ME",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 2,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "360401",
+      "cbp_id": "360401",
+      "port_number": "360401",
+      "name": "International Falls",
+      "port_name": "International Falls",
+      "crossing_name": "",
+      "state": "MN",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 09:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am CST",
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am CST",
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        }
+      }
+    },
+    {
+      "id": "010401",
+      "cbp_id": "010401",
+      "port_number": "010401",
+      "name": "Jackman",
+      "port_name": "Jackman",
+      "crossing_name": "",
+      "state": "ME",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "302301",
+      "cbp_id": "302301",
+      "port_number": "302301",
+      "name": "Lynden",
+      "port_name": "Lynden",
+      "crossing_name": "",
+      "state": "WA",
+      "border": "Canadian Border",
+      "hours": "8 am-Midnight",
+      "port_status": "Closed",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 07:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 8:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 8:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 8:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        }
+      }
+    },
+    {
+      "id": "L01901",
+      "cbp_id": "L01901",
+      "port_number": "L01901",
+      "name": "Madawaska",
+      "port_name": "Madawaska",
+      "crossing_name": "",
+      "state": "ME",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "070401",
+      "cbp_id": "070401",
+      "port_number": "070401",
+      "name": "Massena",
+      "port_name": "Massena",
+      "crossing_name": "",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 3,
+          "update_time": "At 9:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 3,
+          "update_time": "At 9:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "021101",
+      "cbp_id": "021101",
+      "port_number": "021101",
+      "name": "Norton",
+      "port_name": "Norton",
+      "crossing_name": "",
+      "state": "VT",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "070101",
+      "cbp_id": "070101",
+      "port_number": "070101",
+      "name": "Ogdensburg",
+      "port_name": "Ogdensburg",
+      "crossing_name": "",
+      "state": "NY",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 2,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "340101",
+      "cbp_id": "340101",
+      "port_number": "340101",
+      "name": "Pembina",
+      "port_name": "Pembina",
+      "crossing_name": "",
+      "state": "ND",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 09:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 9:00 am CST",
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "commercial_standard": {
+          "status": "delay",
+          "delay_minutes": 18,
+          "lanes_open": 1,
+          "update_time": "At 9:00 am CST",
+          "source_updated_at": "12/30/2026 09:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 09:48:53"
+        }
+      }
+    },
+    {
+      "id": "380201",
+      "cbp_id": "380201",
+      "port_number": "380201",
+      "name": "Port Huron - Bluewater Bridge",
+      "port_name": "Port Huron",
+      "crossing_name": "Bluewater Bridge",
+      "state": "MI",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 20,
+      "status": "moderate",
+      "lanes": {
+        "passenger_standard": {
+          "status": "delay",
+          "delay_minutes": 20,
+          "lanes_open": 4,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "delay",
+          "delay_minutes": 42,
+          "lanes_open": 2,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 10:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "380301",
+      "cbp_id": "380301",
+      "port_number": "380301",
+      "name": "Sault Ste. Marie - International Bridge - SSM",
+      "port_name": "Sault Ste. Marie",
+      "crossing_name": "International Bridge - SSM",
+      "state": "MI",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 10:48:53",
+      "current_wait_time": 0,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 2,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 0,
+          "lanes_open": 1,
+          "update_time": "At 11:00 am EST",
+          "source_updated_at": "12/30/2026 10:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 10:48:53"
+        }
+      }
+    },
+    {
+      "id": "300901",
+      "cbp_id": "300901",
+      "port_number": "300901",
+      "name": "Sumas",
+      "port_name": "Sumas",
+      "crossing_name": "",
+      "state": "WA",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 07:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_sentri": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "passenger_ready": {
+          "status": "Lanes Closed",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am PST",
+          "source_updated_at": "12/30/2026 07:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 07:48:53"
+        }
+      }
+    },
+    {
+      "id": "331001",
+      "cbp_id": "331001",
+      "port_number": "331001",
+      "name": "Sweetgrass",
+      "port_name": "Sweetgrass",
+      "crossing_name": "",
+      "state": "MT",
+      "border": "Canadian Border",
+      "hours": "24 hrs/day",
+      "port_status": "Open",
+      "construction_notice": null,
+      "updated_at": "12/30/2026 08:48:53",
+      "current_wait_time": 5,
+      "status": "good",
+      "lanes": {
+        "passenger_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am MST",
+          "source_updated_at": "12/30/2026 08:48:53"
+        },
+        "passenger_sentri": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 08:48:53"
+        },
+        "passenger_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 08:48:53"
+        },
+        "pedestrian_standard": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 08:48:53"
+        },
+        "pedestrian_ready": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 08:48:53"
+        },
+        "commercial_standard": {
+          "status": "no delay",
+          "delay_minutes": 5,
+          "lanes_open": 1,
+          "update_time": "At 7:00 am MST",
+          "source_updated_at": "12/30/2026 08:48:53"
+        },
+        "commercial_fast": {
+          "status": "N/A",
+          "delay_minutes": null,
+          "lanes_open": null,
+          "update_time": null,
+          "source_updated_at": "12/30/2026 08:48:53"
+        }
+      }
+    }
+  ]
+}
