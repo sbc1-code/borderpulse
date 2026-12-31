@@ -1411,3 +1411,20 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-31T10:08:24.308Z,260801,260801,passenger_standard,no delay,5,3,At 3:00 am MST,12/31/2026 03:03:31,Open
 2026-12-31T10:08:24.308Z,260801,260801,passenger_sentri,no delay,5,1,At 3:00 am MST,12/31/2026 03:03:31,Open
 2026-12-31T10:08:24.308Z,260801,260801,pedestrian_standard,no delay,5,4,At 3:00 am MST,12/31/2026 03:03:31,Open
+2026-12-31T10:23:28.908Z,535501,535501,passenger_standard,no delay,5,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,535504,535504,passenger_standard,no delay,5,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,535504,535504,pedestrian_standard,no delay,0,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,230302,230302,passenger_standard,no delay,1,2,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,230302,230302,passenger_sentri,no delay,1,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,230501,230501,passenger_standard,delay,45,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,230501,230501,passenger_ready,delay,40,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,230501,230501,pedestrian_standard,no delay,5,1,At 4:00 am CST,12/31/2026 04:20:02,Open
+2026-12-31T10:23:28.908Z,260401,260401,passenger_standard,no delay,5,2,At 3:00 am MST,12/31/2026 03:20:02,Open
+2026-12-31T10:23:28.908Z,260401,260401,pedestrian_standard,no delay,0,1,At 3:00 am MST,12/31/2026 03:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,passenger_standard,delay,25,8,At 2:00 am PST,12/31/2026 02:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,passenger_ready,delay,20,15,At 2:00 am PST,12/31/2026 02:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,passenger_sentri,no delay,5,6,At 2:00 am PST,12/31/2026 02:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,pedestrian_standard,no delay,5,12,At 2:00 am PST,12/31/2026 02:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,pedestrian_ready,no delay,5,1,At 2:00 am PST,12/31/2026 02:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,commercial_standard,N/A,,,,12/31/2026 02:20:02,Open
+2026-12-31T10:23:28.908Z,250401,250401,commercial_fast,N/A,,,,12/31/2026 02:20:02,Open
