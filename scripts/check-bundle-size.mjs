@@ -43,7 +43,9 @@ const ROUTE_BUDGETS = [
   // just past 108.0.
   // 109 -> 110 (2026-12-28): the bottom Google spot on city pages without a card adds the ad flag;
   // the ad itself stays in its own lazy chunk.
-  { label: 'city report', route: 'CityGuide', maxGzipKb: 110 },
+  // 110 -> 111 (2026-12-31): three return guide pairs (Nuevo Laredo, Piedras Negras, Acuña) add six
+  // shared index entries; measured 110.1 on the PR branch.
+  { label: 'city report', route: 'CityGuide', maxGzipKb: 111 },
   // 120 -> 125 and 111 -> 116 (2026-12-02): every published guide adds its index entry (title,
   // description, tags) to the shared blog index, about 0.15 KB each. The one-time mega build adds
   // 24 guides, measured at +3.3 KB on both pages (120.3 to 123.5, 110.7 to 114.0).
@@ -54,7 +56,9 @@ const ROUTE_BUDGETS = [
   // 127 -> 129 (2026-12-30): five trip guide pairs (Ensenada, San Felipe, San Carlos-Hermosillo,
   // Chihuahua City, Monterrey) add ten index entries: 126.4 to 128.3, measured on main vs the PR
   // branch. Each guide adds about 0.19 KB here, so loading the index on demand is the next fix.
-  { label: 'guide', route: 'BlogPost', maxGzipKb: 129 },
+  // 129 -> 130 (2026-12-31): the same six index entries: 128.8 on main after the Matamoros and
+  // Mexicali guides, 129.4 on the PR branch.
+  { label: 'guide', route: 'BlogPost', maxGzipKb: 130 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
   // 107 -> 108 (2026-12-11): the best-time page builds its title with fitTitle (detailTitles.js and
   // searchSnippet.js) so the tab title matches the prerendered one and fits in 60 characters:

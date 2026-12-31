@@ -69,6 +69,18 @@ const MEXICALI_RETURN = {
   en: ['coming-back-from-mexicali-to-calexico', 'Coming back from Mexicali to Calexico'],
   es: ['regresar-de-mexicali-a-calexico', 'Regresar de Mexicali a Calexico'],
 };
+const NUEVO_LAREDO_RETURN = {
+  en: ['coming-back-from-nuevo-laredo-to-laredo', 'Coming back from Nuevo Laredo to Laredo'],
+  es: ['regresar-de-nuevo-laredo-a-laredo', 'Regresar de Nuevo Laredo a Laredo'],
+};
+const PIEDRAS_NEGRAS_RETURN = {
+  en: ['coming-back-from-piedras-negras-to-eagle-pass', 'Coming back from Piedras Negras to Eagle Pass'],
+  es: ['regresar-de-piedras-negras-a-eagle-pass', 'Regresar de Piedras Negras a Eagle Pass'],
+};
+const ACUNA_RETURN = {
+  en: ['coming-back-from-acuna-to-del-rio', 'Coming back from Ciudad Acuña to Del Rio'],
+  es: ['regresar-de-acuna-a-del-rio', 'Regresar de Ciudad Acuña a Del Rio'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -122,15 +134,15 @@ export const CROSSING_GUIDES = {
   'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas')],
   'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville')],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
-  'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP],
+  'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP, NUEVO_LAREDO_RETURN],
   'laredo-colombia-solidarity': [LAREDO_BEST_TIME, MONTERREY_TRIP],
-  'laredo-bridge-i': [LAREDO_BEST_TIME, MONTERREY_TRIP],
-  'eagle-pass-bridge-ii': [EAGLE_PASS_BEST_TIME],
-  'eagle-pass-bridge-i': [EAGLE_PASS_BEST_TIME],
+  'laredo-bridge-i': [LAREDO_BEST_TIME, MONTERREY_TRIP, NUEVO_LAREDO_RETURN],
+  'eagle-pass-bridge-ii': [EAGLE_PASS_BEST_TIME, PIEDRAS_NEGRAS_RETURN],
+  'eagle-pass-bridge-i': [EAGLE_PASS_BEST_TIME, PIEDRAS_NEGRAS_RETURN],
   'brownsville-veterans-international': [BROWNSVILLE_BEST_TIME, MATAMOROS_RETURN],
   'brownsville-gateway': [BROWNSVILLE_BEST_TIME, MATAMOROS_RETURN],
   'brownsville-b-and-m': [BROWNSVILLE_BEST_TIME, MATAMOROS_RETURN],
-  'del-rio': [bestTime('best-time-to-cross-del-rio', 'mejor-hora-para-cruzar-del-rio', 'Del Rio')],
+  'del-rio': [bestTime('best-time-to-cross-del-rio', 'mejor-hora-para-cruzar-del-rio', 'Del Rio'), ACUNA_RETURN],
 };
 
 export const guideLinks = (guides, l) => guides.map(guide => ({ guide: guide[l][0], to: `/blog/${guide[l][0]}/`, title: guide[l][1] }));
