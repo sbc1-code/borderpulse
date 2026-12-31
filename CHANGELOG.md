@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-31 - Return guides: Nuevo Laredo, Piedras Negras, Ciudad Acuña (EN/ES)
+
+- Coming back from Nuevo Laredo to Laredo, from Piedras Negras to Eagle Pass, and from Ciudad Acuña to Del Rio: documents, exemptions, Texas TABC rules with each city's booths and payment types, food and cash rules, and each crossing's December CBP waits. Each leads with its state's advisory (Tamaulipas Level 4; Coahuila's Level 3 wording and midnight curfew).
+- Guide page budget 129 to 130 KB and city report 110 to 111 KB for the six new index entries.
+
 ## 2026-12-30 - Return guides: Matamoros to Brownsville, Mexicali to Calexico (EN/ES)
 
 - Coming back from Matamoros to Brownsville: documents, exemptions, Texas TABC rules with the Gateway, B&M and Veterans booths, food and cash rules, and the three bridges compared from December CBP data. Leads with the Tamaulipas Level 4 advisory and the Matamoros curfew.
