@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-31 - Return guides: Nogales, San Luis Río Colorado, Agua Prieta (EN/ES)
+
+- Coming back from Nogales, Sonora to Nogales, Arizona, from San Luis Río Colorado to San Luis, Arizona, and from Agua Prieta to Douglas: documents, exemptions, Arizona's 1-liter alcohol limit (A.R.S. 4-244.02, which covers beer and wine), food and cash rules, and each port's December CBP waits. Each leads with the Sonora Level 3 advisory and its city restrictions.
+- Guide page budget 130 to 131 KB for the six new index entries.
+
 ## 2026-12-31 - Return guides: Nuevo Laredo, Piedras Negras, Ciudad Acuña (EN/ES)
 
 - Coming back from Nuevo Laredo to Laredo, from Piedras Negras to Eagle Pass, and from Ciudad Acuña to Del Rio: documents, exemptions, Texas TABC rules with each city's booths and payment types, food and cash rules, and each crossing's December CBP waits. Each leads with its state's advisory (Tamaulipas Level 4; Coahuila's Level 3 wording and midnight curfew).

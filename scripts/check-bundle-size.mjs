@@ -58,7 +58,9 @@ const ROUTE_BUDGETS = [
   // branch. Each guide adds about 0.19 KB here, so loading the index on demand is the next fix.
   // 129 -> 130 (2026-12-31): the same six index entries: 128.8 on main after the Matamoros and
   // Mexicali guides, 129.4 on the PR branch.
-  { label: 'guide', route: 'BlogPost', maxGzipKb: 130 },
+  // 130 -> 131 (2026-12-31): three Arizona return guide pairs add six more index entries; measured
+  // 130.0 on the PR branch, so there was no headroom left.
+  { label: 'guide', route: 'BlogPost', maxGzipKb: 131 },
   { label: 'guide index', route: 'Blog', maxGzipKb: 116 },
   // 107 -> 108 (2026-12-11): the best-time page builds its title with fitTitle (detailTitles.js and
   // searchSnippet.js) so the tab title matches the prerendered one and fits in 60 characters:
