@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-31T16:08:32.240Z",
-  "snapshot_at": "2026-12-31T15:53:43.566Z",
+  "generated_at": "2026-12-31T22:32:27.814Z",
+  "snapshot_at": "2026-12-31T22:30:11.234Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -128,15 +128,15 @@
       "port_name": "Nogales - Mariposa",
       "state": "AZ",
       "severity": 1,
-      "detected_at": "2026-12-31T07:49:46.120Z",
-      "summary_en": "Right now Nogales - Mariposa's lightest Thursday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 45 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 45 min.",
+      "detected_at": "2026-12-31T22:32:27.814Z",
+      "summary_en": "Right now Nogales - Mariposa's lightest Thursday hour so far is 12 AM (median 0 min) — ~100% below the 30-day baseline of 40 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en Nogales - Mariposa es 12 AM (mediana 0 min) — ~100% debajo de la base de 30 días de 40 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 0,
         "best_median": 0,
-        "overall_median": 45,
+        "overall_median": 40,
         "samples": 18
       }
     },
@@ -215,16 +215,16 @@
       "port_slug": "el-paso-paso-del-norte-pdn",
       "port_name": "El Paso - Paso Del Norte (PDN)",
       "state": "TX",
-      "severity": 0.9846153846153847,
-      "detected_at": "2026-12-31T16:08:32.240Z",
-      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Thursday hour so far is 1 AM (median 1 min) — ~98% below the 30-day baseline of 65 min.",
-      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Paso Del Norte (PDN) es 1 AM (mediana 1 min) — ~98% debajo de la base de 30 días de 65 min.",
+      "severity": 0.9833333333333333,
+      "detected_at": "2026-12-31T22:32:27.814Z",
+      "summary_en": "Right now El Paso - Paso Del Norte (PDN)'s lightest Thursday hour so far is 1 AM (median 1 min) — ~98% below the 30-day baseline of 60 min.",
+      "summary_es": "Ahora mismo la hora más ligera del jueves en El Paso - Paso Del Norte (PDN) es 1 AM (mediana 1 min) — ~98% debajo de la base de 30 días de 60 min.",
       "evidence": {
         "day_of_week": 4,
         "day_label": "Thu",
         "best_hour": 1,
         "best_median": 1,
-        "overall_median": 65,
+        "overall_median": 60,
         "samples": 15
       }
     },
@@ -319,6 +319,23 @@
       }
     },
     {
+      "type": "sunday_spike",
+      "port_slug": "nogales-mariposa",
+      "port_name": "Nogales - Mariposa",
+      "state": "AZ",
+      "severity": 0.7,
+      "detected_at": "2026-12-31T22:32:27.814Z",
+      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 68 min around 4 PM — ~170% of the 30-day median. Plan around it.",
+      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 68 min cerca de las 4 PM — ~170% de la mediana de 30 días. Planea alrededor.",
+      "evidence": {
+        "peak_hour": 16,
+        "peak_median": 68,
+        "overall_median": 40,
+        "samples": 17,
+        "ratio": 1.7
+      }
+    },
+    {
       "type": "lowest_today",
       "port_slug": "tecate",
       "port_name": "Tecate",
@@ -351,23 +368,6 @@
         "overall_median": 60,
         "samples": 17,
         "ratio": 1.6666666666666667
-      }
-    },
-    {
-      "type": "sunday_spike",
-      "port_slug": "nogales-mariposa",
-      "port_name": "Nogales - Mariposa",
-      "state": "AZ",
-      "severity": 0.5111111111111111,
-      "detected_at": "2026-12-31T07:49:46.120Z",
-      "summary_en": "Heads up: Nogales - Mariposa's Sunday peak hits 68 min around 4 PM — ~151% of the 30-day median. Plan around it.",
-      "summary_es": "Atención: el pico dominical de Nogales - Mariposa alcanza 68 min cerca de las 4 PM — ~151% de la mediana de 30 días. Planea alrededor.",
-      "evidence": {
-        "peak_hour": 16,
-        "peak_median": 68,
-        "overall_median": 45,
-        "samples": 17,
-        "ratio": 1.511111111111111
       }
     },
     {
