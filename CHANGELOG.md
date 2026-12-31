@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 - Return guides: Ojinaga, Puerto Peñasco, Tecate (EN/ES)
+
+- Coming back from Ojinaga to Presidio (Texas TABC booth, Chihuahua Level 3 advisory and its Ojinaga terms), from Puerto Peñasco through Lukeville (Arizona's 1-liter rule, the port's 6 AM to 8 PM hours, the advisory's Highway 8 limit), and from Tecate (California's 2027 6-liter limit, no SENTRI or Ready Lane waits posted). Each uses the December CBP waits BorderPulse stored.
+
 ## 2026-12-31 - Return guides: Nogales, San Luis Río Colorado, Agua Prieta (EN/ES)
 
 - Coming back from Nogales, Sonora to Nogales, Arizona, from San Luis Río Colorado to San Luis, Arizona, and from Agua Prieta to Douglas: documents, exemptions, Arizona's 1-liter alcohol limit (A.R.S. 4-244.02, which covers beer and wine), food and cash rules, and each port's December CBP waits. Each leads with the Sonora Level 3 advisory and its city restrictions.
