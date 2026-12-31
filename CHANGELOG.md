@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-31 - Return guides: Nuevo Progreso, Roma and Rio Grande City (EN/ES)
+
+- Coming back from Nuevo Progreso to Progreso (walk-back line, pedestrian Ready Lanes noon to 5 PM, Donna as the car alternative, TABC booths at both bridges) and to Roma and Rio Grande City from Miguel Alemán and Camargo (5-minute medians, Rio Grande City's 7 AM to 11 PM hours, TABC cash-only at Rio Grande City). Both lead with the Tamaulipas Level 4 advisory; the Progreso pair includes its Nuevo Progreso on-foot, 7 a.m. to 6 p.m. terms.
+- Guide page budget 131 to 132 KB.
+
 ## 2026-12-31 - California alcohol limit wording (Tijuana, Mexicali)
 
 - The Tijuana and Mexicali return guides now lead with the California ABC page's current rule (1 liter every 31 days for walkers and residents driving), then AB 2751's 6-liter change from January 1, 2027, as the Tecate guide does. The ABC page had not been updated when checked on December 31, 2026.
