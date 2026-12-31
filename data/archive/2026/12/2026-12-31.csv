@@ -2307,3 +2307,37 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-31T18:38:17.255Z,230201,230201,passenger_ready,delay,60,2,At Noon CST,12/31/2026 12:30:31,Open
 2026-12-31T18:38:17.255Z,230201,230201,passenger_sentri,no delay,0,1,At Noon CST,12/31/2026 12:30:31,Open
 2026-12-31T18:38:17.255Z,230201,230201,commercial_standard,no delay,0,1,At Noon CST,12/31/2026 12:30:31,Open
+2026-12-31T18:53:51.928Z,240201,240201,passenger_standard,Lanes Closed,,,,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,240201,240201,passenger_ready,Lanes Closed,,,,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,240201,240201,pedestrian_standard,Lanes Closed,,,,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,240201,240201,commercial_standard,no delay,2,2,At Noon MST,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,240201,240201,commercial_fast,no delay,2,2,At Noon MST,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,230401,230401,passenger_sentri,no delay,0,3,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230401,230401,pedestrian_standard,delay,25,2,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230401,230401,pedestrian_ready,delay,20,3,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230402,230402,passenger_standard,delay,30,7,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230402,230402,passenger_ready,delay,25,7,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230403,230403,passenger_standard,no delay,5,1,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230403,230403,passenger_ready,no delay,0,1,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230403,230403,passenger_sentri,no delay,0,1,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230403,230403,commercial_standard,no delay,5,3,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230403,230403,commercial_fast,delay,15,2,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230404,230404,commercial_standard,no delay,5,10,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230404,230404,commercial_fast,no delay,0,4,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,260301,260301,passenger_standard,no delay,1,1,At 11:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,260301,260301,pedestrian_standard,no delay,1,1,At 11:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,260301,260301,commercial_standard,no delay,1,1,At 11:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,260401,260401,passenger_standard,delay,10,4,At Noon MST,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,260401,260401,passenger_sentri,no delay,0,2,At Noon MST,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,260401,260401,pedestrian_standard,delay,15,2,At Noon MST,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,260403,260403,pedestrian_standard,no delay,0,2,At Noon MST,12/31/2026 11:50:32,Open
+2026-12-31T18:53:51.928Z,250601,250601,commercial_standard,delay,10,6,At 11:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,250601,250601,commercial_fast,no delay,5,4,At 11:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,230901,230901,passenger_standard,delay,15,2,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230901,230901,pedestrian_standard,no delay,5,2,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,230901,230901,pedestrian_ready,no delay,5,3,At Noon CST,12/31/2026 12:50:32,Open
+2026-12-31T18:53:51.928Z,250401,250401,passenger_standard,delay,10,4,At 10:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,250401,250401,passenger_ready,no delay,5,15,At 10:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,250401,250401,passenger_sentri,no delay,5,12,At 10:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,250401,250401,pedestrian_standard,no delay,5,17,At 10:00 am PST,12/31/2026 10:50:32,Open
+2026-12-31T18:53:51.928Z,250401,250401,pedestrian_ready,no delay,0,1,At 10:00 am PST,12/31/2026 10:50:32,Open
