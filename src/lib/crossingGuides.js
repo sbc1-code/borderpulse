@@ -81,6 +81,18 @@ const ACUNA_RETURN = {
   en: ['coming-back-from-acuna-to-del-rio', 'Coming back from Ciudad Acuña to Del Rio'],
   es: ['regresar-de-acuna-a-del-rio', 'Regresar de Ciudad Acuña a Del Rio'],
 };
+const NOGALES_RETURN = {
+  en: ['coming-back-from-nogales-sonora-to-nogales-arizona', 'Coming back from Nogales, Sonora to Nogales, Arizona'],
+  es: ['regresar-de-nogales-sonora-a-nogales-arizona', 'Regresar de Nogales, Sonora a Nogales, Arizona'],
+};
+const SAN_LUIS_RETURN = {
+  en: ['coming-back-from-san-luis-rio-colorado-to-san-luis-arizona', 'Coming back from San Luis Río Colorado to San Luis, Arizona'],
+  es: ['regresar-de-san-luis-rio-colorado-a-san-luis-arizona', 'Regresar de San Luis Río Colorado a San Luis, Arizona'],
+};
+const AGUA_PRIETA_RETURN = {
+  en: ['coming-back-from-agua-prieta-to-douglas', 'Coming back from Agua Prieta to Douglas'],
+  es: ['regresar-de-agua-prieta-a-douglas', 'Regresar de Agua Prieta a Douglas'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
@@ -114,8 +126,10 @@ export const CROSSING_GUIDES = {
     bestTime('best-time-to-cross-nogales-deconcini', 'mejor-hora-para-cruzar-nogales-deconcini', 'Nogales DeConcini'),
     NOGALES_PAIR,
     SONORA_TRIP,
+    NOGALES_RETURN,
   ],
-  'nogales-mariposa': [NOGALES_PAIR, SONORA_TRIP],
+  'nogales-mariposa': [NOGALES_PAIR, SONORA_TRIP, NOGALES_RETURN],
+  'nogales-morley-gate': [NOGALES_RETURN],
   'el-paso-paso-del-norte-pdn': [
     bestTime('best-time-to-cross-paso-del-norte', 'mejor-hora-para-cruzar-paso-del-norte', 'Paso del Norte'),
     PDN_BOTA, JUAREZ_RETURN,
@@ -130,8 +144,8 @@ export const CROSSING_GUIDES = {
   'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
   'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
   'progreso-progreso-international-bridge': [bestTime('best-time-to-cross-progreso', 'mejor-hora-para-cruzar-progreso', 'Progreso')],
-  'san-luis-san-luis-i': [bestTime('best-time-to-cross-san-luis', 'mejor-hora-para-cruzar-san-luis', 'San Luis')],
-  'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas')],
+  'san-luis-san-luis-i': [bestTime('best-time-to-cross-san-luis', 'mejor-hora-para-cruzar-san-luis', 'San Luis'), SAN_LUIS_RETURN],
+  'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas'), AGUA_PRIETA_RETURN],
   'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville')],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
   'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP, NUEVO_LAREDO_RETURN],
