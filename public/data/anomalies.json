@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-30T19:14:40.677Z",
-  "snapshot_at": "2026-12-30T19:08:46.437Z",
+  "generated_at": "2026-12-31T00:57:02.484Z",
+  "snapshot_at": "2026-12-31T00:53:49.310Z",
   "active": [
     {
       "type": "sunday_spike",
@@ -354,24 +354,6 @@
     },
     {
       "type": "lowest_today",
-      "port_slug": "hidalgo-pharr-pharr",
-      "port_name": "Hidalgo/Pharr - Pharr",
-      "state": "TX",
-      "severity": 0.6285714285714286,
-      "detected_at": "2026-12-30T19:14:40.677Z",
-      "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Wednesday hour so far is 2 PM (median 13 min) — ~63% below the 30-day baseline of 35 min.",
-      "summary_es": "Ahora mismo la hora más ligera del miércoles en Hidalgo/Pharr - Pharr es 2 PM (mediana 13 min) — ~63% debajo de la base de 30 días de 35 min.",
-      "evidence": {
-        "day_of_week": 3,
-        "day_label": "Wed",
-        "best_hour": 14,
-        "best_median": 13,
-        "overall_median": 35,
-        "samples": 12
-      }
-    },
-    {
-      "type": "lowest_today",
       "port_slug": "calexico-east",
       "port_name": "Calexico - East",
       "state": "CA",
@@ -422,6 +404,24 @@
         "best_median": 30,
         "overall_median": 70,
         "samples": 16
+      }
+    },
+    {
+      "type": "lowest_today",
+      "port_slug": "hidalgo-pharr-pharr",
+      "port_name": "Hidalgo/Pharr - Pharr",
+      "state": "TX",
+      "severity": 0.5714285714285714,
+      "detected_at": "2026-12-31T00:57:02.484Z",
+      "summary_en": "Right now Hidalgo/Pharr - Pharr's lightest Wednesday hour so far is 4 AM (median 15 min) — ~57% below the 30-day baseline of 35 min.",
+      "summary_es": "Ahora mismo la hora más ligera del miércoles en Hidalgo/Pharr - Pharr es 4 AM (mediana 15 min) — ~57% debajo de la base de 30 días de 35 min.",
+      "evidence": {
+        "day_of_week": 3,
+        "day_label": "Wed",
+        "best_hour": 4,
+        "best_median": 15,
+        "overall_median": 35,
+        "samples": 15
       }
     }
   ],
