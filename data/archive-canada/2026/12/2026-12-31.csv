@@ -950,3 +950,14 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-31T11:53:47.909Z,L01901,L01901,commercial_standard,no delay,0,1,At 7:00 am EST,12/31/2026 06:53:37,Open
 2026-12-31T11:53:47.909Z,070401,070401,passenger_standard,no delay,0,3,At 8:00 am EST,12/31/2026 06:53:37,Open
 2026-12-31T11:53:47.909Z,070401,070401,commercial_standard,no delay,0,1,At 8:00 am EST,12/31/2026 06:53:37,Open
+2026-12-31T12:08:54.450Z,090103,090103,passenger_standard,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,090103,090103,passenger_ready,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,090103,090103,passenger_sentri,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,090103,090103,pedestrian_standard,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,090103,090103,pedestrian_ready,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,090103,090103,commercial_standard,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,090103,090103,commercial_fast,Update Pending,,0,,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,071201,071201,passenger_standard,delay,25,2,At 7:00 am EST,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,071201,071201,passenger_sentri,no delay,0,1,At 7:00 am EST,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,071201,071201,commercial_standard,no delay,0,1,At 7:00 am EST,12/31/2026 07:00:05,Open
+2026-12-31T12:08:54.450Z,071201,071201,commercial_fast,no delay,0,1,At 7:00 am EST,12/31/2026 07:00:05,Open
