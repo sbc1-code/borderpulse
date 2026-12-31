@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-31 - California alcohol limit wording (Tijuana, Mexicali)
+
+- The Tijuana and Mexicali return guides now lead with the California ABC page's current rule (1 liter every 31 days for walkers and residents driving), then AB 2751's 6-liter change from January 1, 2027, as the Tecate guide does. The ABC page had not been updated when checked on December 31, 2026.
+
 ## 2026-12-31 - Return guides: Ojinaga, Puerto Peñasco, Tecate (EN/ES)
 
 - Coming back from Ojinaga to Presidio (Texas TABC booth, Chihuahua Level 3 advisory and its Ojinaga terms), from Puerto Peñasco through Lukeville (Arizona's 1-liter rule, the port's 6 AM to 8 PM hours, the advisory's Highway 8 limit), and from Tecate (California's 2027 6-liter limit, no SENTRI or Ready Lane waits posted). Each uses the December CBP waits BorderPulse stored.
