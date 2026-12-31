@@ -93,10 +93,22 @@ const AGUA_PRIETA_RETURN = {
   en: ['coming-back-from-agua-prieta-to-douglas', 'Coming back from Agua Prieta to Douglas'],
   es: ['regresar-de-agua-prieta-a-douglas', 'Regresar de Agua Prieta a Douglas'],
 };
+const OJINAGA_RETURN = {
+  en: ['coming-back-from-ojinaga-to-presidio', 'Coming back from Ojinaga to Presidio'],
+  es: ['regresar-de-ojinaga-a-presidio', 'Regresar de Ojinaga a Presidio'],
+};
+const PENASCO_RETURN = {
+  en: ['coming-back-from-puerto-penasco-through-lukeville', 'Coming back from Puerto Peñasco through Lukeville'],
+  es: ['regresar-de-puerto-penasco-por-lukeville', 'Regresar de Puerto Peñasco por Lukeville'],
+};
+const TECATE_RETURN = {
+  en: ['coming-back-from-tecate', 'Coming back from Tecate'],
+  es: ['regresar-de-tecate', 'Regresar de Tecate'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS],
   'rio-grande-city': [QUIET_CROSSINGS],
-  'presidio-presidio-port-of-entry': [QUIET_CROSSINGS],
+  'presidio-presidio-port-of-entry': [QUIET_CROSSINGS, OJINAGA_RETURN],
   columbus: [QUIET_CROSSINGS],
   naco: [QUIET_CROSSINGS],
   'san-ysidro': [
@@ -109,7 +121,7 @@ export const CROSSING_GUIDES = {
     TIJUANA_RETURN,
   ],
   'otay-mesa': [bestTime('best-time-to-cross-otay-mesa', 'mejor-hora-para-cruzar-otay-mesa', 'Otay Mesa'), SY_OTAY, TIJUANA_RETURN, VALLE_SUNDAY, ENSENADA_TRIP],
-  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY, ENSENADA_TRIP],
+  tecate: [bestTime('best-time-to-cross-tecate', 'mejor-hora-para-cruzar-tecate', 'Tecate'), VALLE_SUNDAY, ENSENADA_TRIP, TECATE_RETURN],
   andrade: [
     {
       en: ['los-algodones-border-crossing-guide', 'Los Algodones crossing guide'],
@@ -146,7 +158,7 @@ export const CROSSING_GUIDES = {
   'progreso-progreso-international-bridge': [bestTime('best-time-to-cross-progreso', 'mejor-hora-para-cruzar-progreso', 'Progreso')],
   'san-luis-san-luis-i': [bestTime('best-time-to-cross-san-luis', 'mejor-hora-para-cruzar-san-luis', 'San Luis'), SAN_LUIS_RETURN],
   'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas'), AGUA_PRIETA_RETURN],
-  'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville')],
+  'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville'), PENASCO_RETURN],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
   'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP, NUEVO_LAREDO_RETURN],
   'laredo-colombia-solidarity': [LAREDO_BEST_TIME, MONTERREY_TRIP],
