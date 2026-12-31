@@ -1223,3 +1223,6 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2026-12-31T07:23:33.634Z,250501,250501,pedestrian_ready,N/A,,,,12/30/2026 23:23:21,Closed
 2026-12-31T07:23:33.634Z,250501,250501,commercial_standard,Lanes Closed,,,,12/30/2026 23:23:21,Closed
 2026-12-31T07:23:33.634Z,250501,250501,commercial_fast,N/A,,,,12/30/2026 23:23:21,Closed
+2026-12-31T07:38:28.846Z,240201,240201,passenger_standard,delay,12,2,At 1:00 am MST,12/31/2026 00:29:56,Open
+2026-12-31T07:38:28.846Z,240201,240201,passenger_ready,delay,10,3,At 1:00 am MST,12/31/2026 00:29:56,Open
+2026-12-31T07:38:28.846Z,240201,240201,pedestrian_standard,no delay,1,1,At 1:00 am MST,12/31/2026 00:29:56,Open
