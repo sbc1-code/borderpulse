@@ -105,9 +105,17 @@ const TECATE_RETURN = {
   en: ['coming-back-from-tecate', 'Coming back from Tecate'],
   es: ['regresar-de-tecate', 'Regresar de Tecate'],
 };
+const PROGRESO_RETURN = {
+  en: ['coming-back-from-nuevo-progreso-to-progreso', 'Coming back from Nuevo Progreso to Progreso'],
+  es: ['regresar-de-nuevo-progreso-a-progreso', 'Regresar de Nuevo Progreso a Progreso'],
+};
+const STARR_RETURN = {
+  en: ['coming-back-to-roma-and-rio-grande-city', 'Coming back to Roma and Rio Grande City'],
+  es: ['regresar-a-roma-y-rio-grande-city', 'Regresar a Roma y Rio Grande City'],
+};
 export const CROSSING_GUIDES = {
-  roma: [QUIET_CROSSINGS],
-  'rio-grande-city': [QUIET_CROSSINGS],
+  roma: [QUIET_CROSSINGS, STARR_RETURN],
+  'rio-grande-city': [QUIET_CROSSINGS, STARR_RETURN],
   'presidio-presidio-port-of-entry': [QUIET_CROSSINGS, OJINAGA_RETURN],
   columbus: [QUIET_CROSSINGS],
   naco: [QUIET_CROSSINGS],
@@ -154,8 +162,8 @@ export const CROSSING_GUIDES = {
   'hidalgo-pharr-anzalduas-international-bridge': [bestTime('best-time-to-cross-anzalduas', 'mejor-hora-para-cruzar-anzalduas', 'Anzalduas'), REYNOSA_RETURN],
   'santa-teresa-santa-teresa-port-of-entry': [bestTime('best-time-to-cross-santa-teresa', 'mejor-hora-para-cruzar-santa-teresa', 'Santa Teresa')],
   'brownsville-los-indios': [bestTime('best-time-to-cross-los-indios', 'mejor-hora-para-cruzar-los-indios', 'Los Indios')],
-  'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna')],
-  'progreso-progreso-international-bridge': [bestTime('best-time-to-cross-progreso', 'mejor-hora-para-cruzar-progreso', 'Progreso')],
+  'progreso-donna-international-bridge': [bestTime('best-time-to-cross-donna', 'mejor-hora-para-cruzar-donna', 'Donna'), PROGRESO_RETURN],
+  'progreso-progreso-international-bridge': [bestTime('best-time-to-cross-progreso', 'mejor-hora-para-cruzar-progreso', 'Progreso'), PROGRESO_RETURN],
   'san-luis-san-luis-i': [bestTime('best-time-to-cross-san-luis', 'mejor-hora-para-cruzar-san-luis', 'San Luis'), SAN_LUIS_RETURN],
   'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas'), AGUA_PRIETA_RETURN],
   'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville'), PENASCO_RETURN],
