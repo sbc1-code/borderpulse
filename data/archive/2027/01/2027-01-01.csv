@@ -2338,3 +2338,21 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2027-01-01T19:38:37.342Z,240801,240801,pedestrian_standard,no delay,5,1,At 1:00 pm MST,1/1/2027 12:27:19,Open
 2027-01-01T19:38:37.342Z,250501,250501,passenger_standard,delay,60,2,At 11:00 am PST,1/1/2027 11:27:19,Open
 2027-01-01T19:38:37.342Z,250501,250501,pedestrian_standard,no delay,5,4,At 11:00 am PST,1/1/2027 11:27:19,Open
+2027-01-01T19:53:42.923Z,240201,240201,passenger_standard,delay,25,3,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,240201,240201,passenger_ready,delay,25,7,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,240201,240201,pedestrian_standard,no delay,5,1,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,240104,240104,passenger_ready,no delay,5,5,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,240104,240104,passenger_sentri,no delay,1,4,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,240104,240104,pedestrian_standard,no delay,1,2,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,260401,260401,passenger_standard,no delay,5,5,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,260401,260401,passenger_sentri,no delay,0,2,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,260401,260401,pedestrian_standard,no delay,0,2,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,260402,260402,passenger_standard,no delay,0,5,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,260402,260402,pedestrian_standard,no delay,0,2,At 1:00 pm MST,1/1/2027 12:52:20,Open
+2027-01-01T19:53:42.923Z,250601,250601,passenger_standard,delay,10,2,At Noon PST,1/1/2027 11:52:20,Open
+2027-01-01T19:53:42.923Z,250601,250601,passenger_ready,delay,10,1,At Noon PST,1/1/2027 11:52:20,Open
+2027-01-01T19:53:42.923Z,250601,250601,passenger_sentri,no delay,5,2,At Noon PST,1/1/2027 11:52:20,Open
+2027-01-01T19:53:42.923Z,250601,250601,pedestrian_standard,no delay,5,6,At Noon PST,1/1/2027 11:52:20,Open
+2027-01-01T19:53:42.923Z,240301,240301,passenger_standard,delay,45,3,At 2:00 pm CST,1/1/2027 13:52:20,Open
+2027-01-01T19:53:42.923Z,240301,240301,pedestrian_standard,no delay,0,1,At 2:00 pm CST,1/1/2027 13:52:20,Open
+2027-01-01T19:53:42.923Z,230701,230701,passenger_standard,no delay,5,1,At 2:00 pm CST,1/1/2027 13:52:20,Open
