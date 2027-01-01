@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2027-01-01 - Trip guide: Rocky Point from Phoenix and Tucson (EN/ES)
+
+- Driving to Puerto Peñasco: the Sonora advisory's Highway 8 limit, Lukeville's 6 AM to 8 PM hours, the FMM for land entries (INM traveler guide), no vehicle import permit under the State Department's Sonora rule and the SHCP-Sonora agreement extended in the DOF on December 24, 2026 to December 31, 2027, the December Lukeville waits and Arizona's 1-liter alcohol rule. Linked from the Lukeville crossing page.
+
 ## 2026-12-31 - Return guides: Nuevo Progreso, Roma and Rio Grande City (EN/ES)
 
 - Coming back from Nuevo Progreso to Progreso (walk-back line, pedestrian Ready Lanes noon to 5 PM, Donna as the car alternative, TABC booths at both bridges) and to Roma and Rio Grande City from Miguel Alemán and Camargo (5-minute medians, Rio Grande City's 7 AM to 11 PM hours, TABC cash-only at Rio Grande City). Both lead with the Tamaulipas Level 4 advisory; the Progreso pair includes its Nuevo Progreso on-foot, 7 a.m. to 6 p.m. terms.

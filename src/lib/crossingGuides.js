@@ -113,6 +113,10 @@ const STARR_RETURN = {
   en: ['coming-back-to-roma-and-rio-grande-city', 'Coming back to Roma and Rio Grande City'],
   es: ['regresar-a-roma-y-rio-grande-city', 'Regresar a Roma y Rio Grande City'],
 };
+const ROCKY_POINT_TRIP = {
+  en: ['rocky-point-from-phoenix-and-tucson', 'Rocky Point from Phoenix and Tucson'],
+  es: ['rocky-point-desde-phoenix-y-tucson', 'Rocky Point desde Phoenix y Tucson'],
+};
 export const CROSSING_GUIDES = {
   roma: [QUIET_CROSSINGS, STARR_RETURN],
   'rio-grande-city': [QUIET_CROSSINGS, STARR_RETURN],
@@ -166,7 +170,7 @@ export const CROSSING_GUIDES = {
   'progreso-progreso-international-bridge': [bestTime('best-time-to-cross-progreso', 'mejor-hora-para-cruzar-progreso', 'Progreso'), PROGRESO_RETURN],
   'san-luis-san-luis-i': [bestTime('best-time-to-cross-san-luis', 'mejor-hora-para-cruzar-san-luis', 'San Luis'), SAN_LUIS_RETURN],
   'douglas-raul-hector-castro': [bestTime('best-time-to-cross-douglas', 'mejor-hora-para-cruzar-douglas', 'Douglas'), AGUA_PRIETA_RETURN],
-  'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville'), PENASCO_RETURN],
+  'lukeville': [bestTime('best-time-to-cross-lukeville', 'mejor-hora-para-cruzar-lukeville', 'Lukeville'), ROCKY_POINT_TRIP, PENASCO_RETURN],
   'marcelino-serna-tornillo': [bestTime('best-time-to-cross-tornillo', 'mejor-hora-para-cruzar-tornillo', 'Tornillo')],
   'laredo-bridge-ii': [LAREDO_BEST_TIME, MONTERREY_TRIP, NUEVO_LAREDO_RETURN],
   'laredo-colombia-solidarity': [LAREDO_BEST_TIME, MONTERREY_TRIP],
