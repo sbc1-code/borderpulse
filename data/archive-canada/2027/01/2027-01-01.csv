@@ -1511,3 +1511,19 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2027-01-01T19:23:37.329Z,360401,360401,commercial_standard,no delay,0,1,At 3:00 pm CST,1/1/2027 13:17:18,Open
 2027-01-01T19:23:37.329Z,L01901,L01901,passenger_standard,no delay,0,1,At 2:00 pm EST,1/1/2027 14:17:18,Open
 2027-01-01T19:23:37.329Z,L01901,L01901,commercial_standard,no delay,0,1,At 2:00 pm EST,1/1/2027 14:17:18,Open
+2027-01-01T19:38:37.342Z,090104,090104,passenger_standard,no delay,1,6,At 2:17 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,090104,090104,commercial_standard,no delay,0,2,At 2:17 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,090101,090101,passenger_standard,delay,20,9,At 2:17 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,090101,090101,passenger_sentri,no delay,2,1,At 2:17 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,090101,090101,commercial_standard,no delay,1,4,At 2:17 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,090102,090102,passenger_standard,no delay,9,8,At 2:17 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380001,380001,passenger_standard,no delay,5,6,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380001,380001,passenger_sentri,no delay,5,1,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380001,380001,commercial_standard,no delay,0,3,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380102,380102,passenger_standard,delay,10,5,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380102,380102,passenger_sentri,delay,10,1,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380102,380102,pedestrian_standard,no delay,0,2,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380102,380102,commercial_standard,no delay,0,2,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380002,380002,passenger_standard,delay,10,6,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380002,380002,passenger_sentri,delay,10,1,At 2:00 pm EST,1/1/2027 14:27:18,Open
+2027-01-01T19:38:37.342Z,380002,380002,commercial_standard,Lanes Closed,,,,1/1/2027 14:27:18,Open
