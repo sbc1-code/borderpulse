@@ -26,10 +26,10 @@
  "pending_backfill_days": 0,
  "empty_days": [],
  "totals": {
-  "days": 2,
-  "snapshots": 134,
-  "rows": 2450,
-  "bytes": 261919
+  "days": 3,
+  "snapshots": 135,
+  "rows": 2660,
+  "bytes": 282363
  },
  "days": {
   "2026-12-30": {
@@ -47,6 +47,14 @@
    "bytes": 184159,
    "first": "2026-12-31T00:08:22.381Z",
    "last": "2026-12-31T23:53:50.330Z"
+  },
+  "2027-01-01": {
+   "file": "data/archive-canada/2027/01/2027-01-01.csv",
+   "snapshots": 1,
+   "rows": 210,
+   "bytes": 20444,
+   "first": "2027-01-01T00:08:29.354Z",
+   "last": "2027-01-01T00:08:29.354Z"
   }
  }
 }
