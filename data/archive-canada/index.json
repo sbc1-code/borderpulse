@@ -27,9 +27,9 @@
  "empty_days": [],
  "totals": {
   "days": 3,
-  "snapshots": 161,
-  "rows": 3127,
-  "bytes": 331925
+  "snapshots": 162,
+  "rows": 3146,
+  "bytes": 333902
  },
  "days": {
   "2026-12-30": {
@@ -50,11 +50,11 @@
   },
   "2027-01-01": {
    "file": "data/archive-canada/2027/01/2027-01-01.csv",
-   "snapshots": 27,
-   "rows": 677,
-   "bytes": 70006,
+   "snapshots": 28,
+   "rows": 696,
+   "bytes": 71983,
    "first": "2027-01-01T00:08:29.354Z",
-   "last": "2027-01-01T06:23:36.842Z"
+   "last": "2027-01-01T06:38:18.744Z"
   }
  }
 }
