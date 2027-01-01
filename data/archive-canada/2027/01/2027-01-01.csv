@@ -918,3 +918,16 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2027-01-01T09:38:21.117Z,070101,070101,commercial_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:31:32,Open
 2027-01-01T09:38:21.117Z,380201,380201,passenger_standard,no delay,0,1,At 4:00 am EST,1/1/2027 04:31:32,Open
 2027-01-01T09:38:21.117Z,380201,380201,commercial_standard,no delay,0,2,At 4:00 am EST,1/1/2027 04:31:32,Open
+2027-01-01T09:53:25.175Z,090104,090104,passenger_standard,no delay,0,1,At 4:47 am EST,1/1/2027 04:51:34,Open
+2027-01-01T09:53:25.175Z,090104,090104,commercial_standard,no delay,0,2,At 4:47 am EST,1/1/2027 04:51:34,Open
+2027-01-01T09:53:25.175Z,090101,090101,passenger_standard,delay,19,1,At 4:47 am EST,1/1/2027 04:51:34,Open
+2027-01-01T09:53:25.175Z,090101,090101,commercial_standard,no delay,0,4,At 4:47 am EST,1/1/2027 04:51:34,Open
+2027-01-01T09:53:25.175Z,090102,090102,passenger_standard,no delay,5,1,At 4:47 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,021201,021201,passenger_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,021201,021201,commercial_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,010401,010401,passenger_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,010401,010401,commercial_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,070401,070401,passenger_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,070401,070401,commercial_standard,no delay,0,1,At 6:00 am EST,1/1/2027 04:51:35,Open
+2027-01-01T09:53:25.175Z,331001,331001,passenger_standard,no delay,5,1,At 3:00 am MST,1/1/2027 02:51:35,Open
+2027-01-01T09:53:25.175Z,331001,331001,commercial_standard,no delay,5,1,At 3:00 am MST,1/1/2027 02:51:35,Open
