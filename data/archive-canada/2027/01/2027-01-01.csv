@@ -353,3 +353,13 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2027-01-01T02:38:31.272Z,021101,021101,commercial_standard,no delay,0,1,At 11:00 pm EST,12/31/2026 21:30:57,Open
 2027-01-01T02:38:31.272Z,070101,070101,passenger_standard,no delay,0,1,At 11:00 pm EST,12/31/2026 21:30:57,Open
 2027-01-01T02:38:31.272Z,070101,070101,commercial_standard,no delay,0,1,At 11:00 pm EST,12/31/2026 21:30:57,Open
+2027-01-01T02:53:40.665Z,090104,090104,passenger_standard,delay,12,2,At 9:37 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,090104,090104,commercial_standard,no delay,0,2,At 9:37 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,090101,090101,passenger_standard,delay,30,1,At 9:37 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,090101,090101,passenger_sentri,no delay,1,1,At 9:37 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,090101,090101,commercial_standard,no delay,0,4,At 9:37 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,090102,090102,passenger_standard,delay,19,3,At 9:37 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,071201,071201,passenger_standard,no delay,5,1,At 9:00 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,071201,071201,passenger_sentri,Lanes Closed,,,,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,071201,071201,commercial_standard,no delay,0,1,At 9:00 pm EST,12/31/2026 21:50:58,Open
+2027-01-01T02:53:40.665Z,071201,071201,commercial_fast,Lanes Closed,,,,12/31/2026 21:50:58,Open
