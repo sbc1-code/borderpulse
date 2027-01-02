@@ -860,3 +860,24 @@ fetched_at,port_number,canonical_port,lane,status,delay_minutes,lanes_open,updat
 2027-01-02T08:23:10.942Z,070401,070401,commercial_fast,N/A,,,,1/2/2027 03:21:26,Open
 2027-01-02T08:23:10.942Z,380201,380201,passenger_standard,no delay,0,1,At 3:00 am EST,1/2/2027 03:21:26,Open
 2027-01-02T08:23:10.942Z,380201,380201,commercial_standard,no delay,0,2,At 3:00 am EST,1/2/2027 03:21:26,Open
+2027-01-02T08:38:25.784Z,300401,300401,passenger_standard,no delay,5,1,At Midnight PST,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300401,300401,passenger_ready,Lanes Closed,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300401,300401,passenger_sentri,Lanes Closed,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300401,300401,pedestrian_standard,N/A,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300401,300401,pedestrian_ready,N/A,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300401,300401,commercial_standard,no delay,5,1,At Midnight PST,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300401,300401,commercial_fast,Lanes Closed,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,passenger_standard,no delay,5,1,At Midnight PST,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,passenger_ready,Lanes Closed,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,passenger_sentri,Lanes Closed,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,pedestrian_standard,N/A,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,pedestrian_ready,N/A,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,commercial_standard,N/A,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,300402,300402,commercial_fast,N/A,,,,1/2/2027 00:38:08,Open
+2027-01-02T08:38:25.784Z,090104,090104,passenger_standard,no delay,0,1,At 3:27 am EST,1/2/2027 03:38:08,Open
+2027-01-02T08:38:25.784Z,090104,090104,commercial_standard,no delay,0,2,At 3:27 am EST,1/2/2027 03:38:08,Open
+2027-01-02T08:38:25.784Z,090101,090101,passenger_standard,no delay,2,1,At 3:27 am EST,1/2/2027 03:38:08,Open
+2027-01-02T08:38:25.784Z,090101,090101,commercial_standard,no delay,0,4,At 3:27 am EST,1/2/2027 03:38:08,Open
+2027-01-02T08:38:25.784Z,090102,090102,passenger_standard,no delay,5,1,At 3:27 am EST,1/2/2027 03:38:08,Open
+2027-01-02T08:38:25.784Z,331001,331001,passenger_standard,no delay,5,1,At 2:00 am MST,1/2/2027 01:38:08,Open
+2027-01-02T08:38:25.784Z,331001,331001,commercial_standard,no delay,5,1,At 2:00 am MST,1/2/2027 01:38:08,Open
